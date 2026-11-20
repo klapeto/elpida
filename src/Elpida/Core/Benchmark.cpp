@@ -27,6 +27,7 @@
 #include "Elpida/Core/RawTaskData.hpp"
 #include "Elpida/Core/TaskResult.hpp"
 #include "Elpida/Core/ThreadTask.hpp"
+#include "Elpida/Core/CpuPause.hpp"
 #include "Elpida/Core/ElpidaException.hpp"
 #include "Elpida/Core/TaskConfiguration.hpp"
 #include "Elpida/Core/Vector.hpp"
@@ -199,13 +200,14 @@ namespace Elpida
 			Size& processedDataSize,
 			bool pinThreads)
 	{
+		StartGate startGate;	// declared before the threads: their destructors open it
 		Vector<UniquePtr<ThreadTask>> threadTasks;
 
 		for (std::size_t i = 0; i < inputData.size(); ++i)
 		{
 			auto threadTask = std::make_unique<ThreadTask>(task->Duplicate(),
 					pinThreads ? Optional<Ref<const ProcessingUnitNode>>(targetProcessors[i]) : std::nullopt,
-					topologyInfo);
+					topologyInfo, &startGate);
 
 			auto allocator = inputData[i]->GetAllocator();
 			threadTask->Prepare(std::move(inputData[i]));
@@ -218,6 +220,13 @@ namespace Elpida
 		{
 			thread->WakeThread();
 		}
+
+		// Release all threads together once every one of them is awake and spinning
+		while (startGate.ready.load(std::memory_order_acquire) < threadTasks.size())
+		{
+			CpuPause();
+		}
+		startGate.go.store(true, std::memory_order_release);
 
 		// Each thread returns its own time per operation. The combined rate is the sum of the per-thread rates, so the
 		// time returned below is the harmonic mean of the per-thread times. The arithmetic mean used before

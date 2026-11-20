@@ -20,6 +20,7 @@
 //
 
 #include "Elpida/Core/ThreadTask.hpp"
+#include "Elpida/Core/CpuPause.hpp"
 
 namespace Elpida
 {
@@ -50,14 +51,20 @@ namespace Elpida
 		return _taskToRun->Finalize();
 	}
 
-	ThreadTask::ThreadTask(UniquePtr<Task> taskToRun, Optional<Ref<const ProcessingUnitNode>> targetProcessor,const TopologyInfo& topologyInfo)
-			: _taskToRun(std::move(taskToRun)), _topologyInfo(topologyInfo), _targetProcessor(targetProcessor), _taskRunDuration(0), _doStart(false)
+	ThreadTask::ThreadTask(UniquePtr<Task> taskToRun, Optional<Ref<const ProcessingUnitNode>> targetProcessor,const TopologyInfo& topologyInfo,
+			StartGate* startGate)
+			: _taskToRun(std::move(taskToRun)), _topologyInfo(topologyInfo), _targetProcessor(targetProcessor), _taskRunDuration(0), _doStart(false),
+			  _startGate(startGate)
 	{
 
 	}
 
 	ThreadTask::~ThreadTask()
 	{
+		if (_startGate != nullptr)
+		{
+			_startGate->go.store(true, std::memory_order_release);	// never leave a thread spinning
+		}
 		WakeThread();
 		if (_thread.joinable())
 		{
@@ -72,7 +79,7 @@ namespace Elpida
 
 	UniquePtr<Task> ThreadTask::DoDuplicate() const
 	{
-		return UniquePtr<Task>(new ThreadTask(_taskToRun->Duplicate(), _targetProcessor, _topologyInfo));
+		return UniquePtr<Task>(new ThreadTask(_taskToRun->Duplicate(), _targetProcessor, _topologyInfo, _startGate));
 	}
 
 	TaskInfo ThreadTask::DoGetInfo() const
@@ -82,22 +89,38 @@ namespace Elpida
 
 	void ThreadTask::ThreadProcedure()
 	{
+		bool checkedIn = false;
 		try
 		{
 			if (_targetProcessor.has_value())
 			{
 				_topologyInfo.PinThreadToProcessor(_targetProcessor->get().GetOsIndex().value());
 			}
-			std::unique_lock<std::mutex> lock(_mutex);
-			_conditionVariable.wait(lock, [this]()
 			{
-				return _doStart;
-			});
+				std::unique_lock<std::mutex> lock(_mutex);
+				_conditionVariable.wait(lock, [this]()
+				{
+					return _doStart;
+				});
+			}
+			if (_startGate != nullptr)
+			{
+				_startGate->ready.fetch_add(1, std::memory_order_acq_rel);
+				checkedIn = true;
+				while (!_startGate->go.load(std::memory_order_acquire))
+				{
+					CpuPause();
+				}
+			}
 			_taskRunDuration = _taskToRun->Run();
 		}
 		catch (...)
 		{
 			_exception = std::current_exception();
+			if (_startGate != nullptr && !checkedIn)
+			{
+				_startGate->ready.fetch_add(1, std::memory_order_acq_rel);	// don't keep the coordinator waiting
+			}
 		}
 	}
 
