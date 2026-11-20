@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2025  Ioannis Panagiotopoulos
+ *  Copyright (c) 2026  Ioannis Panagiotopoulos
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -15,22 +15,17 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-#ifndef ELPIDA_RAYTRACINGTASK_HPP
-#define ELPIDA_RAYTRACINGTASK_HPP
+#ifndef ELPIDA_RAYTRACINGSCENESETUPTASK_HPP
+#define ELPIDA_RAYTRACINGSCENESETUPTASK_HPP
 
-#include "Elpida/Core/MicroTask.hpp"
-#include "Elpida/Core/Float.hpp"
-#include "Elpida/Graphics/FrameBuffer.hpp"
-#include "Elpida/Graphics/Scene.hpp"
-#include "Elpida/Graphics/Camera.hpp"
+#include "Elpida/Core/Task.hpp"
 
 namespace Elpida::Benchmarks::Image
 {
-
-	class RayTracingTask : public MicroTask
+	// Builds the ray tracing job (scene, camera, framebuffer). Not measured.
+	class RayTracingSceneSetupTask final : public Task
 	{
 	public:
-		explicit RayTracingTask(size_t size);
 		void Prepare(SharedPtr<AbstractTaskData> inputData) override;
 
 		[[nodiscard]]
@@ -39,26 +34,27 @@ namespace Elpida::Benchmarks::Image
 		[[nodiscard]]
 		Size GetProcessedDataSize() const override;
 
-		~RayTracingTask() override = default;
+		[[nodiscard]]
+		ConcurrencyMode GetAllowedConcurrency() const override
+		{
+			return ConcurrencyMode::None;
+		}
+
+		explicit RayTracingSceneSetupTask(std::size_t minimumSize);
+		~RayTracingSceneSetupTask() override = default;
 	protected:
-		void DoRunImpl() override;
+		void DoRun() override;
 
 		[[nodiscard]]
 		TaskInfo DoGetInfo() const override;
 
 		[[nodiscard]]
-		Size GetOperationsPerformedPerRun() override;
-
-		[[nodiscard]]
 		UniquePtr<Task> DoDuplicate() const override;
 	private:
-		Graphics::FrameBuffer<Float> _frameBuffer;
-		Graphics::Scene<Float> _scene;
-		Graphics::Camera<Float> _camera;
 		SharedPtr<AbstractTaskData> _inputData;
-		std::size_t _size;
+		SharedPtr<AbstractTaskData> _outputData;
+		std::size_t _minimumSize;
 	};
-
 }
 
-#endif //ELPIDA_RAYTRACINGTASK_HPP
+#endif //ELPIDA_RAYTRACINGSCENESETUPTASK_HPP

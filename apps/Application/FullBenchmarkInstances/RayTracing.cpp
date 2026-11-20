@@ -40,6 +40,12 @@ namespace Elpida::Application
 
 	void RayTracing::Configure()
 	{
-		_benchmark.GetConfigurations()[0].SetValue("32");
+		_benchmark.GetConfigurations()[0].SetValue("256");	// minimum frame size; grows to 16 tiles per thread
+	}
+
+	// All threads render one job together (docs/development/multi-thread-scoring.md)
+	ConcurrencyMode RayTracing::GetMultiThreadConcurrencyMode() const
+	{
+		return ConcurrencyMode::ChunkInput;
 	}
 } // Elpida::Application

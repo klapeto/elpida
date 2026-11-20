@@ -37,14 +37,22 @@ namespace Elpida::Graphics
 
 		void Render(const Scene<T>& scene, FrameBuffer<T>& frameBuffer) const
 		{
+			RenderTile(scene, frameBuffer, 0, 0, frameBuffer.GetWidth(), frameBuffer.GetHeight());
+		}
+
+		// Renders the pixels [x0, x1) x [y0, y1). Each pixel depends only on its coordinates, so a frame rendered in
+		// tiles, in any order and by any number of threads, is bit-identical to one rendered whole.
+		void RenderTile(const Scene<T>& scene, FrameBuffer<T>& frameBuffer, std::size_t x0, std::size_t y0,
+				std::size_t x1, std::size_t y1) const
+		{
 			auto height = frameBuffer.GetHeight();
 			auto width = frameBuffer.GetWidth();
 
 			Ray<T> a, b;
-			for (std::size_t y = 0; y < height; ++y)
+			for (std::size_t y = y0; y < y1; ++y)
 			{
 				GenerateRayPair(y / T(height), a, b);
-				for (std::size_t x = 0; x < width; ++x)
+				for (std::size_t x = x0; x < x1; ++x)
 				{
 					auto xp = x / T(width);
 					auto origin = (a.GetOrigin() * xp) + (b.GetOrigin() * (1.0 - xp));

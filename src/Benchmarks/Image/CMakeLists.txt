@@ -37,7 +37,9 @@ add_library(elpida-image-benchmarks
         SvgRasterizationFromFileBenchmark.cpp
         SvgRasterization2Task.cpp
         SvgRasterization2Benchmark.cpp
-        RayTracingTask.cpp
+        RayTracingSceneData.cpp
+        RayTracingSceneSetupTask.cpp
+        RayTracingRenderTask.cpp
         RayTracingBenchmark.cpp
         SceneCreator.cpp)
 
