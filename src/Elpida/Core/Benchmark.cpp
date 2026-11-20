@@ -219,10 +219,14 @@ namespace Elpida
 			thread->WakeThread();
 		}
 
-		Duration totalDuration = Duration(0);
+		// Each thread returns its own time per operation. The combined rate is the sum of the per-thread rates, so the
+		// time returned below is the harmonic mean of the per-thread times. The arithmetic mean used before
+		// under-scored threads running at different speeds (P/E cores, big.LITTLE, two threads on one core): adding a
+		// thread on a core already in use lowered the result.
+		double totalRate = 0.0;
 		for (auto& thread : threadTasks)
 		{
-			totalDuration += thread->Run();
+			totalRate += 1.0 / thread->Run().count();
 		}
 
 		inputData.clear();
@@ -250,7 +254,7 @@ namespace Elpida
 		// builds it randomly returned huge random numbers when performing SVG Rast with shared input (it was like threadTasks.size() was 0 or something).
 		// Not reproed localy with -O2. Valgrind shows nothing memory wise. Even tried about same compiler ver (GCC 9.5, although CI
 		// has 9.3) and still not reproed. Putting something before (I tried logging that before returning it) seemed to fix that.
-		return totalDuration / inputData.size();
+		return Duration(static_cast<double>(inputData.size()) / totalRate);
 	}
 
 	BenchmarkInfo Benchmark::GetInfo() const
