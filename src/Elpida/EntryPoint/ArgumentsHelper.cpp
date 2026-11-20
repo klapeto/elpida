@@ -119,7 +119,7 @@ namespace Elpida
 				<< R"("           Enable thread pining. Threads will be pinned to target affinity and cannot jump to other processors)"
 				<< std::endl;
 		accumulator << R"("       --concurrency-mode=MODE)" << std::endl;
-		accumulator << R"("           The concurrency to use on tasks. Can be 'None' or '0' (default), 'CopyInput' or '1', 'ShareInput' or '2', 'ChunkInput' or '3')" << std::endl;
+		accumulator << R"("           The concurrency to use on tasks. Can be 'None' or '0' (default), 'CopyInput' or '1', 'ShareInput' or '2', 'ChunkInput' or '4')" << std::endl;
 		accumulator << R"("       --microtask-duration=SECONDS)" << std::endl;
 		accumulator << R"("           The minimum microtask duration to run. It affected only measured tasks. If a task requires higher than the argument provided, the higher will be used.)" << std::endl;
 		accumulator << R"("       --dump-info)" << std::endl;
