@@ -28,7 +28,7 @@ L=(
 "Matrix inverse 4x4|$BENCH/math-benchmarks|--index=3"
 "Matrix mult 32x32|$BENCH/math-benchmarks|--index=2"
 "NBody|$BENCH/math-benchmarks|--index=4"
-"Ray Tracing|$BENCH/image-benchmarks|--index=5 --config=32"
+"Ray Tracing|$BENCH/image-benchmarks|--index=4 --config=32"
 "Regex|$BENCH/web-benchmarks|--index=4"
 "RSA Decryption|$BENCH/encryption-benchmarks|--index=1"
 "RSA Encryption|$BENCH/encryption-benchmarks|--index=0"

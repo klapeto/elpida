@@ -23,12 +23,12 @@
 #define ELPIDA_SVGRASTERIZATIONTASK_HPP
 
 #include "Elpida/Core/MicroTask.hpp"
-#include "../../../include/Elpida/Svg/Rasterization/SvgTiledRasterizer.hpp"
+#include "Elpida/Svg/SvgCalculatedDocument.hpp"
+#include "Elpida/Svg/Rasterization/SvgBackDrop.hpp"
+#include "Elpida/Svg/Rasterization/SvgDirectRasterizer.hpp"
+#include "Elpida/Svg/Rasterization/SvgRenderFragment.hpp"
+#include "Elpida/Svg/Rasterization/SvgSuperSampler.hpp"
 
-namespace Elpida
-{
-	class SvgRasterizationContext;
-}
 
 namespace Elpida::Benchmarks::Image
 {
@@ -43,13 +43,7 @@ namespace Elpida::Benchmarks::Image
 		[[nodiscard]]
 		Size GetProcessedDataSize() const override;
 
-		[[nodiscard]]
-		ConcurrencyMode GetAllowedConcurrency() const override
-		{
-			return ConcurrencyMode::ChunkInput;
-		}
-
-		SvgRasterizationTask() = default;
+		explicit SvgRasterizationTask(std::size_t subSamples);
 		~SvgRasterizationTask() override = default;
 	protected:
 		void DoRunImpl(const CancellationToken& cancellationToken) override;
@@ -64,10 +58,11 @@ namespace Elpida::Benchmarks::Image
 		UniquePtr<Task> DoDuplicate() const override;
 	private:
 		SharedPtr<AbstractTaskData> _inputData;
-		SvgRasterizationContext* _context = nullptr;
-		//SvgTiledRasterizer::Scratch _scratch;
-		Size _renderedArea = 0;
-		Size _renderedBands = 0;
+		SvgSuperSampler<SvgFloat> _superSampler;
+		SvgDirectRasterizer<SvgFloat> _rasterizer;
+		SvgBackDrop<SvgFloat> _backDrop;	// this thread's own image
+		SvgRenderFragment<SvgFloat> _fragment;
+		std::size_t _pixelsPerImage = 0;
 	};
 
 } // Elpida

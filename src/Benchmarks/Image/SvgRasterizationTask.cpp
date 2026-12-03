@@ -21,54 +21,88 @@
 
 #include "SvgRasterizationTask.hpp"
 
-#include "SvgRasterizationContext.hpp"
+#include "ImageTaskData.hpp"
+#include "Utilities.hpp"
 #include "Elpida/Core/ElpidaException.hpp"
+#include "Elpida/Core/Float.hpp"
+#include "Elpida/Core/SimpleTaskData.hpp"
+
+#include <cmath>
 
 namespace Elpida::Benchmarks::Image
 {
 	void SvgRasterizationTask::Prepare(SharedPtr<AbstractTaskData> inputData)
 	{
 		_inputData = std::move(inputData);
-		_context = dynamic_cast<SvgRasterizationContext*>(_inputData.get());
-		if (_context == nullptr)
+		auto ptr = dynamic_cast<SimpleTaskData<SvgCalculatedDocument<SvgFloat>>*>(_inputData.get());
+		if (ptr == nullptr)
 		{
-			throw ElpidaException("Svg rasterization needs the job from SvgRasterizationSetupTask as input");
+			throw ElpidaException("Svg rasterization needs a calculated Svg document as input");
 		}
-		_renderedArea = 0;
-		_renderedBands = 0;
+
+		auto& document = ptr->GetUnderlyingData();
+		auto& viewPort = document.GetViewPort();
+		const auto width = static_cast<std::size_t>(std::ceil(viewPort.GetWidth()));
+		const auto height = static_cast<std::size_t>(std::ceil(viewPort.GetHeight()));
+
+		_backDrop = SvgBackDrop<SvgFloat>(width, height);
+		auto fragments = SvgDirectRasterizer<SvgFloat>::FragmentDistinct(document, _backDrop, 1);
+		if (fragments.empty())
+		{
+			throw ElpidaException("Svg rasterization needs a document with a non-empty view port");
+		}
+		_fragment = std::move(fragments.front());
+		_pixelsPerImage = Utilities::CalculateTotalPixelsRendered(document.GetRootShape());
 	}
 
 	void SvgRasterizationTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		Exec([&]()
 		{
-			// // There are at least two bands per thread, so a free one comes up within a few.
-			// auto fragment = _context->;
-			//
-			// job.rasterizer.RenderBand((int)band, job.output.data(), _scratch);
-			// _renderedArea += job.bandAreas[band];
-			// _renderedBands++;
-			//
-			// job.bands.Release(band);	// back to the queue
+			_rasterizer.Rasterize(_fragment, _backDrop, _superSampler);
 		});
 	}
 
 	SharedPtr<AbstractTaskData> SvgRasterizationTask::Finalize()
 	{
-		//_sceneData = nullptr;
-		return std::move(_inputData);
+		auto& colorData = _backDrop.GetColorData();
+		auto image = std::make_shared<ImageTaskData>(_inputData->GetAllocator(), _backDrop.GetWidth(),
+				_backDrop.GetHeight(), 4, sizeof(Float));
+
+		// The backdrop already holds straight (non premultiplied) colors
+		image->Allocate(colorData.size() * 4 * sizeof(Float));
+		auto data = reinterpret_cast<Float*>(image->GetData());
+		for (std::size_t i = 0; i < colorData.size(); ++i)
+		{
+			auto& color = colorData[i];
+			auto pixel = data + i * 4;
+			pixel[0] = color.R();
+			pixel[1] = color.G();
+			pixel[2] = color.B();
+			pixel[3] = color.A();
+		}
+
+		_fragment = SvgRenderFragment<SvgFloat>(0, 0, 0, 0);
+		_backDrop = SvgBackDrop<SvgFloat>();
+		_inputData.reset();
+		return image;
 	}
 
-	// Bands differ in cost, so an iteration counts the pixels of the bands this thread actually rendered, on average
+	// The pixels of one image: each shape's bounds clipped to the image (as the original)
 	Size SvgRasterizationTask::GetProcessedDataSize() const
 	{
-		return _renderedBands > 0 ? (_renderedArea + _renderedBands / 2) / _renderedBands : 0;
+		return _pixelsPerImage;
+	}
+
+	SvgRasterizationTask::SvgRasterizationTask(std::size_t subSamples)
+		: _superSampler(subSamples), _fragment(0, 0, 0, 0)
+	{
 	}
 
 	TaskInfo SvgRasterizationTask::DoGetInfo() const
 	{
 		return { "Svg Rasterization",
-				 "Rasterizes a calculated Svg document, all threads sharing the bands of one image",
+				 "Rasterizes a calculated Svg document",
 				 "pixels",
 				 "How many pixels per second are calculated on average",
 				 ResultType::Throughput
@@ -82,6 +116,6 @@ namespace Elpida::Benchmarks::Image
 
 	UniquePtr<Task> SvgRasterizationTask::DoDuplicate() const
 	{
-		return std::make_unique<SvgRasterizationTask>();
+		return std::make_unique<SvgRasterizationTask>(_superSampler.GetSampleCount());
 	}
 } // Elpida

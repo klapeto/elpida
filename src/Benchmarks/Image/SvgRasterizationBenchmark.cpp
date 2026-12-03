@@ -21,7 +21,7 @@
 
 #include "ParseXmlTask.hpp"
 #include "SvgParseTask.hpp"
-#include "SvgRasterizationSetupTask.hpp"
+#include "SvgCalculateTask.hpp"
 #include "SvgDocumentGenerationTask.hpp"
 #include "SvgRasterizationTask.hpp"
 #include "Elpida/Core/BenchmarkRunContext.hpp"
@@ -31,7 +31,9 @@ namespace Elpida::Benchmarks::Image
 	std::vector<TaskConfiguration> SvgRasterizationBenchmark::GetRequiredConfiguration() const
 	{
 		return {
+				TaskConfiguration("Shape count", ConfigurationType::Integer, "1"),
 				TaskConfiguration("SVG output scale", ConfigurationType::Float, "1.0"),
+				TaskConfiguration("SVG rasterization sub samples", ConfigurationType::Integer, "16")
 		};
 	}
 
@@ -41,11 +43,11 @@ namespace Elpida::Benchmarks::Image
 
 		auto& configuration = context.GetConfiguration();
 
-		returnTasks.push_back(CreateTask<SvgDocumentGenerationTask>());
+		returnTasks.push_back(CreateTask<SvgDocumentGenerationTask>(configuration.at(0).AsInteger()));
 		returnTasks.push_back(CreateTask<ParseXmlTask>());
 		returnTasks.push_back(CreateTask<SvgParseTask>());
-		returnTasks.push_back(CreateTask<SvgRasterizationSetupTask>(configuration.at(0).AsFloat(), true));
-		returnTasks.push_back(CreateTask<SvgRasterizationTask>());
+		returnTasks.push_back(CreateTask<SvgCalculateTask>(configuration.at(1).AsFloat()));
+		returnTasks.push_back(CreateTask<SvgRasterizationTask>(configuration.at(2).AsInteger()));
 
 		return returnTasks;
 	}
@@ -57,13 +59,13 @@ namespace Elpida::Benchmarks::Image
 			std::vector<TaskInfo>& taskInfos) const
 	{
 		name = "Svg Rasterization";
-		description = "Rasterizes the built-in Svg document.";
+		description = "Rasterizes a calculated Svg document.";
 		taskToUseAsScoreIndex = 4;
 
-		taskInfos.push_back(SvgDocumentGenerationTask().GetInfo());
+		taskInfos.push_back(SvgDocumentGenerationTask(1).GetInfo());
 		taskInfos.push_back(ParseXmlTask().GetInfo());
 		taskInfos.push_back(SvgParseTask().GetInfo());
-		taskInfos.push_back(SvgRasterizationSetupTask(1.0, true).GetInfo());
-		taskInfos.push_back(SvgRasterizationTask().GetInfo());
+		taskInfos.push_back(SvgCalculateTask(1.0).GetInfo());
+		taskInfos.push_back(SvgRasterizationTask(16).GetInfo());
 	}
 } // Elpida

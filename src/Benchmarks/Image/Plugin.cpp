@@ -27,7 +27,6 @@
 #include "PngEncodingBenchmark.hpp"
 #include "SvgParseBenchmark.hpp"
 #include "SvgRasterizationBenchmark.hpp"
-#include "HighQuality/SvgRasterizationOriginalBenchmark.hpp"
 #include "SvgRasterizationFromFileBenchmark.hpp"
 #include "RayTracingBenchmark.hpp"
 
@@ -41,7 +40,6 @@ ELPIDA_CREATE_BENCHMARK_GROUP_FUNC()
 	vec.emplace_back(new PngEncodingBenchmark());
 	vec.emplace_back(new SvgParseBenchmark());
 	vec.emplace_back(new SvgRasterizationBenchmark());
-	vec.emplace_back(new SvgRasterizationOriginalBenchmark());
 	vec.emplace_back(new SvgRasterizationFromFileBenchmark());
 	vec.emplace_back(new RayTracingBenchmark());
 
