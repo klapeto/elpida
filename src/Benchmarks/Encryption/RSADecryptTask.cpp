@@ -133,7 +133,7 @@ namespace Elpida::Benchmarks::Encryption
 			0x41, 0x0d, 0xe2, 0xe7,
 	};
 
-	void RSADecryptTask::DoRunImpl()
+	void RSADecryptTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		auto context = _context.get();
 

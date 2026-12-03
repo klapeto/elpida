@@ -43,7 +43,7 @@ namespace Elpida::Benchmarks::StdLib
 		return _inputData->GetSize();
 	}
 
-	void MemchrTask::DoRunImpl()
+	void MemchrTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		auto data = _inputData->GetData();
 		auto size = _inputData->GetSize();

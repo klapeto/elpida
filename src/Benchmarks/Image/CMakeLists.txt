@@ -31,14 +31,23 @@ add_library(elpida-image-benchmarks
         SvgParseTask.cpp
         SvgParseBenchmark.cpp
         SvgCalculateTask.cpp
+        SvgRasterizationSceneData.cpp
+        SvgRasterizationSetupTask.cpp
         SvgRasterizationTask.cpp
+        SvgRasterizationOutputTask.cpp
         SvgRasterizationBenchmark.cpp
+        HighQuality/SvgRasterizationOriginalSceneData.cpp
+        HighQuality/SvgRasterizationOriginalSetupTask.cpp
+        HighQuality/SvgRasterizationOriginalTask.cpp
+        HighQuality/SvgRasterizationOriginalOutputTask.cpp
+        HighQuality/SvgDocumentGenerationOriginalTask.cpp
+        HighQuality/SvgRasterizationOriginalContext.cpp
+        HighQuality/SvgRasterizationOriginalBenchmark.cpp
         SvgDocumentGenerationTask.cpp
         SvgRasterizationFromFileBenchmark.cpp
-        SvgRasterization2Task.cpp
-        SvgRasterization2Benchmark.cpp
         RayTracingTask.cpp
         RayTracingBenchmark.cpp
+        SvgRasterizationContext.cpp
         SceneCreator.cpp)
 
 target_include_directories(elpida-image-benchmarks PRIVATE

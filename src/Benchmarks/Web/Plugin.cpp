@@ -42,6 +42,10 @@ ELPIDA_CREATE_BENCHMARK_GROUP_FUNC()
 	vec.push_back(std::make_unique<Base64DecodeBenchmark>());
 	vec.push_back(std::make_unique<RegexBenchmark>());
 
-	return std::make_unique<BenchmarkGroup>("Web benchmarks", std::move(vec));
+	return new BenchmarkGroup("Web benchmarks", std::move(vec));
 }
 
+ELPIDA_DESTROY_BENCHMARK_GROUP_FUNC(BenchmarkGroup* ptr)
+{
+	delete ptr;
+}

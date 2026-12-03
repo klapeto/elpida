@@ -49,7 +49,7 @@ namespace Elpida::Benchmarks::Web
 		return _inputData->GetSize();
 	}
 
-	void ParseJsonTask::DoRunImpl()
+	void ParseJsonTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		const char* ptr = reinterpret_cast<char*>(_inputData.get()->GetData());
 		std::string_view str{ ptr, _inputData->GetSize() };

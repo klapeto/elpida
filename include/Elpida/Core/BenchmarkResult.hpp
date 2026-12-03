@@ -22,10 +22,6 @@
 #ifndef ELPIDA_BENCHMARKRESULT_HPP
 #define ELPIDA_BENCHMARKRESULT_HPP
 
-#include "Elpida/Core/Vector.hpp"
-#include "Elpida/Core/String.hpp"
-#include "Elpida/Core/TaskResult.hpp"
-
 namespace Elpida
 {
 	class BenchmarkResult final

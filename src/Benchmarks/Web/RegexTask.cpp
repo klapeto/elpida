@@ -44,7 +44,7 @@ namespace Elpida::Benchmarks::Web
 		return _inputData->GetSize();
 	}
 
-	void RegexTask::DoRunImpl()
+	void RegexTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		auto data = _inputData->GetData();
 		auto size = _inputData->GetSize();

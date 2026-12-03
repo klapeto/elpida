@@ -24,28 +24,28 @@
 
 #include "Elpida/Svg/SvgBlendMode.hpp"
 #include "Elpida/Svg/SvgColor.hpp"
-#include "Elpida/Svg/SvgConfig.hpp"
 
 namespace Elpida
 {
 
+	template<typename T>
 	class SvgBlender final
 	{
 	public:
 		[[nodiscard]]
-		SvgFloat Blend(const SvgFloat Cb, const SvgFloat Cs) const
+		T Blend(const T Cb, const T Cs) const
 		{
 			return _blender(Cb, Cs);
 		}
 
 		[[nodiscard]]
-		SvgFloat Blend(const SvgFloat Cs, const SvgFloat Cb, const SvgFloat ab) const
+		T Blend(const T Cs, const T Cb, const T ab) const
 		{
-			return (SvgFloat(1.0) - ab) * Cs + ab * Blend(Cb, Cs);
+			return (T(SvgColor<T>::MaxValue()) - ab) * Cs + ab * Blend(Cb, Cs);
 		}
 
 		[[nodiscard]]
-		SvgColor Blend(const SvgColor& Cs, const SvgColor& Cb) const
+		SvgColor<T> Blend(const SvgColor<T>& Cs, const SvgColor<T>& Cb) const
 		{
 			return {
 				Blend(Cs.R(), Cb.R(), Cb.A()),
@@ -55,11 +55,169 @@ namespace Elpida
 			};
 		}
 
-		explicit SvgBlender(SvgBlendMode mode);
+		explicit SvgBlender(SvgBlendMode mode)
+		{
+			switch (mode)
+			{
+			case SvgBlendMode::Normal:
+				_blender = Normal;
+				break;
+			case SvgBlendMode::Multiply:
+				_blender = Multiply;
+				break;
+			case SvgBlendMode::Screen:
+				_blender = Screen;
+				break;
+			case SvgBlendMode::Overlay:
+				_blender = Overlay;
+				break;
+			case SvgBlendMode::Darken:
+				_blender = Darken;
+				break;
+			case SvgBlendMode::Lighten:
+				_blender = Lighten;
+				break;
+			case SvgBlendMode::ColorDodge:
+				_blender = ColorDodge;
+				break;
+			case SvgBlendMode::ColorBurn:
+				_blender = ColorBurn;
+				break;
+			case SvgBlendMode::HardLight:
+				_blender = HardLight;
+				break;
+			case SvgBlendMode::SoftLight:
+				_blender = SoftLight;
+				break;
+			case SvgBlendMode::Difference:
+				_blender = Difference;
+				break;
+			case SvgBlendMode::Exclusion:
+				_blender = Exclusion;
+				break;
+			default:
+				_blender = Normal;
+			}
+		}
 
 	private:
-		using Blender = SvgFloat (*)(SvgFloat, SvgFloat);
+		using Blender = T (*)(T, T);
 		Blender _blender;
+
+		static T ClampColor(T color)
+		{
+			if (color > SvgColor<T>::MaxValue()) color = SvgColor<T>::MaxValue();
+			if (color < SvgColor<T>::MinValue()) color = SvgColor<T>::MinValue();
+			return color;
+		}
+
+		static T Normal(T Cb, T Cs)
+		{
+			return ClampColor(Cs);
+		}
+
+		static T Multiply(T Cb, T Cs)
+		{
+			return ClampColor(Cb * Cs);
+		}
+
+		static T Screen(T Cb, T Cs)
+		{
+			return ClampColor(Cb + Cs - (Cb * Cs));
+		}
+
+		static T HardLight(T Cb, T Cs)
+		{
+			if (Cs <= SvgColor<T>::HalfValue())
+			{
+				return Multiply(Cb, 2 * Cs);
+			}
+			else
+			{
+				return Screen(Cb, (2 * Cs) - T(SvgColor<T>::MaxValue()));
+			}
+		}
+
+		static T Overlay(T Cb, T Cs)
+		{
+			return HardLight(Cs, Cb);
+		}
+
+		static T Darken(T Cb, T Cs)
+		{
+			return ClampColor(std::min(Cs, Cb));
+		}
+
+		static T Lighten(T Cb, T Cs)
+		{
+			return ClampColor(std::max(Cs, Cb));
+		}
+
+		static T ColorDodge(T Cb, T Cs)
+		{
+			if (Cb == SvgColor<T>::MinValue())
+			{
+				return SvgColor<T>::MinValue();
+			}
+			else if (Cs == SvgColor<T>::MaxValue())
+			{
+				return SvgColor<T>::MaxValue();
+			}
+			else
+			{
+				return ClampColor(std::min(T(SvgColor<T>::MaxValue()), Cb / (T(SvgColor<T>::MaxValue()) - Cs)));
+			}
+		}
+
+		static T ColorBurn(T Cb, T Cs)
+		{
+			if (Cb == SvgColor<T>::MaxValue())
+			{
+				return SvgColor<T>::MaxValue();
+			}
+			else if (Cs == SvgColor<T>::MinValue())
+			{
+				return SvgColor<T>::MinValue();
+			}
+			else
+			{
+				return ClampColor(T(SvgColor<T>::MaxValue()) - std::min(T(SvgColor<T>::MaxValue()), (T(SvgColor<T>::MaxValue()) - Cb) / Cs));
+			}
+		}
+
+		static T SoftLight(T Cb, T Cs)
+		{
+			auto d = [](T c)
+			{
+				if (c <= SvgColor<T>::QuarterValue())
+				{
+					return ((16 * c - 12) * c + 4) * c;
+				}
+				else
+				{
+					return std::sqrt(c);
+				}
+			};
+
+			if (Cs <= 0.5)
+			{
+				return ClampColor(Cb - (T(SvgColor<T>::MaxValue()) - 2 * Cs) * Cb * (T(SvgColor<T>::MaxValue()) - Cb));
+			}
+			else
+			{
+				return ClampColor(Cb + (2 * Cs - T(SvgColor<T>::MaxValue())) * (d(Cb) - Cb));
+			}
+		}
+
+		static T Difference(T Cb, T Cs)
+		{
+			return ClampColor(std::abs(Cb - Cs));
+		}
+
+		static T Exclusion(T Cb, T Cs)
+		{
+			return ClampColor(Cb + Cs - 2 * Cb * Cs);
+		}
 	};
 
 } // Elpida

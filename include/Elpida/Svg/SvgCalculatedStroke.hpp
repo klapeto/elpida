@@ -26,19 +26,16 @@
 #include "Elpida/Svg/SvgLineCap.hpp"
 #include "Elpida/Svg/SvgLineJoin.hpp"
 #include "Elpida/Svg/SvgCalculatedPaint.hpp"
-#include "Elpida/Svg/SvgConfig.hpp"
+#include "Elpida/Svg/SvgBaseCalculationContext.hpp"
 
 namespace Elpida
 {
-
-	class SvgStroke;
-	class SvgCalculationContext;
-
-	class SvgCalculatedStroke : public SvgCalculatedPaint
+	template <typename T>
+	class SvgCalculatedStroke : public SvgCalculatedPaint<T>
 	{
 	public:
 		[[nodiscard]]
-		const std::vector<SvgFloat>& GetDashes() const
+		const std::vector<T>& GetDashes() const
 		{
 			return _dashes;
 		}
@@ -56,41 +53,72 @@ namespace Elpida
 		}
 
 		[[nodiscard]]
-		SvgFloat GetDashOffset() const
+		T GetDashOffset() const
 		{
 			return _dashOffset;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetWidth() const
+		T GetWidth() const
 		{
 			return _width;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetMiterLimit() const
+		T GetMiterLimit() const
 		{
 			return _miterLimit;
 		}
 
-		void Transform(const SvgTransform& transform) override;
+		void Transform(const SvgTransform<T>& transform) override
+		{
+			SvgCalculatedPaint<T>::Transform(transform);
 
-		SvgCalculatedStroke(const SvgStroke& stroke, const SvgBounds& elementBounds, const SvgDocument& document,
-				const SvgCalculationContext& calculatingContext);
+			auto value = (transform[SvgTransform<T>::A] + transform[SvgTransform<T>::D]) / T(2.0);
+			_width *= value;
+
+			for (T& dash : _dashes)
+			{
+				dash *= value;
+			}
+
+			_dashOffset *= value;
+		}
+
+		SvgCalculatedStroke(const SvgStroke<T>& stroke,
+							const SvgBounds<T>& elementBounds,
+							const std::unordered_map<std::string, const SvgElement<T>*>& elementsMap,
+							const SvgBaseCalculationContext<T>& calculatingContext)
+								:SvgCalculatedPaint<T>(stroke, elementBounds, elementsMap, calculatingContext)
+		{
+			auto length = calculatingContext.GetViewBox().GetLength();
+
+			for (auto& dash : stroke.GetDashes())
+			{
+				_dashes.push_back(dash.CalculateValue(calculatingContext, length));
+			}
+
+			_width = stroke.GetWidth().CalculateValue(calculatingContext, length);
+			_dashOffset = stroke.GetDashOffset().CalculateValue(calculatingContext, length);
+			_miterLimit = stroke.GetMiterLimit();
+			_lineCap = stroke.GetLineCap();
+			_lineJoin = stroke.GetLineJoin();
+		}
+
 		SvgCalculatedStroke(const SvgCalculatedStroke&) = default;
 		SvgCalculatedStroke& operator=(const SvgCalculatedStroke&) = default;
 		SvgCalculatedStroke(SvgCalculatedStroke&&) noexcept = default;
 		SvgCalculatedStroke& operator=(SvgCalculatedStroke&&) noexcept = default;
 		~SvgCalculatedStroke() override = default;
+
 	private:
-		std::vector<SvgFloat> _dashes;
+		std::vector<T> _dashes;
 		SvgLineJoin _lineJoin;
 		SvgLineCap _lineCap;
-		SvgFloat _dashOffset;
-		SvgFloat _width;
-		SvgFloat _miterLimit;
+		T _dashOffset;
+		T _width;
+		T _miterLimit;
 	};
-
 } // Svg
 
 #endif //ELPIDA_SVGCALCULATEDSTROKE_HPP

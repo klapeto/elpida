@@ -22,7 +22,6 @@
 #ifndef ELPIDA_TOPOLOGY_ABSTRACTTASKDATA_HPP_
 #define ELPIDA_TOPOLOGY_ABSTRACTTASKDATA_HPP_
 
-#include "Elpida/Core/UniquePtr.hpp"
 #include "Elpida/Core/SharedPtr.hpp"
 #include "Elpida/Core/Vector.hpp"
 #include "Elpida/Core/Ref.hpp"

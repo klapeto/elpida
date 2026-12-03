@@ -78,7 +78,7 @@ namespace Elpida::Benchmarks::Math
 		return std::make_unique<DynamicMatrixMultiplicationTask>(_rows, _columns);
 	}
 
-	void DynamicMatrixMultiplicationTask::DoRunImpl()
+	void DynamicMatrixMultiplicationTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		Exec([this]()
 		{

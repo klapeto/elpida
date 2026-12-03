@@ -77,7 +77,7 @@ namespace Elpida::Benchmarks::Math
 		return std::make_unique<CalculateFFTInPlaceTask>(_size);
 	}
 
-	void CalculateFFTInPlaceTask::DoRunImpl()
+	void CalculateFFTInPlaceTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		Exec([this]()
 		{

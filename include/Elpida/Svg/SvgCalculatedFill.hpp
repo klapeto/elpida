@@ -24,35 +24,37 @@
 
 #include "Elpida/Svg/SvgCalculatedPaint.hpp"
 #include "Elpida/Svg/SvgFillRule.hpp"
+#include "Elpida/Svg/SvgBaseCalculationContext.hpp"
 
 namespace Elpida
 {
-	class SvgFill;
-
-	class SvgCalculatedFill : public SvgCalculatedPaint
+	template <typename T>
+	class SvgCalculatedFill : public SvgCalculatedPaint<T>
 	{
 	public:
-
 		[[nodiscard]]
 		SvgFillRule GetFillRule() const
 		{
 			return _fillRule;
 		}
 
-		SvgCalculatedFill(const SvgFill& paint,
-				const SvgBounds& elementBounds,
-				const SvgDocument& document,
-				const SvgCalculationContext& calculationContext);
+		SvgCalculatedFill(const SvgFill<T>& paint,
+						  const SvgBounds<T>& elementBounds,
+						  const std::unordered_map<std::string, const SvgElement<T>*>& elementsMap,
+						  const SvgBaseCalculationContext<T>& calculationContext)
+			: SvgCalculatedPaint<T>(paint, elementBounds, elementsMap, calculationContext), _fillRule(paint.GetFillRule())
+		{
+		}
 
 		SvgCalculatedFill(const SvgCalculatedFill&) = default;
 		SvgCalculatedFill& operator=(const SvgCalculatedFill&) = default;
 		SvgCalculatedFill(SvgCalculatedFill&&) noexcept = default;
 		SvgCalculatedFill& operator=(SvgCalculatedFill&&) noexcept = default;
 		~SvgCalculatedFill() override = default;
+
 	private:
 		SvgFillRule _fillRule;
 	};
-
 } // Elpida
 
 #endif //ELPIDA_SVGCALCULATEDFILL_HPP

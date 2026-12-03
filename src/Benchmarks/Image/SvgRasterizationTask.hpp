@@ -23,18 +23,18 @@
 #define ELPIDA_SVGRASTERIZATIONTASK_HPP
 
 #include "Elpida/Core/MicroTask.hpp"
-#include "Elpida/Svg/SvgCalculatedDocument.hpp"
-#include "Elpida/Svg/SvgTiledRasterizer.hpp"
+#include "../../../include/Elpida/Svg/Rasterization/SvgTiledRasterizer.hpp"
 
-#include <cstdint>
-#include <vector>
+namespace Elpida
+{
+	class SvgRasterizationContext;
+}
 
 namespace Elpida::Benchmarks::Image
 {
-	class SvgRasterizationTask: public MicroTask
+	class SvgRasterizationTask final : public MicroTask
 	{
 	public:
-
 		void Prepare(SharedPtr<AbstractTaskData> inputData) override;
 
 		[[nodiscard]]
@@ -43,11 +43,18 @@ namespace Elpida::Benchmarks::Image
 		[[nodiscard]]
 		Size GetProcessedDataSize() const override;
 
-		SvgRasterizationTask();
+		[[nodiscard]]
+		ConcurrencyMode GetAllowedConcurrency() const override
+		{
+			return ConcurrencyMode::ChunkInput;
+		}
+
+		SvgRasterizationTask() = default;
 		~SvgRasterizationTask() override = default;
 	protected:
-		void DoRunImpl() override;
+		void DoRunImpl(const CancellationToken& cancellationToken) override;
 
+		[[nodiscard]]
 		TaskInfo DoGetInfo() const override;
 
 		[[nodiscard]]
@@ -57,9 +64,10 @@ namespace Elpida::Benchmarks::Image
 		UniquePtr<Task> DoDuplicate() const override;
 	private:
 		SharedPtr<AbstractTaskData> _inputData;
-		SvgCalculatedDocument* _inputDocument;
-		SvgTiledRasterizer _rasterizer;
-		std::vector<std::uint8_t> _rasterizedImage;	// premultiplied RGBA8
+		SvgRasterizationContext* _context = nullptr;
+		//SvgTiledRasterizer::Scratch _scratch;
+		Size _renderedArea = 0;
+		Size _renderedBands = 0;
 	};
 
 } // Elpida

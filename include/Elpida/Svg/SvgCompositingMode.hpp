@@ -21,6 +21,7 @@
 
 #ifndef ELPIDA_SVGCOMPOSITINGOPERATOR_HPP
 #define ELPIDA_SVGCOMPOSITINGOPERATOR_HPP
+
 #include <string_view>
 
 namespace Elpida
@@ -45,7 +46,10 @@ namespace Elpida
 	class SvgCompositingModeParser
 	{
 	public:
-		static SvgCompositingMode Parse(std::string_view view);
+		static SvgCompositingMode Parse(std::string_view view)
+		{
+			return SvgCompositingMode::SourceOver;
+		}
 	};
 } // Elpida
 

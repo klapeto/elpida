@@ -25,6 +25,9 @@
 #include <string>
 #include <Elpida/Xml/XmlMap.hpp>
 
+#include "Elpida/Xml/CharacterStream.hpp"
+#include "Elpida/Xml/ParseException.hpp"
+
 namespace Elpida
 {
 	class SvgStyle
@@ -43,7 +46,70 @@ namespace Elpida
 		}
 
 		SvgStyle() = default;
-		explicit SvgStyle(std::string_view view);
+
+		explicit SvgStyle(std::string_view view)
+		{
+			CharacterStream stream(view);
+			while (!stream.Eof())
+			{
+				stream.SkipSpace();
+				const auto name = stream.GetStringViewWhile([](auto c)
+				{
+					return !CharacterStream::IsSpace(c) && c != ':';
+				});
+				stream.SkipSpace();
+				if (stream.Current() != ':')
+				{
+					throw ParseException(stream.Current(), ":");
+				}
+				if (!stream.Next())
+				{
+					throw ParseException("Eof", "css rule value");
+				}
+				stream.SkipSpace();
+
+				const auto firstChar = stream.Index();
+				auto lastChar = stream.Index();
+				while (!stream.Eof())
+				{
+					if (stream.Current() == ':')
+					{
+						throw ParseException(stream.Current(), "css rule value");
+					}
+
+					if (stream.Current() == ';')
+					{
+						break;
+					}
+
+					if (!CharacterStream::IsSpace(stream.Current()))
+					{
+						lastChar = stream.Index();
+					}
+					stream.Next();
+				}
+				if (lastChar == firstChar)
+				{
+					if (const auto c = stream.Char(lastChar); c == ';' || c == ':' || CharacterStream::IsSpace(c))
+					{
+						throw ParseException("Eof", "css rule value but got empty");
+					}
+				}
+				auto value = stream.GetStringView(firstChar, lastChar);
+				stream.SkipSpace();
+				if (stream.Current() != ';' && stream.Current() != 0)
+				{
+					throw ParseException(stream.Current(), "css rule value");
+				}
+				_rules.Set(std::string(name), std::string(value));
+				stream.SkipSpace();
+				if (stream.Current() == ';')
+				{
+					stream.Next();
+				}
+			}
+		}
+
 	private:
 		XmlMap _rules;
 	};

@@ -39,7 +39,7 @@ namespace Elpida::Benchmarks::Math
 		MatrixInverse4Task() = default;
 		~MatrixInverse4Task() override = default;
 	protected:
-		void DoRunImpl() override;
+		void DoRunImpl(const CancellationToken& cancellationToken) override;
 
 		[[nodiscard]]
 		TaskInfo DoGetInfo() const override;

@@ -188,7 +188,11 @@ ValidateAndAssignConfiguration(const Vector<String>& configurationValues, Vector
 	}
 }
 
-ELPIDA_CREATE_BENCHMARK_GROUP_FUNC();
+ELPIDA_CREATE_BENCHMARK_GROUP_DECL;
+ELPIDA_DESTROY_BENCHMARK_GROUP_DECL;
+
+// The group is created and destroyed by the benchmark library: it is destroyed last, after everything that uses it.
+using BenchmarkGroupPtr = std::unique_ptr<BenchmarkGroup, decltype(&DestroyBenchmarkGroup)>;
 
 int main(int argC, char** argV)
 {
@@ -224,14 +228,14 @@ int main(int argC, char** argV)
 
 			if (success && helper.GetDumpInfo())
 			{
-				auto group = CreateBenchmarkGroup();
+				BenchmarkGroupPtr group(CreateBenchmarkGroup(), &DestroyBenchmarkGroup);
 
 				std::cout << SerializeBenchmarkGroup(*group).dump();
 				return EXIT_SUCCESS;
 			}
 		}
 
-		auto group = CreateBenchmarkGroup();
+		BenchmarkGroupPtr group(CreateBenchmarkGroup(), &DestroyBenchmarkGroup);
 
 		auto& benchmark = group->GetBenchmarks()
 				.at(helper.GetBenchmarkIndex());

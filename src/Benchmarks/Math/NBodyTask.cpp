@@ -95,7 +95,7 @@ namespace Elpida::Benchmarks::Math
 		return 5;
 	}
 
-	void NBodyTask::DoRunImpl()
+	void NBodyTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		Exec([this]()
 		{

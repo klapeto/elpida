@@ -22,38 +22,42 @@
 #ifndef ELPIDA_SVGCALCULATEDGRADIENTSTOP_HPP
 #define ELPIDA_SVGCALCULATEDGRADIENTSTOP_HPP
 
-#include "SvgColor.hpp"
+#include "Elpida/Svg/SvgColor.hpp"
 
 namespace Elpida
 {
+	template <typename T>
 	class SvgCalculatedGradientStop
 	{
 	public:
 		[[nodiscard]]
-		const SvgColor& GetColor() const
+		const SvgColor<T>& GetColor() const
 		{
 			return _color;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetOffset() const
+		T GetOffset() const
 		{
 			return _offset;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetOpacity() const
+		T GetOpacity() const
 		{
 			return _opacity;
 		}
 
-		SvgCalculatedGradientStop(const SvgColor& color, SvgFloat offset, SvgFloat opacity);
-	private:
-		SvgColor _color;
-		SvgFloat _offset;
-		SvgFloat _opacity;
-	};
+		SvgCalculatedGradientStop(const SvgColor<T>& color, T offset, T opacity)
+			: _color(color), _offset(offset), _opacity(opacity)
+		{
+		}
 
+	private:
+		SvgColor<T> _color;
+		T _offset;
+		T _opacity;
+	};
 } // Elpida
 
 #endif //ELPIDA_SVGCALCULATEDGRADIENTSTOP_HPP

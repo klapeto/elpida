@@ -43,5 +43,10 @@ ELPIDA_CREATE_BENCHMARK_GROUP_FUNC()
 	vec.push_back(std::make_unique<MatrixInverse4Benchmark>());
 	vec.push_back(std::make_unique<NBodyBenchmark>());
 
-	return std::make_unique<BenchmarkGroup>("Math benchmarks", std::move(vec));
+	return new BenchmarkGroup("Math benchmarks", std::move(vec));
+}
+
+ELPIDA_DESTROY_BENCHMARK_GROUP_FUNC(BenchmarkGroup* ptr)
+{
+	delete ptr;
 }

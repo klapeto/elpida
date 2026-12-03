@@ -118,6 +118,14 @@ namespace Elpida
 			return returnVector;
 		}
 
+
+		template<typename ... TArgs>
+		SimpleTaskData(SharedPtr<Allocator> allocator, TArgs&& ... args)
+			:_data(std::forward<TArgs>(args)...), _allocator(std::move(allocator))
+		{
+
+		}
+
 		SimpleTaskData(const T& data, SharedPtr<Allocator> allocator)
 				:_data(data), _allocator(std::move(allocator))
 		{

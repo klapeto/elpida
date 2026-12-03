@@ -22,7 +22,7 @@
 #ifndef ELPIDA_SVG_SVGELEMENT_HPP
 #define ELPIDA_SVG_SVGELEMENT_HPP
 
-#include "Elpida/Svg/SvgCalculatedShape.hpp"
+#include "Elpida/Svg/SvgUse.hpp"
 #include "Elpida/Svg/SvgFill.hpp"
 #include "Elpida/Svg/SvgPath.hpp"
 #include "Elpida/Svg/SvgRectangle.hpp"
@@ -32,29 +32,21 @@
 #include "Elpida/Svg/SvgCircle.hpp"
 #include "Elpida/Svg/SvgEllipse.hpp"
 #include "Elpida/Svg/SvgLine.hpp"
-
-#include <variant>
+#include "Elpida/Svg/SvgVisibility.hpp"
+#include "Elpida/Svg/SvgUtilities.hpp"
+#include "Elpida/Svg/SvgGradient.hpp"
+#include "Elpida/Svg/SvgElementType.hpp"
 
 namespace Elpida
 {
-	class SvgDocument;
-	class SvgCalculationContext;
-
-	enum class SvgShapeType
-	{
-		NonRenderable,
-		Svg,
-		Group,
-		Path,
-		Rectangle,
-		Circle,
-		Ellipse,
-		Line
-	};
-
+	template <typename T>
 	class SvgElement
 	{
 	public:
+
+		using ImplType = std::variant<std::monostate, SvgPath<T>, SvgRectangle<T>, SvgCircle<T>, SvgEllipse<T>, SvgLine
+							   <T>, SvgUse<T>, SvgGradient<T>>;
+
 		[[nodiscard]]
 		const std::string& GetId() const
 		{
@@ -68,7 +60,7 @@ namespace Elpida
 		}
 
 		[[nodiscard]]
-		const SvgTransform& GetTransform() const
+		const SvgTransform<T>& GetTransform() const
 		{
 			return _transform;
 		}
@@ -80,25 +72,25 @@ namespace Elpida
 		}
 
 		[[nodiscard]]
-		const std::vector<SvgElement>& GetChildren() const
+		const std::vector<SvgElement<T>>& GetChildren() const
 		{
 			return _children;
 		}
 
 		[[nodiscard]]
-		const SvgFill& GetFill() const
+		const SvgFill<T>& GetFill() const
 		{
 			return _fill;
 		}
 
 		[[nodiscard]]
-		const SvgStroke& GetStroke() const
+		const SvgStroke<T>& GetStroke() const
 		{
 			return _stroke;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetOpacity() const
+		T GetOpacity() const
 		{
 			return _opacity;
 		}
@@ -109,16 +101,99 @@ namespace Elpida
 			return _visible;
 		}
 
-		SvgShapeType GetShapeType() const
+		[[nodiscard]]
+		const ImplType& GetImplementation() const
 		{
-			return _shapeType;
+			return _implementation;
 		}
 
 		[[nodiscard]]
-		SvgCalculatedShape CalculateShape(const SvgDocument& document, SvgCalculationContext& calculationContext) const;
+		SvgElementType GetType() const
+		{
+			return _type;
+		}
 
-		SvgElement();
-		explicit SvgElement(const XmlElement& element, SvgDocument& document);
+		SvgElement()
+			: _type(SvgElementType::NonRenderable),  _opacity(1.0), _visible(false)
+		{
+		}
+
+		explicit SvgElement(const XmlElement& element, SvgElement<T>& document)
+			:_type(SvgElementType::NonRenderable), _opacity(1.0), _visible(true)
+		{
+			_properties = SvgUtilities::GetElementProperties(element);
+			SvgUtilities::ConditionallyAssignProperty(_properties, "id", _id);
+			SvgUtilities::ConditionallyAssignProperty(_properties, "transform", _transform);
+
+			SvgUtilities::ConditionallyAssignProperty(_properties, "opacity",
+										  _opacity,
+										  [](const auto& s)
+										  {
+											  T v;
+											  return SvgNumber<T>::TryParseNumber(s, v) ? v : 1.0;
+										  });
+			SvgUtilities::ConditionallyAssignProperty(_properties, "display",
+										  _visible,
+										  [](const auto& s)
+										  {
+											  return static_cast<bool>(SvgVisibility(s));
+										  });
+
+			_fill = SvgFill<T>(GetProperties());
+			_stroke = SvgStroke<T>(GetProperties());
+
+			_name = element.GetName();
+
+			if (_name == "path")
+			{
+				_type = SvgElementType::Path;
+				_implementation = SvgPath<T>(element.GetAttributes());
+			}
+			else if (_name == "g")
+			{
+				_type = SvgElementType::Group;
+			}
+			else if (_name == "svg")
+			{
+				_type = SvgElementType::Svg;
+			}
+			else if (_name == "rect")
+			{
+				_type = SvgElementType::Rectangle;
+				_implementation = SvgRectangle<T>(element.GetAttributes());
+			}
+			else if (_name == "circle")
+			{
+				_type = SvgElementType::Circle;
+				_implementation = SvgCircle<T>(element.GetAttributes());
+			}
+			else if (_name == "ellipse")
+			{
+				_type = SvgElementType::Ellipse;
+				_implementation = SvgEllipse<T>(element.GetAttributes());
+			}
+			else if (_name == "line")
+			{
+				_type = SvgElementType::Line;
+				_implementation = SvgLine<T>(element.GetAttributes());
+			}
+			else if (_name == "use")
+			{
+				_type = SvgElementType::Use;
+				_implementation = SvgUse<T>(element.GetAttributes());
+			}
+			else if (_name == "linearGradient" || _name == "radialGradient")
+			{
+				_type = SvgElementType::Gradient;
+				_implementation = SvgGradient<T>(element);
+			}
+
+			for (auto& child : element.GetChildren())
+			{
+				_children.emplace_back(child, document);
+			}
+		}
+
 		SvgElement(const SvgElement&) = default;
 		SvgElement(SvgElement&& other) noexcept = default;
 		SvgElement& operator=(SvgElement&&) noexcept = default;
@@ -128,34 +203,15 @@ namespace Elpida
 	private:
 		std::string _id;
 		std::string _name;
-		SvgTransform _transform;
+		SvgTransform<T> _transform;
 		XmlMap _properties;
-		std::vector<SvgElement> _children;
-		SvgFill _fill;
-		SvgStroke _stroke;
-		SvgFloat _opacity;
+		std::vector<SvgElement<T>> _children;
+		SvgFill<T> _fill;
+		SvgStroke<T> _stroke;
+		ImplType _implementation;
+		SvgElementType _type;
+		T _opacity;
 		bool _visible;
-		SvgShapeType _shapeType;
-		std::variant<std::monostate, SvgPath, SvgRectangle, SvgCircle, SvgEllipse, SvgLine> _shape;
-
-	protected:
-		template<typename T, typename TConverter>
-		void ConditionallyAssignProperty(const std::string& name,
-				T& targetValue,
-				TConverter converter)
-		{
-			if (auto& value = _properties.GetValue(name); !value.empty())
-			{
-				targetValue = std::move(converter(value));
-			}
-		}
-
-		template<typename T>
-		void ConditionallyAssignProperty(const std::string& name, T& targetValue)
-		{
-			ConditionallyAssignProperty<T>(name, targetValue, [](const auto& s)
-			{ return T(s); });
-		}
 	};
 } // Elpida
 

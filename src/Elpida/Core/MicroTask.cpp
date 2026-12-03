@@ -45,7 +45,7 @@ namespace Elpida
 
 		if (ShouldBeMeasured())
 		{
-			bool doContinue = false;
+			std::atomic<bool> doContinue = false;
 			std::mutex mutex;
 			std::condition_variable conditionVariable;
 
@@ -56,7 +56,7 @@ namespace Elpida
 				{
 					// wait until measure thread tells us to sleep.
 					std::unique_lock<std::mutex> lock(mutex);
-					while (!doContinue)
+					while (!doContinue.load(std::memory_order_acquire))
 					{
 						conditionVariable.wait(lock);
 					}
@@ -64,36 +64,48 @@ namespace Elpida
 
 				std::this_thread::sleep_for(minimumDuration);
 
-				_keepGoing = false;
+				_cancellationToken.Cancel();
 			});
 
-			// Warmup
-			_keepGoing = false;
-			DoRunImpl();
-			_keepGoing = true;
-
+			try
 			{
-				// Tell control thread to continue and go to sleep
-				std::unique_lock<std::mutex> lock(mutex);
-				doContinue = true;
-				conditionVariable.notify_all();
+				// Warmup
+				_cancellationToken.Cancel();
+				DoRunImpl(_cancellationToken);
+				_cancellationToken.Reset();
+
+				{
+					// Tell control thread to continue and go to sleep
+					std::unique_lock<std::mutex> lock(mutex);
+					doContinue.store(true, std::memory_order_release);
+					conditionVariable.notify_all();
+				}
+
+				_iterations = 0;
+				auto start = Timer::now();
+				DoRunImpl(_cancellationToken);
+				auto end = Timer::now();
+
+				th.join();
+
+				currentDuration = ToDuration(end - start) - nowOverhead - (loopOverhead * _iterations);
+				currentDuration = PostProcessDuration(currentDuration);
 			}
-
-			_iterations = 0;
-			auto start = Timer::now();
-			DoRunImpl();
-			auto end = Timer::now();
-
-			th.join();
-
-			currentDuration = ToDuration(end - start) - nowOverhead - (loopOverhead * _iterations);
-			currentDuration = PostProcessDuration(currentDuration);
+			catch (...)
+			{
+				std::unique_lock<std::mutex> lock(mutex);
+				doContinue.store(true, std::memory_order_release);
+				conditionVariable.notify_all();
+				lock.unlock();
+				th.join();
+				throw;
+			}
 		}
 		else
 		{
-			_keepGoing = false;
+			_cancellationToken.Cancel();
 			auto start = Timer::now();
-			DoRunImpl();
+			DoRunImpl(_cancellationToken);
 			auto end = Timer::now();
 
 			currentDuration = ToDuration(end - start) - nowOverhead - (loopOverhead * _iterations);
@@ -101,14 +113,13 @@ namespace Elpida
 		}
 
 		currentDuration = (currentDuration / static_cast<double>(_iterations)) /
-						  static_cast<double>(GetOperationsPerformedPerRun());
+			static_cast<double>(GetOperationsPerformedPerRun());
 
 		return currentDuration;
 	}
 
 	void MicroTask::DoRun()
 	{
-
 	}
 
 	Duration MicroTask::GetExecutionMinimumDuration()
@@ -117,9 +128,7 @@ namespace Elpida
 	}
 
 	MicroTask::MicroTask()
-			:_iterations(0), _keepGoing(false)
+		: _iterations(0)
 	{
-
 	}
-
 } // Elpida

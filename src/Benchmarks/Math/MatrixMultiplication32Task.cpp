@@ -51,7 +51,7 @@ namespace Elpida::Benchmarks::Math
 		return _matrix.GetColumns() * _matrix.GetRows() * 2;
 	}
 
-	void MatrixMultiplication32Task::DoRunImpl()
+	void MatrixMultiplication32Task::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		Exec([this]()
 		{

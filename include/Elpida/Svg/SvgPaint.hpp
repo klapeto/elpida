@@ -24,16 +24,17 @@
 
 #include <string>
 
-#include "SvgColor.hpp"
-#include "SvgConfig.hpp"
+#include "Elpida/Svg/SvgColor.hpp"
 
 namespace Elpida
 {
 	class XmlMap;
 
+	template <typename T>
 	class SvgPaint
 	{
 	public:
+
 		[[nodiscard]]
 		bool IsSet() const
 		{
@@ -47,32 +48,82 @@ namespace Elpida
 		}
 
 		[[nodiscard]]
-		const SvgColor& GetColor() const
+		const SvgColor<T>& GetColor() const
 		{
 			return _color;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetOpacity() const
+		T GetOpacity() const
 		{
 			return _opacity;
 		}
 
 		SvgPaint()
-				:_color(SvgColor::Black()), _opacity(1.0),
-				 _set(false)
+			: _color(SvgColor<T>::Black()), _opacity(1.0),
+			  _set(false)
 		{
 		}
 
 	protected:
 		std::string _gradientId;
-		SvgColor _color;
-		SvgFloat _opacity;
+		SvgColor<T> _color;
+		T _opacity;
 
 		bool _set;
 
-		void ParseColor(const std::string& value);
-		void ParseOpacity(const std::string& value);
+		void ParseColor(const std::string& value)
+		{
+			if (value.empty()) return;
+
+			try
+			{
+				CharacterStream stream(value);
+
+				stream.SkipSpace();
+				switch (stream.Current())
+				{
+				case 'u':
+					if (stream.ConsumeNextCharsCond("url("))
+					{
+						_gradientId = stream.GetStringViewWhile([](auto c)
+						{ return c != ')'; });
+					}
+					else
+					{
+						_color = SvgColor<T>(stream.GetStringView());
+					}
+					break;
+				case 'n':
+					if (stream.ConsumeNextCharsCond("none"))
+					{
+						_set = false;
+						return;
+					}
+					else
+					{
+						_color = SvgColor<T>(stream.GetStringView());
+					}
+					break;
+				default:
+					_color = SvgColor<T>(stream.GetStringView());
+					break;
+				}
+				_set = true;
+			}
+			catch (const ParseException&)
+			{
+				_set = false;
+			}
+		}
+
+		void ParseOpacity(const std::string& value)
+		{
+			if (value.empty()) return;
+			SvgNumber<T>::TryParseNumber(value, _opacity);
+			if (_opacity > 1.0) _opacity = 1.0;
+			if (_opacity < 0.0) _opacity = 0.0;
+		}
 	};
 } // Elpida
 

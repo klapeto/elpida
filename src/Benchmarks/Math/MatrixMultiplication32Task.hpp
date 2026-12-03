@@ -38,7 +38,7 @@ namespace Elpida::Benchmarks::Math
 		MatrixMultiplication32Task() = default;
 		~MatrixMultiplication32Task() override = default;
 	protected:
-		void DoRunImpl() override;
+		void DoRunImpl(const CancellationToken& cancellationToken) override;
 
 		[[nodiscard]]
 		TaskInfo DoGetInfo() const override;

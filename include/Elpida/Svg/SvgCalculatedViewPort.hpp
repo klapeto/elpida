@@ -22,48 +22,52 @@
 #ifndef ELPIDA_SVGCALCULATEDVIEWPORT_HPP
 #define ELPIDA_SVGCALCULATEDVIEWPORT_HPP
 
-#include "SvgPoint.hpp"
-#include "SvgConfig.hpp"
-
 namespace Elpida
 {
-
+	template <typename T>
 	class SvgCalculatedViewPort
 	{
 	public:
 		[[nodiscard]]
-		SvgFloat GetX() const
+		T GetX() const
 		{
 			return _x;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetY() const
+		T GetY() const
 		{
 			return _y;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetWidth() const
+		T GetWidth() const
 		{
 			return _width;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetHeight() const
+		T GetHeight() const
 		{
 			return _height;
 		}
 
-		SvgCalculatedViewPort();
-		SvgCalculatedViewPort(SvgFloat x, SvgFloat y, SvgFloat width, SvgFloat height);
-	public:
-		SvgFloat _x;
-		SvgFloat _y;
-		SvgFloat _width;
-		SvgFloat _height;
-	};
+		SvgCalculatedViewPort()
+			: _x(0.0), _y(0.0), _width(0.0), _height(0.0)
+		{
+		}
 
+		SvgCalculatedViewPort(T x, T y, T width, T height)
+			: _x(x), _y(y), _width(width), _height(height)
+		{
+		}
+
+	private:
+		T _x;
+		T _y;
+		T _width;
+		T _height;
+	};
 } // Elpida
 
 #endif //ELPIDA_SVGCALCULATEDVIEWPORT_HPP

@@ -38,7 +38,7 @@ namespace Elpida::Benchmarks::StdLib
 		return _inputData->GetSize();
 	}
 
-	void MemsetTask::DoRunImpl()
+	void MemsetTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		volatile auto data = _inputData->GetData();
 		auto size = _inputData->GetSize();

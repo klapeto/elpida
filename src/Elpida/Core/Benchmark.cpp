@@ -102,7 +102,12 @@ namespace Elpida
 		{
 			return concurrencyMode;
 		}
-		return task->GetAllowedConcurrency();
+
+		//return task->GetAllowedConcurrency();
+		// Not allowed: use the first mode the task allows (CopyInput, ShareInput, ChunkInput). Returning all allowed
+		// modes would be no valid mode when a task allows several.
+		const auto allowed = static_cast<int>(task->GetAllowedConcurrency());
+		return static_cast<ConcurrencyMode>(allowed & -allowed);
 	}
 
 	Duration

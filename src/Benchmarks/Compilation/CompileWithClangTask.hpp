@@ -51,7 +51,7 @@ namespace Elpida::Benchmarks::Compilation
 		CompileWithClangTask();
 		~CompileWithClangTask() override  = default;
 	protected:
-		void DoRunImpl() override;
+		void DoRunImpl(const CancellationToken& cancellationToken) override;
 
 		[[nodiscard]]
 		TaskInfo DoGetInfo() const override;

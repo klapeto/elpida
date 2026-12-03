@@ -56,7 +56,7 @@ namespace Elpida::Benchmarks::Encryption
 	protected:
 		TaskInfo DoGetInfo() const override;
 		UniquePtr<Task> DoDuplicate() const override;
-		void DoRunImpl() override;
+		void DoRunImpl(const CancellationToken& cancellationToken) override;
 		Size GetOperationsPerformedPerRun() override;
 	};
 

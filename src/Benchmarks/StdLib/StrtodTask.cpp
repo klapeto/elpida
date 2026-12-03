@@ -37,7 +37,7 @@ namespace Elpida::Benchmarks::StdLib
 		return sizeof("53215.1513123");
 	}
 
-	void StrtodTask::DoRunImpl()
+	void StrtodTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		Exec([&]()
 		{

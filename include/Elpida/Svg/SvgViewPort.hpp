@@ -22,48 +22,71 @@
 #ifndef ELPIDA_SVGVIEWPORT_HPP
 #define ELPIDA_SVGVIEWPORT_HPP
 
-#include "SvgLength.hpp"
+#include "Elpida/Svg/SvgLength.hpp"
+#include "Elpida/Xml/XmlMap.hpp"
 
 namespace Elpida
 {
 	class XmlMap;
 
+	template <typename T>
 	class SvgViewPort
 	{
 	public:
 		[[nodiscard]]
-		const SvgLength& GetX() const
+		const SvgLength<T>& GetX() const
 		{
 			return _x;
 		}
 
 		[[nodiscard]]
-		const SvgLength& GetY() const
+		const SvgLength<T>& GetY() const
 		{
 			return _y;
 		}
 
 		[[nodiscard]]
-		const SvgLength& GetWidth() const
+		const SvgLength<T>& GetWidth() const
 		{
 			return _width;
 		}
 
 		[[nodiscard]]
-		const SvgLength& GetHeight() const
+		const SvgLength<T>& GetHeight() const
 		{
 			return _height;
 		}
 
-		SvgViewPort();
-		explicit SvgViewPort(const XmlMap& properties);
-	private:
-		SvgLength _x;
-		SvgLength _y;
-		SvgLength _width;
-		SvgLength _height;
-	};
+		SvgViewPort()
+			: _width(300.0, SvgUnits::Px), _height(150.0, SvgUnits::Px)
+		{
+		}
 
+		explicit SvgViewPort(const XmlMap& properties)
+			: SvgViewPort()
+		{
+			_x = SvgLength<T>(properties.GetValue("x"));
+			_y = SvgLength<T>(properties.GetValue("y"));
+
+			auto& widthStr = properties.GetValue("width");
+			if (!widthStr.empty())
+			{
+				_width = SvgLength<T>(widthStr);
+			}
+
+			auto& heightStr = properties.GetValue("height");
+			if (!heightStr.empty())
+			{
+				_height = SvgLength<T>(heightStr);
+			}
+		}
+
+	private:
+		SvgLength<T> _x;
+		SvgLength<T> _y;
+		SvgLength<T> _width;
+		SvgLength<T> _height;
+	};
 } // Elpida
 
 #endif //ELPIDA_SVGVIEWPORT_HPP

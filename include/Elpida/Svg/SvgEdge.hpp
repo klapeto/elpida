@@ -22,35 +22,42 @@
 #ifndef ELPIDA_SVG_SVGRASTERIZEREDGE_HPP
 #define ELPIDA_SVG_SVGRASTERIZEREDGE_HPP
 
-#include "SvgPoint.hpp"
+#include "Elpida/Svg/SvgPoint.hpp"
 
 namespace Elpida
 {
+	template<typename T>
 	class SvgEdge
 	{
 	public:
 		[[nodiscard]]
-		SvgPoint& GetA()
+		SvgPoint<T>& GetA()
 		{
 			return _a;
 		}
 
 		[[nodiscard]]
-		SvgPoint& GetB()
+		SvgPoint<T>& GetB()
 		{
 			return _b;
 		}
 
 		[[nodiscard]]
-		const SvgPoint& GetA() const
+		const SvgPoint<T>& GetA() const
 		{
 			return _a;
 		}
 
 		[[nodiscard]]
-		const SvgPoint& GetB() const
+		const SvgPoint<T>& GetB() const
 		{
 			return _b;
+		}
+
+		void Clip(const SvgEdge<T>& clipEdge)
+		{
+			_a.ToMin(clipEdge.GetA());
+			_b.ToMin(clipEdge.GetB());
 		}
 
 		[[nodiscard]]
@@ -59,7 +66,7 @@ namespace Elpida
 			return _direction;
 		}
 
-		void Transform(const SvgTransform& transform)
+		void Transform(const SvgTransform<T>& transform)
 		{
 			_a.Transform(transform);
 			_b.Transform(transform);
@@ -70,7 +77,7 @@ namespace Elpida
 		{
 		}
 
-		SvgEdge(const SvgPoint& a, const SvgPoint& b, const int direction)
+		SvgEdge(const SvgPoint<T>& a, const SvgPoint<T>& b, const int direction)
 				:_a(a), _b(b), _direction(direction)
 		{
 		}
@@ -81,8 +88,8 @@ namespace Elpida
 		SvgEdge& operator=(SvgEdge&&) noexcept = default;
 		~SvgEdge() = default;
 	private:
-		SvgPoint _a;
-		SvgPoint _b;
+		SvgPoint<T> _a;
+		SvgPoint<T> _b;
 		int _direction;
 	};
 } // Elpida

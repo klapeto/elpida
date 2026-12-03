@@ -37,5 +37,10 @@ ELPIDA_CREATE_BENCHMARK_GROUP_FUNC()
 	vec.push_back(std::make_unique<ZlibCompressionBenchmark>());
 	vec.push_back(std::make_unique<ZlibDecompressionBenchmark>());
 
-	return std::make_unique<BenchmarkGroup>("Compression benchmarks", std::move(vec));
+	return new BenchmarkGroup("Compression benchmarks", std::move(vec));
+}
+
+ELPIDA_DESTROY_BENCHMARK_GROUP_FUNC(BenchmarkGroup* ptr)
+{
+	delete ptr;
 }

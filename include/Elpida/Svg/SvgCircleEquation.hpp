@@ -23,48 +23,48 @@
 #define ELPIDA_SVGCIRCLEEQUATION_HPP
 
 #include "Elpida/Svg/SvgPoint.hpp"
-#include "Elpida/Svg/SvgConfig.hpp"
 
 namespace Elpida
 {
+	template <typename T>
 	class SvgCircleEquation
 	{
 	public:
 		[[nodiscard]]
-		const SvgPoint& GetCenter() const
+		const SvgPoint<T>& GetCenter() const
 		{
 			return _center;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetRadius() const
+		T GetRadius() const
 		{
 			return _radius;
 		}
 
-		void ScaleBy(const SvgFloat value)
+		void ScaleBy(const T value)
 		{
-			_rightPoint = SvgPoint(_rightPoint.GetX() + value, _rightPoint.GetY());
+			_rightPoint = SvgPoint<T>(_rightPoint.GetX() + value, _rightPoint.GetY());
 			Recalculate();
 		}
 
 		[[nodiscard]]
-		bool IsPointInside(const SvgPoint& point) const
+		bool IsPointInside(const SvgPoint<T>& point) const
 		{
 			return _center.GetDistance(point) <= _radius;
 		}
 
-		SvgCircleEquation(const SvgPoint &center, SvgFloat radius)
+		SvgCircleEquation(const SvgPoint<T> &center, T radius)
 			: _center(center),
 			  _radius(radius)
 		{
-			_rightPoint = SvgPoint(_center.GetX() + _radius, _center.GetY());
+			_rightPoint = SvgPoint<T>(_center.GetX() + _radius, _center.GetY());
 		}
 
 	private:
-		SvgPoint _center;
-		SvgPoint _rightPoint;
-		SvgFloat _radius;
+		SvgPoint<T> _center;
+		SvgPoint<T> _rightPoint;
+		T _radius;
 
 		void Recalculate()
 		{

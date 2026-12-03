@@ -4,7 +4,6 @@ add_library(elpida-svg
         SvgBounds.cpp
         SvgColor.cpp
         SvgLength.cpp
-        SvgDocument.cpp
         SvgGradientStop.cpp
         SvgNumber.cpp
         SvgPreserveAspectRatio.cpp
@@ -16,10 +15,8 @@ add_library(elpida-svg
         SvgStroke.cpp
         SvgVisibility.cpp
         SvgGradient.cpp
-        SvgDefs.cpp
         SvgSvgElement.cpp
         SvgFontSize.cpp
-        SvgRasterizer.cpp
         SvgPathInstance.cpp
         SvgPoint.cpp
         SvgPaint.cpp
@@ -29,13 +26,10 @@ add_library(elpida-svg
         SvgCalculatedPaint.cpp
         SvgLinearEquation.cpp
         SvgEllipseEquation.cpp
-        SvgShapePolygonizer.cpp
         SvgPolygon.cpp
-        SvgBackDrop.cpp
         SvgBlender.cpp
         SvgCompositor.cpp
         SvgColorConverter.cpp
-        SvgSuperSampler.cpp
         SvgCalculatedShape.cpp
         SvgRectangle.cpp
         SvgCalculationContext.cpp
@@ -55,8 +49,12 @@ add_library(elpida-svg
         SvgEllipse.cpp
         SvgLine.cpp
         SvgCalculatedDocument.cpp
-        SvgDirectRasterizer.cpp
-        SvgTiledRasterizer.cpp
+        SvgUse.cpp
+
+        Rasterization/SvgBackDrop.cpp
+        Rasterization/SvgSuperSampler.cpp
+        Rasterization/SvgDirectRasterizer.cpp
+        Rasterization/SvgRenderFragment.cpp
 )
 
 target_link_libraries(elpida-svg PUBLIC elpida-core elpida-xml)

@@ -23,8 +23,4 @@
 
 namespace Elpida
 {
-	SvgVisibility::SvgVisibility(const std::string_view view)
-	{
-		_visible = view != "none";
-	}
 } // Elpida

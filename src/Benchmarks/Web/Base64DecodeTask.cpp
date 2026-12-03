@@ -41,7 +41,7 @@ namespace Elpida::Benchmarks::Web
 		return _inputData->GetSize();
 	}
 
-	void Base64DecodeTask::DoRunImpl()
+	void Base64DecodeTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		auto data = _inputData->GetData();
 		auto size = _inputData->GetSize();

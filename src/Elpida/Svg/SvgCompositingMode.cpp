@@ -23,8 +23,4 @@
 
 namespace Elpida
 {
-	SvgCompositingMode SvgCompositingModeParser::Parse(std::string_view view)
-	{
-		return SvgCompositingMode::SourceOver;
-	}
 } // Elpida

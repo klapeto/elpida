@@ -54,7 +54,7 @@ namespace Elpida::Benchmarks::Encryption
 			0x39, 0x02, 0x03, 0x01, 0x00, 0x01,
 	};
 
-	void RSAEncryptTask::DoRunImpl()
+	void RSAEncryptTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		auto context = _context.get();
 

@@ -27,18 +27,18 @@ namespace Elpida::Benchmarks::Image
 	void SvgCalculateTask::Prepare(SharedPtr<AbstractTaskData> inputData)
 	{
 		_inputData = std::move(inputData);
-		auto ptr = dynamic_cast<SimpleTaskData<SvgDocument>*>(_inputData.get());
+		auto ptr = dynamic_cast<SimpleTaskData<SvgSvgElement<SvgFloat>>*>(_inputData.get());
 
 		_inputDocument = std::move(ptr->GetUnderlyingData());
 	}
 
 	SharedPtr<AbstractTaskData> SvgCalculateTask::Finalize()
 	{
-		return CreateData<SimpleTaskData<SvgCalculatedDocument>>(std::move(_calculatedDocument),
+		return CreateData<SimpleTaskData<SvgCalculatedDocument<SvgFloat>>>(std::move(_calculatedDocument),
 				_inputData->GetAllocator());
 	}
 
-	static Size GetElementCount(const SvgElement& element)
+	static Size GetElementCount(const SvgElement<SvgFloat>& element)
 	{
 		Size elements = element.GetChildren().size() + 1;
 
@@ -51,16 +51,16 @@ namespace Elpida::Benchmarks::Image
 
 	Size SvgCalculateTask::GetProcessedDataSize() const
 	{
-		return GetElementCount(_inputDocument.GetElement());
+		return GetElementCount(_inputDocument);
 	}
 
-	void SvgCalculateTask::DoRunImpl()
+	void SvgCalculateTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		auto& document = _inputDocument;
 		auto scale = _scale;
 		Exec([&]()
 		{
-			_calculatedDocument = SvgCalculatedDocument(document, scale);
+			_calculatedDocument = SvgCalculatedDocument<SvgFloat>(document, scale);
 		});
 	}
 

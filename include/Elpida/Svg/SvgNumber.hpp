@@ -25,12 +25,12 @@
 #include <cmath>
 #include <string_view>
 
-#include "Elpida/Svg/SvgConfig.hpp"
 #include <Elpida/Xml/CharacterStream.hpp>
 #include <Elpida/Xml/ParseException.hpp>
 
 namespace Elpida
 {
+	template<typename T>
 	class SvgNumber
 	{
 	public:
@@ -84,10 +84,10 @@ namespace Elpida
 			return value;
 		}
 
-		static SvgFloat ParseNumber(CharacterStream& stream)
+		static T ParseNumber(CharacterStream& stream)
 		{
 			stream.SkipSpace();
-			SvgFloat sign;
+			T sign;
 
 			switch (stream.Current())
 			{
@@ -124,7 +124,7 @@ namespace Elpida
 				throw ParseException("No integer or float parts");
 			}
 
-			SvgFloat expSign = 1.0;
+			T expSign = 1.0;
 
 			std::string_view expPart;
 			auto c = stream.Current();
@@ -147,26 +147,26 @@ namespace Elpida
 				}
 			}
 
-			SvgFloat value = StrTol(integerPart);
+			T value = StrTol(integerPart);
 
-			value += (SvgFloat)(StrTol(floatPart)) / std::pow(SvgFloat(10.0), floatPart.length());
+			value += (T)(StrTol(floatPart)) / std::pow(T(10.0), floatPart.length());
 
 			if (!expPart.empty())
 			{
-				SvgFloat expValue = StrTol(expPart);
-				value *= std::pow(SvgFloat(10.0), expValue * expSign);
+				T expValue = StrTol(expPart);
+				value *= std::pow(T(10.0), expValue * expSign);
 			}
 
 			return value * sign;
 		}
 
-		static SvgFloat ParseNumber(const std::string_view& view)
+		static T ParseNumber(const std::string_view& view)
 		{
 			CharacterStream stream(view);
 			return ParseNumber(stream);
 		}
 
-		static bool TryParseNumber(const std::string_view& view, SvgFloat& value)
+		static bool TryParseNumber(const std::string_view& view, T& value)
 		{
 			try
 			{
@@ -180,7 +180,7 @@ namespace Elpida
 			}
 		}
 
-		operator SvgFloat() const
+		operator T() const
 		{
 			return _value;
 		}
@@ -191,7 +191,7 @@ namespace Elpida
 		}
 
 	private:
-		SvgFloat _value;
+		T _value;
 	};
 } // Elpida
 

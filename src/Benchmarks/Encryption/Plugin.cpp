@@ -41,5 +41,10 @@ ELPIDA_CREATE_BENCHMARK_GROUP_FUNC()
 	vec.emplace_back(new AESEncryptionBenchmark());
 	vec.emplace_back(new AESDecryptionBenchmark());
 
-	return std::make_unique<BenchmarkGroup>("Encryption benchmarks", std::move(vec));
+	return new BenchmarkGroup("Encryption benchmarks", std::move(vec));
+}
+
+ELPIDA_DESTROY_BENCHMARK_GROUP_FUNC(BenchmarkGroup* ptr)
+{
+	delete ptr;
 }

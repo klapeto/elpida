@@ -34,7 +34,7 @@ namespace Elpida::Benchmarks::Image
 
 	SharedPtr<AbstractTaskData> SvgParseTask::Finalize()
 	{
-		return std::make_shared<SimpleTaskData<SvgDocument>>(std::move(_parsedElement), _inputData->GetAllocator());
+		return std::make_shared<SimpleTaskData<SvgSvgElement<SvgFloat>>>(std::move(_parsedElement), _inputData->GetAllocator());
 	}
 
 	TaskInfo SvgParseTask::DoGetInfo() const
@@ -63,12 +63,12 @@ namespace Elpida::Benchmarks::Image
 		return GetElementCount(_inputXmlElement);
 	}
 
-	void SvgParseTask::DoRunImpl()
+	void SvgParseTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		auto& element = _inputXmlElement;
 		Exec([&]()
 		{
-			_parsedElement = SvgDocument(element);
+			_parsedElement = SvgSvgElement<SvgFloat>(element);
 		});
 	}
 

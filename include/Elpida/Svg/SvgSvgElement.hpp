@@ -22,25 +22,25 @@
 #ifndef ELPIDA_SVG_SVGSVGELEMENT_HPP
 #define ELPIDA_SVG_SVGSVGELEMENT_HPP
 
-#include "SvgElement.hpp"
-#include "SvgLength.hpp"
-#include "SvgPreserveAspectRatio.hpp"
-#include "SvgViewBox.hpp"
-#include "SvgViewPort.hpp"
+#include "Elpida/Svg/SvgElement.hpp"
+#include "Elpida/Svg/SvgPreserveAspectRatio.hpp"
+#include "Elpida/Svg/SvgViewBox.hpp"
+#include "Elpida/Svg/SvgViewPort.hpp"
 
 namespace Elpida
 {
-	class SvgSvgElement : public SvgElement
+	template <typename T>
+	class SvgSvgElement : public SvgElement<T>
 	{
 	public:
 		[[nodiscard]]
-		const SvgViewBox& GetViewBox() const
+		const SvgViewBox<T>& GetViewBox() const
 		{
 			return _viewBox;
 		}
 
 		[[nodiscard]]
-		const SvgViewPort& GetViewPort() const
+		const SvgViewPort<T>& GetViewPort() const
 		{
 			return _viewPort;
 		}
@@ -52,10 +52,32 @@ namespace Elpida
 		}
 
 		SvgSvgElement() = default;
-		SvgSvgElement(const XmlElement& element, SvgDocument& document);
+
+		SvgSvgElement(const XmlElement& element)
+			: SvgSvgElement<T>(element, *this)
+		{
+
+		}
+
+		SvgSvgElement(const XmlElement& element, SvgElement<T>& document)
+			: SvgElement<T>(element, document)
+		{
+			_viewPort = SvgViewPort<T>(element.GetAttributes());
+			try
+			{
+				SvgUtilities::ConditionallyAssignProperty(SvgElement<T>::GetProperties(), "viewBox", _viewBox);
+			}
+			catch (const ParseException&)
+			{
+				_viewBox = SvgViewBox<T>(0, 0, 0, 0);
+			}
+
+			SvgUtilities::ConditionallyAssignProperty(SvgElement<T>::GetProperties(),"preserveAspectRatio", _preserveAspectRatio);
+		}
+
 	private:
-		SvgViewBox _viewBox;
-		SvgViewPort _viewPort;
+		SvgViewBox<T> _viewBox;
+		SvgViewPort<T> _viewPort;
 		SvgPreserveAspectRatio _preserveAspectRatio;
 	};
 } // Elpida

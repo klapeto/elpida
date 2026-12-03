@@ -41,7 +41,7 @@ namespace Elpida::Benchmarks::Web
 		ParseJsonTask() = default;
 		~ParseJsonTask() override = default;
 	protected:
-		void DoRunImpl() override;
+		void DoRunImpl(const CancellationToken& cancellationToken) override;
 
 		[[nodiscard]]
 		TaskInfo DoGetInfo() const override;

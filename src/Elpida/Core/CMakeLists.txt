@@ -41,6 +41,7 @@ add_library(elpida-core
         Memory.cpp
         MemoryStream.cpp
         IterationMicroTask.cpp
+        CancellationToken.cpp
 )
 
 add_library(elpida-overheads-calculator TimingCalculator.cpp)

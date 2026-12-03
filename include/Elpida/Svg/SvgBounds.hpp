@@ -23,66 +23,143 @@
 #define ELPIDA_SVG_SVGBOUNDS_HPP
 
 #include "Elpida/Svg/SvgPoint.hpp"
-#include "Elpida/Svg/SvgConfig.hpp"
 
 namespace Elpida
 {
-	class SvgPoint;
-
+	template <typename T>
 	class SvgBounds
 	{
 	public:
 		[[nodiscard]]
-		bool Contains(const SvgPoint& point) const;
+		bool Contains(const SvgPoint<T>& point) const
+		{
+			return point.GetX() >= _min.GetX() && point.GetX() <= _max.GetX() && point.GetY() >= _min.GetY() &&
+				point.GetY() <= _max.GetY();
+		}
 
 		[[nodiscard]]
-		SvgFloat GetMinX() const
+		bool Intersects(const SvgBounds& other) const
+		{
+			return (other.GetMinX() < GetMaxX()) && (GetMinX() < other.GetMaxX()) &&
+				(other.GetMinY() < GetMaxY()) && (GetMinY() < other.GetMaxY());
+		}
+
+		[[nodiscard]]
+		bool IntersectsLine(const SvgPoint<T>& a, const SvgPoint<T>& b) const
+		{
+			const auto x1 = a.GetX();
+			const auto x2 = b.GetX();
+			const auto y1 = a.GetY();
+			const auto y2 = b.GetY();
+			const auto minX = GetMinX();
+			const auto minY = GetMinY();
+			const auto maxX = GetMaxX();
+			const auto maxY = GetMaxY();
+
+			if ((x1 <= minX && x2 <= minX) || (y1 <= minY && y2 <= minY) || (x1 >= maxX && x2 >= maxX) || (y1 >= maxY &&
+				y2 >= maxY))
+				return false;
+
+			const T m = (y2 - y1) / (x2 - x1);
+
+			T y = m * (minX - x1) + y1;
+			if (y > minY && y < maxY) return true;
+
+			y = m * (maxX - x1) + y1;
+			if (y > minY && y < maxY) return true;
+
+			T x = (minY - y1) / m + x1;
+			if (x > minX && x < maxX) return true;
+
+			x = (maxY - y1) / m + x1;
+			if (x > minX && x < maxX) return true;
+
+			return false;
+		}
+
+		[[nodiscard]]
+		bool Contains(const SvgBounds& other) const
+		{
+			return (GetMinX() <= other.GetMinX()) && (other.GetMaxX() <= GetMaxX()) &&
+				(GetMinY() <= other.GetMinY()) && (other.GetMaxY() <= GetMaxY());
+		}
+
+		[[nodiscard]]
+		T GetMinX() const
 		{
 			return _min.GetX();
 		}
 
 		[[nodiscard]]
-		SvgFloat GetMinY() const
+		T GetMinY() const
 		{
 			return _min.GetY();
 		}
 
 		[[nodiscard]]
-		SvgFloat GetMaxX() const
+		T GetMaxX() const
 		{
 			return _max.GetX();
 		}
 
 		[[nodiscard]]
-		SvgFloat GetMaxY() const
+		T GetMaxY() const
 		{
 			return _max.GetY();
 		}
 
 		[[nodiscard]]
-		SvgFloat GetWidth() const
+		T GetWidth() const
 		{
 			return _max.GetX() - _min.GetX();
 		}
 
 		[[nodiscard]]
-		SvgFloat GetHeight() const
+		T GetHeight() const
 		{
 			return _max.GetY() - _min.GetY();
 		}
 
-		void Merge(const SvgBounds& other);
+		void Merge(const SvgBounds& other)
+		{
+			_min.ToMin(other._min);
+			_max.ToMax(other._max);
+		}
 
-		static SvgBounds CreateMinimum();
+		static SvgBounds CreateMinimum()
+		{
+			return {
+				std::numeric_limits<T>::max(),
+				std::numeric_limits<T>::max(),
+				std::numeric_limits<T>::lowest(),
+				std::numeric_limits<T>::lowest()
+			};
+		}
 
 		SvgBounds() = default;
-		explicit SvgBounds(const SvgPoint& a);
-		SvgBounds(const SvgPoint& a, const SvgPoint& b);
-		SvgBounds(SvgFloat minX, SvgFloat minY, SvgFloat maxX, SvgFloat maxY);
+
+		explicit SvgBounds(const SvgPoint<T>& a)
+			: _min(a), _max(a)
+		{
+		}
+
+		SvgBounds(const SvgPoint<T>& a, const SvgPoint<T>& b)
+			: SvgBounds(a)
+		{
+			_min.ToMin(b);
+			_max.ToMax(b);
+		}
+
+		SvgBounds(T minX, T minY, T maxX, T maxY)
+			: _min(minX, minY), _max(maxX, maxY)
+		{
+		}
+
 		~SvgBounds() = default;
+
 	private:
-		SvgPoint _min;
-		SvgPoint _max;
+		SvgPoint<T> _min;
+		SvgPoint<T> _max;
 	};
 } // Elpida
 

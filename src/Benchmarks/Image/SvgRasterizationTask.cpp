@@ -21,69 +21,54 @@
 
 #include "SvgRasterizationTask.hpp"
 
-#include "Elpida/Core/SimpleTaskData.hpp"
-#include "Elpida/Svg/SvgCalculatedDocument.hpp"
-#include "ImageTaskData.hpp"
-#include "Utilities.hpp"
+#include "SvgRasterizationContext.hpp"
+#include "Elpida/Core/ElpidaException.hpp"
 
 namespace Elpida::Benchmarks::Image
 {
-
 	void SvgRasterizationTask::Prepare(SharedPtr<AbstractTaskData> inputData)
 	{
 		_inputData = std::move(inputData);
+		_context = dynamic_cast<SvgRasterizationContext*>(_inputData.get());
+		if (_context == nullptr)
+		{
+			throw ElpidaException("Svg rasterization needs the job from SvgRasterizationSetupTask as input");
+		}
+		_renderedArea = 0;
+		_renderedBands = 0;
+	}
 
-		auto ptr = dynamic_cast<SimpleTaskData<SvgCalculatedDocument>*>(_inputData.get());
-
-		_inputDocument = &ptr->GetUnderlyingData();
-		_rasterizedImage.clear();
+	void SvgRasterizationTask::DoRunImpl(const CancellationToken& cancellationToken)
+	{
+		Exec([&]()
+		{
+			// // There are at least two bands per thread, so a free one comes up within a few.
+			// auto fragment = _context->;
+			//
+			// job.rasterizer.RenderBand((int)band, job.output.data(), _scratch);
+			// _renderedArea += job.bandAreas[band];
+			// _renderedBands++;
+			//
+			// job.bands.Release(band);	// back to the queue
+		});
 	}
 
 	SharedPtr<AbstractTaskData> SvgRasterizationTask::Finalize()
 	{
-		const auto pixelCount = _rasterizer.GetWidth() * _rasterizer.GetHeight();
-		auto ptr = std::make_unique<ImageTaskData>(_inputData->GetAllocator(), _rasterizer.GetWidth(),
-				_rasterizer.GetHeight(), 4, sizeof(Float));
-
-		// Straight (non premultiplied) float RGBA, as the other image tasks expect
-		ptr->Allocate(pixelCount * 4 * sizeof(Float));
-		auto data = reinterpret_cast<Float*>(ptr->GetData());
-		for (std::size_t i = 0; i < pixelCount * 4; i += 4)
-		{
-			const auto* pixel = _rasterizedImage.data() + i;
-			const Float alpha = pixel[3] / Float(255.0);
-			const Float scale = pixel[3] > 0 ? Float(1.0) / pixel[3] : Float(0.0);
-			data[i] = pixel[0] * scale;
-			data[i + 1] = pixel[1] * scale;
-			data[i + 2] = pixel[2] * scale;
-			data[i + 3] = alpha;
-		}
-
-		return ptr;
+		//_sceneData = nullptr;
+		return std::move(_inputData);
 	}
 
+	// Bands differ in cost, so an iteration counts the pixels of the bands this thread actually rendered, on average
 	Size SvgRasterizationTask::GetProcessedDataSize() const
 	{
-		return Utilities::CalculateTotalPixelsRendered(_inputDocument->GetRootShape());
-	}
-
-	void SvgRasterizationTask::DoRunImpl()
-	{
-		Exec([&]()
-		{
-			_rasterizer.Rasterize(*_inputDocument, _rasterizedImage);
-		});
-	}
-
-	SvgRasterizationTask::SvgRasterizationTask()
-			:_inputDocument(nullptr)
-	{
+		return _renderedBands > 0 ? (_renderedArea + _renderedBands / 2) / _renderedBands : 0;
 	}
 
 	TaskInfo SvgRasterizationTask::DoGetInfo() const
 	{
 		return { "Svg Rasterization",
-				 "Rasterizes a calculated Svg document",
+				 "Rasterizes a calculated Svg document, all threads sharing the bands of one image",
 				 "pixels",
 				 "How many pixels per second are calculated on average",
 				 ResultType::Throughput

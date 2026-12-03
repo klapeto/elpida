@@ -39,7 +39,10 @@ namespace Elpida
 		{
 		}
 
-		explicit SvgVisibility(std::string_view view);
+		explicit SvgVisibility(const std::string_view view)
+		{
+			_visible = view != "none";
+		}
 
 	private:
 		bool _visible;

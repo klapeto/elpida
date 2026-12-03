@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2025  Ioannis Panagiotopoulos
+*  Copyright (c) 2025  Ioannis Panagiotopoulos
  *
  *  This program is free software: you can redistribute it and/or modify
  *  it under the terms of the GNU General Public License as published by
@@ -16,10 +16,12 @@
  */
 
 //
-// Created by klapeto on 22/12/2023.
+// Created by klapeto on 8/3/2024.
 //
 
-#include "Elpida/Svg/SvgDefs.hpp"
+#include "Elpida/Svg/SvgBaseCalculationContext.hpp"
 
-namespace Elpida {
+namespace Elpida
+{
+
 } // Elpida

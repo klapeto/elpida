@@ -26,35 +26,36 @@
 
 namespace Elpida
 {
+	template<typename T>
 	class SvgCubicBezierCurve
 	{
 	public:
 		[[nodiscard]]
-		const SvgPoint& GetStartControl() const
+		const SvgPoint<T>& GetStartControl() const
 		{
 			return _startControl;
 		}
 
 		[[nodiscard]]
-		const SvgPoint& GetEndControl() const
+		const SvgPoint<T>& GetEndControl() const
 		{
 			return _endControl;
 		}
 
 		[[nodiscard]]
-		const SvgPoint& GetEnd() const
+		const SvgPoint<T>& GetEnd() const
 		{
 			return _end;
 		}
 
-		void Transform(const SvgTransform& transform)
+		void Transform(const SvgTransform<T>& transform)
 		{
 			_startControl.Transform(transform);
 			_endControl.Transform(transform);
 			_end.Transform(transform);
 		}
 
-		SvgCubicBezierCurve(const SvgPoint& startControl, const SvgPoint& endControl, const SvgPoint& end)
+		SvgCubicBezierCurve(const SvgPoint<T>& startControl, const SvgPoint<T>& endControl, const SvgPoint<T>& end)
 			: _startControl(startControl),
 			  _endControl(endControl),
 			  _end(end)
@@ -66,9 +67,9 @@ namespace Elpida
 		SvgCubicBezierCurve& operator=(const SvgCubicBezierCurve&) = default;
 		SvgCubicBezierCurve& operator=(SvgCubicBezierCurve&&) noexcept = default;
 	private:
-		SvgPoint _startControl;
-		SvgPoint _endControl;
-		SvgPoint _end;
+		SvgPoint<T> _startControl;
+		SvgPoint<T> _endControl;
+		SvgPoint<T> _end;
 	};
 } // Elpida
 

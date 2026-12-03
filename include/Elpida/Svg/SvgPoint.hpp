@@ -24,37 +24,36 @@
 
 #include <algorithm>
 
-#include "SvgTransform.hpp"
-#include "SvgConfig.hpp"
+#include "Elpida/Svg/SvgTransform.hpp"
 
 namespace Elpida
 {
+	template <typename T>
 	class SvgPoint
 	{
 	public:
-
-		constexpr static SvgFloat Tolerance = 0.000001;
+		constexpr static T Tolerance = 0.000001;
 
 		[[nodiscard]]
-		SvgFloat GetX() const
+		T GetX() const
 		{
 			return _x;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetY() const
+		T GetY() const
 		{
 			return _y;
 		}
 
 		[[nodiscard]]
-		SvgFloat& GetRefX()
+		T& GetRefX()
 		{
 			return _x;
 		}
 
 		[[nodiscard]]
-		SvgFloat& GetRefY()
+		T& GetRefY()
 		{
 			return _y;
 		}
@@ -71,29 +70,29 @@ namespace Elpida
 			_y -= other._y;
 		}
 
-		SvgPoint operator*(const SvgFloat value) const
+		SvgPoint operator*(const T value) const
 		{
-			return { _x * value, _y * value };
+			return {_x * value, _y * value};
 		}
 
 		SvgPoint operator+(const SvgPoint& other) const
 		{
-			return { _x + other._x, _y + other._y };
+			return {_x + other._x, _y + other._y};
 		}
 
 		SvgPoint operator-(const SvgPoint& other) const
 		{
-			return { _x - other._x, _y - other._y };
+			return {_x - other._x, _y - other._y};
 		}
 
-		SvgPoint& operator*=(const SvgFloat value)
+		SvgPoint& operator*=(const T value)
 		{
 			_x *= value;
 			_y *= value;
 			return *this;
 		}
 
-		SvgPoint& operator/=(const SvgFloat value)
+		SvgPoint& operator/=(const T value)
 		{
 			_x /= value;
 			_y /= value;
@@ -102,15 +101,15 @@ namespace Elpida
 
 		SvgPoint operator-() const
 		{
-			return { -_x, -_y };
+			return {-_x, -_y};
 		}
 
-		SvgPoint operator/(const SvgFloat x) const
+		SvgPoint operator/(const T x) const
 		{
-			return { _x / x, _y / x };
+			return {_x / x, _y / x};
 		}
 
-		void Transform(const SvgTransform& transform)
+		void Transform(const SvgTransform<T>& transform)
 		{
 			transform.ApplyToPoint(_x, _y);
 		}
@@ -128,13 +127,13 @@ namespace Elpida
 		}
 
 		[[nodiscard]]
-		SvgFloat Product() const
+		T Product() const
 		{
 			return _x * _x + _y * _y;
 		}
 
 		[[nodiscard]]
-		SvgFloat Length() const
+		T Length() const
 		{
 			return std::sqrt(Product());
 		}
@@ -142,15 +141,15 @@ namespace Elpida
 		[[nodiscard]]
 		SvgPoint GetInverse() const
 		{
-			return { _y, -_x };
+			return {_y, -_x};
 		}
 
-		SvgFloat Normalize()
+		T Normalize()
 		{
-			const SvgFloat length = Length();
+			const T length = Length();
 			if (length > Tolerance)
 			{
-				const SvgFloat id = SvgFloat(1.0) / length;
+				const T id = T(1.0) / length;
 				_x *= id;
 				_y *= id;
 			}
@@ -160,35 +159,35 @@ namespace Elpida
 		bool operator==(const SvgPoint& other) const
 		{
 			constexpr auto distanceTolerance = Tolerance * Tolerance;
-			const SvgFloat dx = _x - other._x;
-			const SvgFloat dy = _y - other._y;
+			const T dx = _x - other._x;
+			const T dy = _y - other._y;
 			return dx * dx + dy * dy < distanceTolerance;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetDistance(const SvgPoint& other) const
+		T GetDistance(const SvgPoint& other) const
 		{
-			const SvgFloat dx = _x - other._x;
-			const SvgFloat dy = _y - other._y;
+			const T dx = _x - other._x;
+			const T dy = _y - other._y;
 			return std::sqrt(dx * dx + dy * dy);
 		}
 
 		[[nodiscard]]
-		SvgFloat GetSlope(const SvgPoint& to) const
+		T GetSlope(const SvgPoint& to) const
 		{
-			const SvgFloat dx = to._x - _x;
-			const SvgFloat dy = to._y - _y;
+			const T dx = to._x - _x;
+			const T dy = to._y - _y;
 			return dy / dx;
 		}
 
 		SvgPoint()
-				:_x(0.0), _y(0.0)
+			: _x(0.0), _y(0.0)
 		{
 		}
 
-		SvgPoint(const SvgFloat x, const SvgFloat y)
-				:_x(x),
-				 _y(y)
+		SvgPoint(const T x, const T y)
+			: _x(x),
+			  _y(y)
 		{
 		}
 
@@ -197,9 +196,10 @@ namespace Elpida
 		SvgPoint& operator=(const SvgPoint&) = default;
 		SvgPoint& operator=(SvgPoint&&) noexcept = default;
 		~SvgPoint() = default;
+
 	private:
-		SvgFloat _x;
-		SvgFloat _y;
+		T _x;
+		T _y;
 	};
 } // Elpida
 

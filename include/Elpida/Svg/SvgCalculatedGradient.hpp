@@ -30,22 +30,36 @@
 
 namespace Elpida
 {
-
-	class SvgCalculatedGradientStop;
-
+	template <typename T>
 	class SvgCalculatedGradient
 	{
 	public:
-		SvgCalculatedGradient(std::vector<SvgCalculatedGradientStop>&& stops, SvgSpreadType spreadType);
+		SvgCalculatedGradient(std::vector<SvgCalculatedGradientStop<T>>&& stops, SvgSpreadType spreadType)
+			: _stops(std::move(stops)), _spreadType(spreadType)
+		{
+		}
+
 	protected:
-		std::vector<SvgCalculatedGradientStop> _stops;
+		std::vector<SvgCalculatedGradientStop<T>> _stops;
 		SvgSpreadType _spreadType;
 
-		static SvgColor InterpolateColor(const SvgCalculatedGradientStop& stopA,
-				const SvgCalculatedGradientStop& stopB,
-				SvgFloat ratio);
-	};
+		static SvgColor<T> InterpolateColor(const SvgCalculatedGradientStop<T>& stopA,
+											const SvgCalculatedGradientStop<T>& stopB,
+											T ratio)
+		{
+			auto tR = stopA.GetColor().R() * ratio;
+			auto tG = stopA.GetColor().G() * ratio;
+			auto tB = stopA.GetColor().B() * ratio;
+			auto tA = (stopA.GetColor().A() * stopA.GetOpacity()) * ratio;
 
+			tR += stopB.GetColor().R() * (T(1.0) - ratio);
+			tG += stopB.GetColor().G() * (T(1.0) - ratio);
+			tB += stopB.GetColor().B() * (T(1.0) - ratio);
+			tA += (stopB.GetColor().A() * stopB.GetOpacity()) * (T(1.0) - ratio);
+
+			return {tR, tG, tB, tA};
+		}
+	};
 } // Elpida
 
 #endif //ELPIDA_SVGCALCULATEDGRADIENT_HPP

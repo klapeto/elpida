@@ -22,27 +22,52 @@
 #ifndef ELPIDA_SVGLINE_HPP
 #define ELPIDA_SVGLINE_HPP
 
+#include <vector>
+
 #include "Elpida/Svg/SvgLength.hpp"
 #include "Elpida/Svg/SvgPathInstance.hpp"
-#include <vector>
+#include "Elpida/Svg/SvgPathGenerator.hpp"
+#include "Elpida/Svg/SvgBaseCalculationContext.hpp"
+#include "Elpida/Xml/XmlMap.hpp"
 
 namespace Elpida
 {
-	class XmlMap;
-	class SvgCalculationContext;
 
+	template<typename T>
 	class SvgLine
 	{
 	public:
 		[[nodiscard]]
-		std::vector<SvgPathInstance> CalculatePaths(const SvgCalculationContext& calculationContext) const;
+		std::vector<SvgPathInstance<T>> CalculatePaths(const SvgBaseCalculationContext<T>& calculationContext) const
+		{
+			auto& viewBox = calculationContext.GetViewBox();
+			auto x1 = _x1.CalculateValue(calculationContext, viewBox.GetMinX(), viewBox.GetWidth());
+			auto y1 = _y1.CalculateValue(calculationContext, viewBox.GetMinY(), viewBox.GetHeight());
 
-		explicit SvgLine(const XmlMap& properties);
+			auto x2 = _x2.CalculateValue(calculationContext, viewBox.GetMinX(), viewBox.GetWidth());
+			auto y2 = _y2.CalculateValue(calculationContext, viewBox.GetMinY(), viewBox.GetHeight());
+
+			SvgPathGenerator<T> generator;
+
+			generator.MoveTo(SvgPoint(x1, y1));
+			generator.LineTo(SvgPoint(x2, y2));
+			generator.CommitPath(false);
+
+			return std::move(generator.GetPaths());
+		}
+
+		explicit SvgLine(const XmlMap& properties)
+		{
+			_x1 = SvgLength<T>(properties.GetValue("x1"));
+			_y1 = SvgLength<T>(properties.GetValue("y1"));
+			_x2 = SvgLength<T>(properties.GetValue("x2"));
+			_y2 = SvgLength<T>(properties.GetValue("y2"));
+		}
 	private:
-		SvgLength _x1;
-		SvgLength _y1;
-		SvgLength _x2;
-		SvgLength _y2;
+		SvgLength<T> _x1;
+		SvgLength<T> _y1;
+		SvgLength<T> _x2;
+		SvgLength<T> _y2;
 	};
 
 } // Elpida

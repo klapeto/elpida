@@ -40,7 +40,7 @@ namespace Elpida::Benchmarks::StdLib
 		return 1;
 	}
 
-	void SqrtTask::DoRunImpl()
+	void SqrtTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		Float x = 156113132146186435.1513123;
 		Exec([&]()

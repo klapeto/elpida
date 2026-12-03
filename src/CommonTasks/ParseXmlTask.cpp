@@ -55,7 +55,7 @@ namespace Elpida
 		return _inputData->GetSize();
 	}
 
-	void ParseXmlTask::DoRunImpl()
+	void ParseXmlTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		const char* ptr = reinterpret_cast<char*>(_inputData.get()->GetData());
 		auto size = _inputData->GetSize();

@@ -22,12 +22,15 @@
 #ifndef ELPIDA_SVG_SVGFILL_HPP
 #define ELPIDA_SVG_SVGFILL_HPP
 
-#include "SvgPaint.hpp"
-#include "SvgFillRule.hpp"
+#include "Elpida/Svg/SvgPaint.hpp"
+#include "Elpida/Svg/SvgFillRule.hpp"
+#include "Elpida/Svg/SvgUtilities.hpp"
+#include "Elpida/Xml/XmlMap.hpp"
 
 namespace Elpida
 {
-	class SvgFill : public SvgPaint
+	template <typename T>
+	class SvgFill : public SvgPaint<T>
 	{
 	public:
 		[[nodiscard]]
@@ -36,14 +39,51 @@ namespace Elpida
 			return _fillRule;
 		}
 
-		explicit SvgFill(const XmlMap& properties);
+
 		SvgFill()
-			: SvgPaint(), _fillRule(SvgFillRule::NonZero)
+			: SvgPaint<T>(), _fillRule(SvgFillRule::NonZero)
 		{
+		}
+
+		explicit SvgFill(const XmlMap& properties)
+			: SvgFill()
+		{
+			const auto finalProperties = SvgUtilities::GetElementProperties(properties);
+			SvgPaint<T>::ParseColor(finalProperties.GetValue("fill"));
+			SvgPaint<T>::ParseOpacity(finalProperties.GetValue("fill-opacity"));
+			ParseFillRule(finalProperties.GetValue("fill-rule"));
 		}
 	private:
 		SvgFillRule _fillRule;
-		void ParseFillRule(const std::string& value);
+
+		void ParseFillRule(const std::string& value)
+		{
+			if (value.empty()) return;
+			CharacterStream stream(value);
+
+			stream.SkipSpace();
+
+			switch (stream.Current())
+			{
+			case 'e':
+				stream.Next();
+				if (stream.ConsumeNextChars("venodd"))
+				{
+					_fillRule = SvgFillRule::EvenOdd;
+				}
+				break;
+			case 'n':
+				stream.Next();
+				if (stream.ConsumeNextChars("onzero"))
+				{
+					_fillRule = SvgFillRule::NonZero;
+				}
+				break;
+			default:
+				_fillRule = SvgFillRule::NonZero;
+				break;
+			}
+		}
 	};
 } // Elpida
 

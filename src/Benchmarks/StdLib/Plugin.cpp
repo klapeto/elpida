@@ -44,5 +44,10 @@ ELPIDA_CREATE_BENCHMARK_GROUP_FUNC()
 	vec.push_back(std::make_unique<FloorBenchmark>());
 	vec.push_back(std::make_unique<RegexBenchmark>());
 
-	return std::make_unique<BenchmarkGroup>("StdLib Benchmarks", std::move(vec));
+	return new BenchmarkGroup("StdLib Benchmarks", std::move(vec));
+}
+
+ELPIDA_DESTROY_BENCHMARK_GROUP_FUNC(BenchmarkGroup* ptr)
+{
+	delete ptr;
 }

@@ -42,7 +42,7 @@ namespace Elpida
 		ParseXmlTask() = default;
 		~ParseXmlTask() override = default;
 	protected:
-		void DoRunImpl() override;
+		void DoRunImpl(const CancellationToken& cancellationToken) override;
 
 		[[nodiscard]]
 		TaskInfo DoGetInfo() const override;

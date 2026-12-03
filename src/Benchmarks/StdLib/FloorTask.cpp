@@ -41,7 +41,7 @@ namespace Elpida::Benchmarks::StdLib
 		return 1;
 	}
 
-	void FloorTask::DoRunImpl()
+	void FloorTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		Float y = 1561131321.1513123;
 		Exec([&]()

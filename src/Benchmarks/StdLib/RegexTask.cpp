@@ -1706,7 +1706,7 @@ namespace Elpida::Benchmarks::StdLib
 		return _inputData->GetSize();
 	}
 
-	void RegexTask::DoRunImpl()
+	void RegexTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		auto data = reinterpret_cast<const char*>(_inputData->GetData());
 		auto size = sizeof(Data);

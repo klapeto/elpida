@@ -22,6 +22,7 @@
 #ifndef ELPIDA_BENCHMARK_HPP
 #define ELPIDA_BENCHMARK_HPP
 
+#include "Elpida/Core/TaskResult.hpp"
 #include "Elpida/Core/Vector.hpp"
 #include "Elpida/Core/BenchmarkResult.hpp"
 #include "Elpida/Core/BenchmarkInfo.hpp"

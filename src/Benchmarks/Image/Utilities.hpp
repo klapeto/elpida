@@ -29,7 +29,7 @@ namespace Elpida::Benchmarks::Image
 	class Utilities
 	{
 	public:
-		static std::size_t CalculateTotalPixelsRendered(const SvgCalculatedShape& shape)
+		static std::size_t CalculateTotalPixelsRendered(const SvgCalculatedShape<SvgFloat>& shape)
 		{
 			std::size_t size = 0;
 			if (!shape.GetPaths().empty() && shape.GetOpacity() > 0.0)

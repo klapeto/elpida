@@ -47,7 +47,7 @@ namespace Elpida::Benchmarks::Compilation
         return 1;
     }
 
-    void CompileWithClangTask::DoRunImpl()
+    void CompileWithClangTask::DoRunImpl(const CancellationToken& cancellationToken)
     {
         Exec([&]()
         {

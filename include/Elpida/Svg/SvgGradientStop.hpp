@@ -22,42 +22,94 @@
 #ifndef ELPIDA_SVG_SVGGRADIENTSTOP_HPP
 #define ELPIDA_SVG_SVGGRADIENTSTOP_HPP
 
-#include "SvgColor.hpp"
-#include "SvgLength.hpp"
-#include "SvgElement.hpp"
+#include "Elpida/Svg/SvgColor.hpp"
+#include "Elpida/Svg/SvgLength.hpp"
+#include "Elpida/Xml/XmlElement.hpp"
 
 namespace Elpida
 {
 	class XmlElement;
 
-	class SvgGradientStop : public SvgElement
+	template <typename T>
+	class SvgGradientStop
 	{
 	public:
 		[[nodiscard]]
-		const SvgColor& GetColor() const
+		const SvgColor<T>& GetColor() const
 		{
 			return _color;
 		}
 
 		[[nodiscard]]
-		const SvgLength& GetOffset() const
+		const SvgLength<T>& GetOffset() const
 		{
 			return _offset;
 		}
 
 		[[nodiscard]]
-		const SvgLength& GetGradientOpacity() const
+		const SvgLength<T>& GetGradientOpacity() const
 		{
 			return _opacity;
 		}
 
-		explicit SvgGradientStop(const XmlElement& element, SvgDocument& document);
-	private:
-		SvgColor _color;
-		SvgLength _offset;
-		SvgLength _opacity;
-	};
+		explicit SvgGradientStop(const XmlElement& element)
+			: _color(SvgColor<T>::Black())
+		{
+			_properties = SvgUtilities::GetElementProperties(element);
+			SvgUtilities::ConditionallyAssignProperty(_properties, "stop-color", _color);
 
+			SvgLength<T> opacity(1.0, SvgUnits::Raw);
+			if (auto& value = _properties.GetValue("stop-opacity"); !value.empty())
+			{
+				opacity = SvgLength<T>(value);
+			}
+
+			SvgLength<T> offset(0.0, SvgUnits::Raw);
+			if (auto& value = _properties.GetValue("offset"); !value.empty())
+			{
+				offset = SvgLength<T>(value);
+			}
+
+			SanitizeCoordinate(offset);
+			SanitizeCoordinate(opacity);
+
+			_offset = offset;
+			_opacity = opacity;
+		}
+
+	private:
+		XmlMap _properties;
+		SvgColor<T> _color;
+		SvgLength<T> _offset;
+		SvgLength<T> _opacity;
+
+		static void SanitizeCoordinate(SvgLength<T>& coordinate)
+		{
+			switch (coordinate.GetUnits())
+			{
+			case SvgUnits::Percent:
+				if (coordinate.GetValue() > 100.0)
+				{
+					coordinate = SvgLength<T>(100.0, SvgUnits::Percent);
+				}
+				break;
+			case SvgUnits::Px:
+				if (coordinate.GetValue() > 1.0)
+				{
+					coordinate = SvgLength<T>(1.0, SvgUnits::Px);
+				}
+				break;
+			default:
+				coordinate = SvgLength<T>(100.0, SvgUnits::Percent);
+				break;
+			}
+
+			if (coordinate.GetValue() < 0.0)
+			{
+				coordinate = SvgLength<T>(0.0, coordinate.GetUnits());
+			}
+		}
+	};
 } // Elpida
 
 #endif //ELPIDA_SVG_SVGGRADIENTSTOP_HPP

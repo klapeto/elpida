@@ -22,7 +22,9 @@
 #ifndef ELPIDA_SVGUTILITIES_HPP
 #define ELPIDA_SVGUTILITIES_HPP
 
-#include "SvgConfig.hpp"
+#include "Elpida/Svg/SvgConfig.hpp"
+#include "Elpida/Svg/SvgStyle.hpp"
+#include "Elpida/Xml/XmlElement.hpp"
 
 namespace Elpida
 {
@@ -52,9 +54,43 @@ namespace Elpida
 				   : (b > x ? x : b);  // monotonic near t=1
 		}
 
-		static constexpr SvgFloat Lerp(SvgFloat a, SvgFloat b, SvgFloat t) noexcept
+		template <typename TR, typename TConverter>
+		static void ConditionallyAssignProperty(
+			const XmlMap& properties,
+			const std::string& name,
+			TR& targetValue,
+			TConverter converter)
 		{
-			return Lerp<SvgFloat>(a, b, t);
+			if (auto& value = properties.GetValue(name); !value.empty())
+			{
+				targetValue = std::move(converter(value));
+			}
+		}
+
+		static XmlMap GetElementProperties(const XmlMap& existingProperties)
+		{
+			auto properties = existingProperties;
+
+			SvgStyle style(properties.GetValue("style"));
+			for (auto& [key, value] : style.GetRules())
+			{
+				properties.Set(key, std::move(value));
+			}
+			return properties;
+		}
+
+		static XmlMap GetElementProperties(const XmlElement& element)
+		{
+			return GetElementProperties(element.GetAttributes());
+		}
+
+		template <typename TR>
+		static void ConditionallyAssignProperty(const XmlMap& properties, const std::string& name, TR& targetValue)
+		{
+			ConditionallyAssignProperty<TR>(properties, name, targetValue, [](const auto& s)
+			{
+				return TR(s);
+			});
 		}
 
 		SvgUtilities() = delete;

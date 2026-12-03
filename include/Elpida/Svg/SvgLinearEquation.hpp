@@ -22,15 +22,15 @@
 #ifndef ELPIDA_SVG_SVGLINEAREQUATION_HPP
 #define ELPIDA_SVG_SVGLINEAREQUATION_HPP
 
-#include "SvgPoint.hpp"
-#include "SvgConfig.hpp"
+#include "Elpida/Svg/SvgPoint.hpp"
 
 namespace Elpida
 {
+	template <typename T>
 	class SvgLinearEquation
 	{
 	public:
-		void Transform(const SvgTransform& transform)
+		void Transform(const SvgTransform<T>& transform)
 		{
 			_p1.Transform(transform);
 			_p2.Transform(transform);
@@ -38,25 +38,25 @@ namespace Elpida
 		}
 
 		[[nodiscard]]
-		SvgFloat GetA() const
+		T GetA() const
 		{
 			return _a;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetB() const
+		T GetB() const
 		{
 			return _b;
 		}
 
 		[[nodiscard]]
-		SvgFloat CalculateY(const SvgFloat x) const
+		T CalculateY(const T x) const
 		{
 			return _a * x + _b;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetDistanceFromPoint(const SvgPoint& point) const
+		T GetDistanceFromPoint(const SvgPoint<T>& point) const
 		{
 			const auto dx = _p2.GetX() - _p1.GetX();
 			const auto dy = _p2.GetY() - _p1.GetY();
@@ -65,50 +65,63 @@ namespace Elpida
 		}
 
 		[[nodiscard]]
-		SvgLinearEquation GetPerpendicularEquationFromPoint(const SvgPoint& point) const
+		SvgLinearEquation GetPerpendicularEquationFromPoint(const SvgPoint<T>& point) const
 		{
-			if (std::abs(_direction.GetX()) < SvgPoint::Tolerance)
+			if (std::abs(_direction.GetX()) < SvgPoint<T>::Tolerance)
 			{
 				// vertical line
-				return SvgLinearEquation(point, SvgPoint(_p1.GetX(), point.GetY()));
+				return SvgLinearEquation(point, SvgPoint<T>(_p1.GetX(), point.GetY()));
 			}
 
-			if (std::abs(_direction.GetY()) < SvgPoint::Tolerance)
+			if (std::abs(_direction.GetY()) < SvgPoint<T>::Tolerance)
 			{
 				// horizontal line
-				return SvgLinearEquation(point, SvgPoint(point.GetX(), _p1.GetY()));
+				return SvgLinearEquation(point, SvgPoint<T>(point.GetX(), _p1.GetY()));
 			}
 
 			// See https://en.wikipedia.org/wiki/Distance_from_a_point_to_a_line
 			const auto a = -_a;
-			constexpr SvgFloat b = 1.0;
+			constexpr T b = 1.0;
 			const auto c = -_b;
 			const auto x0 = point.GetX();
 			const auto y0 = point.GetY();
 
 			const auto x = (b * (b * x0 - a * y0) - a * c) / (a * a + b * b);
 			const auto y = (a * (-b * x0 + a * y0) - b * c) / (a * a + b * b);
-			return SvgLinearEquation(point, SvgPoint(x, y));
+			return SvgLinearEquation(point, SvgPoint<T>(x, y));
 		}
 
 		[[nodiscard]]
 		SvgLinearEquation GetANormal() const
 		{
 			const auto delta = _p2 - _p1;
-			const auto a = SvgPoint(-delta.GetY(), delta.GetX());
-			const auto b = SvgPoint(delta.GetY(), -delta.GetX());
+			const auto a = SvgPoint<T>(-delta.GetY(), delta.GetX());
+			const auto b = SvgPoint<T>(delta.GetY(), -delta.GetX());
 
 			const auto dx = _p1.GetX() - a.GetX();
 			const auto dy = _p1.GetY() - a.GetY();
 
 			return {
-					SvgPoint(a.GetX() + dx, a.GetY() + dy),
-					SvgPoint(b.GetX() + dx, b.GetY() + dy)
+					SvgPoint<T>(a.GetX() + dx, a.GetY() + dy),
+					SvgPoint<T>(b.GetX() + dx, b.GetY() + dy)
 			};
 		}
 
 		[[nodiscard]]
-		SvgFloat CalculateAngle() const
+		SvgPoint<T> GetIntersection(const SvgLinearEquation<T>& other) const
+		{
+			auto a = _a;
+			auto b = _b;
+			auto c = other._a;
+			auto d = other._b;
+
+			auto x = (d - b) / (a - c);
+			auto y = a * x + b;
+			return {x, y};
+		}
+
+		[[nodiscard]]
+		T CalculateAngle() const
 		{
 			return std::atan2(_direction.GetY(), _direction.GetX());
 		}
@@ -117,22 +130,22 @@ namespace Elpida
 		SvgLinearEquation GetBNormal() const
 		{
 			const auto delta = _p2 - _p1;
-			const auto a = SvgPoint(-delta.GetY(), delta.GetX());
-			const auto b = SvgPoint(delta.GetY(), -delta.GetX());
+			const auto a = SvgPoint<T>(-delta.GetY(), delta.GetX());
+			const auto b = SvgPoint<T>(delta.GetY(), -delta.GetX());
 
 			const auto dx = _p2.GetX() - a.GetX();
 			const auto dy = _p2.GetY() - a.GetY();
 
 			return {
-					SvgPoint(a.GetX() + dx, a.GetY() + dy),
-					SvgPoint(b.GetX() + dx, b.GetY() + dy)
+					SvgPoint<T>(a.GetX() + dx, a.GetY() + dy),
+					SvgPoint<T>(b.GetX() + dx, b.GetY() + dy)
 			};
 		}
 
 		[[nodiscard]]
-		bool IsPointBehindLine(const SvgPoint& point, const SvgPoint& direction) const
+		bool IsPointBehindLine(const SvgPoint<T>& point, const SvgPoint<T>& direction) const
 		{
-			if (std::abs(_direction.GetX()) < SvgPoint::Tolerance)
+			if (std::abs(_direction.GetX()) < SvgPoint<T>::Tolerance)
 			{
 				// vertical line
 				const auto sign = GetSign(point.GetX() - _p1.GetX());
@@ -140,7 +153,7 @@ namespace Elpida
 				return sign != GetSign(direction.GetX());
 			}
 
-			if (std::abs(_direction.GetY()) < SvgPoint::Tolerance)
+			if (std::abs(_direction.GetY()) < SvgPoint<T>::Tolerance)
 			{
 				// horzizontal line
 				const auto sign = GetSign(point.GetY() - _p1.GetY());
@@ -155,25 +168,25 @@ namespace Elpida
 		}
 
 		[[nodiscard]]
-		const SvgPoint& GetP1() const
+		const SvgPoint<T>& GetP1() const
 		{
 			return _p1;
 		}
 
 		[[nodiscard]]
-		const SvgPoint& GetP2() const
+		const SvgPoint<T>& GetP2() const
 		{
 			return _p2;
 		}
 
 		[[nodiscard]]
-		SvgPoint GetDirectionFromPoint(const SvgPoint& point) const
+		SvgPoint<T> GetDirectionFromPoint(const SvgPoint<T>& point) const
 		{
 			return point - _p2;
 		}
 
 		[[nodiscard]]
-		const SvgPoint& GetDirection() const
+		const SvgPoint<T>& GetDirection() const
 		{
 			return _direction;
 		}
@@ -184,36 +197,41 @@ namespace Elpida
 
 		}
 
-		SvgLinearEquation(const SvgPoint& a, const SvgPoint& b)
+		SvgLinearEquation(const SvgPoint<T>& a, const SvgPoint<T>& b)
 		{
 			_p1 = a;
 			_p2 = b;
 			Recalculate();
 		}
 
-		SvgLinearEquation(const SvgFloat a, const SvgFloat b)
+		/**
+		 *  y = ax + b
+		 * @param a a
+		 * @param b b
+		 */
+		SvgLinearEquation(const T a, const T b)
 				:_a(a),
 				 _b(b)
 		{
 		}
 
 	private:
-		SvgPoint _p1;
-		SvgPoint _p2;
-		SvgFloat _a;
-		SvgFloat _b;
-		SvgPoint _direction;
+		SvgPoint<T> _p1;
+		SvgPoint<T> _p2;
+		T _a;
+		T _b;
+		SvgPoint<T> _direction;
 
 		void Recalculate()
 		{
 			_direction = _p2 - _p1;
-			_a = std::abs(_direction.GetX()) > SvgPoint::Tolerance ? (_direction.GetY()) / (_direction.GetX()) : SvgFloat(0.0);
+			_a = std::abs(_direction.GetX()) > SvgPoint<T>::Tolerance ? (_direction.GetY()) / (_direction.GetX()) : T(0.0);
 			_b = _p1.GetY() - _a * _p1.GetX();
 		}
 
-		static int GetSign(const SvgFloat v)
+		static int GetSign(const T v)
 		{
-			if (std::abs(v) < SvgPoint::Tolerance) return 0;
+			if (std::abs(v) < SvgPoint<T>::Tolerance) return 0;
 			if (v == 0.0) return 0;
 			return v < 0.0 ? -1 : 1;
 		}

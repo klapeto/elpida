@@ -69,7 +69,7 @@ namespace Elpida::Benchmarks::Encryption
 		return std::make_unique<AESEncryptTask>(_key);
 	}
 
-	void AESEncryptTask::DoRunImpl()
+	void AESEncryptTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		const std::size_t inputSize = _input->GetSize();
 		const auto input = _input->GetData();

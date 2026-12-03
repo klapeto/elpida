@@ -23,7 +23,7 @@
 #define ELPIDA_SVGPARSETASK_HPP
 
 #include "Elpida/Core/MicroTask.hpp"
-#include "Elpida/Svg/SvgDocument.hpp"
+#include "Elpida/Svg/SvgSvgElement.hpp"
 #include "Elpida/Xml/XmlElement.hpp"
 
 namespace Elpida::Benchmarks::Image
@@ -44,7 +44,7 @@ namespace Elpida::Benchmarks::Image
 		SvgParseTask() = default;
 		~SvgParseTask() override = default;
 	protected:
-		void DoRunImpl() override;
+		void DoRunImpl(const CancellationToken& cancellationToken) override;
 
 		TaskInfo DoGetInfo() const override;
 
@@ -56,7 +56,7 @@ namespace Elpida::Benchmarks::Image
 	private:
 		SharedPtr<AbstractTaskData> _inputData;
 		XmlElement _inputXmlElement;
-		SvgDocument _parsedElement;
+		SvgSvgElement<SvgFloat> _parsedElement;
 	};
 
 } // Elpida

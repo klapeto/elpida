@@ -44,7 +44,7 @@ namespace Elpida::Benchmarks::Math
 		return _matrix.GetRows() * _matrix.GetColumns();
 	}
 
-	void MatrixInverse4Task::DoRunImpl()
+	void MatrixInverse4Task::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		Exec([this]()
 		{

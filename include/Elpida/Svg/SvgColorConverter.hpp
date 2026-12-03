@@ -25,8 +25,8 @@
 #include <vector>
 #include <memory>
 #include <limits>
-#include <cstring>
-#include "SvgColor.hpp"
+
+#include "Elpida/Svg/SvgColor.hpp"
 
 namespace Elpida
 {
@@ -35,7 +35,7 @@ namespace Elpida
 	{
 	public:
 		template<typename T>
-		static std::unique_ptr<T[]> Convert(const std::vector<SvgColor>& colorData)
+		static std::unique_ptr<T[]> Convert(const std::vector<SvgColor<T>>& colorData)
 		{
 			std::unique_ptr<T[]> data(new T[colorData.size() * 4]);
 

@@ -21,7 +21,7 @@
 
 #include "ParseXmlTask.hpp"
 #include "SvgParseTask.hpp"
-#include "SvgCalculateTask.hpp"
+#include "SvgRasterizationSetupTask.hpp"
 #include "SvgDocumentGenerationTask.hpp"
 #include "SvgRasterizationTask.hpp"
 #include "Elpida/Core/BenchmarkRunContext.hpp"
@@ -44,7 +44,7 @@ namespace Elpida::Benchmarks::Image
 		returnTasks.push_back(CreateTask<SvgDocumentGenerationTask>());
 		returnTasks.push_back(CreateTask<ParseXmlTask>());
 		returnTasks.push_back(CreateTask<SvgParseTask>());
-		returnTasks.push_back(CreateTask<SvgCalculateTask>(configuration.at(0).AsFloat()));
+		returnTasks.push_back(CreateTask<SvgRasterizationSetupTask>(configuration.at(0).AsFloat(), true));
 		returnTasks.push_back(CreateTask<SvgRasterizationTask>());
 
 		return returnTasks;
@@ -63,7 +63,7 @@ namespace Elpida::Benchmarks::Image
 		taskInfos.push_back(SvgDocumentGenerationTask().GetInfo());
 		taskInfos.push_back(ParseXmlTask().GetInfo());
 		taskInfos.push_back(SvgParseTask().GetInfo());
-		taskInfos.push_back(SvgCalculateTask(1.0).GetInfo());
+		taskInfos.push_back(SvgRasterizationSetupTask(1.0, true).GetInfo());
 		taskInfos.push_back(SvgRasterizationTask().GetInfo());
 	}
 } // Elpida

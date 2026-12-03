@@ -36,5 +36,10 @@ ELPIDA_CREATE_BENCHMARK_GROUP_FUNC()
 	vec.emplace_back(new MemoryReadBandwidthBenchmark());
 	vec.emplace_back(new MemoryLatencyBenchmark());
 
-	return std::make_unique<BenchmarkGroup>("Memory benchmarks", std::move(vec));
+	return new BenchmarkGroup("Memory benchmarks", std::move(vec));
+}
+
+ELPIDA_DESTROY_BENCHMARK_GROUP_FUNC(BenchmarkGroup* ptr)
+{
+	delete ptr;
 }

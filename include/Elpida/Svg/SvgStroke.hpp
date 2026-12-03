@@ -24,20 +24,21 @@
 
 #include <vector>
 
-#include "SvgLineJoin.hpp"
-#include "SvgLineCap.hpp"
-#include "SvgPaint.hpp"
-#include "SvgLength.hpp"
+#include "Elpida/Svg/SvgLineJoin.hpp"
+#include "Elpida/Svg/SvgLineCap.hpp"
+#include "Elpida/Svg/SvgPaint.hpp"
+#include "Elpida/Svg/SvgLength.hpp"
+#include "Elpida/Svg/SvgUnits.hpp"
+#include "Elpida/Xml/XmlMap.hpp"
 
 namespace Elpida
 {
-	class SvgDocument;
-
-	class SvgStroke : public SvgPaint
+	template <typename T>
+	class SvgStroke : public SvgPaint<T>
 	{
 	public:
 		[[nodiscard]]
-		const std::vector<SvgLength>& GetDashes() const
+		const std::vector<SvgLength<T>>& GetDashes() const
 		{
 			return _dashes;
 		}
@@ -55,42 +56,162 @@ namespace Elpida
 		}
 
 		[[nodiscard]]
-		const SvgLength& GetDashOffset() const
+		const SvgLength<T>& GetDashOffset() const
 		{
 			return _dashOffset;
 		}
 
 		[[nodiscard]]
-		const SvgLength& GetWidth() const
+		const SvgLength<T>& GetWidth() const
 		{
 			return _width;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetMiterLimit() const
+		T GetMiterLimit() const
 		{
 			return _miterLimit;
 		}
 
 		SvgStroke()
-			: SvgPaint(), _lineJoin(SvgLineJoin::Miter), _lineCap(SvgLineCap::Butt), _miterLimit(4.0), _width(1.0, SvgUnits::Px)
+			: SvgPaint<T>(), _lineJoin(SvgLineJoin::Miter), _lineCap(SvgLineCap::Butt), _width(1.0, SvgUnits::Px),
+			  _miterLimit(4.0)
 		{
 		}
-		explicit SvgStroke(const XmlMap& properties);
+
+		explicit SvgStroke(const XmlMap& properties)
+			: SvgStroke()
+		{
+			SvgPaint<T>::ParseColor(properties.GetValue("stroke"));
+			SvgPaint<T>::ParseOpacity(properties.GetValue("stroke-opacity"));
+			ParseWidth(properties.GetValue("stroke-width"));
+			ParseDashArray(properties.GetValue("stroke-dasharray"));
+			ParseDashOffset(properties.GetValue("stroke-dashoffset"));
+			ParseLineCap(properties.GetValue("stroke-linecap"));
+			ParseLineJoin(properties.GetValue("stroke-linejoin"));
+			ParseMiterLimit(properties.GetValue("stroke-miterlimit"));
+		}
+
 	private:
-		std::vector<SvgLength> _dashes;
+		std::vector<SvgLength<T>> _dashes;
 		SvgLineJoin _lineJoin;
 		SvgLineCap _lineCap;
-		SvgLength _dashOffset;
-		SvgLength _width;
-		SvgFloat _miterLimit;
+		SvgLength<T> _dashOffset;
+		SvgLength<T> _width;
+		T _miterLimit;
 
-		void ParseDashArray(const std::string& value);
-		void ParseWidth(const std::string& value);
-		void ParseLineCap(const std::string& value);
-		void ParseLineJoin(const std::string& value);
-		void ParseMiterLimit(const std::string& value);
-		void ParseDashOffset(const std::string& dashOffset);
+		void ParseDashArray(const std::string& value)
+		{
+			if (value.empty()) return;
+
+			CharacterStream stream(value);
+
+			stream.SkipSpace();
+
+			if (stream.ConsumeNextCharsCond("none"))
+			{
+				return;
+			}
+
+			while (!stream.Eof())
+			{
+				_dashes.push_back(SvgLength<T>(stream.GetStringViewWhile([](auto c)
+				{
+					return !CharacterStream::IsSpace(c) && c != ',';
+				})));
+				stream.Next();
+			}
+		}
+
+		void ParseWidth(const std::string& value)
+		{
+			if (value.empty()) return;
+
+			_width = SvgLength<T>(value);
+		}
+
+		void ParseLineCap(const std::string& value)
+		{
+			if (value.empty()) return;
+
+			CharacterStream stream(value);
+			stream.SkipSpace();
+			switch (stream.Current())
+			{
+			case 'b':
+				stream.Next();
+				if (stream.ConsumeNextChars("utt"))
+				{
+					_lineCap = SvgLineCap::Butt;
+				}
+				break;
+			case 'r':
+				stream.Next();
+				if (stream.ConsumeNextChars("ound"))
+				{
+					_lineCap = SvgLineCap::Round;
+				}
+				break;
+			case 's':
+				stream.Next();
+				if (stream.ConsumeNextChars("quare"))
+				{
+					_lineCap = SvgLineCap::Square;
+				}
+				break;
+			default:
+				_lineCap = SvgLineCap::Butt;
+				break;
+			}
+		}
+
+		void ParseLineJoin(const std::string& value)
+		{
+			if (value.empty()) return;
+
+			CharacterStream stream(value);
+
+			stream.SkipSpace();
+
+			switch (stream.Current())
+			{
+			case 'm':
+				stream.Next();
+				if (stream.ConsumeNextChars("iter"))
+				{
+					_lineJoin = SvgLineJoin::Miter;
+				}
+				break;
+			case 'r':
+				stream.Next();
+				if (stream.ConsumeNextChars("ound"))
+				{
+					_lineJoin = SvgLineJoin::Round;
+				}
+				break;
+			case 'b':
+				stream.Next();
+				if (stream.ConsumeNextChars("evel"))
+				{
+					_lineJoin = SvgLineJoin::Bevel;
+				}
+				break;
+			default:
+				_lineJoin = SvgLineJoin::Miter;
+			}
+		}
+
+		void ParseMiterLimit(const std::string& value)
+		{
+			if (value.empty()) return;
+			SvgNumber<T>::TryParseNumber(value, _miterLimit);
+		}
+
+		void ParseDashOffset(const std::string& dashOffset)
+		{
+			if (dashOffset.empty()) return;
+			_dashOffset = SvgLength<T>(dashOffset);
+		}
 	};
 } // Elpida
 

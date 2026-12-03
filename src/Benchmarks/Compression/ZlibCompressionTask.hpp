@@ -46,7 +46,7 @@ namespace Elpida::Benchmarks::Compression
 		ZlibCompressionTask();
 		~ZlibCompressionTask() override;
 	protected:
-		void DoRunImpl() override;
+		void DoRunImpl(const CancellationToken& cancellationToken) override;
 
 		[[nodiscard]]
 		TaskInfo DoGetInfo() const override;

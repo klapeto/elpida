@@ -22,28 +22,71 @@
 #ifndef ELPIDA_SVGELLIPSE_HPP
 #define ELPIDA_SVGELLIPSE_HPP
 
+#include <vector>
+
 #include "Elpida/Svg/SvgLength.hpp"
 #include "Elpida/Svg/SvgPathInstance.hpp"
-#include <vector>
+#include "Elpida/Svg/SvgPathGenerator.hpp"
+#include "Elpida/Svg/SvgBaseCalculationContext.hpp"
+#include "Elpida/Xml/XmlMap.hpp"
 
 namespace Elpida
 {
-	class XmlMap;
-	class SvgCalculationContext;
-
+	template<typename T>
 	class SvgEllipse
 	{
 	public:
 		[[nodiscard]]
-		std::vector<SvgPathInstance> CalculatePaths(const SvgCalculationContext& calculationContext) const;
+		std::vector<SvgPathInstance<T>> CalculatePaths(const SvgBaseCalculationContext<T>& calculationContext) const
+		{
+			auto& viewBox = calculationContext.GetViewBox();
+			auto cx = _cx.CalculateValue(calculationContext, viewBox.GetMinX(), viewBox.GetWidth());
+			auto cy = _cy.CalculateValue(calculationContext, viewBox.GetMinY(), viewBox.GetHeight());
+			auto rx = std::abs(_rx.CalculateValue(calculationContext, viewBox.GetWidth()));
+			auto ry = std::abs(_ry.CalculateValue(calculationContext, viewBox.GetHeight()));
 
-		explicit SvgEllipse(const XmlMap& properties);
+			if (rx > 0.0 && ry > 0.0)
+			{
+				SvgPathGenerator<T> generator;
+				generator.MoveTo(SvgPoint<T>(cx + rx, cy));
+
+				auto kappa = SvgPathGenerator<T>::Kappa;
+				generator.CubicBezTo(SvgPoint<T>(cx + rx, cy + ry * kappa),
+						SvgPoint<T>(cx + rx * kappa, cy + ry),
+						SvgPoint<T>(cx, cy + ry));
+
+				generator.CubicBezTo(SvgPoint<T>(cx - rx * kappa, cy + ry),
+						SvgPoint<T>(cx - rx, cy + ry * kappa),
+						SvgPoint<T>(cx - rx, cy));
+
+				generator.CubicBezTo(SvgPoint<T>(cx - rx, cy - ry * kappa),
+						SvgPoint<T>(cx - rx * kappa, cy - ry),
+						SvgPoint<T>(cx, cy - ry));
+
+				generator.CubicBezTo(SvgPoint(cx + rx * kappa, cy - ry),
+						SvgPoint(cx + rx, cy - ry * kappa),
+						SvgPoint(cx + rx, cy));
+
+				generator.CommitPath(true);
+				return std::move(generator.GetPaths());
+			}
+
+			return {};
+		}
+
+		explicit SvgEllipse(const XmlMap& properties)
+		{
+			_cx = SvgLength<T>(properties.GetValue("cx"));
+			_cy = SvgLength<T>(properties.GetValue("cy"));
+			_rx = SvgLength<T>(properties.GetValue("rx"));
+			_ry = SvgLength<T>(properties.GetValue("ry"));
+		}
 
 	private:
-		SvgLength _cx;
-		SvgLength _cy;
-		SvgLength _rx;
-		SvgLength _ry;
+		SvgLength<T> _cx;
+		SvgLength<T> _cy;
+		SvgLength<T> _rx;
+		SvgLength<T> _ry;
 	};
 
 } // Elpida

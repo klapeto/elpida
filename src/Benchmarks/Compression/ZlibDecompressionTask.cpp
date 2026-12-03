@@ -76,7 +76,7 @@ namespace Elpida::Benchmarks::Compression
 		return _input->GetSize();
 	}
 
-	void ZlibDecompressionTask::DoRunImpl()
+	void ZlibDecompressionTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		auto input = _input->GetData();
 		auto size = _input->GetSize();

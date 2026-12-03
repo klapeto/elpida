@@ -24,26 +24,65 @@
 
 #include <vector>
 
-#include "SvgLength.hpp"
-#include "SvgPathInstance.hpp"
+#include "Elpida/Svg/SvgLength.hpp"
+#include "Elpida/Svg/SvgPathGenerator.hpp"
+#include "Elpida/Svg/SvgPathInstance.hpp"
+#include "Elpida/Svg/SvgBaseCalculationContext.hpp"
+#include "Elpida/Xml/XmlMap.hpp"
 
 namespace Elpida
 {
-	class XmlMap;
-	class SvgCalculationContext;
-
+	template<typename T>
 	class SvgCircle
 	{
 	public:
 		[[nodiscard]]
-		std::vector<SvgPathInstance> CalculatePaths(const SvgCalculationContext& calculationContext) const;
+		std::vector<SvgPathInstance<T>> CalculatePaths(const SvgBaseCalculationContext<T>& calculationContext) const
+		{
+			auto& viewBox = calculationContext.GetViewBox();
+			auto cx = _cx.CalculateValue(calculationContext, viewBox.GetMinX(), viewBox.GetWidth());
+			auto cy = _cy.CalculateValue(calculationContext, viewBox.GetMinY(), viewBox.GetHeight());
+			auto r = _r.CalculateValue(calculationContext, viewBox.GetLength());
 
-		explicit SvgCircle(const XmlMap& properties);
+			if (r > 0.0)
+			{
+				SvgPathGenerator<T> generator;
+				generator.MoveTo(SvgPoint(cx + r, cy));
+
+				auto kappa = SvgPathGenerator<T>::Kappa;
+				generator.CubicBezTo(SvgPoint<T>(cx + r, cy + r * kappa),
+						SvgPoint<T>(cx + r * kappa, cy + r),
+						SvgPoint<T>(cx, cy + r));
+
+				generator.CubicBezTo(SvgPoint<T>(cx - r * kappa, cy + r),
+						SvgPoint<T>(cx - r, cy + r * kappa),
+						SvgPoint<T>(cx - r, cy));
+
+				generator.CubicBezTo(SvgPoint<T>(cx - r, cy - r * kappa),
+						SvgPoint<T>(cx - r * kappa, cy - r),
+						SvgPoint<T>(cx, cy - r));
+
+				generator.CubicBezTo(SvgPoint<T>(cx + r * kappa, cy - r),
+						SvgPoint<T>(cx + r, cy - r * kappa),
+						SvgPoint<T>(cx + r, cy));
+
+				generator.CommitPath(true);
+				return std::move(generator.GetPaths());
+			}
+			return {};
+		}
+
+		explicit SvgCircle(const XmlMap& properties)
+		{
+			_cx = SvgLength<T>(properties.GetValue("cx"));
+			_cy = SvgLength<T>(properties.GetValue("cy"));
+			_r = SvgLength<T>(properties.GetValue("r"));
+		}
 
 	private:
-		SvgLength _cx;
-		SvgLength _cy;
-		SvgLength _r;
+		SvgLength<T> _cx;
+		SvgLength<T> _cy;
+		SvgLength<T> _r;
 	};
 } // Elpida
 

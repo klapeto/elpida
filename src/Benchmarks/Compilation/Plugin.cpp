@@ -35,5 +35,10 @@ ELPIDA_CREATE_BENCHMARK_GROUP_FUNC()
 
 	vec.push_back(std::make_unique<ClangCompilationBenchmark>());
 
-	return std::make_unique<BenchmarkGroup>("Compilation benchmarks", std::move(vec));
+	return new BenchmarkGroup("Compilation benchmarks", std::move(vec));
+}
+
+ELPIDA_DESTROY_BENCHMARK_GROUP_FUNC(BenchmarkGroup* ptr)
+{
+	delete ptr;
 }

@@ -23,33 +23,20 @@
 #define ELPIDA_SVG_SVGCOORDINATE_HPP
 
 #include <string_view>
-#include "SvgConfig.hpp"
+
+#include "Elpida/Svg/SvgNumber.hpp"
+#include "Elpida/Svg/SvgBaseCalculationContext.hpp"
+#include "Elpida/Svg/SvgUnits.hpp"
+#include "Elpida/Xml/CharacterStream.hpp"
 
 namespace Elpida
 {
-	enum class SvgUnits
-	{
-		Raw,
-		Px,
-		Pt,
-		Pc,
-		Mm,
-		Cm,
-		In,
-		Percent,
-		Em,
-		Ex
-	};
-
-	class SvgDocument;
-	class SvgCalculationContext;
-
+	template <typename T>
 	class SvgLength final
 	{
 	public:
-
 		[[nodiscard]]
-		constexpr SvgFloat GetValue() const
+		constexpr T GetValue() const
 		{
 			return _value;
 		}
@@ -61,10 +48,36 @@ namespace Elpida
 		}
 
 		[[nodiscard]]
-		SvgFloat CalculateValue(const SvgCalculationContext& calculationContext, SvgFloat orig, SvgFloat length) const;
+		T CalculateValue(const SvgBaseCalculationContext<T>& calculationContext, T orig, T length) const
+		{
+			switch (_units)
+			{
+			case SvgUnits::Raw:
+			case SvgUnits::Px:
+				return _value;
+			case SvgUnits::Pt:
+				return _value / T(72.0) * calculationContext.GetDpi();
+			case SvgUnits::Pc:
+				return _value / T(6.0) * calculationContext.GetDpi();
+			case SvgUnits::Mm:
+				return _value / T(25.4) * calculationContext.GetDpi();
+			case SvgUnits::Cm:
+				return _value / T(2.54) * calculationContext.GetDpi();
+			case SvgUnits::In:
+				return _value * calculationContext.GetDpi();
+			case SvgUnits::Percent:
+				return orig + (_value / T(100.0) * length);
+			case SvgUnits::Em:
+				return _value * calculationContext.GetNumber("font-size");
+			case SvgUnits::Ex:
+				return _value * calculationContext.GetNumber("font-size") * T(0.52);
+			default:
+				return _value;
+			}
+		}
 
 		[[nodiscard]]
-		SvgFloat CalculateValue(const SvgCalculationContext& calculationContext, SvgFloat length) const
+		T CalculateValue(const SvgBaseCalculationContext<T>& calculationContext, T length) const
 		{
 			return CalculateValue(calculationContext, 0, length);
 		}
@@ -73,19 +86,104 @@ namespace Elpida
 			: _value(0), _units(SvgUnits::Raw)
 		{
 		}
-		constexpr explicit SvgLength(const SvgFloat value, const SvgUnits units)
+
+		constexpr explicit SvgLength(const T value, const SvgUnits units)
 			: _value(value), _units(units)
 		{
 		}
 
-		explicit SvgLength(std::string_view view);
+		explicit SvgLength(std::string_view view)
+			: _units(SvgUnits::Raw)
+		{
+			if (view.empty()) return;
+			try
+			{
+				CharacterStream stream(view);
+				_value = SvgNumber<T>::ParseNumber(stream);
+				_units = ParseUnits(stream);
+			}
+			catch (const ParseException&)
+			{
+				_value = 0;
+				_units = SvgUnits::Raw;
+			}
+		}
 
 		~SvgLength() = default;
-	private:
-		SvgFloat _value;
-		SvgUnits _units;
-	};
 
+	private:
+		T _value;
+		SvgUnits _units;
+
+		static SvgUnits ParseUnits(CharacterStream& stream)
+		{
+			stream.SkipSpace();
+			if (stream.Eof()) return SvgUnits::Px;
+
+			auto callback = [&stream](char c, SvgUnits units)
+			{
+				if (!stream.Next())
+				{
+					throw ParseException("Unexpected EOF. Expected letter after");
+				}
+				if (stream.Current() != c)
+				{
+					throw ParseException("Unexpected character: expected '" + std::string() + c);
+				}
+				stream.Next();
+				return units;
+			};
+			switch (stream.Current())
+			{
+			case 'p':
+				if (!stream.Next())
+				{
+					throw ParseException("Unexpected EOF. Expected letter after 'p'");
+				}
+				switch (stream.Current())
+				{
+				case 'x':
+					stream.Next();
+					return SvgUnits::Px;
+				case 't':
+					stream.Next();
+					return SvgUnits::Pt;
+				case 'c':
+					stream.Next();
+					return SvgUnits::Pc;
+				default:
+					throw ParseException("Unexpected character: expected 'px', 'pt', 'pc'");
+				}
+			case 'm':
+				return callback('m', SvgUnits::Mm);
+			case 'c':
+				return callback('m', SvgUnits::Cm);
+			case 'i':
+				return callback('n', SvgUnits::In);
+			case '%':
+				stream.Next();
+				return SvgUnits::Percent;
+			case 'e':
+				if (!stream.Next())
+				{
+					throw ParseException("Unexpected EOF. Expected letter after 'e'");
+				}
+				switch (stream.Current())
+				{
+				case 'm':
+					stream.Next();
+					return SvgUnits::Em;
+				case 'x':
+					stream.Next();
+					return SvgUnits::Ex;
+				default:
+					throw ParseException("Unexpected character: expected 'em', 'ex'");
+				}
+			default:
+				throw ParseException("Unexpected character: expected unit");
+			}
+		}
+	};
 } // Elpida
 
 #endif //ELPIDA_SVG_SVGCOORDINATE_HPP

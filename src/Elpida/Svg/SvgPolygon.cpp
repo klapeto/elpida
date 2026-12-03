@@ -21,37 +21,6 @@
 
 #include "Elpida/Svg/SvgPolygon.hpp"
 
-#include <algorithm>
-
 namespace Elpida
 {
-	void SvgPolygon::CalculateBounds()
-	{
-		if (_edges.empty())
-		{
-			_bounds = {};
-			return;
-		}
-		_bounds = SvgBounds::CreateMinimum();
-		for (auto edge: _edges)
-		{
-			_bounds.Merge(SvgBounds(edge.GetA(), edge.GetB()));
-		}
-
-		std::sort(_edges.begin(), _edges.end(), [](SvgEdge& a, SvgEdge& b)
-		{
-			return a.GetA().GetY() < b.GetA().GetY();
-		});
-	}
-
-	void SvgPolygon::Transform(const SvgTransform& transform)
-	{
-		for (auto& edge: _edges)
-		{
-			edge.Transform(transform);
-		}
-
-		CalculateBounds();
-
-	}
 } // Elpida

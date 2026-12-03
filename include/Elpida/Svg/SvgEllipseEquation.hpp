@@ -22,63 +22,62 @@
 #ifndef ELPIDA_SVG_SVGELLIPSE_HPP
 #define ELPIDA_SVG_SVGELLIPSE_HPP
 
-#include <optional>
 
-#include "SvgLinearEquation.hpp"
-#include "SvgPoint.hpp"
-#include "SvgConfig.hpp"
+#include "Elpida/Svg/SvgLinearEquation.hpp"
+#include "Elpida/Svg/SvgPoint.hpp"
 
 namespace Elpida
 {
+	template<typename T>
 	class SvgEllipseEquation
 	{
 	public:
 		[[nodiscard]]
-		const SvgPoint& GetCenter() const
+		const SvgPoint<T>& GetCenter() const
 		{
 			return _center;
 		}
 
 		[[nodiscard]]
-		const SvgPoint& GetTopPoint() const
+		const SvgPoint<T>& GetTopPoint() const
 		{
 			return _topPoint;
 		}
 
 		[[nodiscard]]
-		const SvgPoint& GetRightPoint() const
+		const SvgPoint<T>& GetRightPoint() const
 		{
 			return _rightPoint;
 		}
 
-		void Expand(const SvgFloat rX, const SvgFloat rY, SvgFloat angle)
+		void Expand(const T rX, const T rY, T angle)
 		{
 			// the angle of the top point is the angle of the right point + 90 degrees
-			_topPoint += SvgPoint(rY * std::cos(angle + SvgUtilities::Pi / 2), rY * std::sin(angle + SvgUtilities::Pi / 2));
-			_rightPoint -= SvgPoint(rX * std::cos(angle), rX * std::sin(angle));
+			_topPoint += SvgPoint<T>(rY * std::cos(angle + SvgUtilities::Pi / 2), rY * std::sin(angle + SvgUtilities::Pi / 2));
+			_rightPoint -= SvgPoint<T>(rX * std::cos(angle), rX * std::sin(angle));
 			Recalculate();
 		}
 
 		[[nodiscard]]
-		SvgFloat GetAngle() const
+		T GetAngle() const
 		{
 			return _angle;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetA() const
+		T GetA() const
 		{
 			return _a;
 		}
 
 		[[nodiscard]]
-		SvgFloat GetB() const
+		T GetB() const
 		{
 			return _b;
 		}
 
 		[[nodiscard]]
-		SvgPoint CalculateClosestPoint(const SvgPoint& point) const
+		SvgPoint<T> CalculateClosestPoint(const SvgPoint<T>& point) const
 		{
 			// See http://quickcalcbasic.com/ellipse%20line%20intersection.pdf
 
@@ -87,7 +86,7 @@ namespace Elpida
 				return _center;
 			}
 
-			SvgLinearEquation equation(_center, point);
+			SvgLinearEquation<T> equation(_center, point);
 
 			auto n2 = _b * _b;
 			auto h2 = _a * _a;
@@ -126,7 +125,7 @@ namespace Elpida
 				return point;
 			}
 
-			SvgFloat x1, x2;
+			T x1, x2;
 			CalculateRoots(a, b, c, x1, x2);
 
 			// revert translating
@@ -135,10 +134,10 @@ namespace Elpida
 			auto y1 = equation.CalculateY(x1);
 			auto y2 = equation.CalculateY(x2);
 
-			return std::abs(point.GetX() - x1) > std::abs(point.GetX() - x2) ? SvgPoint(x2, y2) : SvgPoint(x1, y1);
+			return std::abs(point.GetX() - x1) > std::abs(point.GetX() - x2) ? SvgPoint<T>(x2, y2) : SvgPoint<T>(x1, y1);
 		}
 
-		void Transform(const SvgTransform& transform)
+		void Transform(const SvgTransform<T>& transform)
 		{
 			_topPoint.Transform(transform);
 			_rightPoint.Transform(transform);
@@ -148,13 +147,13 @@ namespace Elpida
 		}
 
 		[[nodiscard]]
-		bool IsPointInside(const SvgPoint& point) const
+		bool IsPointInside(const SvgPoint<T>& point) const
 		{
 			return CalculateNormalDistance(point) <= 1.0;
 		}
 
 		[[nodiscard]]
-		SvgFloat CalculateNormalDistance(const SvgPoint& point) const
+		T CalculateNormalDistance(const SvgPoint<T>& point) const
 		{
 			if (_b == 0.0 || _a == 0.0) return point.GetDistance(_center);
 			auto delta = point - _center;
@@ -168,15 +167,15 @@ namespace Elpida
 			return (d1 / (_a * _a)) + (d2 / (_b * _b));
 		}
 
-		SvgEllipseEquation(const SvgFloat cX, const SvgFloat cY, const SvgFloat rX, const SvgFloat rY)
+		SvgEllipseEquation(const T cX, const T cY, const T rX, const T rY)
 		{
-			_center = SvgPoint(cX, cY);
-			_rightPoint = SvgPoint(cX + rX, cY);
-			_topPoint = SvgPoint(cX, cY - rY);
+			_center = SvgPoint<T>(cX, cY);
+			_rightPoint = SvgPoint<T>(cX + rX, cY);
+			_topPoint = SvgPoint<T>(cX, cY - rY);
 			Recalculate();
 		}
 
-		SvgEllipseEquation(const SvgPoint& center, const SvgPoint& top, const SvgPoint& right)
+		SvgEllipseEquation(const SvgPoint<T>& center, const SvgPoint<T>& top, const SvgPoint<T>& right)
 		{
 			_center = center;
 			_rightPoint = right;
@@ -185,18 +184,18 @@ namespace Elpida
 		}
 
 	private:
-		SvgPoint _center;
-		SvgPoint _rightPoint;
-		SvgPoint _topPoint;
-		SvgFloat _angle;
-		SvgFloat _a;
-		SvgFloat _b;
-		SvgFloat _sinA;
-		SvgFloat _cosA;
+		SvgPoint<T> _center;
+		SvgPoint<T> _rightPoint;
+		SvgPoint<T> _topPoint;
+		T _angle;
+		T _a;
+		T _b;
+		T _sinA;
+		T _cosA;
 
 		[[nodiscard]]
-		SvgPoint CalculateClosestPointVertical(const SvgPoint& point, SvgFloat n2, SvgFloat h2, SvgFloat cosA, SvgFloat sinA,
-		                                       SvgFloat cosA2, SvgFloat sinA2) const
+		SvgPoint<T> CalculateClosestPointVertical(const SvgPoint<T>& point, T n2, T h2, T cosA, T sinA,
+		                                       T cosA2, T sinA2) const
 		{
 			auto x = point.GetX() - _center.GetX();
 
@@ -204,7 +203,7 @@ namespace Elpida
 			auto b = 2 * x * cosA * sinA * (n2 - h2);
 			auto c = x * x * (n2 * cosA2 + h2 * sinA2) - h2 * n2;
 
-			SvgFloat y1, y2;
+			T y1, y2;
 			CalculateRoots(a, b, c, y1, y2);
 
 			// revert translating
@@ -212,31 +211,31 @@ namespace Elpida
 			y2 += _center.GetY();
 
 			return std::abs(point.GetY() - y1) > std::abs(point.GetY() - y2)
-				       ? SvgPoint(point.GetX(), y2)
-				       : SvgPoint(point.GetX(), y1);
+				       ? SvgPoint<T>(point.GetX(), y2)
+				       : SvgPoint<T>(point.GetX(), y1);
 		}
 
 		[[nodiscard]]
-		SvgPoint CalculateClosestPointHorizontal(const SvgPoint& point, SvgFloat n2, SvgFloat h2, SvgFloat cosA, SvgFloat sinA,
-		                                         SvgFloat cosA2, SvgFloat sinA2) const
+		SvgPoint<T> CalculateClosestPointHorizontal(const SvgPoint<T>& point, T n2, T h2, T cosA, T sinA,
+		                                         T cosA2, T sinA2) const
 		{
 			auto y = point.GetY() - _center.GetY();
 			auto a = n2 * cosA2 + h2 * sinA2;
 			auto b = 2 * y * cosA * sinA * (n2 - h2);
 			auto c = y * y * (n2 * sinA2 + h2 * cosA2) - h2 * n2;
 
-			SvgFloat x1, x2;
+			T x1, x2;
 			CalculateRoots(a, b, c, x1, x2);
 
 			x1 += _center.GetY();
 			x2 += _center.GetY();
 
 			return std::abs(point.GetX() - x1) > std::abs(point.GetX() - x2)
-				       ? SvgPoint(x2, point.GetY())
-				       : SvgPoint(x1, point.GetY());
+				       ? SvgPoint<T>(x2, point.GetY())
+				       : SvgPoint<T>(x1, point.GetY());
 		}
 
-		static void CalculateRoots(const SvgFloat a, const SvgFloat b, const SvgFloat c, SvgFloat& r1, SvgFloat& r2)
+		static void CalculateRoots(const T a, const T b, const T c, T& r1, T& r2)
 		{
 			if (a == 0.0)
 			{

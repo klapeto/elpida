@@ -22,22 +22,30 @@
 #ifndef ELPIDA_SVGPATH_HPP
 #define ELPIDA_SVGPATH_HPP
 
-#include "SvgPathInstance.hpp"
-
 #include <string>
+
+#include "Elpida/Svg/SvgPathInstance.hpp"
+#include "Elpida/Svg/SvgPathGenerator.hpp"
+#include "Elpida/Xml/XmlMap.hpp"
 
 namespace Elpida
 {
-	class SvgCalculationContext;
-	class XmlMap;
-
+	template<typename T>
 	class SvgPath
 	{
 	public:
 		[[nodiscard]]
-		std::vector<SvgPathInstance> CalculatePaths() const;
+		std::vector<SvgPathInstance<T>> CalculatePaths() const
+		{
+			SvgPathGenerator<T> generator;
+			generator.ParsePathData(_pathData);
+			return std::move(generator.GetPaths());
+		}
 
-		explicit SvgPath(const XmlMap& properties);
+		explicit SvgPath(const XmlMap& properties)
+		{
+			_pathData = properties.GetValue("d");
+		}
 	private:
 		std::string _pathData;
 	};

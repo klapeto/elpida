@@ -203,7 +203,7 @@ namespace Elpida::Benchmarks::Memory
 		};
 	}
 
-	void MemoryLatencyTask::DoRunImpl()
+	void MemoryLatencyTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		volatile auto* ptr = (char**)_ptr;
 

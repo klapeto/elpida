@@ -23,9 +23,9 @@
 #define ELPIDA_SVGCALCULATETASK_HPP
 
 #include "Elpida/Core/MicroTask.hpp"
-#include "Elpida/Svg/SvgDocument.hpp"
 #include "Elpida/Svg/SvgCalculatedDocument.hpp"
 #include "Elpida/Svg/SvgConfig.hpp"
+#include "Elpida/Svg/SvgSvgElement.hpp"
 
 namespace Elpida::Benchmarks::Image
 {
@@ -47,7 +47,7 @@ namespace Elpida::Benchmarks::Image
 	private:
 		SvgFloat _scale;
 	protected:
-		void DoRunImpl() override;
+		void DoRunImpl(const CancellationToken& cancellationToken) override;
 
 		TaskInfo DoGetInfo() const override;
 
@@ -58,8 +58,8 @@ namespace Elpida::Benchmarks::Image
 		UniquePtr<Task> DoDuplicate() const override;
 	private:
 		SharedPtr<AbstractTaskData> _inputData;
-		SvgDocument _inputDocument;
-		SvgCalculatedDocument _calculatedDocument;
+		SvgSvgElement<SvgFloat> _inputDocument;
+		SvgCalculatedDocument<SvgFloat> _calculatedDocument;
 	};
 
 } // Elpida

@@ -25,10 +25,11 @@
 #include <cmath>
 #include <string_view>
 #include <Elpida/Svg/SvgUtilities.hpp>
-#include <Elpida/Svg/SvgConfig.hpp>
+#include "Elpida/Svg/SvgNumber.hpp"
 
 namespace Elpida
 {
+	template <typename T>
 	class SvgTransform final
 	{
 	public:
@@ -43,17 +44,18 @@ namespace Elpida
 			A, B, C, D, E, F
 		};
 
+		[[nodiscard]]
 		bool IsIdentity() const
 		{
 			return t[A] == 1.0
-			       && t[B] == 0.0
-			       && t[C] == 0.0
-			       && t[D] == 1.0
-			       && t[E] == 0.0
-			       && t[F] == 0.0;
+				&& t[B] == 0.0
+				&& t[C] == 0.0
+				&& t[D] == 1.0
+				&& t[E] == 0.0
+				&& t[F] == 0.0;
 		}
 
-		SvgTransform &Translate(const SvgFloat tx, const SvgFloat ty)
+		SvgTransform& Translate(const T tx, const T ty)
 		{
 			SvgTransform transform;
 			transform.SetTranslation(tx, ty);
@@ -61,7 +63,7 @@ namespace Elpida
 			return *this;
 		}
 
-		SvgTransform &Scale(const SvgFloat sx, const SvgFloat sy)
+		SvgTransform& Scale(const T sx, const T sy)
 		{
 			SvgTransform transform;
 			transform.SetScale(sx, sy);
@@ -69,7 +71,7 @@ namespace Elpida
 			return *this;
 		}
 
-		SvgTransform &RotateRadians(const SvgFloat radians)
+		SvgTransform& RotateRadians(const T radians)
 		{
 			SvgTransform transform;
 			transform.SetRotation(radians);
@@ -77,12 +79,12 @@ namespace Elpida
 			return *this;
 		}
 
-		SvgTransform &RotateDegrees(const SvgFloat degrees)
+		SvgTransform& RotateDegrees(const T degrees)
 		{
-			return RotateRadians(degrees / SvgFloat(180.0) * SvgUtilities::Pi);
+			return RotateRadians(degrees / T(180.0) * SvgUtilities::Pi);
 		}
 
-		SvgTransform &SkewX(const SvgFloat angle)
+		SvgTransform& SkewX(const T angle)
 		{
 			SvgTransform transform;
 			transform.SetSkewX(angle);
@@ -90,7 +92,7 @@ namespace Elpida
 			return *this;
 		}
 
-		SvgTransform &SkewY(const SvgFloat angle)
+		SvgTransform& SkewY(const T angle)
 		{
 			SvgTransform transform;
 			transform.SetSkewY(angle);
@@ -98,7 +100,7 @@ namespace Elpida
 			return *this;
 		}
 
-		SvgFloat operator[](const std::size_t i) const
+		T operator[](const std::size_t i) const
 		{
 			return t[i];
 		}
@@ -113,7 +115,7 @@ namespace Elpida
 			t[F] = 0.0;
 		}
 
-		void SetTranslation(const SvgFloat tx, const SvgFloat ty)
+		void SetTranslation(const T tx, const T ty)
 		{
 			t[A] = 1.0;
 			t[B] = 0.0;
@@ -123,7 +125,7 @@ namespace Elpida
 			t[F] = ty;
 		}
 
-		void SetScale(const SvgFloat sx, const SvgFloat sy)
+		void SetScale(const T sx, const T sy)
 		{
 			t[A] = sx;
 			t[B] = 0.0;
@@ -133,7 +135,7 @@ namespace Elpida
 			t[F] = 0.0;
 		}
 
-		void SetSkewX(const SvgFloat a)
+		void SetSkewX(const T a)
 		{
 			t[A] = 1.0;
 			t[B] = 0.0;
@@ -143,7 +145,7 @@ namespace Elpida
 			t[F] = 0.0;
 		}
 
-		void SetSkewY(const SvgFloat a)
+		void SetSkewY(const T a)
 		{
 			t[A] = 1.0;
 			t[B] = std::tan(a);
@@ -153,10 +155,10 @@ namespace Elpida
 			t[F] = 0.0;
 		}
 
-		void SetRotation(const SvgFloat a)
+		void SetRotation(const T a)
 		{
-			const SvgFloat cs = std::cos(a);
-			const SvgFloat sn = std::sin(a);
+			const T cs = std::cos(a);
+			const T sn = std::sin(a);
 
 			t[A] = cs;
 			t[B] = sn;
@@ -166,9 +168,9 @@ namespace Elpida
 			t[F] = 0.0;
 		}
 
-		void Multiply(const SvgTransform &other)
+		void Multiply(const SvgTransform& other)
 		{
-			const auto &o = other.t;
+			const auto& o = other.t;
 
 			const auto a = t[A] * o[A] + t[C] * o[B];
 			const auto c = t[A] * o[C] + t[C] * o[D];
@@ -185,7 +187,7 @@ namespace Elpida
 			t[F] = f;
 		}
 
-		void PreMultiply(const SvgTransform &other)
+		void PreMultiply(const SvgTransform& other)
 		{
 			// TODO: non copy version
 			auto copy = other;
@@ -193,15 +195,15 @@ namespace Elpida
 			*this = copy;
 		}
 
-		void Inverse(const SvgTransform &other)
+		void Inverse(const SvgTransform& other)
 		{
-			const SvgFloat det = other.t[0] * other.t[3] - other.t[2] * other.t[1];
+			const T det = other.t[0] * other.t[3] - other.t[2] * other.t[1];
 			if (det > -1e-6 && det < 1e-6)
 			{
 				AsIdentity();
 				return;
 			}
-			const SvgFloat invdet = SvgFloat(1.0) / det;
+			const T invdet = T(1.0) / det;
 			t[0] = other.t[3] * invdet;
 			t[2] = -other.t[2] * invdet;
 			t[4] = (other.t[2] * other.t[5] - other.t[3] * other.t[4]) * invdet;
@@ -210,7 +212,7 @@ namespace Elpida
 			t[5] = (other.t[1] * other.t[4] - other.t[0] * other.t[5]) * invdet;
 		}
 
-		void ApplyToPoint(SvgFloat &x, SvgFloat &y) const
+		void ApplyToPoint(T& x, T& y) const
 		{
 			const auto tx = t[A] * x + t[C] * y + t[E];
 			const auto ty = t[B] * x + t[D] * y + t[F];
@@ -218,13 +220,13 @@ namespace Elpida
 			y = ty;
 		}
 
-		void ApplyToPoint(SvgFloat &dx, SvgFloat &dy, const SvgFloat x, const SvgFloat y) const
+		void ApplyToPoint(T& dx, T& dy, const T x, const T y) const
 		{
 			dx = x * t[0] + y * t[2] + t[4];
 			dy = x * t[1] + y * t[3] + t[5];
 		}
 
-		void ApplyToVector(SvgFloat &dx, SvgFloat &dy, const SvgFloat x, const SvgFloat y) const
+		void ApplyToVector(T& dx, T& dy, const T x, const T y) const
 		{
 			dx = x * t[0] + y * t[2];
 			dy = x * t[1] + y * t[3];
@@ -235,25 +237,234 @@ namespace Elpida
 		{
 		}
 
-		explicit SvgTransform(SvgFloat values[6])
+		explicit SvgTransform(T values[6])
 			: t{values[0], values[1], values[2], values[3], values[4], values[5]}
 		{
 		}
 
-		explicit SvgTransform(const SvgFloat a, const SvgFloat b, const SvgFloat c, const SvgFloat d, const SvgFloat e,
-		                      const SvgFloat f)
+		explicit SvgTransform(const T a, const T b, const T c, const T d, const T e,
+							  const T f)
 			: t{a, b, c, d, e, f}
 		{
 		}
 
-		explicit SvgTransform(std::string_view view);
+		explicit SvgTransform(std::string_view view)
+			: t{1.0, 0.0, 0.0, 1.0, 0.0, 0.0}
+		{
+			try
+			{
+				CharacterStream stream(view);
 
-		SvgTransform(const SvgTransform &) = default;
-		SvgTransform &operator=(const SvgTransform &) = default;
+				while (!stream.Eof())
+				{
+					SvgTransform transform;
+					stream.SkipSpace();
+
+					switch (stream.Current())
+					{
+					case 'r':
+						if (!stream.ConsumeNextChars("rotate"))
+						{
+							throw ParseException("Unexpected character: expected 'matrix'");
+						}
+						{
+							T angle;
+							if (!ParseNextNumber(stream, angle))
+							{
+								throw ParseException("Unexpected Eof: Expected rotate(angle)");
+							}
+							T x, y;
+							bool translate = ParseNextNumber(stream, x) && ParseNextNumber(stream, y);
+							if (translate)
+							{
+								transform.Translate(-x, -y);
+							}
+							transform.RotateDegrees(angle);
+							if (translate)
+							{
+								transform.Translate(x, y);
+							}
+
+							stream.SkipSpace();
+							if (stream.Current() != ')')
+							{
+								throw ParseException(
+									"Unexpected Eof: Expected rotate(...). Expected ')' as final character");
+							}
+						}
+						break;
+					case 'm':
+						if (!stream.ConsumeNextChars("matrix"))
+						{
+							throw ParseException("Unexpected character: expected 'matrix'");
+						}
+						{
+							T t[6];
+							ParseTransformationValues(stream, t);
+							transform = SvgTransform(t);
+						}
+						break;
+					case 't':
+						if (!stream.ConsumeNextChars("translate"))
+						{
+							throw ParseException("Unexpected character: expected 'translate'");
+						}
+						{
+							T tx, ty;
+							if (!ParseNextNumber(stream, tx))
+							{
+								throw ParseException("Unexpected Eof: Expected translate(sx,sy)");
+							}
+							if (!ParseNextNumber(stream, ty))
+							{
+								ty = 0.0;
+							}
+							transform.SetTranslation(tx, ty);
+
+							stream.SkipSpace();
+							if (stream.Current() != ')')
+							{
+								throw ParseException(
+									"Unexpected Eof: Expected translate(sx,sy). Expected ')' as final character");
+							}
+						}
+						break;
+					case 's':
+						if (!stream.Next())
+						{
+							throw ParseException("Unexpected EOF: expected 'scale' or 'skewX' or 'skewY'");
+						}
+						if (stream.Current() == 'c')
+						{
+							if (!stream.ConsumeNextChars("cale"))
+							{
+								throw ParseException("Unexpected character: expected 'scale'");
+							}
+
+							T sx, sy;
+							if (!ParseNextNumber(stream, sx))
+							{
+								throw ParseException("Unexpected Eof: Expected scale(sx,sy)");
+							}
+							if (!ParseNextNumber(stream, sy))
+							{
+								sy = sx;
+							}
+							transform.SetScale(sx, sy);
+							stream.SkipSpace();
+							if (stream.Current() != ')')
+							{
+								throw ParseException(
+									"Unexpected Eof: Expected scale(sx,sy). Expected ')' as final character");
+							}
+						}
+						else if (stream.Current() == 'k')
+						{
+							if (!stream.ConsumeNextChars("kew"))
+							{
+								throw ParseException("Unexpected character: expected 'skewX' or 'skewY'");
+							}
+							switch (stream.Current())
+							{
+							case 'X':
+								{
+									stream.Next();
+									T t[1];
+									ParseTransformationValues(stream, t);
+									transform.SetSkewX(t[0]);
+								}
+								break;
+							case 'Y':
+								{
+									stream.Next();
+									T t[1];
+									ParseTransformationValues(stream, t);
+									transform.SetSkewY(t[0]);
+								}
+								break;
+							default:
+								throw ParseException("Unexpected character: expected 'skewX' or 'skewY'");
+							}
+						}
+						else
+						{
+							throw ParseException("Unexpected character: expected 'scale' or 'skewX' or 'skewY'");
+						}
+						break;
+					default:
+						throw ParseException(
+							"Unexpected character: expected 'scale' or 'skewX' or 'skewY' or 'matrix'");
+					}
+					stream.Next();
+					stream.SkipSpace();
+					PreMultiply(transform);
+				}
+			}
+			catch (const ParseException&)
+			{
+				AsIdentity();
+			}
+		}
+
+		SvgTransform(const SvgTransform&) = default;
+		SvgTransform& operator=(const SvgTransform&) = default;
 		~SvgTransform() = default;
 
 	private:
-		SvgFloat t[6];
+		T t[6];
+
+		template <std::size_t N>
+		static void ParseTransformationValues(CharacterStream& stream, T (&values)[N])
+		{
+			std::size_t i = 0;
+			while (!stream.Eof())
+			{
+				stream.SkipSpace();
+				auto c = stream.Current();
+
+				if (c == ')')
+				{
+					return;
+				}
+
+				if (c == '(' || c == ',')
+				{
+					stream.Next();
+				}
+				stream.SkipSpace();
+
+				if (i == N) throw ParseException("Transforms must have max 6 comma separated numbers");
+				values[i++] = SvgNumber<T>::ParseNumber(stream);
+			}
+			if (i != N - 1)
+			{
+				throw ParseException("Transform expected " + std::to_string(N) + " numbers");
+			}
+		}
+
+		static bool ParseNextNumber(CharacterStream& stream, T& value)
+		{
+			while (!stream.Eof())
+			{
+				stream.SkipSpace();
+				auto c = stream.Current();
+
+				if (c == ')')
+				{
+					return false;
+				}
+
+				if (c == '(' || c == ',')
+				{
+					stream.Next();
+				}
+				stream.SkipSpace();
+
+				value = SvgNumber<T>::ParseNumber(stream);
+				return true;
+			}
+			return false;
+		}
 	};
 } // Elpida
 
