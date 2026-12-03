@@ -95,7 +95,10 @@ namespace Elpida
 			_subSamplesOffsets.emplace_back(0, 0);
 			for (std::size_t i = 0; i < subSamples - 1; ++i)
 			{
-				_subSamplesOffsets.emplace_back(distribution(generator), distribution(generator));
+				// Drawn one at a time: the evaluation order of function arguments differs between compilers
+				const auto offsetX = distribution(generator);
+				const auto offsetY = distribution(generator);
+				_subSamplesOffsets.emplace_back(offsetX, offsetY);
 			}
 
 			// we NEED predetermined randomness to produce the same result at every time

@@ -46,7 +46,10 @@ namespace Elpida::Benchmarks::Math
 		_values.resize(totalValues);
 		for (std::size_t i = 0; i < totalValues; ++i)
 		{
-			_values[i] = std::complex<Float>(distribution(generator), distribution(generator));
+			// Drawn one at a time: the evaluation order of function arguments differs between compilers
+			const auto real = distribution(generator);
+			const auto imaginary = distribution(generator);
+			_values[i] = std::complex<Float>(real, imaginary);
 		}
 
 		_output = std::move(inputData);
