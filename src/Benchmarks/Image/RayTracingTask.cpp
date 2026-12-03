@@ -60,7 +60,7 @@ namespace Elpida::Benchmarks::Image
 		return _size * _size;
 	}
 
-	void RayTracingTask::DoRunImpl()
+	void RayTracingTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		Exec([&]()
 		{
