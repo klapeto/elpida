@@ -18,15 +18,14 @@
 #include "RayTracingBenchmark.hpp"
 
 #include "Elpida/Core/BenchmarkRunContext.hpp"
-#include "RayTracingSceneSetupTask.hpp"
-#include "RayTracingRenderTask.hpp"
+#include "RayTracingTask.hpp"
 
 namespace Elpida::Benchmarks::Image
 {
 	Vector<TaskConfiguration> RayTracingBenchmark::GetRequiredConfiguration() const
 	{
 		return {
-			TaskConfiguration("Minimum render size", ConfigurationType::Integer, "256")
+			TaskConfiguration("Render size", ConfigurationType::Integer, "100")
 		};
 	}
 
@@ -36,8 +35,7 @@ namespace Elpida::Benchmarks::Image
 
 		auto& configuration = context.GetConfiguration();
 
-		returnTasks.push_back(CreateTask<RayTracingSceneSetupTask>(configuration.at(0).AsInteger()));
-		returnTasks.push_back(CreateTask<RayTracingRenderTask>());
+		returnTasks.push_back(CreateTask<RayTracingTask>(configuration.at(0).AsInteger()));
 
 		return returnTasks;
 	}
@@ -46,10 +44,9 @@ namespace Elpida::Benchmarks::Image
 			std::vector<TaskInfo>& taskInfos) const
 	{
 		name = "3D Ray Tracing";
-		description = "Ray traces a 3D scene; with several threads, all threads share the tiles of one frame";
-		taskToUseAsScoreIndex = 1;
+		description = "Ray traces a 3D scene to rasterized image";
+		taskToUseAsScoreIndex = 0;
 
-		taskInfos.push_back(RayTracingSceneSetupTask(0).GetInfo());
-		taskInfos.push_back(RayTracingRenderTask().GetInfo());
+		taskInfos.push_back(RayTracingTask(100).GetInfo());
 	}
 } // Elpida
