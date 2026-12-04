@@ -221,6 +221,52 @@ own (characters per second). Scripts: [scripts/parity/xml-episodes/](../../scrip
 `systemctl set-default multi-user.target`. The i3-330M runs: local build, 20 runs, pinned to CPU 2, `ondemand` governor,
 results only (perf locked there).
 
+## Micro task duration: 5 s vs 15 s (2026-12-04)
+
+Every full-run benchmark, single-thread, at `--microtask-duration=5` (a full run's value) and `15`. 10 rounds; each
+round runs every benchmark once per duration, so both durations see the same machine state. Data:
+[spread-sweep-results/duration-2026-12-04/](spread-sweep-results/duration-2026-12-04/). Scripts:
+[scripts/parity/duration/](../../scripts/parity/duration/).
+
+| Benchmark | 5 s spread | 5 s stdev | 5 s worst | 15 s spread | 15 s stdev | 15 s worst | Median 15 s / 5 s |
+|---|---|---|---|---|---|---|---|
+| AES decryption | 1.44% | 0.54% | 0.987 | 0.64% | 0.26% | 0.999 | 0.996 |
+| AES encryption | 1.44% | 0.44% | 0.986 | 0.89% | 0.25% | 0.997 | 0.995 |
+| Base64 decode | 1.54% | 0.58% | 0.987 | 0.90% | 0.25% | 0.993 | 0.997 |
+| Base64 encode | 1.48% | 0.63% | 0.987 | 0.76% | 0.27% | 0.997 | 0.999 |
+| C++ compilation | 1.88% | 0.63% | 0.985 | 0.84% | 0.28% | 0.997 | 0.997 |
+| FFT | 1.53% | 0.57% | 0.988 | 0.89% | 0.30% | 0.996 | 0.997 |
+| JSON parsing | 2.80% | 0.99% | 0.977 | 1.93% | 0.55% | 0.985 | 1.000 |
+| Matrix inverse 4x4 | 30.83% | 9.77% | 0.703 | 3.21% | 1.08% | 0.984 | 0.995 |
+| Matrix mult 32x32 | 3.72% | 1.24% | 0.970 | 1.48% | 0.41% | 0.990 | 1.002 |
+| NBody | 1.41% | 0.44% | 0.986 | 0.67% | 0.25% | 0.998 | 0.995 |
+| RSA decryption | 1.52% | 0.58% | 0.987 | 0.66% | 0.26% | 0.999 | 0.997 |
+| RSA encryption | 1.47% | 0.54% | 0.988 | 0.67% | 0.25% | 0.998 | 0.998 |
+| Ray tracing | 1.88% | 0.69% | 0.983 | 0.87% | 0.28% | 0.997 | 0.997 |
+| Regex | 1.96% | 0.73% | 0.989 | 0.94% | 0.34% | 0.995 | 1.004 |
+| SVG rasterization | 1.93% | 0.76% | 0.981 | 3.09% | 0.89% | 0.974 | 0.996 |
+| **XML parsing** | 6.18% | 1.86% | 0.962 | **12.23%** | **4.33%** | **0.886** | 1.022 |
+| Zlib compression | 1.57% | 0.61% | 0.987 | 1.05% | 0.33% | 0.993 | 0.999 |
+| Zlib decompression | 1.74% | 0.54% | 0.989 | 1.19% | 0.33% | 0.994 | 1.000 |
+
+Spread is (max - min) / median, stdev is relative to the mean, worst is the lowest run / median.
+
+- **At 5 s every benchmark spreads about 1.4-2%**, more than in the 2026-11-16 sweep (0.3-0.8% for AES, NBody, ray
+  tracing): 1-3 of 10 runs per benchmark land 1.1-1.7% low, in no particular round. At 15 s these mostly go away
+  (0.6-1.2%). Turbo was on here and off in the sweep; whether the low 5 s runs are turbo was not checked.
+- **At 15 s the medians are 0.3-0.5% lower** for most benchmarks: consistent with the turbo clock dropping a little
+  over a longer run, not checked either.
+- **Matrix inverse:** one 5 s run scored 0.70 of the median (72 M vs 100-104 M), a level not seen in the other 19
+  runs. The other runs stay within the known 3-level spread (store-forwarding stalls, stack alignment).
+- **XML is the only benchmark that gets worse with a longer run** (6.2% -> 12.2%): its misprediction episodes (see
+  above) can last seconds, so a 15 s run has more chances to catch one. The SVG 15 s spread comes from one run at 0.974.
+- **15 s does not help the score:** the medians move by under 0.5% except XML (+2.2%, 10 rounds; +0.7% over 20).
+
+Method: CI package of 49db6cb0 (build 1248), i9-10900K, `performance` governor, turbo on, login screen disabled
+(boots to `multi-user.target`), pinned to CPU 2 with `taskset`, results only (no perf). The XML rows are the first 10
+rounds of a separate run of XML alone with the same setup and interleaving (20 rounds; over all 20: 6.1% / 12.3%
+spread).
+
 ## Reproducing
 
 ```
@@ -237,6 +283,10 @@ git apply scripts/parity/xml-episodes/patches/xml-instrument.patch   # then buil
 bash scripts/parity/xml-episodes/instrumented.sh 60 blocks ./web-align --index=0 --microtask-duration=5
 python3 scripts/parity/xml-episodes/blocks-compare.py blocks
 sudo bash scripts/parity/xml-episodes/smi.sh 20 smi ./web-benchmarks --index=0 --microtask-duration=5
+
+# Micro task duration (scripts/parity/duration)
+bash scripts/parity/duration/run.sh BENCHMARKS_DIR results.csv 10 "5 15"
+python3 scripts/parity/duration/summary.py results.csv
 ```
 
 On a CPU that is not Skylake-family, set `EVENTS` (e.g. `cycles,instructions,branch-misses`); `summary.py` uses
