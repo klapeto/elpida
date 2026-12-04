@@ -116,12 +116,127 @@ Two observations from the profile on the 7950X3D (all 18 benchmarks, `perf recor
 3. **XML, regex, compilation, JSON, RSA, SVG:** left as they are.
 4. **JSON's memory-ordering clears:** not investigated further for now.
 
+## XML parsing: misprediction episodes (2026-12-03)
+
+The reference run of 2026-12-03 ([reference-runs/2026-12-03/](reference-runs/2026-12-03/README.md)) spread 16% for
+XML single-thread: one or two of 10 runs lost 10-16%. Investigated on the i9-10900K; method, setups and scripts are at
+the end of this section.
+
+**What a dip is.** Counted every 250 ms, a dip is one or more episodes of 0.25 to 1 s in which conditional branch
+mispredicts per 1000 instructions rise about 2.5x (1.5 -> 3.9) and IPC falls to about 0.85x, then return to normal, at a
+random point of the run. Roughly one run in five has an episode; how many, and how deep, varies a lot between batches of
+the same setup (13 to 52 episode intervals out of 400 in batches of 20 runs).
+
+| Per 1000 instructions | Normal | Episode |
+|---|---|---|
+| Conditional mispredicts | 1.515 | 3.862 |
+| Other mispredicts (indirect, returns) | 0.006 | 0.012 |
+| `baclears.any` | 0.010 | 0.018 |
+| `int_misc.clear_resteer_cycles` | 6.6 | 16.8 |
+| IPC | 2.65 | 2.24 |
+| Share of µops from the DSB | 0.71 | 0.73 |
+
+All the extra mispredicts are conditional: the direction predictor loses accuracy; the BTB and the µop cache do not
+change. Sampled (`br_misp_retired.all_branches:pp` with timestamps), the extra mispredicts are spread over the parser,
+not in one place (mispredicts per 250 ms bin, normal -> episode): `ParseElement`'s token loop exits 175 -> 271,
+`memcpy` 39 -> 109, destroying the previous document's elements (`vector<XmlElement>::__destroy_`) 14 -> 27, moving
+elements when a children vector grows (`__swap_out_circular_buffer`) 7 -> 31, the attribute hash table 2 -> 10,
+`memcmp` 1.6 -> 22. Most of these are branches that are almost always predicted in normal intervals. Only 3 of the 15
+sampled runs had episodes (6 bins), so these numbers are rough.
+
+**The work is the same.** A test build (not in the repository) counted, per parse, the `memcpy` and `memcmp` calls,
+their sizes, how many buffers were not 16-byte aligned, a signature of the low six address bits, and the bytes
+`memcmp` compared. In the slow 100 ms blocks (up to 2x slower per parse) every one of these was identical to the fast
+blocks of the same run. The layout signature is fixed when the process starts (four values, from ASLR) and does not
+predict which runs get episodes (60 runs: 2-4 runs with episodes for each value).
+
+**Ruled out** (episodes still there with each, or nothing seen):
+
+- pinning (pinned and unpinned runs alike), other tasks on the core (context switches normal in episodes);
+- address randomization (`setarch -R`);
+- mimalloc's random start of aligned allocations, fixed in a test build (with ASLR off);
+- mimalloc purging, off in a test build (no page faults in the timed part either way);
+- the input (a fixed embedded document);
+- the code since 2026-11-20 (the 2026-11-20 build has them too);
+- turbo (on and off), the frequency (cycles per interval steady);
+- SMIs: MSR 0x34 of CPU 2 counted 0 in 20 runs with 7 dips;
+- the sibling logical CPU: idle during an episode (per-CPU counters on CPU 12); with CPU 12 offline a batch still had
+  episodes (5 of 20 runs). That batch had fewer than one with CPU 12 online, but batches of the same setup differ as
+  much, so this does not show the sibling matters;
+- the login screen: with `gdm` disabled, 13 of 60 runs had episodes against 12 of 60 with it running.
+
+DRM connector polling on the headless machine logged `hogged CPU for >10000us` warnings during the first reference
+run; with polling off the second run spread as much, so it was not the cause either.
+
+**Other CPUs.** On the i3-330M (20 runs, `ondemand` governor) XML spread 2.9% without dips like these (worst 0.975);
+it does spread 4.6-4.9% in shorter runs ([web-benchmark-inputs.md](web-benchmark-inputs.md)). The i7-1065G7 (Ice
+Lake) was not measured.
+
+**Conclusion.** The episodes are something in the 10900K's core degrading the direction predictor's trained state for
+this code, not the data, the layout, the allocator or the machine's setup. What does it was not found: telling kernel
+code on interrupts, the sibling and the predictor's own behaviour apart would need interrupt tracing on CPU 2 (tracefs
+needs root). The dips only go down and the base scores are medians, so they are not affected.
+
+The matrix inverse levels of the same reference run are the store-forwarding stalls described above: with ASLR off,
+12 runs spread 0.03%.
+
+### Method
+
+XML single-thread (`web-benchmarks --index=0 --microtask-duration=5`), as in a full run. Results are the benchmark's
+own (characters per second). Scripts: [scripts/parity/xml-episodes/](../../scripts/parity/xml-episodes/).
+
+- **Episode:** a 250 ms interval whose mispredicts per 1000 instructions exceed 1.4x the median of all intervals of the
+  batch; normal intervals are those below 1.1x. Intervals with fewer than 10^8 instructions (start and end of a run) are
+  left out (`episodes.py`). For sampled mispredicts, a 250 ms bin with more than 1.4x the run's median number of
+  samples (`sites.py`).
+- **Slow block:** in the instrumented build, a 100 ms block whose TSC ticks per parse are more than 8% above its run's
+  median; normal blocks are below 1.02x; the first block (warm-up) is left out (`blocks-compare.py`).
+- **Builds:** "CI" is the CI package of 49db6cb0 (build 1248); "local" is a local release build of the same commit with
+  the same toolchain and flags (`out/claude/build.sh`); the test builds are that build with one of the patches in
+  `scripts/parity/xml-episodes/patches/` applied. The 2026-11-20 build is the package of the 2026-11-20 full runs.
+- **Machine:** the i9-10900K of the reference run, `performance` governor, `perf_event_paranoid` -1, single-thread
+  runs pinned to CPU 2 with `taskset` (or `--affinity=2 --pin-threads`) unless "unpinned". In some batches the counters
+  were multiplexed (66-83% of the time counted; the NMI watchdog takes one counter); ratios between events are not
+  affected. perf on this machine writes decimal commas unless run with `LC_ALL=C`.
+
+| Experiment | Build | Runs | Turbo | Login screen | Other |
+|---|---|---|---|---|---|
+| Placement: unpinned / pinned / 2026-11-20 build | CI, 2026-11-20 | 15 each, interleaved | off | stopped | results only; also matrix inverse |
+| ASLR on / off | CI | 12 each, interleaved | off | stopped | `setarch -R`; also matrix inverse |
+| Whole-run counters | CI | 20 | off | stopped | `perf stat`: cycles, instructions, L1/L2/LLC/dTLB misses, branch misses, page faults, context switches, migrations |
+| mimalloc hint fixed / normal | test / local | 20 each, interleaved | off | stopped | `setarch -R`, branch misses |
+| Intervals, mispredict rate | local, hint patch | 20 | off | stopped | `setarch -R` |
+| Sibling activity | hint patch | 12 | off | stopped | `setarch -R`, `PERCPU=2,12`, generic `branch-misses` (`episodes.py --mispredicts branch-misses`) |
+| Purging off / normal | test / local | 20 each, interleaved | off | stopped | branch misses, page faults |
+| SMIs | local | 20 | off | stopped | `smi.sh` (root) |
+| Turbo on | local | 20 | on | stopped | |
+| µop cache counters | local | 20 | on | running | `idq.dsb_uops`, `idq.mite_uops`, `dsb2mite_switches.penalty_cycles` |
+| Mispredict sites | local | 15 | on | running | `mispredict-sites.sh` |
+| Sibling CPU 12 offline | local | 20 | on | running | |
+| Conditional / BTB split | local | 20 | on | running | the default events of `intervals.sh` |
+| Instrumented | instrument patch | 20, then 60 | on | running | `instrumented.sh` |
+| Login screen disabled | instrument patch | 60 | on | disabled | machine boots to `multi-user.target` |
+
+"Login screen" is `gdm`: stopped with `systemctl stop gdm`, running after a reboot, disabled with
+`systemctl set-default multi-user.target`. The i3-330M runs: local build, 20 runs, pinned to CPU 2, `ondemand` governor,
+results only (perf locked there).
+
 ## Reproducing
 
 ```
 bash scripts/parity/spread-sweep/sweep.sh BENCHMARKS_DIR OUT_DIR [N] ["Name|binary|args"...]
 python3 scripts/parity/spread-sweep/summary.py OUT_DIR
 bash scripts/parity/base64-spread/mispredicts.sh ./web-benchmarks --index=0 --config=2048   # where they are
+
+# XML misprediction episodes (scripts/parity/xml-episodes)
+bash scripts/parity/xml-episodes/intervals.sh 20 out ./web-benchmarks --index=0 --microtask-duration=5
+python3 scripts/parity/xml-episodes/episodes.py out
+bash scripts/parity/xml-episodes/mispredict-sites.sh 15 sites ./web-benchmarks --index=0 --microtask-duration=5
+python3 scripts/parity/xml-episodes/sites.py sites
+git apply scripts/parity/xml-episodes/patches/xml-instrument.patch   # then build web-benchmarks, as web-align
+bash scripts/parity/xml-episodes/instrumented.sh 60 blocks ./web-align --index=0 --microtask-duration=5
+python3 scripts/parity/xml-episodes/blocks-compare.py blocks
+sudo bash scripts/parity/xml-episodes/smi.sh 20 smi ./web-benchmarks --index=0 --microtask-duration=5
 ```
 
 On a CPU that is not Skylake-family, set `EVENTS` (e.g. `cycles,instructions,branch-misses`); `summary.py` uses
