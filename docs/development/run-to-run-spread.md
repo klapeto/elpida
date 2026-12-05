@@ -326,13 +326,16 @@ closed form 262.
   measurement without the heatsink gave 3.3x (10 rounds, throttling at 85 °C, `get_throttled` 0xe0008, spreads
   43-55%; `pi4-aarch64.csv`). The gain is much smaller than on the 10900K, so the old benchmark penalised this x86
   core's store forwarding far more than the Pi's: it was not measuring the same thing on both.
-- **Raspberry Pi 4, multi-thread: not measured.** Four attempts (old and closed form alternating, all four cores, the
-  CPU at 1.8 GHz) each ended with the board resetting, after about 60 s, 23 s, 19 s and 4 s of load. A per-second log
-  of `get_throttled`, temperature, core voltage and clock (`scripts/parity/matrix-inverse/pi-mt-throttle.sh`) showed
-  nothing before any reset: no throttle or under-voltage flag set during the run, 74-79 °C, 0.936-0.946 V, 1.8 GHz
-  throughout; the kernel logged nothing. Single-thread runs never reset. A board fault under full load (supply or the
-  newly fitted heatsink), not the benchmark; abandoned. The rounds completed before the resets (closed form
-  3.3-3.75x) are kept with the logs (`pi4-mt-reset*`) but are too few to use.
+- **Raspberry Pi 4, multi-thread:** the closed form is **3.57x** faster (per-round median; 16 rounds, order
+  alternating; `pi4-mt-heatsink2.csv`), with a second heatsink fitted: 1.8 GHz throughout, at most 61.8 °C, no throttle
+  flag (`pi4-mt-heatsink2-throttle.log`). Spreads 4.18% old, 10.22% closed form (one run at 0.902, the rest within
+  0.96-1.004; the Pi also runs Pi-hole and a GitLab runner). Multi-thread over single-thread is 3.89x for both: with no
+  hyper-threading the old code's stalls were not hidden, unlike on the 10900K and the i3-330M.
+  With one heatsink, five attempts reset the board after 4-60 s of all-core load at 74-80 °C and 1.8 GHz, without any
+  throttle or under-voltage flag in a per-second log (`scripts/parity/matrix-inverse/pi-mt-throttle.sh`;
+  `pi4-mt-reset*`); the kernel logged nothing. `stress-ng --cpu 4` reset it once and once ran its 2 minutes, reaching
+  the soft temperature limit after 24 s and 85.2 °C (`pi4-stress-ng.log`). Single-thread runs never reset. With the second
+  heatsink the run completed: a board problem under heat and full load, not the benchmark.
 - **Intel i3-330M (Westmere, 2 cores / 4 threads, 2.13 GHz, no turbo), same x86_64 builds as the 10900K:** the closed
   form is **6.01x** faster single-thread and **3.88x** multi-thread (16 rounds each, order alternating; `ondemand`
   governor, the busy core at 2.13 GHz throughout; `i3-330m-*`, script `scripts/parity/matrix-inverse/alternating.sh`).
