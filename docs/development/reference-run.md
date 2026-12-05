@@ -105,7 +105,7 @@ While Elpida is in beta, changed base scores do not need a benchmarks version bu
    Check `systemctl list-timers` and start when no timer is due during the session (about 40 minutes per 10 runs);
    `anacron` fires every hour but runs its daily jobs only once a day. `apt-mark showhold` must list the held packages
    of the setup record.
-5. **Run** full runs, 10 per CLI invocation, until there are at least 20 (the 2026-12-04 base scores come from 40):
+5. **Run** full runs, 10 per CLI invocation, until there are at least 20 (the 2026-12-05 base scores come from 20):
 
    ```
    ./elpida-cli --iterations=10 --format=json --quiet --output=reference-$(date +%Y%m%d).json

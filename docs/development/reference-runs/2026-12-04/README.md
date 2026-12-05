@@ -1,5 +1,8 @@
 # Reference run 2026-12-04
 
+**Base scores superseded by [2026-12-05](../2026-12-05/README.md)** (matrix inverse changed). The turbo, pause
+and power-log measurements below still describe the machine.
+
 Twenty more runs of the same build as [2026-12-03](../2026-12-03/README.md), on the same machine and setup, so the base
 scores in `apps/Application/BenchmarkBaseScores.hpp` are the medians of 40 runs instead of 20. Procedure:
 [../../reference-run.md](../../reference-run.md).

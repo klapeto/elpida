@@ -118,9 +118,9 @@ namespace Elpida::Application
                     "AES Decryption",
                     {
                         "9a44b227-39b1-41d6-b8fc-18243d9c9744",
-                        117060761.483370,
+                        117027911.234804,
                         "eb8aa408-5d7f-4d8e-8a37-e57edc011c63",
-                        1214196565.981818,
+                        1214261300.317479,
                         Generate<AESDecryption>,
                         false
                     }
@@ -129,9 +129,9 @@ namespace Elpida::Application
                     "AES Encryption",
                     {
                         "59248a7c-5d7f-4f1e-b01f-3c3cbe2e7437",
-                        118202572.169038,
+                        118217889.559296,
                         "9e2fb41c-146f-4725-8ca0-1e19503b03c7",
-                        1203543677.314797,
+                        1203324573.965304,
                         Generate<AESEncryption>,
                         false
                     }
@@ -140,9 +140,9 @@ namespace Elpida::Application
                     "Base64 Decode",
                     {
                         "0a48078b-b924-43a9-97d9-6a9fcb2ebb45",
-                        1867285529.170926,
+                        1866074663.613122,
                         "060af447-f649-4a5b-b60a-0579616cada0",
-                        18763808946.362434,
+                        18754556201.089821,
                         Generate<Base64Decode>,
                         false
                     }
@@ -151,9 +151,9 @@ namespace Elpida::Application
                     "Base64 Encode",
                     {
                         "b793d108-7603-4aa7-b2ae-4c2f8eba98a7",
-                        1601510462.132671,
+                        1601034843.106704,
                         "00a8b5a5-eb3e-45b5-bced-f90895103f7d",
-                        16107686202.603977,
+                        16098936983.402740,
                         Generate<Base64Encode>,
                         false
                     }
@@ -162,9 +162,9 @@ namespace Elpida::Application
                     "C++ Compilation",
                     {
                         "a60442f2-1bc7-4df6-9d83-18dcda067b51",
-                        2.601064,
+                        2.601786,
                         "b7c330be-90ba-4ac5-a84f-03cd8c77fd85",
-                        32.978696,
+                        32.830119,
                         Generate<CppCompilation>,
                         false
                     }
@@ -173,9 +173,9 @@ namespace Elpida::Application
                     "FFT calculation in place",
                     {
                         "a8946ba5-049f-4626-9b1a-d5d31211cea1",
-                        44991021.533173,
+                        44938614.405448,
                         "554f2321-95df-43c0-af46-90554e26c8cd",
-                        565273769.863910,
+                        565032744.989430,
                         Generate<FFT>,
                         false
                     }
@@ -184,9 +184,9 @@ namespace Elpida::Application
                     "Json Parsing",
                     {
                         "cc53b078-75aa-41c0-8885-b381bc1a4bda",
-                        105621228.601445,
+                        105383651.434769,
                         "35f22cbc-16e7-4c35-aebf-029dac328e46",
-                        1152600891.230528,
+                        1150522879.996039,
                         Generate<JsonParsing>,
                         false
                     }
@@ -195,9 +195,9 @@ namespace Elpida::Application
                     "Matrix inverse (4x4)",
                     {
                         "7930adf1-fd99-420a-9a39-b4e147f1bdf2",
-                        74759122.119437,
+                        647970433.398136,
                         "3faca5e9-d9ac-47a5-a8d4-c331666c6e6a",
-                        1280510097.705043,
+                        6433452494.195914,
                         Generate<MatrixInverse>,
                         false
                     }
@@ -206,9 +206,9 @@ namespace Elpida::Application
                     "Matrix multiplication (32x32)",
                     {
                         "56834364-d449-4d3e-bc50-197c697c6c6f",
-                        441325787.357453,
+                        441564979.578027,
                         "a28c475e-4541-4dcb-80d4-14583c325a7c",
-                        5774813525.492773,
+                        5776083762.865887,
                         Generate<MatrixMultiplication>,
                         false
                     }
@@ -217,9 +217,9 @@ namespace Elpida::Application
                     "NBody Simulation",
                     {
                         "9196f126-391f-452b-9ca0-0dd39d7f70ae",
-                        84953036.846534,
+                        84958888.948811,
                         "6b01f47a-4f41-4f13-96e9-836baf6bed90",
-                        964520333.526668,
+                        962002688.927547,
                         Generate<NBody>,
                         false
                     }
@@ -228,9 +228,9 @@ namespace Elpida::Application
                     "3D Ray Tracing",
                     {
                         "ad8da8ff-a1f3-4a21-9234-43b6aff8eea4",
-                        2604618.657022,
+                        2605632.609443,
                         "5c888135-bab1-4651-9407-2d7187f54381",
-                        33270640.827235,
+                        33248026.737082,
                         Generate<RayTracing>,
                         false
                     }
@@ -239,9 +239,9 @@ namespace Elpida::Application
                     "Regex (Boost)",
                     {
                         "bd0d8849-b988-40ac-9961-5e3528327da3",
-                        122908919.862904,
+                        123211861.516910,
                         "142291f8-3c83-4f1b-ab02-ad1914e08885",
-                        1298239288.146370,
+                        1295960755.766355,
                         Generate<Regex>,
                         false
                     }
@@ -250,9 +250,9 @@ namespace Elpida::Application
                     "RSA Decryption",
                     {
                         "4a4e3a1d-df8b-48d8-8a86-b49fafea79fc",
-                        14673.462851,
+                        14686.236007,
                         "bae420c9-3297-456c-bbc2-6b884af15bb7",
-                        177679.637857,
+                        177619.777316,
                         Generate<RSADecryption>,
                         false
                     }
@@ -261,9 +261,9 @@ namespace Elpida::Application
                     "RSA Encryption",
                     {
                         "32e5628d-aa9a-4ddc-84d0-17779647e22b",
-                        500809.914029,
+                        501102.492521,
                         "021876da-05b4-4408-8d9a-7637035927c2",
-                        6002438.000904,
+                        5998869.126241,
                         Generate<RSAEncryption>,
                         false
                     }
@@ -272,9 +272,9 @@ namespace Elpida::Application
                     "Svg Rasterization",
                     {
                         "e7ab603e-6c05-428b-9851-1e0a3729e022",
-                        810927.024410,
+                        810877.075023,
                         "66087de6-f486-4d24-b58d-f90300458179",
-                        8915284.900041,
+                        8916886.016231,
                         Generate<SVGRasterization>,
                         false
                     }
@@ -283,9 +283,9 @@ namespace Elpida::Application
                     "XML Parsing",
                     {
                         "70b7048f-face-4976-b68a-d8cd1004ad33",
-                        216179175.632777,
+                        215204486.100918,
                         "2ac01731-f3de-4fb1-adfc-35937d009097",
-                        2186450745.686221,
+                        2182565866.831201,
                         Generate<XmlParsing>,
                         false
                     }
@@ -294,9 +294,9 @@ namespace Elpida::Application
                     "Zlib compression",
                     {
                         "895ff7fd-257d-411f-a8a6-de547b0f6485",
-                        34644777.118414,
+                        34667461.263319,
                         "1b4532fd-14f0-41af-ab33-5e4e3803f79b",
-                        469548624.800942,
+                        468941201.789289,
                         Generate<ZlibCompression>,
                         false
                     }
@@ -305,9 +305,9 @@ namespace Elpida::Application
                     "Zlib decompression",
                     {
                         "d40517b1-b39f-4b82-8dc4-b440dd11da1b",
-                        82386341.373575,
+                        82403141.922845,
                         "39d94225-34aa-479b-b9cb-b6e104fb17b9",
-                        959965554.815867,
+                        960758077.135268,
                         Generate<ZlibDecompression>,
                         false
                     }
