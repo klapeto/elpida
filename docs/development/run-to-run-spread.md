@@ -166,6 +166,45 @@ predict which runs get episodes (60 runs: 2-4 runs with episodes for each value)
   episodes (5 of 20 runs). That batch had fewer than one with CPU 12 online, but batches of the same setup differ as
   much, so this does not show the sibling matters;
 - the login screen: with `gdm` disabled, 13 of 60 runs had episodes against 12 of 60 with it running.
+- kernel work and interrupts on the CPU (2026-12-05): counted on CPU 2 system-wide, split by mode, in 20 runs (6 with
+  episodes, 33 episode intervals, spread 9.3%). Per 10^9 cycles, interrupts received (`hw_interrupts.received`, about
+  550, 2200 per second), kernel instructions (about 2 million, 0.07% of all) and kernel mispredicts are the same in
+  normal intervals, in the interval before an episode starts, in its first interval and in all episode intervals; the
+  largest kernel bursts (21 million instructions) occur in normal intervals too. The extra mispredicts are all in user
+  mode (1.66 -> 3.28 per 1000 instructions, `:u`). Nothing the kernel does on the CPU starts or sustains an episode
+  ([spread-sweep-results/xml-kernel-2026-12-05/](spread-sweep-results/xml-kernel-2026-12-05/),
+  `episode-starts.py`).
+
+**JSON parsing has none** (2026-12-05, same counters and setup, 20 runs, `json/` in the same directory): 0 episode
+intervals out of 400; the worst interval has 1.18x the median mispredict rate (XML: 3.8x, and 42 intervals above
+1.1x against 4). JSON mispredicts 0.33 conditional branches per 1000 instructions, XML 1.67, five times more. The
+episodes are specific to XML's branches: many data-dependent ones that the predictor normally gets right only with a
+large trained state. Result spread of the JSON batch: 2.3% (worst run 0.982).
+
+**Input size** (2026-12-05): the same parser on five reported House bills from govinfo (`BILLS-119hr<n>rh`), each
+built into `web-benchmarks` in place of the input (local builds, same code; the 8 KB build is the unchanged tree), 20
+interleaved rounds in rotating order, the counters above ([spread-sweep-results/xml-size-2026-12-05/](spread-sweep-results/xml-size-2026-12-05/),
+`scripts/parity/xml-episodes/sizes.sh`):
+
+| Input | Result | Spread | Worst run | Mispredicts / 1000 (median) | Worst interval | Episode intervals (> 1.4x) | IPC |
+|---|---|---|---|---|---|---|---|
+| H.R. 2212, 4.5 KB | 262.8 M | 3.1% | 0.984 | 0.66 | 3.83x | 6 (3 runs) | 2.87 |
+| H.R. 2225, 8 KB (the input) | 218.2 M | 8.3% | 0.927 | 1.54 | 4.09x | 36 (8 runs) | 2.64 |
+| H.R. 2269, 19 KB | 199.7 M | 5.5% | 0.954 | 3.85 | 1.63x | 10 (3 runs) | 2.23 |
+| H.R. 2299, 29 KB | 201.4 M | 7.0% | 0.938 | 4.33 | 1.46x | 15 (4 runs) | 2.17 |
+| H.R. 2482, 54 KB | 182.9 M | 5.5% | 0.959 | 4.18 | 1.63x | 22 (9 runs) | 2.15 |
+
+Every size has episodes. The predictor learns the repeated document: the normal mispredict rate grows with the size
+until about 19 KB and then stays at about 4 per 1000. In an episode the rate rises to about 6 per 1000 at 8 KB and
+above (2.5 at 4.5 KB), so the larger inputs lose less, relative to their normal rate, but still lose 4-6% in their worst
+runs. Only the 4.5 KB input spreads clearly less (3.1%), the one the predictor learns best (0.66, towards the old
+generated input's 0.27, which the real inputs replaced to make the parser less predictable). The 19 KB and larger
+inputs also exceed the cache budget of [web-benchmark-inputs.md](web-benchmark-inputs.md) (the parsed tree is 6-8x the
+input). No size removes the episodes. Batches of the same setup vary a lot (the 8 KB input had 33 and
+36 episode intervals in two batches, 13-52 before), so differences between the larger sizes are within that noise.
+H.R. 2482 contains `<pagebreak/>`, which the parser rejects (`ParseName` in `src/Elpida/Xml/XmlParser.cpp` reads the
+name up to a space or `>`, so the name becomes `pagebreak/`); for this test it was rewritten as
+`<pagebreak></pagebreak>`.
 
 DRM connector polling on the headless machine logged `hogged CPU for >10000us` warnings during the first reference
 run; with polling off the second run spread as much, so it was not the cause either.
@@ -175,9 +214,8 @@ it does spread 4.6-4.9% in shorter runs ([web-benchmark-inputs.md](web-benchmark
 Lake) was not measured.
 
 **Conclusion.** The episodes are something in the 10900K's core degrading the direction predictor's trained state for
-this code, not the data, the layout, the allocator or the machine's setup. What does it was not found: telling kernel
-code on interrupts, the sibling and the predictor's own behaviour apart would need interrupt tracing on CPU 2 (tracefs
-needs root). The dips only go down and the base scores are medians, so they are not affected.
+this code, not the data, the layout, the allocator or the machine's setup. What does it was not found; kernel work and
+interrupts on the CPU and the sibling are ruled out, which leaves the predictor's own behaviour. The dips only go down and the base scores are medians, so they are not affected.
 
 The matrix inverse levels of the same reference run are the store-forwarding stalls described above: with ASLR off,
 12 runs spread 0.03%.
@@ -218,6 +256,9 @@ own (characters per second). Scripts: [scripts/parity/xml-episodes/](../../scrip
 | Conditional / BTB split | local | 20 | on | running | the default events of `intervals.sh` |
 | Instrumented | instrument patch | 20, then 60 | on | running | `instrumented.sh` |
 | Login screen disabled | instrument patch | 60 | on | disabled | machine boots to `multi-user.target` |
+| Kernel / user split (2026-12-05) | CI 1251 | 20 | off | disabled | `PERCPU=2`, events `cycles,instructions,instructions:k,br_misp_retired.conditional:u,br_misp_retired.conditional:k,hw_interrupts.received`; 83% counted |
+| JSON, same counters (2026-12-05) | CI 1251 | 20 | off | disabled | as the row above, `--index=1` (JSON parsing) |
+| Input size (2026-12-05) | local, 5 inputs | 20 each, interleaved | off | disabled | `sizes.sh`, the counters above |
 
 "Login screen" is `gdm`: stopped with `systemctl stop gdm`, running after a reboot, disabled with
 `systemctl set-default multi-user.target`. The i3-330M runs: local build, 20 runs, pinned to CPU 2, `ondemand` governor,
@@ -406,6 +447,11 @@ bash scripts/parity/base64-spread/mispredicts.sh ./web-benchmarks --index=0 --co
 # XML misprediction episodes (scripts/parity/xml-episodes)
 bash scripts/parity/xml-episodes/intervals.sh 20 out ./web-benchmarks --index=0 --microtask-duration=5
 python3 scripts/parity/xml-episodes/episodes.py out
+PERCPU=2 EVENTS=cycles,instructions,instructions:k,br_misp_retired.conditional:u,br_misp_retired.conditional:k,hw_interrupts.received \
+    bash scripts/parity/xml-episodes/intervals.sh 20 kuser ./web-benchmarks --index=0 --microtask-duration=5
+python3 scripts/parity/xml-episodes/episode-starts.py kuser
+# the same for JSON parsing: --index=1 instead of --index=0
+bash scripts/parity/xml-episodes/sizes.sh out 20 4k 8k 19k 29k 54k   # web-<size> builds in the current directory
 bash scripts/parity/xml-episodes/mispredict-sites.sh 15 sites ./web-benchmarks --index=0 --microtask-duration=5
 python3 scripts/parity/xml-episodes/sites.py sites
 git apply scripts/parity/xml-episodes/patches/xml-instrument.patch   # then build web-benchmarks, as web-align
