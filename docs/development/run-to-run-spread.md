@@ -377,7 +377,7 @@ closed form 262.
   faster. The closed form executes 25% fewer instructions than the direct form but is only 11% faster (the division
   and the dependency chains remain).
 - **Single-thread spread 4.2% -> 1.5%**, most runs on one value. A rarer level about 1.5% lower remains in both new
-  forms; its cause was not looked at (perf was locked on the machine).
+  forms: display polling in the kernel, see [Matrix inverse: the low runs](#matrix-inverse-the-low-runs-2026-12-06).
 - **Multi-thread gains less (5x) than single-thread (8.6x):** the old code scaled 17x on 10 cores / 20 threads,
   because while one thread waited on a store its sibling used the core; the new code is limited by the execution units
   and scales 10x, about one per core. Multi-thread now measures the cores rather than how well hyper-threading hides
@@ -458,6 +458,35 @@ Measured on the Raspberry Pi 4 (aarch64, single-thread, CPU 2, interleaved round
 No effect. Data: [spread-sweep-results/hoisting-2026-12-05/](spread-sweep-results/hoisting-2026-12-05/)
 (`timed-loops.txt` is the script's output for all targets).
 
+## Matrix inverse: the low runs (2026-12-06)
+
+With the closed form, about one single-thread run in five landed 1.4-1.5% low (0.985). The cause is not in the
+benchmark: **the i915 driver's display connector polling** ran on the benchmark's CPU and took about 70 ms of its 5 s.
+
+- **The CPU was not slower.** 30 runs (CI 1251, CPU 2, 5 s, turbo off) counted every 250 ms: IPC (2.789) and
+  instructions per second are the same in every interval of every run, and split loads and stores (one each per
+  inverse), 4K aliasing and blocked store forwarding are the same in the six low runs as in the others. Each low run
+  instead has one interval (or two in a row) in which the process executed about 0.75 billion fewer instructions: it
+  was not running for about 70 ms (`counters-poll-on/`).
+- **Something else ran.** 20 runs under `perf record -C 2 --switch-events`: in the four low runs kernel workers
+  (`kworker/2:*`, the system `events` and `mm_percpu_wq` workqueues) held CPU 2 for 70-72 ms, preempting the benchmark
+  280-380 times; in the others for 0.4-1 ms. The kernel log of that boot reported `output_poll_execute` and
+  `i915_hpd_poll_init_work [i915] hogged CPU for >10000us` 1027 times: with no monitor attached the driver polls
+  the connectors every few seconds, and the work (tens of ms) runs on a per-CPU worker, so on the benchmark's CPU in
+  about one run in five. (Kernel symbols are hidden on the machine, `kptr_restrict` 1; the samples fall in module code.)
+- **With polling off** (`echo 0 > /sys/module/drm_kms_helper/parameters/poll`, otherwise the same setup after a
+  reboot): 30 runs spread **0.02%** (worst 0.9999), kernel workers held CPU 2 for at most 0.6 ms in any run, and the
+  kernel logged no hog warning. With polling on, the 20 runs spread 1.44% (four at 0.986).
+
+This affects every benchmark on the machine, single-thread most (one CPU loses 70 ms), but by 1.5% at most, so it was
+hidden by the larger spreads until now (the 2026-12-03 reference run, which turned polling off, looked at XML's spread,
+see [XML](#xml-parsing-misprediction-episodes-2026-12-03)). It only lowers runs, and base scores are medians of 20
+runs, so the 2026-12-05 base scores, measured with polling on, are not affected beyond their spread.
+Data: [spread-sweep-results/matrix-inverse-low-2026-12-06/](spread-sweep-results/matrix-inverse-low-2026-12-06/)
+(the switch records as `perf script` text, compressed). Scripts: `scripts/parity/matrix-inverse/switches.sh` and
+`switches.py`; the counters with `scripts/parity/xml-episodes/intervals.sh` and
+`EVENTS=cycles,instructions,ld_blocks_partial.address_alias,ld_blocks.store_forward,mem_inst_retired.split_loads,mem_inst_retired.split_stores`.
+
 ## Reproducing
 
 ```
@@ -488,6 +517,12 @@ clang++ -std=c++17 -O2 -ffp-contract=off -march=x86-64 -Iinclude scripts/parity/
 
 # Timed loops: does each task's work run inside its timed loop? (llvm-nm/llvm-objdump from PATH, any target)
 python3 scripts/parity/timed-loops.py ./math-benchmarks ./web-benchmarks [--task REGEX]
+
+# Matrix inverse low runs: what runs on the benchmark's CPU (perf_event_paranoid -1)
+bash scripts/parity/matrix-inverse/switches.sh sw 20 ./math-benchmarks --index=3 --microtask-duration=5
+for r in $(seq 20); do echo "RUN $r $(cat sw/res-$r.txt)"; perf script -i sw/sw-$r.data --show-switch-events \
+    -F comm,pid,tid,cpu,time,event | grep "SWITCH_CPU_WIDE OUT"; done > switches.txt
+python3 scripts/parity/matrix-inverse/switches.py switches.txt
 
 # Micro task duration (scripts/parity/duration)
 bash scripts/parity/duration/run.sh BENCHMARKS_DIR results.csv 10 "5 15"
