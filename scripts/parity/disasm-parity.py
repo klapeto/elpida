@@ -18,7 +18,7 @@
 """
 Benchmark code parity checks on the disassembly of benchmark executables.
 
-Starting from the timed functions (every Task::DoRunImpl() by default), the tool follows direct calls, tail calls and
+Starting from the timed functions (every Task::DoRunImpl(), with or without the CancellationToken, by default), the tool follows direct calls, tail calls and
 function addresses taken in the code (e.g. `lea sqrtf(%rip), %r14; call *%r14`) to collect all code the timed part can
 reach. Indirect calls through vtables or function pointers loaded from memory cannot be followed; they are counted.
 
@@ -49,7 +49,7 @@ import subprocess
 import sys
 from collections import defaultdict
 
-DEFAULT_ROOTS = r"::DoRunImpl\(\)$"
+DEFAULT_ROOTS = r"::DoRunImpl\((Elpida::CancellationToken const&)?\)$"
 # The StdLib benchmarks measure the platform's C library on purpose, so parity does not apply to them
 DEFAULT_EXCLUDE = r"^Elpida::Benchmarks::StdLib::"
 
