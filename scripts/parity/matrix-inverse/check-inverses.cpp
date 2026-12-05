@@ -1,3 +1,5 @@
+// CalculateInverseDirect existed only for this test: build against the Matrix.hpp of commit 6265cb40
+// (git show 6265cb40:include/Elpida/Math/Matrix.hpp), see docs/development/run-to-run-spread.md ("Reproducing").
 // Checks the three 4x4 inverses of Elpida::Math::Matrix: CalculateInverseDirect must be bit-identical to
 // CalculateInverse; for CalculateInverseClosedForm, the largest relative difference and the residual |M * inverse - I|.
 // clang++ -std=c++17 -O2 -ffp-contract=off -march=x86-64 -Iinclude scripts/parity/matrix-inverse/check-inverses.cpp

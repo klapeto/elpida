@@ -23,7 +23,6 @@
 #define ELPIDA_MATH_MATRIX_HPP
 
 #include <cstddef>
-#include <utility>
 
 namespace Elpida::Math
 {
@@ -79,27 +78,6 @@ namespace Elpida::Math
 			CalculateCofactors(tmp);
 			tmp.CalculateTranspose(out);
 			out *= (1.0 / det);
-		}
-
-		// The same cofactor expansion as CalculateInverse, with the same operations in the same order (bit-identical
-		// results), but every determinant reads the matrix's own values: the rows and columns a minor keeps are
-		// template arguments (bit masks), so no submatrix is copied. CalculateInverse copies each 3x3 and 2x2
-		// submatrix to the stack with single-float stores and reads it back with wider loads, which the CPU cannot
-		// forward from the store buffer (docs/development/run-to-run-spread.md).
-		[[gnu::always_inline]]
-		Matrix<T, R, C> CalculateInverseDirect() const
-		{
-			static_assert(R == C);
-			static_assert(R >= 2 && R <= 16);
-			constexpr unsigned all = (1u << R) - 1;
-
-			T det = CalculateSubDeterminant<all, all>();
-			if (det < 1e-8) return Identity();
-
-			Matrix<T, R, C> out;
-			const T scale = 1.0 / det;
-			SetAdjugateRows(out, scale, std::make_index_sequence<R>{});
-			return out;
 		}
 
 		// Closed-form 4x4 inverse from 2x2 sub-determinants: 12 2x2 determinants of the top two (s0-s5) and bottom
@@ -439,88 +417,6 @@ namespace Elpida::Math
 		~Matrix() = default;
 	private:
 		T _values[R * C];
-
-		static constexpr unsigned LowestBit(unsigned mask)
-		{
-			unsigned i = 0;
-			while (((mask >> i) & 1u) == 0) ++i;
-			return i;
-		}
-
-		static constexpr unsigned CountBits(unsigned mask)
-		{
-			unsigned n = 0;
-			for (; mask != 0; mask &= mask - 1) ++n;
-			return n;
-		}
-
-		// Determinant of the submatrix made of the rows in Rows and the columns in Cols (bit masks), expanded along
-		// its first row like CalculateDeterminant.
-		template<unsigned Rows, unsigned Cols>
-		[[gnu::always_inline]]
-		T CalculateSubDeterminant() const
-		{
-			static_assert(CountBits(Rows) == CountBits(Cols) && CountBits(Rows) >= 2);
-
-			if constexpr (CountBits(Rows) > 2)
-			{
-				T det = 0.0;
-				T sign = 1.0;
-				AddExpansionTerms<Rows, Cols>(det, sign, std::make_index_sequence<C>{});
-				return det;
-			}
-			else
-			{
-				constexpr unsigned r0 = LowestBit(Rows), r1 = LowestBit(Rows & ~(1u << r0));
-				constexpr unsigned c0 = LowestBit(Cols), c1 = LowestBit(Cols & ~(1u << c0));
-				return (Get(r0, c0) * Get(r1, c1)) - (Get(r0, c1) * Get(r1, c0));
-			}
-		}
-
-		template<unsigned Rows, unsigned Cols, std::size_t... J>
-		[[gnu::always_inline]]
-		void AddExpansionTerms(T& det, T& sign, std::index_sequence<J...>) const
-		{
-			(AddExpansionTerm<Rows, Cols, J>(det, sign), ...);
-		}
-
-		template<unsigned Rows, unsigned Cols, std::size_t J>
-		[[gnu::always_inline]]
-		void AddExpansionTerm(T& det, T& sign) const
-		{
-			if constexpr (((Cols >> J) & 1u) != 0)
-			{
-				constexpr unsigned row = LowestBit(Rows);
-				det += sign * Get(row, J) * CalculateSubDeterminant<Rows & ~(1u << row), Cols & ~(1u << J)>();
-				sign = -sign;
-			}
-		}
-
-		// out(j, i) = cofactor(i, j) * scale: the transposed cofactors, as CalculateCofactors, CalculateTranspose and
-		// operator* compute them.
-		template<std::size_t... I>
-		[[gnu::always_inline]]
-		void SetAdjugateRows(Matrix<T, R, C>& out, T scale, std::index_sequence<I...>) const
-		{
-			(SetAdjugateRow<I>(out, scale, std::make_index_sequence<C>{}), ...);
-		}
-
-		template<std::size_t I, std::size_t... J>
-		[[gnu::always_inline]]
-		void SetAdjugateRow(Matrix<T, R, C>& out, T scale, std::index_sequence<J...>) const
-		{
-			(SetAdjugateElement<I, J>(out, scale), ...);
-		}
-
-		template<std::size_t I, std::size_t J>
-		[[gnu::always_inline]]
-		void SetAdjugateElement(Matrix<T, R, C>& out, T scale) const
-		{
-			constexpr unsigned all = (1u << R) - 1;
-			T value = CalculateSubDeterminant<all & ~(1u << I), all & ~(1u << J)>();
-			if constexpr (((I + J) & 1u) != 0) value = -value;
-			out.Get(J, I) = value * scale;
-		}
 
 		friend class Matrix<T, C, R>;
 	};

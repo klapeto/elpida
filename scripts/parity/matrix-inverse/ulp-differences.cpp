@@ -1,3 +1,5 @@
+// CalculateInverseDirect existed only for this test: build against the Matrix.hpp of commit 6265cb40
+// (git show 6265cb40:include/Elpida/Math/Matrix.hpp), see docs/development/run-to-run-spread.md ("Reproducing").
 // How many ulps CalculateInverseClosedForm differs from CalculateInverse: on the benchmark matrix and on random ones.
 // clang++ -std=c++17 -O2 -ffp-contract=off -march=x86-64 -Iinclude scripts/parity/matrix-inverse/ulp-differences.cpp
 #include "Elpida/Math/Matrix.hpp"
