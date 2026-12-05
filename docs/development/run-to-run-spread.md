@@ -82,6 +82,7 @@ JSON's memory-ordering machine clears and store buffer stalls do not fit these c
   covers several narrow stores cannot be forwarded and waits for them: 43 times per 1000 instructions, about every 23
   instructions, at an IPC of 1.16. The stall length follows the stack alignment, which ASLR changes per run.
   Libraries (glm, Eigen) compute a 4x4 inverse with a closed formula (2x2 sub-determinants) in registers.
+  **Changed 2026-12-05** to the closed formula, see [Matrix inverse: store forwarding](#matrix-inverse-store-forwarding-2026-12-05).
 - **XML parsing: our parser, but realistic.** 73% of the mispredicts are in `ParseElement`, at the exits of the
   loops that scan until `<` (text) and until `/`, `>` or a space (names, attributes): the exit is the length of each
   token. Real parsers (pugixml, RapidXML) scan the same way.
@@ -101,7 +102,8 @@ Two observations from the profile on the 7950X3D (all 18 benchmarks, `perf recor
 
 ## Decisions (2026-11-16)
 
-1. **Matrix inverse 4x4:** kept as it is.
+1. **Matrix inverse 4x4:** kept as it is. *Reversed 2026-12-05: closed-form inverse, see
+   [Matrix inverse: store forwarding](#matrix-inverse-store-forwarding-2026-12-05).*
 2. **musl-lite string functions:** upstream musl's word-at-a-time (`__GNUC__`) code, removed when musl-lite was
    imported, is restored in `memchr`, `strlen`, `memccpy`, `memcpy`, `memmove`, `stpcpy`, `stpncpy` and
    `strchrnul` (pure C, the same code everywhere). `memset` keeps upstream's plain C loop: clang vectorizes it (SSE2
@@ -267,6 +269,78 @@ Method: CI package of 49db6cb0 (build 1248), i9-10900K, `performance` governor, 
 rounds of a separate run of XML alone with the same setup and interleaving (20 rounds; over all 20: 6.1% / 12.3%
 spread).
 
+## Matrix inverse: store forwarding (2026-12-05)
+
+The benchmark mostly measured store-forwarding stalls (see [Per benchmark](#per-benchmark)), and their length depends
+on the stack alignment, so the single-thread result landed on several levels per run (4.2-4.5% spread; once 0.70 of
+the median in the 15 s test above). Two other ways to compute the same inverse were added to
+`Elpida::Math::Matrix` (`include/Elpida/Math/Matrix.hpp`), and the benchmark now uses the second:
+
+- **`CalculateInverseDirect()`**: the same cofactor expansion, the same operations in the same order, but each
+  determinant reads the matrix's own values: the rows and columns a minor keeps are template arguments (bit masks), so
+  no submatrix is copied. Results are **bit-identical** to `CalculateInverse()` (1,000,000 matrices: the benchmark's and
+  999,999 random ones).
+- **`CalculateInverseClosedForm()`** (4x4 only): 12 2x2 sub-determinants combined into the determinant and the
+  adjugate: equations (29)-(31) of D. Eberly,
+  [The Laplace Expansion Theorem: Computing the Determinants and Inverses of Matrices](https://www.geometrictools.com/Documentation/LaplaceExpansionTheorem.pdf)
+  (Geometric Tools, section 4), the usual way to invert a 4x4 matrix in graphics code. Different rounding: on the benchmark's matrix 13 of 16 elements are
+  identical to `CalculateInverse()` and 3 differ by up to 2 ulp; on random matrices 29% identical, 67% within 16 ulp,
+  0.07% more than 1024 ulp (ill-conditioned matrices). It is as accurate: largest residual |M x inverse - I| 0.0359
+  against 0.035.
+- `CalculateInverse()` is unchanged.
+
+**Hoisting.** Without the stack copies the whole inverse is visible to the compiler, the input never changes, and it
+computed the inverse once, outside the timed loop: the first measurement gave 59 billion numbers/s
+(`variants-st-hoisted.csv`). The old code was only safe because of its copies. The task now calls
+`DoNotOptimize(_input)` (`Elpida/Core/Optimization.hpp`) every iteration, so the input is treated as changed and the
+inverse is computed each time; the old code with it scores 72 M against 74.7 M for the CI 1250 package without it, within the old code's
+4% spread of layout levels (a different build).
+
+**Generated code** (x86_64 Linux, the task's `DoRunImpl`): the old code mixes single-float and 8-byte stores with
+wider loads on the stack (22 `movss`, 12 `movsd`, 4 `movups`, 27 `movaps`); the direct and closed forms only spill and
+reload whole registers (`movaps`), which can always be forwarded. Instructions in the timed loop: old 396, direct 344,
+closed form 262.
+
+| i9-10900K, turbo off, 5 s, ASLR on | Median (numbers/s) | vs old | Spread | Stdev | Runs |
+|---|---|---|---|---|---|
+| Single-thread: old (`CalculateInverse`) | 72.0 M | 1.00 | 4.45% | 1.66% | five levels, 0.976-1.020 |
+| Single-thread: direct | 578 M | 8.02 | 1.55% | 0.55% | 14 of 20 at 1.000, others 0.985-0.997 |
+| Single-thread: closed form | 641 M | 8.90 | 1.49% | 0.65% | 15 of 20 at 1.000, five at 0.985 |
+| Single-thread: CI 1250 (release) | 74.7 M | 1.00 | 4.18% | 1.47% | seven levels, 0.969-1.011 |
+| Single-thread: final (closed form) | 641 M | 8.58 | 1.52% | 0.53% | 17 of 20 at 1.000, three at 0.985-0.986 |
+| Multi-thread: CI 1250 | 1.28 G | 1.00 | 0.30% | 0.08% | |
+| Multi-thread: final | 6.40 G | 5.00 | 0.18% | 0.06% | |
+
+- **The old benchmark spent about 7/8 of its time in stalls**: the same arithmetic without the copies (direct) runs 8x
+  faster. The closed form executes 25% fewer instructions than the direct form but is only 11% faster (the division
+  and the dependency chains remain).
+- **Single-thread spread 4.2% -> 1.5%**, most runs on one value. A rarer level about 1.5% lower remains in both new
+  forms; its cause was not looked at (perf was locked on the machine).
+- **Multi-thread gains less (5x) than single-thread (8.6x):** the old code scaled 17x on 10 cores / 20 threads,
+  because while one thread waited on a store its sibling used the core; the new code is limited by the execution units
+  and scales 10x, about one per core. Multi-thread now measures the cores rather than how well hyper-threading hides
+  stalls.
+- **Raspberry Pi 4 (Cortex-A72, aarch64), same builds for aarch64:** the closed form is 3.3x faster (median of the
+  per-round ratios; 10 rounds). The machine was throttling (85 °C, `get_throttled` 0xe0008), so its spreads (43-55%)
+  mean nothing; within a round the two builds ran back to back. The gain is much smaller than on the 10900K, so the
+  old benchmark penalised this x86 core's store forwarding far more than the Pi's: it was not measuring the same thing
+  on both.
+- **Linux / Windows parity** (`disasm-parity.py`, x86_64): timed loop 257 instructions on Linux, 260 on Windows, the
+  same stack accesses (16-byte spills), no calls; the Windows ABI's `xmm6`-`xmm15` saves are outside the loop. 0
+  violations on Linux, Windows and aarch64. (`disasm-parity.py` did not find any task before this: its default roots
+  still expected `DoRunImpl()` without the `CancellationToken`; fixed.)
+
+The matrix inverse results change about 8.6x (single-thread) and 5x (multi-thread): the base scores have to be measured
+again ([reference-run.md](reference-run.md)).
+
+Method: local release builds (`out/claude/build.sh`, the CI toolchain and flags) of the same tree, differing only in
+the inverse the task calls; the CI 1250 package for the release comparison. Single-thread pinned to CPU 2 with
+`taskset`; multi-thread as a full run (no affinity, `--concurrency-mode=2`). Rounds interleaved. Machine: the reference
+setup (turbo off, `performance` governor, display manager disabled). A first multi-thread batch with
+`--affinity=0..19` and no concurrency mode ran single-threaded and was discarded. Data:
+[spread-sweep-results/matrix-inverse-2026-12-05/](spread-sweep-results/matrix-inverse-2026-12-05/). Scripts:
+[scripts/parity/matrix-inverse/](../../scripts/parity/matrix-inverse/).
+
 ## Reproducing
 
 ```
@@ -283,6 +357,12 @@ git apply scripts/parity/xml-episodes/patches/xml-instrument.patch   # then buil
 bash scripts/parity/xml-episodes/instrumented.sh 60 blocks ./web-align --index=0 --microtask-duration=5
 python3 scripts/parity/xml-episodes/blocks-compare.py blocks
 sudo bash scripts/parity/xml-episodes/smi.sh 20 smi ./web-benchmarks --index=0 --microtask-duration=5
+
+# Matrix inverse (scripts/parity/matrix-inverse); math-* are math-benchmarks builds
+bash scripts/parity/matrix-inverse/compare.sh st.csv 20 st old=./math-old final=./math-final
+bash scripts/parity/matrix-inverse/compare.sh mt.csv 20 mt old=./math-old final=./math-final
+python3 scripts/parity/matrix-inverse/summary.py st.csv mt.csv      # --per-round on a throttling machine
+clang++ -std=c++17 -O2 -ffp-contract=off -march=x86-64 -Iinclude scripts/parity/matrix-inverse/check-inverses.cpp
 
 # Micro task duration (scripts/parity/duration)
 bash scripts/parity/duration/run.sh BENCHMARKS_DIR results.csv 10 "5 15"

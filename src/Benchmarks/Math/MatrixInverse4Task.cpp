@@ -16,6 +16,7 @@
  */
 
 #include "MatrixInverse4Task.hpp"
+#include "Elpida/Core/Optimization.hpp"
 
 #include <random>
 
@@ -48,7 +49,9 @@ namespace Elpida::Benchmarks::Math
 	{
 		Exec([this]()
 		{
-			_matrix = _input.CalculateInverse();
+			// The input never changes: without this the compiler may compute the inverse once, outside the loop.
+			DoNotOptimize(_input);
+			_matrix = _input.CalculateInverseClosedForm();
 		});
 	}
 
