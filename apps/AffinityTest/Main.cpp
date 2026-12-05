@@ -324,8 +324,8 @@ int main(int argC, char** argV)
 				pinnedMeans.size());
 		auto scheduledScore = ScoreCalculator::CalculateBenchmarkScore(scheduledMeans.data(), baseScores.data(),
 				scheduledMeans.size());
-		std::cout << std::endl << "Single-thread score: pinned " << Format(pinnedScore, 2) << ", OS-scheduled "
-				<< Format(scheduledScore, 2) << " (" << Format((scheduledScore - pinnedScore) / pinnedScore * 100.0, 1)
+		std::cout << std::endl << "Single-thread score: pinned " << Format(pinnedScore, 0) << ", OS-scheduled "
+				<< Format(scheduledScore, 0) << " (" << Format((scheduledScore - pinnedScore) / pinnedScore * 100.0, 1)
 				<< "%)" << std::endl;
 		std::cout << "Diff% > 0: faster when the OS schedules. Compare it with the CV% (run-to-run spread): a "
 				<< "difference smaller than the spread is noise." << std::endl;

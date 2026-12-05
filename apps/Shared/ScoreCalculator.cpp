@@ -33,8 +33,9 @@ namespace Elpida
 		return std::sqrt(singleCoreScore * multiCoreScore);
 	}
 
-	// Geometric mean of the score / base score ratios. The base scores then only set the scale: how two machines
-	// compare doesn't depend on which machine the base scores come from (with the harmonic mean used before, it did).
+	// Geometric mean of the score / base score ratios, times ScoreScale. The base scores then only set the scale: how two
+	// machines compare doesn't depend on which machine the base scores come from (with the harmonic mean used before, it
+	// did). The reference machine with turbo off scores ScoreScale (docs/development/reference-run.md).
 	double ScoreCalculator::CalculateBenchmarkScore(const double score[], const double baseScores[], const std::size_t size)
 	{
 		if (size == 0) return 0.0;
@@ -44,7 +45,7 @@ namespace Elpida
 		{
 			logSum += std::log(score[i] / baseScores[i]);
 		}
-		return std::exp(logSum / static_cast<double>(size));
+		return ScoreScale * std::exp(logSum / static_cast<double>(size));
 	}
 
 } // Elpida

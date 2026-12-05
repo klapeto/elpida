@@ -51,9 +51,9 @@ namespace Elpida::Application
 			auto& result = item.GetValue();
 			stream << "Iteration: " << i << std::endl;
 			stream << "==============" << std::endl;
-			stream << "\tTotal score: " << ValueUtilities::GetValueScaleStringSI(result.GetTotalScore()) << std::endl;
-			stream << "\tSingle thread score: " << ValueUtilities::GetValueScaleStringSI(result.GetSingleThreadScore()) << std::endl;
-			stream << "\tMulti thread score: " << ValueUtilities::GetValueScaleStringSI(result.GetMultiThreadScore()) << std::endl;
+			stream << "\tTotal score: " << ValueUtilities::ToFixed(result.GetTotalScore(), 0) << std::endl;
+			stream << "\tSingle thread score: " << ValueUtilities::ToFixed(result.GetSingleThreadScore(), 0) << std::endl;
+			stream << "\tMulti thread score: " << ValueUtilities::ToFixed(result.GetMultiThreadScore(), 0) << std::endl;
 			stream << "\tBenchmark results:" << std::endl;
 			for (auto& benchmarkResult : result.GetBenchmarkResults())
 			{

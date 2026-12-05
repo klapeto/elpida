@@ -181,7 +181,7 @@ namespace Elpida::Application
 		std::ostringstream stream;
 
 		stream << "<data value='" << value << "' title='" << value << "'>";
-		stream << ValueUtilities::ToFixed(value, 2);
+		stream << ValueUtilities::ToFixed(value, 0);
 		stream << "</data>";
 		return stream.str();
 	}

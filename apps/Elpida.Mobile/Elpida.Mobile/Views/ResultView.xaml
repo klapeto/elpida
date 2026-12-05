@@ -7,7 +7,7 @@
              x:Class="Elpida.Mobile.Views.ResultView">
 
     <HorizontalStackLayout>
-        <Label Text="{Binding Value, FallbackValue='N/A', Converter={StaticResource SiValueConverter}, ConverterParameter=2}"/> 
+        <Label Text="{Binding Value, FallbackValue='N/A', StringFormat='{0:F0}'}"/> 
         <Label Text="{Binding RelativeChange, FallbackValue=' (N/A%)', StringFormat=' ({0}%)', Converter={StaticResource RelativeChangeValueConverter}, ConverterParameter=2}"
                Style="{StaticResource RelativeChangeLabelStyle}"/>
     </HorizontalStackLayout>

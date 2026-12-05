@@ -200,9 +200,9 @@ namespace Elpida::Application
 
 	void FullBenchmarkView::OnResultAdded(const FullBenchmarkResultModel& currentResult)
 	{
-		auto totalScore = QString::fromStdString(Vu::ToFixed(currentResult.GetTotalScore(), 2));
-		auto singleScore = QString::fromStdString(Vu::ToFixed(currentResult.GetSingleThreadScore(), 2));
-		auto multiScore = QString::fromStdString(Vu::ToFixed(currentResult.GetMultiThreadScore(), 2));
+		auto totalScore = QString::fromStdString(Vu::ToFixed(currentResult.GetTotalScore(), 0));
+		auto singleScore = QString::fromStdString(Vu::ToFixed(currentResult.GetSingleThreadScore(), 0));
+		auto multiScore = QString::fromStdString(Vu::ToFixed(currentResult.GetMultiThreadScore(), 0));
 
 		_ui->lblTotalScore->setText(totalScore);
 		_ui->lblSingleThreadScoreValue->setText(singleScore);

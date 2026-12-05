@@ -8,7 +8,7 @@ multi-thread. The base scores come from one machine, the reference machine, meas
 ## What the reference does and does not decide
 
 With a geometric mean, the ratio of two machines' scores is the geometric mean of their per-benchmark ratios: the base
-scores cancel out. **The reference machine only sets the scale** (what a score of 1.0 means). It cannot change how two
+scores cancel out. **The reference machine only sets the scale** (what a score of 1000 means). It cannot change how two
 CPUs compare or how much each benchmark weighs. Uploaded results keep the raw per-benchmark results, so scores can be
 recomputed if the reference ever changes.
 
@@ -24,12 +24,12 @@ HP Z2 Tower G5 Workstation with an Intel Core i9-10900K (10 cores, 20 threads), 
 Intel's default power limits, no multi-core enhancement or overclocking options, memory at its JEDEC speed (no XMP).
 Its run-to-run spread in full runs is at most 0.3% single-thread and about 1.5% multi-thread (three full runs of CI build 1246, 2026-11-19).
 
-At its default settings (turbo on) the reference machine scores about 1.38 single-thread, 1.25 multi-thread and 1.31
-total, not 1.0 ([2026-12-04](reference-runs/2026-12-04/README.md#the-reference-machine-at-its-default-settings)).
+At its default settings (turbo on) the reference machine scores about 1380 single-thread, 1250 multi-thread and 1310
+total, not 1000 ([2026-12-04](reference-runs/2026-12-04/README.md#the-reference-machine-at-its-default-settings)).
 Single-thread is the clock ratio (5.1 / 3.7 GHz). Multi-thread with turbo depends on the power limit (PL1: 125 W with a 56 s time
 window, measured with `scripts/reference/power-log.sh`), so on the order
 of the benchmarks, how long the machine has been loaded and its cooling.
-Pauses between runs change this little (1.31 total without pauses, 1.32 with 3-minute pauses): the last
+Pauses between runs change this little (1310 total without pauses, 1320 with 3-minute pauses): the last
 multi-thread benchmarks of a run never get all-core turbo on this machine
 ([pauses between runs](reference-runs/2026-12-04/README.md#pauses-between-runs-2026-12-05)).
 
@@ -41,8 +41,13 @@ a base score depends only on the benchmark's code
 ([power log](reference-runs/2026-12-04/README.md#power-log-2026-12-05)). With turbo on, a multi-thread base score would
 depend on the benchmark's position in the run (adding or reordering benchmarks or changing the micro task duration
 would move later ones by up to 8%), on the time idle before the run and on cooling (97 °C reached). The reference
-machine scoring about 1.31 at its default settings is the price; a scale constant in `ScoreCalculator` (see
-[Open](#open)) could change that without touching the base scores.
+machine scoring about 1310 at its default settings is the price.
+
+**Scale (2026-12-05): scores are multiplied by 1000** (`ScoreCalculator::ScoreScale`): the reference machine with turbo
+off scores 1000, an E5200 about 150. Scores are shown as whole numbers; the run-to-run spread (0.1-2%) is 1-20 points.
+The constant changes no comparison. A `double` holds every integer exactly up to 2^53 (about 9 x 10^15), seven million
+million times today's scores, and keeps 16 significant digits beyond that. The ratios in the reference-run records
+(result / base score) are scores / 1000.
 
 Record of the setup (keep it current; a change here means measuring the base scores again):
 
@@ -120,10 +125,3 @@ While Elpida is in beta, changed base scores do not need a benchmarks version bu
 8. **Keep the evidence.** Commit the result file and the script's table under `docs/development/reference-runs/` with the
    date, together with the setup record above.
 9. **Restore the machine** (turbo on, default governor) or reboot.
-
-## Open
-
-- **Scale.** With the base scores as measured, the reference machine scores 1.0 with turbo off (about 1.31 at its
-  default settings) and older CPUs score below 1 (an E5200
-  roughly 0.15). Multiplying by a constant (for example 1000) in `ScoreCalculator` would give whole numbers; it changes no
-  comparison. Not decided.

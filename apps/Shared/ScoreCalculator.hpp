@@ -28,6 +28,10 @@ namespace Elpida
 	class ScoreCalculator
 	{
 	public:
+		// The score of the reference machine (turbo off). Scores are shown as whole numbers: the run-to-run spread
+		// (0.1-2%) is 1-20 points at this scale.
+		static constexpr double ScoreScale = 1000.0;
+
 		static double CalculateTotalScore(double singleCoreScore, double multiCoreScore);
 		static double CalculateBenchmarkScore(const double score[], const double baseScores[], std::size_t size);
 	};
