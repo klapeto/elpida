@@ -4,6 +4,9 @@ Base scores in `apps/Application/BenchmarkBaseScores.hpp` measured after the chu
 abandoned (SVG rasterization back to the original direct rasterizer, 3D ray tracing back to one frame per thread).
 Procedure: [../../reference-run.md](../../reference-run.md).
 
+**Superseded by [2026-12-04](../2026-12-04/README.md)**, which adds 20 runs: the base scores are now the medians of
+these 20 runs and the 20 of 2026-12-04.
+
 ## Setup
 
 | Item | Value |

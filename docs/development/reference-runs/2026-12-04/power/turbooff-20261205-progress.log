@@ -1,0 +1,52 @@
+1796474151.869281631 ======================================================
+1796474151.871833042   Elpida ver. 0.0.1.1248 (Clang 21.1.0)
+1796474151.874440650   Elpida benchmarks ver. 1.0.0.1248
+1796474151.876955625 ======================================================
+1796474151.879410009 Run config:
+1796474151.881890641  - Iterations to run: 1
+1796474151.884326424  - Delay seconds between runs: 0
+1796474151.886738264  - Upload results: No
+1796474151.889195879  - Output format: Json
+1796474151.891708177  - Output path: /home/klapeto/elpida-tests/reference/power/turbooff-20261205.json
+1796474151.894151909  - Generate report: No
+1796474151.896594796  - Report export path: ./Elpida-Benchmark-Report.html
+1796474151.899058508  - Benchmarks path: 
+1796474151.901485906 Getting System information...
+1796474155.977181301 Starting benchmarking. Estimated execution time: 3.00 minutes
+1796474155.979747895 Currently executing: AES Decryption (Single thread)	(Progress: 0/36)
+1796474160.989602620 Currently executing: AES Encryption (Single thread)	(Progress: 1/36)
+1796474166.000928811 Currently executing: Base64 Decode (Single thread)	(Progress: 2/36)
+1796474171.007569966 Currently executing: Base64 Encode (Single thread)	(Progress: 3/36)
+1796474176.014168508 Currently executing: C++ Compilation (Single thread)	(Progress: 4/36)
+1796474181.795468418 Currently executing: FFT (Single thread)	(Progress: 5/36)
+1796474186.801935088 Currently executing: Json Parsing (Single thread)	(Progress: 6/36)
+1796474191.808722067 Currently executing: Matrix Inverse (Single thread)	(Progress: 7/36)
+1796474196.815534573 Currently executing: Matrix Multiplication (Single thread)	(Progress: 8/36)
+1796474201.822234231 Currently executing: NBody (Single thread)	(Progress: 9/36)
+1796474206.828997611 Currently executing: RSA Decryption (Single thread)	(Progress: 10/36)
+1796474211.879180156 Currently executing: RSA Encryption (Single thread)	(Progress: 11/36)
+1796474216.889228416 Currently executing: Ray Tracing (Single thread)	(Progress: 12/36)
+1796474221.896532427 Currently executing: Regex (Single thread)	(Progress: 13/36)
+1796474226.903482468 Currently executing: SVG Rasterization (Single thread)	(Progress: 14/36)
+1796474231.917727920 Currently executing: Xml Parsing (Single thread)	(Progress: 15/36)
+1796474236.924485805 Currently executing: Zlib Compression (Single thread)	(Progress: 16/36)
+1796474241.931983259 Currently executing: Zlib Decompression (Single thread)	(Progress: 17/36)
+1796474246.939447830 Currently executing: AES Decryption (Multi thread)	(Progress: 18/36)
+1796474251.974453750 Currently executing: AES Encryption (Multi thread)	(Progress: 19/36)
+1796474256.997833511 Currently executing: Base64 Decode (Multi thread)	(Progress: 20/36)
+1796474262.015256433 Currently executing: Base64 Encode (Multi thread)	(Progress: 21/36)
+1796474267.033316479 Currently executing: C++ Compilation (Multi thread)	(Progress: 22/36)
+1796474273.240700925 Currently executing: FFT (Multi thread)	(Progress: 23/36)
+1796474278.256409985 Currently executing: Json Parsing (Multi thread)	(Progress: 24/36)
+1796474283.278668790 Currently executing: Matrix Inverse (Multi thread)	(Progress: 25/36)
+1796474288.295352593 Currently executing: Matrix Multiplication (Multi thread)	(Progress: 26/36)
+1796474293.311387381 Currently executing: NBody (Multi thread)	(Progress: 27/36)
+1796474298.327273115 Currently executing: RSA Decryption (Multi thread)	(Progress: 28/36)
+1796474303.405484200 Currently executing: RSA Encryption (Multi thread)	(Progress: 29/36)
+1796474308.428320798 Currently executing: Ray Tracing (Multi thread)	(Progress: 30/36)
+1796474313.444857873 Currently executing: Regex (Multi thread)	(Progress: 31/36)
+1796474318.464440816 Currently executing: SVG Rasterization (Multi thread)	(Progress: 32/36)
+1796474323.510579732 Currently executing: Xml Parsing (Multi thread)	(Progress: 33/36)
+1796474328.531744837 Currently executing: Zlib Compression (Multi thread)	(Progress: 34/36)
+1796474333.546887681 Currently executing: Zlib Decompression (Multi thread)	(Progress: 35/36)
+1796474338.566872624 Benchmark completed. Execution time: 3.04 minutes

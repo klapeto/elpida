@@ -1,0 +1,52 @@
+1796471960.624816420 ======================================================
+1796471960.626961713   Elpida ver. 0.0.1.1248 (Clang 21.1.0)
+1796471960.628975547   Elpida benchmarks ver. 1.0.0.1248
+1796471960.631083001 ======================================================
+1796471960.633187998 Run config:
+1796471960.635314032  - Iterations to run: 1
+1796471960.637270064  - Delay seconds between runs: 0
+1796471960.639209583  - Upload results: No
+1796471960.641121230  - Output format: Json
+1796471960.643031851  - Output path: power/stock.json
+1796471960.645014964  - Generate report: No
+1796471960.646891185  - Report export path: ./Elpida-Benchmark-Report.html
+1796471960.648777167  - Benchmarks path: 
+1796471960.650725866 Getting System information...
+1796471964.836146217 Starting benchmarking. Estimated execution time: 3.00 minutes
+1796471964.838259865 Currently executing: AES Decryption (Single thread)	(Progress: 0/36)
+1796471969.845973839 Currently executing: AES Encryption (Single thread)	(Progress: 1/36)
+1796471974.855658660 Currently executing: Base64 Decode (Single thread)	(Progress: 2/36)
+1796471979.861311937 Currently executing: Base64 Encode (Single thread)	(Progress: 3/36)
+1796471984.866941835 Currently executing: C++ Compilation (Single thread)	(Progress: 4/36)
+1796471990.261641922 Currently executing: FFT (Single thread)	(Progress: 5/36)
+1796471995.267334203 Currently executing: Json Parsing (Single thread)	(Progress: 6/36)
+1796472000.273196481 Currently executing: Matrix Inverse (Single thread)	(Progress: 7/36)
+1796472005.278965488 Currently executing: Matrix Multiplication (Single thread)	(Progress: 8/36)
+1796472010.284768059 Currently executing: NBody (Single thread)	(Progress: 9/36)
+1796472015.290663721 Currently executing: RSA Decryption (Single thread)	(Progress: 10/36)
+1796472020.321716083 Currently executing: RSA Encryption (Single thread)	(Progress: 11/36)
+1796472025.329999284 Currently executing: Ray Tracing (Single thread)	(Progress: 12/36)
+1796472030.336482845 Currently executing: Regex (Single thread)	(Progress: 13/36)
+1796472035.342457072 Currently executing: SVG Rasterization (Single thread)	(Progress: 14/36)
+1796472040.354657130 Currently executing: Xml Parsing (Single thread)	(Progress: 15/36)
+1796472045.360340208 Currently executing: Zlib Compression (Single thread)	(Progress: 16/36)
+1796472050.366584779 Currently executing: Zlib Decompression (Single thread)	(Progress: 17/36)
+1796472055.372683105 Currently executing: AES Decryption (Multi thread)	(Progress: 18/36)
+1796472060.399798734 Currently executing: AES Encryption (Multi thread)	(Progress: 19/36)
+1796472065.421757680 Currently executing: Base64 Decode (Multi thread)	(Progress: 20/36)
+1796472070.435696953 Currently executing: Base64 Encode (Multi thread)	(Progress: 21/36)
+1796472075.447869840 Currently executing: C++ Compilation (Multi thread)	(Progress: 22/36)
+1796472081.406535383 Currently executing: FFT (Multi thread)	(Progress: 23/36)
+1796472086.420058197 Currently executing: Json Parsing (Multi thread)	(Progress: 24/36)
+1796472091.440217175 Currently executing: Matrix Inverse (Multi thread)	(Progress: 25/36)
+1796472096.454808191 Currently executing: Matrix Multiplication (Multi thread)	(Progress: 26/36)
+1796472101.468920986 Currently executing: NBody (Multi thread)	(Progress: 27/36)
+1796472106.482749423 Currently executing: RSA Decryption (Multi thread)	(Progress: 28/36)
+1796472111.545647968 Currently executing: RSA Encryption (Multi thread)	(Progress: 29/36)
+1796472116.564634485 Currently executing: Ray Tracing (Multi thread)	(Progress: 30/36)
+1796472121.581290416 Currently executing: Regex (Multi thread)	(Progress: 31/36)
+1796472126.597288054 Currently executing: SVG Rasterization (Multi thread)	(Progress: 32/36)
+1796472131.632171487 Currently executing: Xml Parsing (Multi thread)	(Progress: 33/36)
+1796472136.654271230 Currently executing: Zlib Compression (Multi thread)	(Progress: 34/36)
+1796472141.668535907 Currently executing: Zlib Decompression (Multi thread)	(Progress: 35/36)
+1796472146.687365284 Benchmark completed. Execution time: 3.03 minutes
