@@ -1,0 +1,66 @@
+== aarch64-w64-mingw32 (CI build 1251, 38d24594)
+MatrixInverse4Task                  233 instr | loop of 206 instructions, calls: none
+CalculateFFTInPlaceTask              14 instr | loop of 8 instructions, calls: CalculateFFTInPlace<float>
+MatrixMultiplication32Task           30 instr | loop of 14 instructions, calls: memcpy, operator*<32ull>
+DynamicMatrixMultiplicationTask      36 instr | loop of 26 instructions, calls: Multiply, operator delete
+NBodyTask                            20 instr | loop of 9 instructions, calls: Advance
+== i386-w64-mingw32 (CI build 1251, 38d24594)
+MatrixInverse4Task                  305 instr | loop of 288 instructions, calls: none
+CalculateFFTInPlaceTask              22 instr | loop of 7 instructions, calls: CalculateFFTInPlace<float>
+MatrixMultiplication32Task           45 instr | loop of 13 instructions, calls: _memcpy, operator*<32u>
+DynamicMatrixMultiplicationTask      50 instr | loop of 28 instructions, calls: Multiply, operator delete
+NBodyTask                            19 instr | loop of 7 instructions, calls: Advance
+== x86_64-w64-mingw32 (CI build 1251, 38d24594)
+MatrixInverse4Task                  290 instr | loop of 257 instructions, calls: none
+CalculateFFTInPlaceTask              21 instr | loop of 6 instructions, calls: CalculateFFTInPlace<float>
+MatrixMultiplication32Task           39 instr | loop of 12 instructions, calls: memcpy, operator*<32ull>
+DynamicMatrixMultiplicationTask      57 instr | loop of 26 instructions, calls: Multiply, operator delete
+NBodyTask                            33 instr | loop of 7 instructions, calls: Advance
+== riscv64-linux-gnu (CI build 1251, 38d24594)
+MatrixInverse4Task                  315 instr | loop of 280 instructions, calls: none
+CalculateFFTInPlaceTask              18 instr | loop of 7 instructions, calls: CalculateFFTInPlace<float>
+MatrixMultiplication32Task           83 instr | loop of 39 instructions, calls: memcpy, memset
+DynamicMatrixMultiplicationTask      47 instr | loop of 29 instructions, calls: Multiply, operator delete
+NBodyTask                            23 instr | loop of 8 instructions, calls: Advance
+== aarch64-linux-gnu (CI build 1251, 38d24594)
+MatrixInverse4Task                  233 instr | loop of 206 instructions, calls: none
+CalculateFFTInPlaceTask              12 instr | loop of 8 instructions, calls: CalculateFFTInPlace<float>
+MatrixMultiplication32Task           26 instr | loop of 14 instructions, calls: memcpy, operator*<32ul>
+DynamicMatrixMultiplicationTask      35 instr | loop of 25 instructions, calls: Multiply, operator delete
+NBodyTask                            18 instr | loop of 9 instructions, calls: Advance
+== arm-linux-gnueabihf (CI build 1251, 38d24594)
+MatrixInverse4Task                  248 instr | loop of 242 instructions, calls: none
+CalculateFFTInPlaceTask              12 instr | loop of 8 instructions, calls: CalculateFFTInPlace<float>
+MatrixMultiplication32Task           25 instr | loop of 14 instructions, calls: memcpy, operator*<32u>
+DynamicMatrixMultiplicationTask      38 instr | loop of 27 instructions, calls: Multiply, operator delete
+NBodyTask                            16 instr | loop of 9 instructions, calls: Advance
+== i386-linux-gnu (CI build 1251, 38d24594)
+MatrixInverse4Task                  299 instr | loop of 280 instructions, calls: none
+CalculateFFTInPlaceTask              27 instr | loop of 6 instructions, calls: CalculateFFTInPlace<float>
+MatrixMultiplication32Task           40 instr | loop of 16 instructions, calls: memcpy, operator*<32u>
+DynamicMatrixMultiplicationTask      60 instr | loop of 34 instructions, calls: Multiply, operator delete
+NBodyTask                            22 instr | loop of 9 instructions, calls: Advance
+== x86_64-linux-gnu (CI build 1251, 38d24594)
+MatrixInverse4Task                  276 instr | loop of 257 instructions, calls: none
+CalculateFFTInPlaceTask              20 instr | loop of 6 instructions, calls: CalculateFFTInPlace<float>
+MatrixMultiplication32Task           36 instr | loop of 12 instructions, calls: memcpy, operator*<32ul>
+DynamicMatrixMultiplicationTask      55 instr | loop of 27 instructions, calls: Multiply, operator delete
+NBodyTask                            29 instr | loop of 7 instructions, calls: Advance
+== x86_64-linux-gnu, all full-run benchmarks (local release build of 38d24594)
+compilation-benchmarks     CompileWithClangTask                 46 instr | loop of 25 instructions, calls: ExecuteAction, createNullOutputFile
+compression-benchmarks     ZlibCompressionTask                 186 instr | loop of 25 instructions, calls: deflateReset, memcpy; loop of 24 instructions, calls: deflate, memcpy; loop of 90 instructions, calls: deflate, memcpy
+compression-benchmarks     ZlibDecompressionTask               186 instr | loop of 25 instructions, calls: inflateReset, memcpy; loop of 24 instructions, calls: inflate, memcpy; loop of 90 instructions, calls: inflate, memcpy
+encryption-benchmarks      AESDecryptTask                      172 instr | loop of 46 instructions, calls: EVP_CIPHER_CTX_free, EVP_CIPHER_CTX_new, EVP_DecryptFinal_ex, EVP_DecryptInit_ex, EVP_DecryptUpdate, EVP_aes_256_cbc
+encryption-benchmarks      AESEncryptTask                      172 instr | loop of 46 instructions, calls: EVP_CIPHER_CTX_free, EVP_CIPHER_CTX_new, EVP_EncryptFinal_ex, EVP_EncryptInit_ex, EVP_EncryptUpdate, EVP_aes_256_cbc
+encryption-benchmarks      RSADecryptTask                       81 instr | loop of 13 instructions, calls: EVP_PKEY_decrypt
+encryption-benchmarks      RSAEncryptTask                       85 instr | loop of 12 instructions, calls: EVP_PKEY_encrypt
+image-benchmarks           SvgParseTask                         56 instr | loop of 21 instructions, calls: SvgSvgElement, operator=, ~SvgElement
+image-benchmarks           RayTracingTask                       34 instr | loop of 8 instructions, calls: Render
+image-benchmarks           SvgCalculateTask                     44 instr | loop of 15 instructions, calls: SvgCalculatedDocument, operator=, ~SvgCalculatedShape
+image-benchmarks           SvgRasterizationTask                 35 instr | loop of 9 instructions, calls: Rasterize
+image-benchmarks           ParseXmlTask                        147 instr | loop of 76 instructions, calls: Parse, operator, operator delete, operator=; loop of 54 instructions, calls: Parse, operator, operator delete, operator=; loop of 42 instructions, calls: operator delete; loop of 20 instructions, calls: operator delete
+web-benchmarks             ParseJsonTask                        82 instr | loop of 34 instructions, calls: char_traits<char>>&>, destroy; loop of 36 instructions, calls: char_traits<char>>&>, destroy; loop of 35 instructions, calls: char_traits<char>>&>, destroy
+web-benchmarks             Base64DecodeTask                     56 instr | loop of 19 instructions, calls: Decode, operator delete
+web-benchmarks             Base64EncodeTask                     56 instr | loop of 19 instructions, calls: Encode, operator delete
+web-benchmarks             RegexTask                            38 instr | loop of 10 instructions, calls: cpp_regex_traits<char>>>
+web-benchmarks             ParseXmlTask                        147 instr | loop of 76 instructions, calls: Parse, operator, operator delete, operator=; loop of 54 instructions, calls: Parse, operator, operator delete, operator=; loop of 42 instructions, calls: operator delete; loop of 20 instructions, calls: operator delete

@@ -16,6 +16,7 @@
  */
 
 #include "MatrixMultiplication32Task.hpp"
+#include "Elpida/Core/Optimization.hpp"
 
 #include <random>
 
@@ -55,6 +56,10 @@ namespace Elpida::Benchmarks::Math
 	{
 		Exec([this]()
 		{
+			// The inputs never change: without this the compiler may compute the product once, outside the loop
+			// (as it did with matrix inverse, docs/development/run-to-run-spread.md).
+			DoNotOptimize(_a);
+			DoNotOptimize(_b);
 			_matrix = _a * _b;
 		});
 	}

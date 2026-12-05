@@ -341,6 +341,43 @@ setup (turbo off, `performance` governor, display manager disabled). A first mul
 [spread-sweep-results/matrix-inverse-2026-12-05/](spread-sweep-results/matrix-inverse-2026-12-05/). Scripts:
 [scripts/parity/matrix-inverse/](../../scripts/parity/matrix-inverse/).
 
+## Timed loops: hoisting check (2026-12-05)
+
+The matrix inverse work above found that the compiler had moved the inverse out of the timed loop (its input never
+changes and the code was inlined). Every other full-run task was checked for the same thing with
+[scripts/parity/timed-loops.py](../../scripts/parity/timed-loops.py), which lists the loops of each `Task::DoRunImpl`
+and what they call: a call inside the loop runs every iteration.
+
+- **All targets, all benchmarks: nothing is hoisted.** The math tasks on all eight CI targets of build 1251, and every
+  full-run task of a local x86_64 Linux release build. Compilation, compression, encryption, regex, JSON, XML, SVG,
+  Base64 and ray tracing call into other files or libraries (no link-time optimisation), so the compiler cannot move
+  that work. FFT and NBody call `CalculateFFTInPlace` / `Advance` and change their own data every iteration.
+- **Matrix multiplication 32x32** has the shape of the old inverse: two fixed inputs and a header template. On seven
+  targets `operator*` is called out of line; on riscv64 it is inlined, but the whole loop nest stays inside the timed
+  loop (compilers hoist straight-line invariant code, not loop nests). Safe today only because of those heuristics.
+
+**Change:** `DoNotOptimize(_a); DoNotOptimize(_b);` before the product in `MatrixMultiplication32Task`, as matrix
+inverse has. Effect on the generated code:
+
+| Target | Change |
+|---|---|
+| x86_64-linux-gnu (the reference machine's build) | none: the binary is byte-identical, so the base scores stand |
+| x86_64-w64-mingw32 | timed loop identical (the binary differs elsewhere) |
+| aarch64-linux-gnu | 2 more address computations per iteration, `operator*` still called |
+| riscv64-linux-gnu | register allocation and loop setup; the inlined loop nest has the same loads and arithmetic |
+
+Measured on the Raspberry Pi 4 (aarch64, single-thread, CPU 2, interleaved rounds, with / without per round):
+
+| Batch | Order | Result |
+|---|---|---|
+| 10 rounds, Pi throttling (85 °C, `throttled=0xe0008`) | without first in every round | 0.97, biased: the second variant always ran hotter |
+| 16 rounds, Pi throttling | alternating | median 0.9987 (spread of the rounds 0.68-1.06) |
+| 16 rounds, heatsink added (77-82 °C, no throttling) | alternating | **median 1.0002**, rounds 0.990-1.018; spreads 1.97% without, 1.17% with |
+| 16 rounds, heatsink, repeated (55-74 °C, no throttling) | alternating | **median 0.9996**, rounds 0.994-1.029; spreads 3.05% without, 0.69% with |
+
+No effect. Data: [spread-sweep-results/hoisting-2026-12-05/](spread-sweep-results/hoisting-2026-12-05/)
+(`timed-loops.txt` is the script's output for all targets).
+
 ## Reproducing
 
 ```
@@ -363,6 +400,9 @@ bash scripts/parity/matrix-inverse/compare.sh st.csv 20 st old=./math-old final=
 bash scripts/parity/matrix-inverse/compare.sh mt.csv 20 mt old=./math-old final=./math-final
 python3 scripts/parity/matrix-inverse/summary.py st.csv mt.csv      # --per-round on a throttling machine
 clang++ -std=c++17 -O2 -ffp-contract=off -march=x86-64 -Iinclude scripts/parity/matrix-inverse/check-inverses.cpp
+
+# Timed loops: does each task's work run inside its timed loop? (llvm-nm/llvm-objdump from PATH, any target)
+python3 scripts/parity/timed-loops.py ./math-benchmarks ./web-benchmarks [--task REGEX]
 
 # Micro task duration (scripts/parity/duration)
 bash scripts/parity/duration/run.sh BENCHMARKS_DIR results.csv 10 "5 15"
