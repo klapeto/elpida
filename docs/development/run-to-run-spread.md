@@ -320,11 +320,26 @@ closed form 262.
   because while one thread waited on a store its sibling used the core; the new code is limited by the execution units
   and scales 10x, about one per core. Multi-thread now measures the cores rather than how well hyper-threading hides
   stalls.
-- **Raspberry Pi 4 (Cortex-A72, aarch64), same builds for aarch64:** the closed form is 3.3x faster (median of the
-  per-round ratios; 10 rounds). The machine was throttling (85 °C, `get_throttled` 0xe0008), so its spreads (43-55%)
-  mean nothing; within a round the two builds ran back to back. The gain is much smaller than on the 10900K, so the
-  old benchmark penalised this x86 core's store forwarding far more than the Pi's: it was not measuring the same thing
-  on both.
+- **Raspberry Pi 4 (Cortex-A72, aarch64), same builds for aarch64, single-thread:** the closed form is **3.58x**
+  faster (16 rounds, order alternating, heatsink fitted, 54-68 °C, no throttling; `pi4-st-heatsink.csv`). Spread 0.03%
+  (all 16 runs identical) against 5.58% for the old code, whose runs sit on three levels (0.958, 1.000, 1.014). A first
+  measurement without the heatsink gave 3.3x (10 rounds, throttling at 85 °C, `get_throttled` 0xe0008, spreads
+  43-55%; `pi4-aarch64.csv`). The gain is much smaller than on the 10900K, so the old benchmark penalised this x86
+  core's store forwarding far more than the Pi's: it was not measuring the same thing on both.
+- **Raspberry Pi 4, multi-thread: not measured.** Four attempts (old and closed form alternating, all four cores, the
+  CPU at 1.8 GHz) each ended with the board resetting, after about 60 s, 23 s, 19 s and 4 s of load. A per-second log
+  of `get_throttled`, temperature, core voltage and clock (`scripts/parity/matrix-inverse/pi-mt-throttle.sh`) showed
+  nothing before any reset: no throttle or under-voltage flag set during the run, 74-79 °C, 0.936-0.946 V, 1.8 GHz
+  throughout; the kernel logged nothing. Single-thread runs never reset. A board fault under full load (supply or the
+  newly fitted heatsink), not the benchmark; abandoned. The rounds completed before the resets (closed form
+  3.3-3.75x) are kept with the logs (`pi4-mt-reset*`) but are too few to use.
+- **Intel i3-330M (Westmere, 2 cores / 4 threads, 2.13 GHz, no turbo), same x86_64 builds as the 10900K:** the closed
+  form is **6.01x** faster single-thread and **3.88x** multi-thread (16 rounds each, order alternating; `ondemand`
+  governor, the busy core at 2.13 GHz throughout; `i3-330m-*`, script `scripts/parity/matrix-inverse/alternating.sh`).
+  Spreads: single-thread 5.43% old (two levels, 0.96 and 1.00) against 1.31% closed form; multi-thread 0.41% old,
+  1.36% closed form. Multi-thread over single-thread was 3.1x on two cores with the old code (hyper-threading hid the
+  stalls) and is 2.0x with the closed form, as on the 10900K. Single-thread gains by CPU: 10900K 8.6x, i3-330M 6.0x,
+  Pi 4 3.6x: the old benchmark ranked cores by how they handle store-forwarding stalls.
 - **Linux / Windows parity** (`disasm-parity.py`, x86_64): timed loop 257 instructions on Linux, 260 on Windows, the
   same stack accesses (16-byte spills), no calls; the Windows ABI's `xmm6`-`xmm15` saves are outside the loop. 0
   violations on Linux, Windows and aarch64. (`disasm-parity.py` did not find any task before this: its default roots

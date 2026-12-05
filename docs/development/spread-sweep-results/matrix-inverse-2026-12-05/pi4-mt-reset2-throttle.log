@@ -1,0 +1,27 @@
+20:26:42 start 1 orig
+20:26:42 throttled=0x0 temp=63.7'C volt=0.9140V frequency(48)=1400361344
+20:26:43 throttled=0x0 temp=68.6'C volt=0.9360V frequency(48)=1800457088
+20:26:44 throttled=0x0 temp=69.6'C volt=0.9360V frequency(48)=1800457088
+20:26:45 throttled=0x0 temp=70.6'C volt=0.9360V frequency(48)=1800404352
+20:26:46 throttled=0x0 temp=72.0'C volt=0.9360V frequency(48)=1800457088
+20:26:47 start 1 final
+20:26:47 throttled=0x0 temp=73.0'C volt=0.9360V frequency(48)=1800404352
+20:26:49 throttled=0x0 temp=73.5'C volt=0.9360V frequency(48)=1800404352
+20:26:50 throttled=0x0 temp=74.5'C volt=0.9360V frequency(48)=1800457088
+20:26:51 throttled=0x0 temp=75.0'C volt=0.9360V frequency(48)=1800457088
+20:26:52 throttled=0x0 temp=75.0'C volt=0.9360V frequency(48)=1800404352
+20:26:52 start 2 final
+20:26:53 throttled=0x0 temp=76.9'C volt=0.9360V frequency(48)=1800457088
+20:26:54 throttled=0x0 temp=76.9'C volt=0.9360V frequency(48)=1800457088
+20:26:55 throttled=0x0 temp=77.4'C volt=0.9360V frequency(48)=1800457088
+20:26:56 throttled=0x0 temp=78.8'C volt=0.9360V frequency(48)=1800457088
+20:26:57 start 2 orig
+20:26:57 throttled=0x0 temp=78.4'C volt=0.9360V frequency(48)=1800457088
+20:26:58 throttled=0x0 temp=77.9'C volt=0.9360V frequency(48)=1800457088
+20:26:59 throttled=0x0 temp=77.4'C volt=0.9360V frequency(48)=1800457088
+20:27:01 throttled=0x0 temp=77.9'C volt=0.9360V frequency(48)=1800404352
+20:27:02 throttled=0x0 temp=78.4'C volt=0.9360V frequency(48)=1800404352
+20:27:02 start 3 orig
+20:27:03 throttled=0x0 temp=79.3'C volt=0.9360V frequency(48)=1800404352
+20:27:04 throttled=0x0 temp=78.8'C volt=0.9360V frequency(48)=1800457088
+20:27:05 throttled=0x0 temp=78.8'C volt=0.9360V frequency(48)=1800457088

@@ -1,0 +1,5 @@
+round,variant,threads,result
+1,orig,mt,211162246.69456896
+1,final,mt,792725311.8462279
+2,final,mt,824751292.8766987
+2,orig,mt,223045760.63959807
