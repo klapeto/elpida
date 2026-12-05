@@ -120,6 +120,16 @@ Two observations from the profile on the 7950X3D (all 18 benchmarks, `perf recor
 
 ## XML parsing: misprediction episodes (2026-12-03)
 
+**Summary (closed 2026-12-06).** On the i9-10900K, XML single-thread runs sometimes lose up to 10-16%: for 0.25-1 s
+at a time the branch predictor mispredicts the parser's conditional branches about 2.5 times as often, then recovers.
+About one run in five has such an episode. The cause is inside the core's direction predictor: the work, the data, the
+memory layout, the allocator, the kernel and interrupts, the sibling logical CPU, turbo, SMIs and the machine setup are
+all ruled out, and no software event starts an episode. It is specific to this CPU and this benchmark: JSON parsing on
+the same machine has none, the i3-330M (Westmere) and the i7-1065G7 (Ice Lake, eight times fewer mispredicts on this
+parser) have none, and every XML input size from 4.5 to 54 KB has them. The dips only go down, and the base scores are
+medians of 20 runs, so the base scores are not affected; single XML results on Skylake-family CPUs such as the 10900K
+vary more than other benchmarks. Nothing in the benchmark was changed. Details follow.
+
 The reference run of 2026-12-03 ([reference-runs/2026-12-03/](reference-runs/2026-12-03/README.md)) spread 16% for
 XML single-thread: one or two of 10 runs lost 10-16%. Investigated on the i9-10900K; method, setups and scripts are at
 the end of this section.
@@ -210,8 +220,18 @@ DRM connector polling on the headless machine logged `hogged CPU for >10000us` w
 run; with polling off the second run spread as much, so it was not the cause either.
 
 **Other CPUs.** On the i3-330M (20 runs, `ondemand` governor) XML spread 2.9% without dips like these (worst 0.975);
-it does spread 4.6-4.9% in shorter runs ([web-benchmark-inputs.md](web-benchmark-inputs.md)). The i7-1065G7 (Ice
-Lake) was not measured.
+it does spread 4.6-4.9% in shorter runs ([web-benchmark-inputs.md](web-benchmark-inputs.md)).
+
+The i7-1065G7 (Ice Lake, Surface Book 3 on AC, Ubuntu 24.04, turbo on, `powersave` governor; 2026-12-05) has **no
+episodes**: 20 runs with the counters above on CPU 2 (`br_misp_retired.cond`; Ice Lake has no `hw_interrupts.received`),
+the same local build as the 8 KB size test. 0 episode intervals of 400; the worst interval has 1.37x the median
+mispredict rate. Its predictor mispredicts 0.19 conditional branches per 1000 instructions on this parser, eight times
+fewer than the 10900K's 1.5, at IPC 3.55 (10900K 2.64). Result spread 5.7% from one run (0.949): three intervals at IPC
+2.0-2.6 with the mispredict rate barely changed (0.21-0.23) and one at 3.2 GHz, so not an episode; the other 19 runs
+are within 1.3% (at 3.4-3.9 GHz, up to 71 °C; `clock.log`). An earlier results-only start of 4 runs (stopped when perf
+was unlocked) is kept as `results-aborted.csv`
+([spread-sweep-results/xml-1065g7-2026-12-05/](spread-sweep-results/xml-1065g7-2026-12-05/),
+`scripts/parity/xml-episodes/counters-1065g7.sh`).
 
 **Conclusion.** The episodes are something in the 10900K's core degrading the direction predictor's trained state for
 this code, not the data, the layout, the allocator or the machine's setup. What does it was not found; kernel work and
@@ -259,6 +279,7 @@ own (characters per second). Scripts: [scripts/parity/xml-episodes/](../../scrip
 | Kernel / user split (2026-12-05) | CI 1251 | 20 | off | disabled | `PERCPU=2`, events `cycles,instructions,instructions:k,br_misp_retired.conditional:u,br_misp_retired.conditional:k,hw_interrupts.received`; 83% counted |
 | JSON, same counters (2026-12-05) | CI 1251 | 20 | off | disabled | as the row above, `--index=1` (JSON parsing) |
 | Input size (2026-12-05) | local, 5 inputs | 20 each, interleaved | off | disabled | `sizes.sh`, the counters above |
+| i7-1065G7 (2026-12-05) | local (8 KB build) | 20 | on (laptop) | n/a | `PERCPU=2`, `br_misp_retired.cond:u/:k`, no interrupt event |
 
 "Login screen" is `gdm`: stopped with `systemctl stop gdm`, running after a reboot, disabled with
 `systemctl set-default multi-user.target`. The i3-330M runs: local build, 20 runs, pinned to CPU 2, `ondemand` governor,
