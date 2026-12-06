@@ -61,8 +61,8 @@ Record of the setup (keep it current; a change here means measuring the base sco
 | Held packages | `linux-image-generic`, `linux-headers-generic`, `linux-image-7.0.0-43-generic`, `intel-microcode` (`apt-mark showhold`) |
 | Boot target | `multi-user.target` (no display manager) |
 | Kernel command line | `drm_kms_helper.poll=0` added to `GRUB_CMDLINE_LINUX_DEFAULT` (2026-12-06): no display connector polling. With no monitor attached the i915 driver polled every few seconds for tens of ms on one CPU, lowering a single-thread result by up to 1.5% in about one run in five ([run-to-run-spread.md](run-to-run-spread.md#matrix-inverse-the-low-runs-2026-12-06)). The 2026-12-05 base scores were measured with polling on (medians, not affected beyond their spread) |
-| Disabled (2026-12-05) | `unattended-upgrades`; timers `apt-daily`, `apt-daily-upgrade`, `fwupd-refresh`, `update-notifier-download`, `motd-news`, `sysstat-collect`, `sysstat-summary`, `sysstat-rotate`; services and sockets `snapd`, `cups`, `cups-browsed`, `avahi-daemon`, `bluetooth`, `ModemManager`, `fwupd` |
-| Left running | `thermald` (stock; the power limits read Intel's defaults, 125 W / 250 W / 56 s) and the housekeeping timers (`anacron`, `logrotate`, `man-db`, `dpkg-db-backup`, `fstrim`, `e2scrub_all`, `systemd-tmpfiles-clean`, `update-notifier-motd`) |
+| Disabled (2026-12-05) | `unattended-upgrades`; timers `apt-daily`, `apt-daily-upgrade`, `fwupd-refresh`, `update-notifier-download`, `motd-news`, `sysstat-collect`, `sysstat-summary`, `sysstat-rotate`; services and sockets `snapd`, `cups`, `cups-browsed`, `avahi-daemon`, `bluetooth`, `ModemManager`, `fwupd`; user timers `ubuntu-insights-collect`, `ubuntu-insights-upload` (2026-12-06, `sudo systemctl --global disable`: the upload ran during the 2026-12-06 spread test) |
+| Left running | `thermald` (stock; the power limits read Intel's defaults, 125 W / 250 W / 56 s) the user timers `launchpadlib-cache-clean` (skips: no cache) and `snap.firmware-updater.firmware-notifier` (fails: snapd is disabled), and the housekeeping timers (`anacron`, `logrotate`, `man-db`, `dpkg-db-backup`, `fstrim`, `e2scrub_all`, `systemd-tmpfiles-clean`, `update-notifier-motd`) |
 
 Keep the machine frozen: no BIOS or microcode updates and no automatic upgrades, unless the base scores are measured
 again afterwards. Until 2026-12-05 the holds described here had not been applied and unattended upgrades were on (they
@@ -103,7 +103,7 @@ While Elpida is in beta, changed base scores do not need a benchmarks version bu
    GNOME greeter's `gnome-shell` disturbs runs. Run over ssh or on a text console. No other users or jobs; check `uptime`
    shows a load near 0 before starting. The reference machine boots to a text console
    (`sudo systemctl set-default multi-user.target`), so the display manager is not running after a reboot.
-   Check `systemctl list-timers` and start when no timer is due during the session (about 40 minutes per 10 runs);
+   Check `systemctl list-timers` (and `systemctl --user list-timers`) and start when no timer is due during the session (about 40 minutes per 10 runs); do not log in to the machine while it runs (an ssh login starts a user session on some CPU);
    `anacron` fires every hour but runs its daily jobs only once a day. `apt-mark showhold` must list the held packages
    of the setup record, and `/proc/cmdline` must contain `drm_kms_helper.poll=0`.
 5. **Run** full runs, 10 per CLI invocation, until there are at least 20 (the 2026-12-05 base scores come from 20):

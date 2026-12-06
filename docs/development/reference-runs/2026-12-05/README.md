@@ -54,7 +54,7 @@ largest spread (max-min)/median: 18.41%
 ## Compared with the 2026-12-04 base scores
 
 - **Matrix inverse (4x4):** 8.667x single-thread, 5.024x multi-thread, the closed-form inverse. Single-thread spread
-  0.70% (19 of 20 runs within 0.03%, one at 0.993); it was 2.8% with the old code.
+  0.70% (18 of 20 runs within 0.03%, one at 0.9997, one at 0.993); it was 2.8% with the old code.
 - **The other 34 base scores** are within 0.45% of the 2026-12-04 ones (largest: single-thread XML and multi-thread
   compilation, both 0.9955); 29 of them within 0.2%. The two halves of the session agree within 0.61% except single-thread XML
   (-1.48%, its misprediction episodes).
