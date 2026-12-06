@@ -335,10 +335,10 @@ spread).
 
 The benchmark mostly measured store-forwarding stalls (see [Per benchmark](#per-benchmark)), and their length depends
 on the stack alignment, so the single-thread result landed on several levels per run (4.2-4.5% spread; once 0.70 of
-the median in the 15 s test above). Two other ways to compute the same inverse were added to
-`Elpida::Math::Matrix` (`include/Elpida/Math/Matrix.hpp`), and the benchmark now uses the second:
+the median in the 15 s test above). Two other ways to compute the same inverse were tested; the second was added to
+`Elpida::Math::Matrix` (`include/Elpida/Math/Matrix.hpp`) and the benchmark uses it:
 
-- **`CalculateInverseDirect()`**: the same cofactor expansion, the same operations in the same order, but each
+- **`CalculateInverseDirect()`** (test only; in commit 6265cb40, removed afterwards): the same cofactor expansion, the same operations in the same order, but each
   determinant reads the matrix's own values: the rows and columns a minor keeps are template arguments (bit masks), so
   no submatrix is copied. Results are **bit-identical** to `CalculateInverse()` (1,000,000 matrices: the benchmark's and
   999,999 random ones).
@@ -365,10 +365,10 @@ closed form 262.
 
 | i9-10900K, turbo off, 5 s, ASLR on | Median (numbers/s) | vs old | Spread | Stdev | Runs |
 |---|---|---|---|---|---|
-| Single-thread: old (`CalculateInverse`) | 72.0 M | 1.00 | 4.45% | 1.66% | five levels, 0.976-1.020 |
+| Single-thread: old (`CalculateInverse`) | 72.0 M | 1.00 | 4.45% | 1.66% | 0.976, 0.991, 0.995, 1.005-1.009, 1.020 |
 | Single-thread: direct | 578 M | 8.02 | 1.55% | 0.55% | 14 of 20 at 1.000, others 0.985-0.997 |
 | Single-thread: closed form | 641 M | 8.90 | 1.49% | 0.65% | 15 of 20 at 1.000, five at 0.985 |
-| Single-thread: CI 1250 (release) | 74.7 M | 1.00 | 4.18% | 1.47% | seven levels, 0.969-1.011 |
+| Single-thread: CI 1250 (release) | 74.7 M | 1.00 | 4.18% | 1.47% | 0.969-0.970, 0.983-0.986, 0.996, 1.000, 1.011 |
 | Single-thread: final (closed form) | 641 M | 8.58 | 1.52% | 0.53% | 17 of 20 at 1.000, three at 0.985-0.986 |
 | Multi-thread: CI 1250 | 1.28 G | 1.00 | 0.30% | 0.08% | |
 | Multi-thread: final | 6.40 G | 5.00 | 0.18% | 0.06% | |
@@ -470,7 +470,7 @@ benchmark: **the i915 driver's display connector polling** ran on the benchmark'
   was not running for about 70 ms (`counters-poll-on/`).
 - **Something else ran.** 20 runs under `perf record -C 2 --switch-events`: in the four low runs kernel workers
   (`kworker/2:*`, the system `events` and `mm_percpu_wq` workqueues) held CPU 2 for 70-72 ms, preempting the benchmark
-  280-380 times; in the others for 0.4-1 ms. The kernel log of that boot reported `output_poll_execute` and
+  280-380 times; in the others for 0.5-0.6 ms. The kernel log of that boot reported `output_poll_execute` and
   `i915_hpd_poll_init_work [i915] hogged CPU for >10000us` 1027 times: with no monitor attached the driver polls
   the connectors every few seconds, and the work (tens of ms) runs on a per-CPU worker, so on the benchmark's CPU in
   about one run in five. (Kernel symbols are hidden on the machine, `kptr_restrict` 1; the samples fall in module code.)
@@ -486,6 +486,42 @@ Data: [spread-sweep-results/matrix-inverse-low-2026-12-06/](spread-sweep-results
 (the switch records as `perf script` text, compressed). Scripts: `scripts/parity/matrix-inverse/switches.sh` and
 `switches.py`; the counters with `scripts/parity/xml-episodes/intervals.sh` and
 `EVENTS=cycles,instructions,ld_blocks_partial.address_alias,ld_blocks.store_forward,mem_inst_retired.split_loads,mem_inst_retired.split_stores`.
+
+## SVG rasterization: the low runs (2026-12-06)
+
+The full spread test of 2026-12-06 ([reference-runs/2026-12-06-spread/](reference-runs/2026-12-06-spread/)) had two
+low SVG single-thread runs (0.985, 0.946) with 18 of 20 within 0.01%. They are not preemption like matrix inverse's:
+**where the process's memory lands decides it, through 4K aliasing**, and a run that lands badly is slow for its whole
+5 s. All batches: CI 1251, `image-benchmarks --index=2 --config=1 --config=0.06 --config=32 --microtask-duration=5`,
+pinned to CPU 2, turbo off, performance governor, display polling off; one ssh session waiting for the end, no other
+logins.
+
+| Batch | Runs | Spread | Below 0.99 | What it showed |
+|---|---|---|---|---|
+| Context switches on CPU 2 | 30 | 2.67% | 2 (0.974, 0.987) | nothing else ran: kernel workers 0.4-0.6 ms in every run, low or not; the only other thread (perf could not name it, 0.8-4 ms) runs in normal runs too |
+| Counters every 250 ms | 30 | 2.07% | 1 (0.980) | the low run's IPC is 3.513 instead of 3.587 in **every** interval; mispredicts, L1, L2 and LLC misses the same as in normal runs |
+| Memory events, address randomisation on | 30 | 0.37% | 0 | 4K aliasing differs per run (0.03-2.4 per 1000 instructions); the two slowest runs (0.997, 0.999) have the most; store-forwarding blocks, split loads and stores the same in every run |
+| The same with randomisation off (`setarch -R`) | 30 | 0.05% | 0 | |
+| Interleaved, randomisation on | 100 | 3.43% | 2 (0.968, 0.983) | DSB share (99.4-99.6%) and DSB-to-MITE penalty the same in low and normal runs |
+| Interleaved, randomisation off | 100 | **0.03%** | 0 | |
+| Page walks, randomisation on | 100 | 3.98% | 6 (0.963-0.983) | load, store and instruction page walks under 0.01% of cycles in every run (correlation with the result at most 0.09): TLB not involved |
+
+- **Randomisation off removes the spread** (3.43% -> 0.03% in the same 100 interleaved rounds), so the low runs are a
+  property of the layout, not of time or of the machine.
+- **4K aliasing explains nearly all of it.** In the two batches of 100 randomised runs with aliasing counted, 17 runs
+  have more than 3 aliasing events per 1000 instructions and 7 of them are below 0.99 (0.963-0.983); of the other 183
+  runs one is (0.983, with no aliasing, unexplained). The amount of aliasing does not set the loss: at about 4 per
+  1000, runs land at 0.963, 0.967, 0.968, 0.983 but also 0.996; at 25 per 1000, 0.978. Which loads alias with which
+  stores matters, not how many. This agrees with the 2026-11-16 sweep (aliasing -0.95, [Results](#results)).
+- About one randomised run in 25 is below 0.99, by up to 3.7%. Only downwards, so the base scores (medians of 20) are
+  not affected; a single user result can be.
+
+Not changed: the rasterizer's buffers are the place to fix it (an allocation layout that keeps the buffers the hot loop
+loads from and stores to apart in their low 12 address bits), not done. Data:
+[spread-sweep-results/svg-dips-2026-12-06/](spread-sweep-results/svg-dips-2026-12-06/) (`switches.txt.xz` with
+`summary.txt`, `counters/`, `memory-events/`, `memory-events-aslr-off/`, `aslr-on-off-100/`, `tlb-100/`). Scripts:
+`scripts/parity/svg-dips.sh` (the two memory-event batches), `svg-dips-aslr.sh` (interleaved), `svg-dips-tlb.sh`,
+`svg-dips-summary.py`; the switches and counters with the matrix inverse and XML scripts.
 
 ## Reproducing
 
@@ -513,7 +549,8 @@ sudo bash scripts/parity/xml-episodes/smi.sh 20 smi ./web-benchmarks --index=0 -
 bash scripts/parity/matrix-inverse/compare.sh st.csv 20 st old=./math-old final=./math-final
 bash scripts/parity/matrix-inverse/compare.sh mt.csv 20 mt old=./math-old final=./math-final
 python3 scripts/parity/matrix-inverse/summary.py st.csv mt.csv      # --per-round on a throttling machine
-clang++ -std=c++17 -O2 -ffp-contract=off -march=x86-64 -Iinclude scripts/parity/matrix-inverse/check-inverses.cpp
+mkdir -p minv/Elpida/Math && git show 6265cb40:include/Elpida/Math/Matrix.hpp > minv/Elpida/Math/Matrix.hpp   # the header with CalculateInverseDirect
+clang++ -std=c++17 -O2 -ffp-contract=off -march=x86-64 -Iminv -Iinclude scripts/parity/matrix-inverse/check-inverses.cpp
 
 # Timed loops: does each task's work run inside its timed loop? (llvm-nm/llvm-objdump from PATH, any target)
 python3 scripts/parity/timed-loops.py ./math-benchmarks ./web-benchmarks [--task REGEX]
@@ -523,6 +560,11 @@ bash scripts/parity/matrix-inverse/switches.sh sw 20 ./math-benchmarks --index=3
 for r in $(seq 20); do echo "RUN $r $(cat sw/res-$r.txt)"; perf script -i sw/sw-$r.data --show-switch-events \
     -F comm,pid,tid,cpu,time,event | grep "SWITCH_CPU_WIDE OUT"; done > switches.txt
 python3 scripts/parity/matrix-inverse/switches.py switches.txt
+
+# SVG low runs (image-benchmarks --index=2 --config=1 --config=0.06 --config=32), on the reference machine
+B=./image-benchmarks bash scripts/parity/svg-dips-aslr.sh 100   # writes big/on, big/off
+python3 scripts/parity/svg-dips-summary.py big
+B=./image-benchmarks bash scripts/parity/svg-dips-tlb.sh 100    # tlb/on
 
 # Micro task duration (scripts/parity/duration)
 bash scripts/parity/duration/run.sh BENCHMARKS_DIR results.csv 10 "5 15"
