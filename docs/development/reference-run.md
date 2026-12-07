@@ -103,10 +103,10 @@ While Elpida is in beta, changed base scores do not need a benchmarks version bu
    GNOME greeter's `gnome-shell` disturbs runs. Run over ssh or on a text console. No other users or jobs; check `uptime`
    shows a load near 0 before starting. The reference machine boots to a text console
    (`sudo systemctl set-default multi-user.target`), so the display manager is not running after a reboot.
-   Check `systemctl list-timers` (and `systemctl --user list-timers`) and start when no timer is due during the session (about 40 minutes per 10 runs); do not log in to the machine while it runs (an ssh login starts a user session on some CPU);
+   Check `systemctl list-timers` (and `systemctl --user list-timers`) and start when no timer is due during the session (about 31 minutes per 10 runs); do not log in to the machine while it runs (an ssh login starts a user session on some CPU);
    `anacron` fires every hour but runs its daily jobs only once a day. `apt-mark showhold` must list the held packages
    of the setup record, and `/proc/cmdline` must contain `drm_kms_helper.poll=0`.
-5. **Run** full runs, 10 per CLI invocation, until there are at least 20 (the 2026-12-05 base scores come from 20):
+5. **Run** full runs, 10 per CLI invocation, until there are at least 20 (the 2026-12-07 base scores come from 20):
 
    ```
    ./elpida-cli --iterations=10 --format=json --quiet --output=reference-$(date +%Y%m%d).json
@@ -119,8 +119,9 @@ While Elpida is in beta, changed base scores do not need a benchmarks version bu
    ((max - min) / median) of every benchmark. Expect at most about 1% single-thread and 2% multi-thread. If a benchmark is
    far above that, look for the cause (a background job, thermal limits) and run again rather than accept it.
 7. **Write the base scores.**
-   `python3 scripts/reference/base-scores.py --write reference-*.json` replaces the 36 numbers in
-   `apps/Application/BenchmarkBaseScores.hpp` with the medians. This is the only place to change: the Android app and
+   `python3 scripts/reference/base-scores.py --write reference-*.json` replaces the 20 base scores (18 single-thread,
+   2 multi-thread) in `apps/Application/BenchmarkBaseScores.hpp` with the medians; the unused multi-thread entries of
+   the single-thread-only benchmarks are left as they are. This is the only place to change: the Android app and
    the website get the base scores from the info dumpers (`apps/BackEndInfoDumper` writes `baseScore`), which read this
    header.
 8. **Keep the evidence.** Commit the result file and the script's table under `docs/development/reference-runs/` with the

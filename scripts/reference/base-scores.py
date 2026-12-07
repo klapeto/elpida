@@ -15,8 +15,10 @@ import sys
 from pathlib import Path
 
 HEADER = Path(__file__).resolve().parents[2] / "apps/Application/BenchmarkBaseScores.hpp"
-# "Name", { "single-thread uuid", score, "multi-thread uuid", score,
-ENTRY = re.compile(r'"([^"]+)",\s*\{\s*"([0-9a-f-]{36})",\s*([0-9.eE+-]+),\s*"([0-9a-f-]{36})",\s*([0-9.eE+-]+),')
+# "Name", { "single-thread uuid", score, "multi-thread uuid", score, Generate<...>, multi-thread order,
+# (order 0: the full run runs the benchmark single-thread only; its multi-thread entry is unused and left as it is)
+ENTRY = re.compile(r'"([^"]+)",\s*\{\s*"([0-9a-f-]{36})",\s*([0-9.eE+-]+),\s*"([0-9a-f-]{36})",\s*([0-9.eE+-]+),'
+                   r'(?=\s*Generate<\w+>,\s*(\d+),)')
 
 
 def load(path):
@@ -34,9 +36,10 @@ def main():
     header = HEADER.read_text(encoding="utf-8")
     entries = ENTRY.findall(header)
     names = {}
-    for name, st, _, mt, _ in entries:
+    for name, st, _, mt, _, order in entries:
         names[st] = (name, "single")
-        names[mt] = (name, "multi")
+        if int(order) > 0:
+            names[mt] = (name, "multi")
 
     values, cpus, versions, runs = {}, set(), set(), 0
     for path in args.results:
@@ -60,9 +63,12 @@ def main():
     print(f"{'Benchmark':32} {'single-thread':>16} {'spread':>7} {'multi-thread':>16} {'spread':>7}")
     medians = {uuid: statistics.median(v) for uuid, v in values.items()}
     worst = 0.0
-    for name, st, _, mt, _ in entries:
+    for name, st, _, mt, _, order in entries:
         cells = []
         for uuid in (st, mt):
+            if uuid not in values:
+                cells.append(f"{'-':>16} {'':7}")
+                continue
             v = values[uuid]
             spread = (max(v) - min(v)) / medians[uuid] * 100
             worst = max(worst, spread)
@@ -72,9 +78,10 @@ def main():
 
     if args.write:
         def replace(match):
-            name, st, _, mt, _ = match.groups()
+            name, st, _, mt, mt_score, order = match.groups()
+            mt_value = f"{medians[mt]:.6f}" if mt in medians else mt_score
             return f'"{name}",\n                    {{\n                        "{st}",\n                        ' \
-                   f'{medians[st]:.6f},\n                        "{mt}",\n                        {medians[mt]:.6f},'
+                   f'{medians[st]:.6f},\n                        "{mt}",\n                        {mt_value},'
         HEADER.write_text(ENTRY.sub(replace, header), encoding="utf-8")
         print(f"wrote {HEADER}")
 

@@ -89,14 +89,15 @@ machine's results ([section 4](#4-base-scores-and-the-scale)).
 ## 4. Base scores and the scale
 
 The 20 base scores in `apps/Application/BenchmarkBaseScores.hpp` are the medians of at least 20 full runs of the CI
-build on the reference machine (i9-10900K, turbo off), measured with the procedure in
+build on the reference machine ([2026-12-07](reference-runs/2026-12-07/README.md)) (i9-10900K, turbo off), measured with the procedure in
 [reference-run.md](reference-run.md). Turbo is off so that every core runs at a fixed 3.7 GHz and a base score does not
 depend on power limits, the benchmark's position in the run or the cooling.
 
 - With the geometric mean the base scores only set the **scale** (what 1000 means); they cancel in every comparison
   between machines.
 - **×1000** (2026-12-05, `ScoreCalculator::ScoreScale`): the reference machine with turbo off scores 1000 single-thread,
-  multi-thread and total; at its default settings (turbo on) about 1380 single-thread, 1250 multi-thread, 1310 total.
+  multi-thread and total; at its default settings (turbo on) about 1380 single-thread, 1250 multi-thread, 1310 total
+  with the full run of 2026-12-05 (36 results; not measured again since the multi-thread part changed on 2026-12-07).
   Scores are shown as whole numbers; the run-to-run spread (0.1-2%) is 1-20 points. A `double` holds every integer
   exactly up to 2^53, so precision is not a concern.
 - The Android app and the website get the base scores from the info dumpers (`apps/BackEndInfoDumper`, `baseScore`),
