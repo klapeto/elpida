@@ -29,6 +29,7 @@
 #include "SvgRasterizationBenchmark.hpp"
 #include "SvgRasterizationFromFileBenchmark.hpp"
 #include "RayTracingBenchmark.hpp"
+#include "TiledRayTracingBenchmark.hpp"
 
 using namespace Elpida;
 using namespace Elpida::Benchmarks::Image;
@@ -42,6 +43,7 @@ ELPIDA_CREATE_BENCHMARK_GROUP_FUNC()
 	vec.emplace_back(new SvgRasterizationBenchmark());
 	vec.emplace_back(new SvgRasterizationFromFileBenchmark());
 	vec.emplace_back(new RayTracingBenchmark());
+	vec.emplace_back(new TiledRayTracingBenchmark());
 
 	return new BenchmarkGroup("Image benchmarks", std::move(vec));
 }

@@ -21,6 +21,11 @@ add_library(elpida-image-benchmarks
         SvgRasterizationFromFileBenchmark.cpp
         RayTracingTask.cpp
         RayTracingBenchmark.cpp
+        TiledRayTracingFrame.cpp
+        TiledRayTracingFrameData.cpp
+        TiledRayTracingSetupTask.cpp
+        TiledRayTracingRenderTask.cpp
+        TiledRayTracingBenchmark.cpp
         SceneCreator.cpp)
 
 target_include_directories(elpida-image-benchmarks PRIVATE

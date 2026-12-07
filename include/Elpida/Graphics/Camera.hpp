@@ -55,6 +55,44 @@ namespace Elpida::Graphics
 			}
 		}
 
+		/**
+		 * @brief Renders count x count pixels spread over the frame: (x0 + i * step, y0 + j * step), with
+		 * samplesPerSide x samplesPerSide rays per pixel on a regular grid inside the pixel, averaged. Every pixel
+		 * depends only on its coordinates, so the frame is the same in whatever order and by whichever threads its
+		 * pixels are rendered.
+		 */
+		void RenderInterleaved(const Scene<T>& scene, FrameBuffer<T>& frameBuffer, std::size_t x0, std::size_t y0,
+				std::size_t step, std::size_t count, std::size_t samplesPerSide) const
+		{
+			const auto height = T(frameBuffer.GetHeight());
+			const auto width = T(frameBuffer.GetWidth());
+			const T sampleStep = T(1.0) / T(samplesPerSide);
+			const T weight = T(1.0) / T(samplesPerSide * samplesPerSide);
+
+			Ray<T> a, b;
+			for (std::size_t j = 0; j < count; ++j)
+			{
+				auto y = y0 + j * step;
+				for (std::size_t i = 0; i < count; ++i)
+				{
+					auto x = x0 + i * step;
+					Color<T> sum(0.0, 0.0, 0.0);
+					for (std::size_t sy = 0; sy < samplesPerSide; ++sy)
+					{
+						GenerateRayPair((T(y) + (T(sy) + T(0.5)) * sampleStep) / height, a, b);
+						for (std::size_t sx = 0; sx < samplesPerSide; ++sx)
+						{
+							auto xp = (T(x) + (T(sx) + T(0.5)) * sampleStep) / width;
+							auto origin = (a.GetOrigin() * xp) + (b.GetOrigin() * (1.0 - xp));
+							auto direction = ((a.GetDirection() * xp) + (b.GetDirection() * (1.0 - xp))).Normalize();
+							sum += scene.Intersect(origin, direction);
+						}
+					}
+					frameBuffer.Get(x, y) = sum * weight;
+				}
+			}
+		}
+
 		Camera() = default;
 		Camera(const Vector3<T>& origin, const Vector3<T>& lookAt, const Vector3<T>& up)
 				:_origin(origin)
