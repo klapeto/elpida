@@ -45,8 +45,7 @@ results of different benchmarks are never added or compared directly; only their
     iteration takes up to about a second: 3.4% at 5 s, 0.5% at 30 s on an i3-330M). Single-thread is flat from 5 to
     60 s, so it stays at 5 s.
 
-  Measurements: [ray-tracing-fixed-frame-2026-12-06](spread-sweep-results/ray-tracing-fixed-frame-2026-12-06/)
-  (`gap-summary.txt`, `order-summary.txt`, `warmup-summary.txt`, `mt-first-summary.txt`).
+  The whole investigation: [multi-thread-redesign.md](multi-thread-redesign.md).
 
 ## 2. Single-thread and multi-thread scores
 
