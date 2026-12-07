@@ -42,4 +42,12 @@ namespace Elpida::Application
 	{
 		return ConcurrencyMode::CopyInput;
 	}
+
+	Seconds CppCompilation::GetMultiThreadDuration() const
+	{
+		// The first multi-thread benchmark, so it starts with the boost budget a build after some editing gets; 60 s
+		// counts the boost about as a one-minute build does and uses up the budget before ray tracing
+		// (docs/development/scoring.md)
+		return Seconds(60);
+	}
 } // Elpida::Application

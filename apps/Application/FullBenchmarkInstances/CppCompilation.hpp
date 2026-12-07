@@ -50,6 +50,9 @@ namespace Elpida::Application
 	protected:
 		void Configure() override;
 		ConcurrencyMode GetMultiThreadConcurrencyMode() const override;
+
+		[[nodiscard]]
+		Seconds GetMultiThreadDuration() const override;
 	};
 
 } // Application

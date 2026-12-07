@@ -78,21 +78,29 @@ namespace Elpida::Application
 
 		std::vector<std::unique_ptr<FullBenchmarkInstance>> benchmarks;
 
-		std::sort(benchmarks.begin(), benchmarks.end(),
-				[](std::unique_ptr<FullBenchmarkInstance>& a, std::unique_ptr<FullBenchmarkInstance>& b)
-				{
-					return a->GetName() < b->GetName();
-				});
-
-		for (auto& pair: firstBatch)
-		{
-			benchmarks.push_back(std::move(std::get<0>(pair)));
-		}
-
+		// The multi-thread block first, in its fixed order: compilation starts with the boost budget the machine has
+		// when the run starts (as a build after some editing) and uses it up before ray tracing, which so runs at the
+		// level the machine sustains. Then the single-thread benchmarks, which run on one core and do not depend on
+		// what ran before them (docs/development/scoring.md).
+		std::vector<std::tuple<BenchmarkData::GeneratorData, const BenchmarkModel*>> multiThreadBatch;
 		for (auto& tuple: firstBatch)
 		{
-			auto& data = std::get<1>(tuple);
-			auto& benchmark = *std::get<2>(tuple);
+			if (std::get<1>(tuple).multiThreadOrder > 0)
+			{
+				multiThreadBatch.emplace_back(std::get<1>(tuple), std::get<2>(tuple));
+			}
+		}
+
+		std::sort(multiThreadBatch.begin(), multiThreadBatch.end(),
+				[](auto& a, auto& b)
+				{
+					return std::get<0>(a).multiThreadOrder < std::get<0>(b).multiThreadOrder;
+				});
+
+		for (auto& tuple: multiThreadBatch)
+		{
+			auto& data = std::get<0>(tuple);
+			auto& benchmark = *std::get<1>(tuple);
 			benchmarks.push_back(data.generator(
 					data.singleThreadUuid,
 					data.singleThreadBaseScore,
@@ -104,6 +112,11 @@ namespace Elpida::Application
 					memoryInfoModel,
 					runConfigurationModel,
 					benchmarkExecutionService, true));
+		}
+
+		for (auto& tuple: firstBatch)
+		{
+			benchmarks.push_back(std::move(std::get<0>(tuple)));
 		}
 
 		missingBenchmarks.clear();

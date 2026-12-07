@@ -23,6 +23,7 @@
 #define ELPIDA_FULLBENCHMARKINSTANCE_HPP
 
 #include "Core/BenchmarkScore.hpp"
+#include "Elpida/Core/Duration.hpp"
 #include "Models/Benchmark/BenchmarkResultModel.hpp"
 #include "Models/BenchmarkRunConfigurationModel.hpp"
 
@@ -80,6 +81,12 @@ namespace Elpida::Application
 		virtual ConcurrencyMode GetMultiThreadConcurrencyMode() const
 		{
 			return ConcurrencyMode::ShareInput;
+		}
+
+		[[nodiscard]]
+		virtual Seconds GetMultiThreadDuration() const
+		{
+			return Seconds(30);
 		}
 
 		FullBenchmarkInstance(const FullBenchmarkInstance&) = delete;

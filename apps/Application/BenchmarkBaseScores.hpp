@@ -33,11 +33,11 @@
 #include "FullBenchmarkInstances/MatrixMultiplication.hpp"
 #include "FullBenchmarkInstances/NBody.hpp"
 #include "FullBenchmarkInstances/JsonParsing.hpp"
-#include "FullBenchmarkInstances/RayTracing.hpp"
 #include "FullBenchmarkInstances/Regex.hpp"
 #include "FullBenchmarkInstances/RSADecryption.hpp"
 #include "FullBenchmarkInstances/RSAEncryption.hpp"
 #include "FullBenchmarkInstances/SvgRasterization.hpp"
+#include "FullBenchmarkInstances/TiledRayTracing.hpp"
 #include "FullBenchmarkInstances/XmlParsing.hpp"
 #include "FullBenchmarkInstances/ZlibCompression.hpp"
 #include "FullBenchmarkInstances/ZlibDecompression.hpp"
@@ -107,6 +107,7 @@ namespace Elpida::Application
             std::string multiThreadUuid;
             Score multiThreadBaseScore;
             GeneratorSignature* generator;
+            std::size_t multiThreadOrder; // 0: single-thread only; else its place in the multi-thread block
             bool loaded;
         };
 
@@ -122,6 +123,7 @@ namespace Elpida::Application
                         "eb8aa408-5d7f-4d8e-8a37-e57edc011c63",
                         1214261300.317479,
                         Generate<AESDecryption>,
+                        0,
                         false
                     }
                 },
@@ -133,6 +135,7 @@ namespace Elpida::Application
                         "9e2fb41c-146f-4725-8ca0-1e19503b03c7",
                         1203324573.965304,
                         Generate<AESEncryption>,
+                        0,
                         false
                     }
                 },
@@ -144,6 +147,7 @@ namespace Elpida::Application
                         "060af447-f649-4a5b-b60a-0579616cada0",
                         18754556201.089821,
                         Generate<Base64Decode>,
+                        0,
                         false
                     }
                 },
@@ -155,6 +159,7 @@ namespace Elpida::Application
                         "00a8b5a5-eb3e-45b5-bced-f90895103f7d",
                         16098936983.402740,
                         Generate<Base64Encode>,
+                        0,
                         false
                     }
                 },
@@ -166,6 +171,7 @@ namespace Elpida::Application
                         "b7c330be-90ba-4ac5-a84f-03cd8c77fd85",
                         32.830119,
                         Generate<CppCompilation>,
+                        1,
                         false
                     }
                 },
@@ -177,6 +183,7 @@ namespace Elpida::Application
                         "554f2321-95df-43c0-af46-90554e26c8cd",
                         565032744.989430,
                         Generate<FFT>,
+                        0,
                         false
                     }
                 },
@@ -188,6 +195,7 @@ namespace Elpida::Application
                         "35f22cbc-16e7-4c35-aebf-029dac328e46",
                         1150522879.996039,
                         Generate<JsonParsing>,
+                        0,
                         false
                     }
                 },
@@ -199,6 +207,7 @@ namespace Elpida::Application
                         "3faca5e9-d9ac-47a5-a8d4-c331666c6e6a",
                         6433452494.195914,
                         Generate<MatrixInverse>,
+                        0,
                         false
                     }
                 },
@@ -210,6 +219,7 @@ namespace Elpida::Application
                         "a28c475e-4541-4dcb-80d4-14583c325a7c",
                         5776083762.865887,
                         Generate<MatrixMultiplication>,
+                        0,
                         false
                     }
                 },
@@ -221,17 +231,19 @@ namespace Elpida::Application
                         "6b01f47a-4f41-4f13-96e9-836baf6bed90",
                         962002688.927547,
                         Generate<NBody>,
+                        0,
                         false
                     }
                 },
                 {
-                    "3D Ray Tracing",
+                    "Tiled 3D Ray Tracing",
                     {
-                        "ad8da8ff-a1f3-4a21-9234-43b6aff8eea4",
-                        2605632.609443,
-                        "5c888135-bab1-4651-9407-2d7187f54381",
-                        33248026.737082,
-                        Generate<RayTracing>,
+                        "741299ed-4ef4-4f5b-b42a-9409ed533d6a",
+                        3274000.000000,
+                        "5d3aea23-bb93-4138-be86-ce77e68f2578",
+                        38300000.000000,
+                        Generate<TiledRayTracing>,
+                        2,
                         false
                     }
                 },
@@ -243,6 +255,7 @@ namespace Elpida::Application
                         "142291f8-3c83-4f1b-ab02-ad1914e08885",
                         1295960755.766355,
                         Generate<Regex>,
+                        0,
                         false
                     }
                 },
@@ -254,6 +267,7 @@ namespace Elpida::Application
                         "bae420c9-3297-456c-bbc2-6b884af15bb7",
                         177619.777316,
                         Generate<RSADecryption>,
+                        0,
                         false
                     }
                 },
@@ -265,6 +279,7 @@ namespace Elpida::Application
                         "021876da-05b4-4408-8d9a-7637035927c2",
                         5998869.126241,
                         Generate<RSAEncryption>,
+                        0,
                         false
                     }
                 },
@@ -276,6 +291,7 @@ namespace Elpida::Application
                         "66087de6-f486-4d24-b58d-f90300458179",
                         8916886.016231,
                         Generate<SVGRasterization>,
+                        0,
                         false
                     }
                 },
@@ -287,6 +303,7 @@ namespace Elpida::Application
                         "2ac01731-f3de-4fb1-adfc-35937d009097",
                         2182565866.831201,
                         Generate<XmlParsing>,
+                        0,
                         false
                     }
                 },
@@ -298,6 +315,7 @@ namespace Elpida::Application
                         "1b4532fd-14f0-41af-ab33-5e4e3803f79b",
                         468941201.789289,
                         Generate<ZlibCompression>,
+                        0,
                         false
                     }
                 },
@@ -309,6 +327,7 @@ namespace Elpida::Application
                         "39d94225-34aa-479b-b9cb-b6e104fb17b9",
                         960758077.135268,
                         Generate<ZlibDecompression>,
+                        0,
                         false
                     }
                 },

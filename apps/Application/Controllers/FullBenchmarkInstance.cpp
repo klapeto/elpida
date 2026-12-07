@@ -114,7 +114,7 @@ namespace Elpida::Application
 				false,
 				false,
 				GetMultiThreadConcurrencyMode(),
-				Seconds(5).count()
+				GetMultiThreadDuration().count()
 				);
 
 		auto thisResult = benchmarkResult.GetResult();

@@ -10,8 +10,9 @@ Every benchmark runs in its own process (the `*-benchmarks` executables, started
 timed task is a micro task (`src/Elpida/Core/MicroTask.cpp`):
 
 - one **warm-up** iteration, not timed;
-- then iterations until the **minimum duration** has passed: 5 s in a full run
-  (`FullBenchmarkInstance::RunSingleThread` / `RunMultiThread`, `Seconds(5)`), at least 0.1 s otherwise;
+- then iterations until the **minimum duration** has passed: in a full run 5 s single-thread, 60 s for C++
+  compilation multi-thread and 30 s for ray tracing multi-thread (`FullBenchmarkInstance::RunSingleThread`,
+  `GetMultiThreadDuration`), at least 0.1 s otherwise;
 - the measured time, minus the clock's overhead (`now` overhead) and the loop's overhead per iteration (both measured
   by the info dumper and passed to the benchmark process), divided by the iterations and by the operations per iteration, gives the **time per
   operation**.
@@ -23,13 +24,34 @@ results of different benchmarks are never added or compared directly; only their
 
 - **Single-thread** (`ConcurrencyMode::None`): one thread, no affinity, so the operating system can put it on its
   fastest core (Intel Thread Director, AMD preferred cores, EAS on ARM).
-- **Multi-thread**: one copy of the task per logical processor, unpinned. Each thread times its own 5 s window; the
-  result is the sum of the per-thread throughputs, computed with the harmonic mean of the per-thread times
-  ([multi-thread-scoring.md](multi-thread-scoring.md)).
+- **Multi-thread**: one task per logical processor, unpinned. Each thread times its own window; the result is the
+  sum of the per-thread throughputs, computed with the harmonic mean of the per-thread times
+  ([multi-thread-scoring.md](multi-thread-scoring.md)). C++ compilation gives every thread its own copy of the input;
+  tiled ray tracing gives all threads the one frame, whose tiles they share (`ConcurrencyMode::ChunkInput`).
+- **Order and durations** (2026-12-07). A full run starts with the multi-thread block, C++ compilation for 60 s and
+  then ray tracing for 30 s, and ends with the 18 single-thread benchmarks. Laptops and desktops may draw more than
+  their sustained power for a while (Intel: PL2 until the average over a window of 28-56 s reaches PL1), and how much
+  of that boost a result gets depends on what ran before it:
+  - **Compilation uses the boost.** Builds during development come now and then, after some editing, with the budget
+    refilled. Running first, compilation starts with the budget the machine has when the run starts; over 60 s it
+    counts the boost about as a one-minute build gets it. After the single-thread block it scored 7.9% less on an
+    i7-1065G7 (part of the budget spent).
+  - **Ray tracing runs at the sustained level.** Renders run for minutes, where the boost hardly counts. The 60 s of
+    compilation before it use up the budget: on the i7-1065G7 ray tracing then runs within 0.4% of the level it
+    holds; on an i9-10900K with turbo (125/250 W, 56 s) about 7 s of boost remain, +1.9% over the 30 s. Before, with
+    no fixed warm-up, ray tracing scored 8% more when run first and 18% more after a 30 s pause (i7-1065G7).
+  - **Single-thread does not depend on its place:** within 0.1% after the multi-thread block on both machines.
+  - Longer than 5 s multi-thread also makes the iterations cut by the threads' window edges weigh little (a compilation
+    iteration takes up to about a second: 3.4% at 5 s, 0.5% at 30 s on an i3-330M). Single-thread is flat from 5 to
+    60 s, so it stays at 5 s.
+
+  Measurements: [ray-tracing-fixed-frame-2026-12-06](spread-sweep-results/ray-tracing-fixed-frame-2026-12-06/)
+  (`gap-summary.txt`, `order-summary.txt`, `warmup-summary.txt`, `mt-first-summary.txt`).
 
 ## 2. Single-thread and multi-thread scores
 
-A full run has 18 benchmarks, each run once single-thread and once multi-thread (36 results). For each set:
+A full run has 18 benchmarks, each run once single-thread; two of them, C++ compilation and tiled 3D ray tracing,
+also run multi-thread (20 results). For each set:
 
     score = 1000 × geometric mean over the benchmarks of (result / base score)
 
@@ -43,8 +65,13 @@ machine's results ([section 4](#4-base-scores-and-the-scale)).
   which machine the base scores come from. Before, the harmonic mean of the ratios was used; with it two CPUs with
   different strengths could swap places with another set of base scores. The geometric mean also treats a 2x gain on
   one benchmark and a 2x loss on another as cancelling, whatever their units.
-- **A slow benchmark is not hidden and not dominant.** Halving one benchmark's result lowers the score by
-  1 - 2^(-1/18), about 3.8%, whichever benchmark it is.
+- **A slow benchmark is not hidden and not dominant.** Halving one benchmark's result lowers the single-thread score
+  by 1 - 2^(-1/18), about 3.8%, whichever benchmark it is; the multi-thread score by 1 - 2^(-1/2), about 29%.
+- **Why only two multi-thread benchmarks** (2026-12-06). The multi-thread score is meant to show how a machine does
+  with work that really runs on all its cores together, as a build or a render does. Running the other 16 on every
+  thread mostly multiplied their single-thread results by the thread count, and for small inputs that fit a core's
+  caches it said little about the machine as a whole. Compilation (copies, large and branchy) and tiled ray tracing
+  (one shared frame, floating point) are two different such loads.
 
 ## 3. Total score
 
@@ -61,7 +88,7 @@ machine's results ([section 4](#4-base-scores-and-the-scale)).
 
 ## 4. Base scores and the scale
 
-The 36 base scores in `apps/Application/BenchmarkBaseScores.hpp` are the medians of at least 20 full runs of the CI
+The 20 base scores in `apps/Application/BenchmarkBaseScores.hpp` are the medians of at least 20 full runs of the CI
 build on the reference machine (i9-10900K, turbo off), measured with the procedure in
 [reference-run.md](reference-run.md). Turbo is off so that every core runs at a fixed 3.7 GHz and a base score does not
 depend on power limits, the benchmark's position in the run or the cooling.
@@ -85,7 +112,7 @@ depend on power limits, the benchmark's position in the run or the cooling.
 | A benchmark added or removed | every score | yes |
 | Run-to-run noise | a few points | within the spread ([run-to-run-spread.md](run-to-run-spread.md)) |
 
-Uploaded results keep the 36 raw results, so scores can be recomputed whenever the base scores or the formula change.
+Uploaded results keep the raw results, so scores can be recomputed whenever the base scores or the formula change.
 While Elpida is in beta, such changes do not need a benchmarks version bump.
 
 ## Where it is implemented
@@ -95,7 +122,8 @@ While Elpida is in beta, such changes do not need a benchmarks version bump.
 | Timing a micro task | `src/Elpida/Core/MicroTask.cpp` |
 | Result from the timed task | `Benchmark::CalculateResult` (`src/Elpida/Core/Benchmark.cpp`) |
 | Combining threads | `Benchmark::ExecuteConcurrent` |
-| Full run: single/multi-thread runs, 5 s | `apps/Application/Controllers/FullBenchmarkInstance.cpp` |
+| Full run: single/multi-thread runs, durations | `apps/Application/Controllers/FullBenchmarkInstance.cpp` |
 | Collecting results, computing scores | `FullBenchmarkController::RunAsync` (`apps/Application/Controllers/FullBenchmarkController.cpp`) |
 | Score formulas, scale | `apps/Shared/ScoreCalculator.{hpp,cpp}` |
-| Base scores | `apps/Application/BenchmarkBaseScores.hpp` |
+| Base scores, which benchmarks run multi-thread and in which order | `apps/Application/BenchmarkBaseScores.hpp` |
+| Order of the full run | `apps/Application/FullBenchmarkInstancesLoader.cpp` |
