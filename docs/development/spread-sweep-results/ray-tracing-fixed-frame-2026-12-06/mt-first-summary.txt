@@ -1,0 +1,46 @@
+Multi-thread-first test, 2026-12-07 12:00-13:00 (both machines rebooted at about 11:57).
+scripts/parity/ray-tracing/mt-first-sequence.sh mtfirst 10 120, the summary from
+scripts/parity/ray-tracing/mt-first-summary.py mt-first-t1065g7.csv mt-first-t10900k-turbo-on.csv.
+Every run starts after 120 s idle. Odd runs (st-first): single-thread block (compilation and ray tracing
+alternating, 9 x 5 s each), compilation multi-thread 60 s (CopyInput), 12 ray tracing multi-thread runs of 5 s
+(ChunkInput, fixed 1024 frame, 6x6 samples, interleaved tiles). Even runs (mt-first): compilation multi-thread 60 s,
+6 ray tracing multi-thread runs of 5 s, single-thread block. "sustained": median of the st-first runs' last 6 ray
+tracing runs.
+t1065g7: i7-1065G7 Surface Book 3, AC power, powersave; RAPL PL1 30 W, PL2 61 W, tau 28 s. Binaries ~/elpida-tests/rtseq.
+t10900k: i9-10900K, turbo ON and powersave for this test, set back to turbo off and performance after; RAPL PL1 125 W,
+PL2 250 W, tau 56 s. Binaries ~/elpida-tests/rtfix/image-il2, compilation-benchmarks of CI build 1251.
+
+mt-first-t1065g7.csv
+  single-thread (per run: median of its 9 results)
+    compilation  st-first: median      3.23494  spread  0.29%  n 5
+    compilation  mt-first: median      3.23696  spread  0.38%  n 5
+    compilation  mt-first / st-first: 1.0006
+    raytracing   st-first: median  3.83919e+06  spread  0.09%  n 5
+    raytracing   mt-first: median  3.83478e+06  spread  0.20%  n 5
+    raytracing   mt-first / st-first: 0.9989
+  compilation multi-thread, 60 s
+    st-first: median 10.15  spread  2.45%  runs 1.007 0.987 1.003 0.983 1.000
+    mt-first: median 10.952  spread  1.68%  runs 0.999 0.991 1.008 1.000 1.007
+    mt-first / st-first: 1.0790
+  ray tracing multi-thread after the 60 s compilation, 5 s runs / sustained (1.217e+07)
+    st-first: 1.007 1.000 0.998 0.997 1.000 0.999 1.000 0.999 1.001 0.998 1.000 0.998
+    st-first: first 30 s mean 0.9995  spread 0.77%
+    mt-first: 1.011 1.002 1.004 1.002 1.002 1.000
+    mt-first: first 30 s mean 1.0041  spread 0.86%
+mt-first-t10900k-turbo-on.csv
+  single-thread (per run: median of its 9 results)
+    compilation  st-first: median      3.52475  spread  0.11%  n 5
+    compilation  mt-first: median      3.52583  spread  0.15%  n 5
+    compilation  mt-first / st-first: 1.0003
+    raytracing   st-first: median  4.49001e+06  spread  0.20%  n 5
+    raytracing   mt-first: median  4.49436e+06  spread  0.18%  n 5
+    raytracing   mt-first / st-first: 1.0010
+  compilation multi-thread, 60 s
+    st-first: median 41.1  spread  1.32%  runs 1.009 1.000 0.998 0.995 1.007
+    mt-first: median 41.342  spread  1.69%  runs 1.003 0.989 0.986 1.000 1.002
+    mt-first / st-first: 1.0059
+  ray tracing multi-thread after the 60 s compilation, 5 s runs / sustained (4.605e+07)
+    st-first: 1.079 1.034 1.001 1.001 1.001 1.002 1.001 1.000 1.000 0.999 0.999 0.998
+    st-first: first 30 s mean 1.0192  spread 1.09%
+    mt-first: 1.078 1.027 1.000 1.002 1.002 1.002
+    mt-first: first 30 s mean 1.0185  spread 1.15%

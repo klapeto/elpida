@@ -1,0 +1,20 @@
+Swapped-order test, 2026-12-06 23:16 - 2026-12-07 00:28, t1065g7 (i7-1065G7 Surface Book 3, AC power, powersave).
+scripts/parity/ray-tracing/order-sequence.sh order 20 60 30, the summary from
+scripts/parity/ray-tracing/gap-summary.py --column=order order-t1065g7.csv.
+Each run: 60 s idle, single-thread block (compilation and ray tracing alternating, 9 x 5 s each), then the two
+multi-thread benchmarks 30 s each, back to back: odd runs compilation then ray tracing (the full run's order), even
+runs ray tracing then compilation. Binaries: ~/elpida-tests/rtseq, as in gap-summary.txt.
+
+order-t1065g7.csv
+  compilation  st order compilation-first: n 10  median        3.23483  spread  0.19%  runs 1.001 1.000 1.000 0.999 1.001 1.001 0.999 1.001 0.999 0.999
+  compilation  st order  raytracing-first: n 10  median        3.23562  spread  0.24%  runs 1.001 1.001 0.999 1.000 1.000 0.999 0.999 1.000 1.001 1.000
+  compilation  st raytracing-first / compilation-first: 1.0002
+  compilation  mt order compilation-first: n 10  median        10.3686  spread  2.66%  runs 0.999 0.999 1.018 1.007 1.000 1.012 1.000 0.995 0.991 1.013
+  compilation  mt order  raytracing-first: n 10  median        9.74405  spread  6.49%  runs 0.998 1.002 0.978 1.012 1.006 0.990 0.976 0.990 1.005 1.041
+  compilation  mt raytracing-first / compilation-first: 0.9398
+  raytracing   st order compilation-first: n 10  median    3.83528e+06  spread  0.33%  runs 1.001 1.000 1.000 0.999 1.000 0.998 1.001 1.000 1.000 0.998
+  raytracing   st order  raytracing-first: n 10  median    3.83646e+06  spread  0.35%  runs 1.002 1.000 0.999 1.001 0.998 1.000 0.999 1.000 1.000 0.999
+  raytracing   st raytracing-first / compilation-first: 1.0003
+  raytracing   mt order compilation-first: n 10  median    1.19036e+07  spread  0.66%  runs 0.998 1.003 1.001 1.002 0.999 1.001 0.996 0.999 0.998 1.001
+  raytracing   mt order  raytracing-first: n 10  median    1.29079e+07  spread  0.69%  runs 1.006 1.002 1.000 1.000 1.000 1.000 1.000 1.000 1.001 1.000
+  raytracing   mt raytracing-first / compilation-first: 1.0844

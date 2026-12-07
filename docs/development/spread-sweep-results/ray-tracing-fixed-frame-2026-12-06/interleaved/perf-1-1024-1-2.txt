@@ -1,0 +1,8 @@
+# started on Sun Dec  6 14:51:20 2026
+
+18446507779,,cycles,3342053007,66.00,,
+48868594116,,instructions,4178039053,83.00,,
+513916,,longest_lat_cache.miss,4177873151,83.00,,
+1235470,,dtlb_store_misses.walk_active,4178098741,83.00,,
+3967116,,resource_stalls.sb,4178645741,83.00,,
+2311258,,cycle_activity.stalls_l3_miss,4178734916,83.00,,

@@ -1,0 +1,35 @@
+Gap test, 2026-12-06 21:49-23:07. scripts/parity/ray-tracing/gap-sequence.sh gap 20 60 30 30, the summary from
+scripts/parity/ray-tracing/gap-summary.py gap-t1065g7.csv gap-t330m.csv.
+Each run: 60 s idle, single-thread block (compilation and ray tracing alternating, 9 x 5 s each), compilation
+multi-thread 30 s (CopyInput), then 0 s (odd runs) or 30 s (even runs) idle, then ray tracing multi-thread 30 s
+(fixed 1024 frame, 6x6 samples, interleaved tiles, ChunkInput). Binaries: ~/elpida-tests/rtseq (image-fix, the tested
+build; same image and speed as the repo's Tiled 3D Ray Tracing).
+t1065g7: i7-1065G7 Surface Book 3, AC power, powersave governor. t330m: i3-330M, AC power, ondemand governor.
+Single-thread rows: the median of a run's 9 results, one value per run.
+
+docs/development/spread-sweep-results/ray-tracing-fixed-frame-2026-12-06/gap-t1065g7.csv
+  compilation  st gap   0 s: n 10  median        3.23544  spread  0.28%  runs 1.001 1.000 0.999 1.000 1.000 0.998 1.000 1.000 0.999 0.999
+  compilation  st gap  30 s: n 10  median        3.23493  spread  0.13%  runs 1.000 0.999 1.000 1.000 1.000 1.000 1.000 1.001 1.000 1.000
+  compilation  st gap / no gap: 0.9998
+  compilation  mt gap   0 s: n 10  median        10.4306  spread  3.82%  runs 1.007 1.005 1.014 0.976 0.991 0.995 1.013 0.994 1.007 0.992
+  compilation  mt gap  30 s: n 10  median        10.4976  spread  5.51%  runs 1.007 1.003 0.989 0.998 1.002 1.018 0.992 1.035 0.995 0.980
+  compilation  mt gap / no gap: 1.0064
+  raytracing   st gap   0 s: n 10  median    3.83198e+06  spread  0.54%  runs 1.004 0.998 1.001 1.000 1.001 1.000 1.001 0.999 1.000 0.999
+  raytracing   st gap  30 s: n 10  median     3.8358e+06  spread  0.21%  runs 1.000 1.001 1.000 0.999 1.000 1.001 0.999 1.000 1.000 1.000
+  raytracing   st gap / no gap: 1.0010
+  raytracing   mt gap   0 s: n 10  median    1.19121e+07  spread  1.51%  runs 1.007 0.992 1.000 1.000 1.000 1.000 1.000 0.999 1.000 0.998
+  raytracing   mt gap  30 s: n 10  median    1.41095e+07  spread  1.71%  runs 1.004 1.001 0.988 1.001 1.000 0.987 1.000 1.001 0.995 0.999
+  raytracing   mt gap / no gap: 1.1845
+docs/development/spread-sweep-results/ray-tracing-fixed-frame-2026-12-06/gap-t330m.csv
+  compilation  st gap   0 s: n 10  median       0.924905  spread  0.48%  runs 1.000 1.001 0.997 1.000 0.997 1.000 1.001 0.999 1.000 1.000
+  compilation  st gap  30 s: n 10  median         0.9251  spread  0.44%  runs 1.000 1.000 0.997 1.000 0.999 1.001 0.999 0.996 1.000 1.000
+  compilation  st gap / no gap: 1.0002
+  compilation  mt gap   0 s: n 10  median        2.22841  spread  4.83%  runs 1.013 0.999 0.994 0.986 1.010 1.001 1.034 1.033 0.996 0.990
+  compilation  mt gap  30 s: n 10  median        2.24771  spread  4.44%  runs 1.021 1.003 0.997 1.016 0.983 1.014 0.976 0.989 0.980 1.011
+  compilation  mt gap / no gap: 1.0087
+  raytracing   st gap   0 s: n 10  median    1.10038e+06  spread  0.48%  runs 1.000 1.001 1.000 1.001 1.000 1.000 1.001 1.000 0.996 0.997
+  raytracing   st gap  30 s: n 10  median    1.10039e+06  spread  0.76%  runs 1.000 1.000 0.994 1.001 0.997 0.999 1.000 0.996 1.001 1.000
+  raytracing   st gap / no gap: 1.0000
+  raytracing   mt gap   0 s: n 10  median    2.60629e+06  spread  1.37%  runs 1.001 1.000 1.000 0.999 1.000 0.999 0.999 0.988 1.001 1.001
+  raytracing   mt gap  30 s: n 10  median    2.60634e+06  spread  0.43%  runs 1.000 1.001 1.000 1.000 0.997 1.001 1.000 1.000 0.999 1.001
+  raytracing   mt gap / no gap: 1.0000

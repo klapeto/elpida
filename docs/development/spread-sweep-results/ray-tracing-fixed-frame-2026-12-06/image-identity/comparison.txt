@@ -1,0 +1,13 @@
+reference x64-ref.bin: 1024x1024, 4096 of 4096 tiles rendered
+x64-st.bin: 2565 tiles rendered, 2565 compared (656640 pixels): IDENTICAL
+x64-st5.bin: 3393 tiles rendered, 3393 compared (868608 pixels): IDENTICAL
+x64-t2.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+x64-t4.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+x64-t8.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+x64-t16.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+x64-t32.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+i386-linux-gnu.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+aarch64-linux-gnu.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+armv7-linux-gnueabihf.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+riscv64-linux-gnu.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+400675e6c061259d31f868d230e05b33c62f667a717af7cb8394fa6c893a8229  x64-ref.bin

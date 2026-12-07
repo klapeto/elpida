@@ -1,0 +1,13 @@
+reference rtimg/x64-ref.bin: 1024x1024, 4096 of 4096 tiles rendered
+repoimg/x64-ref.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+repoimg/x64-st5.bin: 3378 tiles rendered, 3378 compared (864768 pixels): IDENTICAL
+repoimg/x64-t2.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+repoimg/x64-t4.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+repoimg/x64-t8.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+repoimg/x64-t16.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+repoimg/x64-t32.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+repoimg/i386-linux-gnu.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+repoimg/aarch64-linux-gnu.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+repoimg/armv7-linux-gnueabihf.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+repoimg/riscv64-linux-gnu.bin: 4096 tiles rendered, 4096 compared (1048576 pixels): IDENTICAL
+400675e6c061259d31f868d230e05b33c62f667a717af7cb8394fa6c893a8229  repoimg/x64-ref.bin
