@@ -1,0 +1,96 @@
+total M/compile: Linux 1583.5  Windows 1694.5  W-L +111.0 (+7.0%)
+
+   Linux  Windows     W-L  by kind of code
+  1469.1   1568.2   +99.1  LLVM, Clang
+    40.9     56.4   +15.5  allocator (mimalloc)
+    54.1     47.9    -6.2  libc mem*, ___chkstk_ms
+     0.0      3.4    +3.4  kernel
+     5.0      1.9    -3.1  other modules, unknown
+     0.1      1.9    +1.9  start gate (ExecuteConcurrent, ThreadProcedure)
+    14.3     14.8    +0.5  other
+total without the start gate: +6.9%
+LLVM, Clang functions sampled on both: 1373.2 1463.5 (+6.6%); on one side only (inlined differently): 95.9 104.6
+
+   Linux  Windows     W-L  of gap  function (M per compile; the 40 largest differences)
+   13.57    23.56   +9.99    9.0%  mi_new
+   10.69    18.74   +8.05    7.3%  llvm::FoldingSetBase::FindNodeOrInsertPos(llvm::FoldingSetNodeID const&, void*&, llvm::FoldingSetBase::FoldingSetInfo const&)
+    5.69     0.00   -5.69   -5.1%  bool llvm::DenseMapBase<llvm::DenseMap<llvm::ScalarEvolution::SCEVCallbackVH, llvm::SCEV const*, llvm::DenseMapInfo<llvm::Value*, void>, llvm::detail:
+    5.69    10.68   +5.00    4.5%  mi_free
+   20.67    15.89   -4.78   -4.3%  memcmp
+    4.97     0.27   -4.70   -4.2%  [[unknown]]
+    0.00     4.36   +4.36    3.9%  mi_malloc_aligned
+    3.41     0.00   -3.41   -3.1%  mi_free_small
+   24.80    21.44   -3.36   -3.0%  memcpy
+    0.00     3.36   +3.36    3.0%  [kernel]
+    1.82     4.90   +3.08    2.8%  std::__1::enable_if<is_hashable_data<unsigned int const>::value, llvm::hash_code>::type llvm::hashing::detail::hash_combine_range_impl<unsigned int co
+    2.88     0.00   -2.88   -2.6%  llvm::ScalarEvolution::SCEVCallbackVH::SCEVCallbackVH(llvm::Value*, llvm::ScalarEvolution*)
+    2.84     0.00   -2.84   -2.6%  (anonymous namespace)::SimplifyCFGOpt::run(llvm::BasicBlock*)
+    0.76     3.16   +2.40    2.2%  llvm::FoldingSet<llvm::SCEV>::NodeEquals(llvm::FoldingSetBase const*, llvm::FoldingSetBase::Node*, llvm::FoldingSetNodeID const&, unsigned int, llvm::
+    2.62     0.42   -2.19   -2.0%  mi_new_aligned
+    0.00     2.12   +2.12    1.9%  __h_malloc
+    0.00     2.12   +2.12    1.9%  ___chkstk_ms
+    7.09     9.10   +2.01    1.8%  llvm::ScalarEvolution::getRangeRef(llvm::SCEV const*, llvm::ScalarEvolution::RangeSignHint, unsigned int)
+    8.42     6.52   -1.90   -1.7%  computeKnownBits(llvm::Value const*, llvm::APInt const&, llvm::KnownBits&, unsigned int, llvm::SimplifyQuery const&)
+    0.00     1.89   +1.89    1.7%  (anonymous namespace)::SimplifyCFGOpt::simplifyOnce(llvm::BasicBlock*)
+    2.05     0.23   -1.82   -1.6%  malloc
+    3.56     5.13   +1.56    1.4%  llvm::Value::getMetadataImpl(unsigned int) const
+    1.48     0.00   -1.48   -1.3%  unsigned int llvm::DomTreeBuilder::SemiNCAInfo<llvm::DominatorTreeBase<llvm::BasicBlock, false>>::runDFS<false, bool (*)(llvm::BasicBlock*, llvm::Basi
+    0.04     1.47   +1.43    1.3%  Elpida::Benchmark::ExecuteConcurrent(Elpida::ConcurrencyMode, std::__1::unique_ptr<Elpida::Task, std::__1::default_delete<Elpida::Task>>, std::__1::sh
+    1.52     2.93   +1.41    1.3%  llvm::Value::stripAndAccumulateConstantOffsets(llvm::DataLayout const&, llvm::APInt&, bool, bool, llvm::function_ref<bool (llvm::Value&, llvm::APInt&)
+    0.00     1.39   +1.39    1.3%  mi_cfree
+    1.33     0.00   -1.33   -1.2%  unsigned int llvm::DomTreeBuilder::SemiNCAInfo<llvm::DominatorTreeBase<llvm::BasicBlock, true>>::runDFS<false, bool (*)(llvm::BasicBlock*, llvm::Basic
+    0.87     2.20   +1.33    1.2%  llvm::DomTreeBuilder::SemiNCAInfo<llvm::DominatorTreeBase<llvm::BasicBlock, false>>::CalculateFromScratch(llvm::DominatorTreeBase<llvm::BasicBlock, fa
+    1.82     3.12   +1.30    1.2%  llvm::DemandedBits::performAnalysis()
+    4.02     5.28   +1.26    1.1%  llvm::Value::stripPointerCastsForAliasAnalysis() const
+    0.04     1.27   +1.23    1.1%  llvm::TargetTransformInfo::getInstructionCost(llvm::User const*, llvm::TargetTransformInfo::TargetCostKind) const
+   14.64    13.42   -1.22   -1.1%  computeKnownBitsFromOperator(llvm::Operator const*, llvm::APInt const&, llvm::KnownBits&, unsigned int, llvm::SimplifyQuery const&)
+    4.10     5.28   +1.19    1.1%  llvm::computeKnownBitsFromContext(llvm::Value const*, llvm::KnownBits&, unsigned int, llvm::SimplifyQuery const&)
+    3.26     2.08   -1.18   -1.1%  llvm::IRBuilderBase::CollectMetadataToCopy(llvm::Instruction*, llvm::ArrayRef<unsigned int>)
+    3.03     4.17   +1.13    1.0%  clang::DeclContext::lookup(clang::DeclarationName) const
+    0.68     1.81   +1.13    1.0%  llvm::Instruction::insertInto(llvm::BasicBlock*, llvm::ilist_iterator_w_bits<llvm::ilist_detail::node_options<llvm::Instruction, false, false, void, t
+    8.53     7.44   -1.09   -1.0%  llvm::SelectionDAGISel::SelectCodeCommon(llvm::SDNode*, unsigned char const*, unsigned int)
+    4.89     5.98   +1.09    1.0%  llvm::ValueHandleBase::RemoveFromUseList()
+    2.96     1.89   -1.07   -1.0%  llvm::ValueHandleBase::AddToExistingUseList(llvm::ValueHandleBase**)
+    0.99     2.04   +1.06    1.0%  llvm::InstVisitor<llvm::InstCombinerImpl, llvm::Instruction*>::visit(llvm::Instruction&)
+
+   Linux  Windows  largest functions
+   24.80    21.44  memcpy
+   13.57    23.56  mi_new
+   20.67    15.89  memcmp
+   10.69    18.74  llvm::FoldingSetBase::FindNodeOrInsertPos(llvm::FoldingSetNodeID const&, void*&, llvm::FoldingSetBase::FoldingSetInfo const&)
+   17.37    16.43  llvm::hashing::detail::hash_short(char const*, unsigned long, unsigned long)
+   14.64    13.42  computeKnownBitsFromOperator(llvm::Operator const*, llvm::APInt const&, llvm::KnownBits&, unsigned int, llvm::SimplifyQuery const&)
+   10.69    10.84  llvm::SmallPtrSetImplBase::insert_imp_big(void const*)
+    5.69    10.68  mi_free
+    7.09     9.10  llvm::ScalarEvolution::getRangeRef(llvm::SCEV const*, llvm::ScalarEvolution::RangeSignHint, unsigned int)
+    8.53     7.44  llvm::SelectionDAGISel::SelectCodeCommon(llvm::SDNode*, unsigned char const*, unsigned int)
+    8.42     6.52  computeKnownBits(llvm::Value const*, llvm::APInt const&, llvm::KnownBits&, unsigned int, llvm::SimplifyQuery const&)
+    8.19     8.25  llvm::SelectionDAG::Combine(llvm::CombineLevel, llvm::AAResults*, llvm::CodeGenOptLevel)
+    6.64     7.52  llvm::getUnderlyingObject(llvm::Value const*, unsigned int)
+    7.51     6.94  llvm::AnalysisManager<llvm::Function>::invalidate(llvm::Function&, llvm::PreservedAnalyses const&)
+    6.29     7.29  llvm::DataLayout::getTypeSizeInBits(llvm::Type*) const
+    7.05     6.09  llvm::DataLayout::getAlignment(llvm::Type*, bool) const
+    5.92     6.67  std::__1::pair<llvm::DenseMapIterator<std::__1::pair<llvm::AnalysisKey*, llvm::Function*>, std::__1::__list_iterator<std::__1::pair<llvm::AnalysisKey*
+    5.54     6.44  llvm::BasicAAResult::DecomposeGEPExpression(llvm::Value const*, llvm::DataLayout const&, llvm::AssumptionCache*, llvm::DominatorTree*)
+    6.37     5.52  memset
+    5.65     6.25  llvm::SmallPtrSetImplBase::FindBucketFor(void const*) const
+    4.89     5.98  llvm::ValueHandleBase::RemoveFromUseList()
+    5.69     0.00  bool llvm::DenseMapBase<llvm::DenseMap<llvm::ScalarEvolution::SCEVCallbackVH, llvm::SCEV const*, llvm::DenseMapInfo<llvm::Value*, void>, llvm::detail:
+    4.85     5.67  llvm::DenseMapBase<llvm::DenseMap<llvm::Value*, llvm::ValueHandleBase*, llvm::DenseMapInfo<llvm::Value*, void>, llvm::detail::DenseMapPair<llvm::Value
+    4.02     5.28  llvm::Value::stripPointerCastsForAliasAnalysis() const
+    4.10     5.28  llvm::computeKnownBitsFromContext(llvm::Value const*, llvm::KnownBits&, unsigned int, llvm::SimplifyQuery const&)
+    3.56     5.13  llvm::Value::getMetadataImpl(unsigned int) const
+    4.25     5.09  _mi_malloc_generic
+    5.01     4.86  llvm::InstCombinerImpl::prepareWorklist(llvm::Function&, llvm::ReversePostOrderTraversal<llvm::BasicBlock*, llvm::GraphTraits<llvm::BasicBlock*>>&)
+    4.97     0.27  [[unknown]]
+    4.70     4.94  llvm::InterferenceCache::Entry::update(unsigned int)
+    1.82     4.90  std::__1::enable_if<is_hashable_data<unsigned int const>::value, llvm::hash_code>::type llvm::hashing::detail::hash_combine_range_impl<unsigned int co
+    3.91     4.63  llvm::Instruction::getNumSuccessors() const
+    3.64     4.59  (anonymous namespace)::MachineCopyPropagation::runOnMachineFunction(llvm::MachineFunction&)
+    4.59     4.28  llvm::InstCombinerImpl::run()
+    4.25     4.51  llvm::ScalarEvolution::getAddExpr(llvm::SmallVectorImpl<llvm::SCEV const*>&, llvm::SCEV::NoWrapFlags, unsigned int)
+    4.47     4.01  simplifyICmpInst(unsigned int, llvm::Value*, llvm::Value*, llvm::SimplifyQuery const&, unsigned int)
+    4.40     3.78  llvm::MachineInstr::addOperand(llvm::MachineFunction&, llvm::MachineOperand const&)
+    0.00     4.36  mi_malloc_aligned
+    3.72     4.32  llvm::BasicAAResult::aliasCheck(llvm::Value const*, llvm::LocationSize, llvm::Value const*, llvm::LocationSize, llvm::AAQueryInfo&, llvm::Instruction 
+    3.83     4.24  llvm::SparseSolver<llvm::PointerIntPair<llvm::Value*, 2u, (anonymous namespace)::IPOGrouping, llvm::PointerLikeTypeTraits<llvm::Value*>, llvm::Pointer

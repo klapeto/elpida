@@ -1,0 +1,8 @@
+t1 base: result median 3.5546 (min 3.5533 max 3.5578)  instructions per compile 1632.0 M  IPC 1.0674
+t1 fixed: result median 3.5638 (min 3.5604 max 3.5699)  instructions per compile 1626.7 M  IPC 1.0690
+t1 fixed / base: result 1.0026  instructions 0.9967  IPC 1.0016
+  per-round result ratios 1.0046 1.0016 1.0044 1.0027 1.0018 1.0011
+t20 base: result median 39.2608 (min 39.0953 max 39.9385)  instructions per compile 1675.3 M  IPC 0.6301
+t20 fixed: result median 39.2444 (min 39.0123 max 39.8263)  instructions per compile 1676.4 M  IPC 0.6281
+t20 fixed / base: result 0.9996  instructions 1.0007  IPC 0.9968
+  per-round result ratios 0.9972 1.0115 1.0006 0.9990 0.9979 0.9939

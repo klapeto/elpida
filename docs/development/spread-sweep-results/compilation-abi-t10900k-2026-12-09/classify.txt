@@ -1,0 +1,33 @@
+M per compile, mean of the rounds (per-round totals in brackets); Windows = the Windows build under Wine
+
+instructions
+  total                    Linux   1543.66  Windows   1630.16  W-L   +86.50    [1545.3 1541.0 1544.7 / 1630.3 1630.3 1629.9]
+  16-byte SSE move         Linux     28.20  Windows     40.44  W-L   +12.24    14.1%
+  call                     Linux     53.12  Windows     52.40  W-L    -0.73    -0.8%
+  lea stack -> arg         Linux      6.71  Windows      7.60  W-L    +0.89     1.0%
+  other                    Linux   1225.93  Windows   1244.06  W-L   +18.13    21.0%
+  outside the executable   Linux      0.32  Windows      3.36  W-L    +3.04     3.5%
+  push/pop other           Linux    166.64  Windows    127.66  W-L   -38.98   -45.1%
+  push/pop rsi, rdi        Linux      0.00  Windows     79.33  W-L   +79.33    91.7%
+  ret                      Linux     36.70  Windows     33.54  W-L    -3.16    -3.7%
+  rsp adjust               Linux     26.35  Windows     39.98  W-L   +13.63    15.8%
+  stack probe              Linux      0.00  Windows      1.22  W-L    +1.22     1.4%
+  xmm6-15 save/restore     Linux      0.00  Windows      3.93  W-L    +3.93     4.5%
+
+br_inst_retired.near_call
+  total                    Linux     33.02  Windows     33.51  W-L    +0.49    [33.1 33.0 33.0 / 33.5 33.5 33.5]
+  outside the executable   Linux      0.00  Windows      0.03  W-L    +0.02     5.0%
+  stack                    Linux     33.02  Windows     33.51  W-L    +0.49   100.0%
+
+mem_inst_retired.all_loads
+  total                    Linux    390.65  Windows    421.49  W-L   +30.84    [391.0 390.0 390.9 / 421.6 421.5 421.4]
+  other                    Linux    270.51  Windows    290.63  W-L   +20.13    65.3%
+  outside the executable   Linux      0.09  Windows      0.78  W-L    +0.68     2.2%
+  stack                    Linux    120.14  Windows    130.85  W-L   +10.72    34.7%
+
+mem_inst_retired.all_stores
+  total                    Linux    242.13  Windows    265.54  W-L   +23.42    [242.4 241.7 242.3 / 265.6 265.6 265.4]
+  other                    Linux     71.56  Windows     77.98  W-L    +6.42    27.4%
+  outside the executable   Linux      0.05  Windows      0.27  W-L    +0.22     0.9%
+  stack                    Linux    170.57  Windows    187.56  W-L   +16.99    72.6%
+

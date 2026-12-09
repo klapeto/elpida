@@ -180,6 +180,11 @@ model: a load drawing P may exceed the long-term limit PL1 until the power avera
 about tau x ln((P - P0) / (P - PL1)) from an average P0. The 10900K's boost is only 8% because at 250 W it is held by
 its turbo frequencies, not by power.
 
+The Threadripper 1920X (AMD Zen 1, boost on, 240 mm liquid cooling; `warmup-t1920x.csv`) has no boost phase at all:
+every 5 s step of all 5 runs is within 0.5% of the run's last 30 s (first 30 s mean 1.000). Its all-core boost is
+held for as long as the load lasts. (The 1920X has no `bc`, so its `start_seconds` column is empty; each step is one
+5 s run.)
+
 ### The design: compilation first, 60 s
 
 The two benchmarks stand for different uses. Builds during development come now and then, after some editing, with
@@ -188,11 +193,11 @@ tracing should run at the sustained level. So compilation runs first, for 60 s, 
 single-thread block moves after them. `mt-first-sequence.sh`, 10 runs per machine, 120 s idle before each, the two
 orders alternating (`mt-first-summary.txt`):
 
-| | i7-1065G7 | i9-10900K, turbo on |
-|---|---|---|
-| Single-thread after the multi-thread block / before | 0.999-1.001 | 1.000-1.001 |
-| Compilation 60 s, first / after the single-thread block | 1.079 | 1.006 |
-| Ray tracing 30 s after 60 s of compilation, / sustained | 1.000-1.004 | 1.019 |
+| | i7-1065G7 | i9-10900K, turbo on | Threadripper 1920X, boost on |
+|---|---|---|---|
+| Single-thread after the multi-thread block / before | 0.999-1.001 | 1.000-1.001 | 0.996-0.997 |
+| Compilation 60 s, first / after the single-thread block | 1.079 | 1.006 | 0.990 |
+| Ray tracing 30 s after 60 s of compilation, / sustained | 1.000-1.004 | 1.019 | 0.999 |
 
 - Single-thread does not depend on its place.
 - Compilation first gets the budget the machine has when the run starts; after the single-thread block it scored
@@ -200,15 +205,38 @@ orders alternating (`mt-first-summary.txt`):
 - 60 s of compilation leaves ray tracing at the sustained level on the 1065G7. On the 10900K with turbo about 7 s of
   boost remain (compilation draws less power than ray tracing and uses the budget up more slowly): +1.9% over the 30 s.
   Accepted: small, Intel desktops only, the same in both orders.
-- Compilation's spread at 60 s: 1.3-2.5% (2.7-6.5% at 30 s in the order test).
+- Compilation's spread at 60 s: 1.3-2.5% (2.7-6.5% at 30 s in the order test); 6.6-7.1% on the 1920X, from
+  thread placement over its four L3s and boost
+  ([compilation-pinning-t1920x-2026-12-07](spread-sweep-results/compilation-pinning-t1920x-2026-12-07/README.md)).
+- On the 1920X, which holds its boost, the order changes nothing beyond that spread (the 0.990 is within it).
 
 A full run now takes about 3 minutes on the 10900K (turbo off).
 
 ## 5. Open
 
 - The 10900K's 1.2% within-run slowdown of multi-thread compilation.
-- Tiled ray tracing's image on Windows, and the whole design on a hybrid CPU (P and E cores), on AMD (boost limited by
-  temperature, not a power budget), on ARM and on phones.
+- Tiled ray tracing's image on Windows, and the whole design on a hybrid CPU (P and E cores), on AMD laptops (boost
+  limited by temperature and power tracking; the AMD desktop 1920X holds its boost, so it settles nothing there), on
+  ARM and on phones.
 - The spread of the multi-thread score over full runs: in the 2026-12-07 reference session 1.25% (compilation) and
   1.00% (ray tracing) for the two results.
-- The reference machine's scores with turbo on (its default settings) under the new full run.
+- Whether the multi-thread benchmarks should pin their threads: on the 1920X, at a fixed clock, pinning cuts
+  compilation's spread from 7.7% to 1.7%
+  ([compilation-pinning-t1920x-2026-12-07](spread-sweep-results/compilation-pinning-t1920x-2026-12-07/README.md)).
+- C++ Compilation multi-thread is 8.6% slower on Windows than on Linux on the 10900K (single-thread 1.9%)
+  ([2026-12-08-10900k-windows](machine-runs/2026-12-08-10900k-windows/README.md)). At a fixed clock the gap grows
+  from 1.8% at one thread to 5.4% at 20, not from kernel time, huge pages or
+  memory: Windows runs 5–7% more instructions per compile, and its IPC falls behind with two threads per core
+  ([compilation-threads-t10900k-2026-12-08](spread-sweep-results/compilation-threads-t10900k-2026-12-08/README.md)).
+  The extra instructions are in the compiler's own code, spread over LLVM and Clang rather than in one function or in
+  the operating system
+  ([compilation-profile-t10900k-2026-12-08](spread-sweep-results/compilation-profile-t10900k-2026-12-08/README.md)).
+  Under Wine (Linux schedules the threads) that code costs a constant 2.5–2.8% at every thread count; the rest, 1.1% at
+  10 threads and 2.7% at 20, is Windows itself
+  ([compilation-threads-wine-t10900k-2026-12-09](spread-sweep-results/compilation-threads-wine-t10900k-2026-12-09/README.md)).
+  The code's part is the Windows x64 calling convention: saving `rsi`, `rdi` and `xmm6`–`xmm15`, home space frames,
+  stack probes and struct passing, with the same calls on both builds
+  ([compilation-abi-t10900k-2026-12-09](spread-sweep-results/compilation-abi-t10900k-2026-12-09/README.md)).
+- The start gate spins with `pause` (coordinator and workers): when threads share a processor, the spinning thread
+  holds it until its time slice ends. On Windows with one processor that wasted 0.23 s before a compilation run, outside
+  the timed part (same record).

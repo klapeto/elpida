@@ -194,6 +194,12 @@ data placement), so differences of 1-2% are noise. The FFT and SVG results were 
 Multi-thread results under Wine say nothing about Windows (Linux schedules the threads), and nothing here replaces a
 run on real Windows.
 
+Checked against real Windows on 2026-12-09 (CI build 1256, the 10900K, full runs with turbo on): single-thread under
+Wine is 0.999 of real Windows, every benchmark within ±1.4%
+([2026-12-09-10900k-wine](machine-runs/2026-12-09-10900k-wine/README.md)). For C++ Compilation multi-thread Wine
+shows only the code's part, a constant 2.5–2.8% at a fixed clock; real Windows adds 1.1% at 10 threads and 2.7% at 20
+([compilation-threads-wine-t10900k-2026-12-09](spread-sweep-results/compilation-threads-wine-t10900k-2026-12-09/README.md)).
+
 Profiling under Wine: `perf record` sees the samples but not the PE's symbols (`[JIT]`); map the `perf script -F ip`
 addresses inside `ImageBase` (0x140000000) to `llvm-nm -n` of the `.exe`.
 

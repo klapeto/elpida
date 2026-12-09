@@ -1,0 +1,36 @@
+ Linux    Win     W/L  static L     W     W/L  push/pop L   W  function (M per compile)
+  24.8   21.4  -13.5%       356   356   +0.0%           3   3  memcpy
+  20.7   15.9  -23.1%        18    17   -5.6%           0   0  memcmp
+  17.4   16.4   -5.4%       166   178   +7.2%          12  16  llvm::hashing::detail::hash_short(char const*, unsigned long, unsigned long)
+  14.6   13.4   -8.3%      4918  4667   -5.1%          12  16  computeKnownBitsFromOperator(llvm::Operator const*, llvm::APInt const&, llvm::KnownBits&, unsigned int, llvm::
+  13.6   23.6  +73.6%        25    33  +32.0%           0   0  mi_new
+  10.7   18.7  +75.3%        82    87   +6.1%          12  16  llvm::FoldingSetBase::FindNodeOrInsertPos(llvm::FoldingSetNodeID const&, void*&, llvm::FoldingSetBase::Folding
+  10.7   10.8   +1.3%        91    97   +6.6%           7   6  llvm::SmallPtrSetImplBase::insert_imp_big(void const*)
+   8.5    7.4  -12.8%      3626  3580   -1.3%          60  64  llvm::SelectionDAGISel::SelectCodeCommon(llvm::SDNode*, unsigned char const*, unsigned int)
+   8.4    6.5  -22.6%       705   668   -5.2%          18  24  computeKnownBits(llvm::Value const*, llvm::APInt const&, llvm::KnownBits&, unsigned int, llvm::SimplifyQuery c
+   8.2    8.3   +0.8%       753   776   +3.1%          12  16  llvm::SelectionDAG::Combine(llvm::CombineLevel, llvm::AAResults*, llvm::CodeGenOptLevel)
+   7.1    9.1  +28.4%      2393  2397   +0.2%          21  24  llvm::ScalarEvolution::getRangeRef(llvm::SCEV const*, llvm::ScalarEvolution::RangeSignHint, unsigned int)
+   7.1    6.1  -13.6%       313   308   -1.6%          10  10  llvm::DataLayout::getAlignment(llvm::Type*, bool) const
+   6.6    7.5  +13.3%       147   148   +0.7%          10  10  llvm::getUnderlyingObject(llvm::Value const*, unsigned int)
+   6.4    5.5  -13.4%        89    93   +4.5%           0   6  memset
+   6.3    7.3  +15.8%       108   121  +12.0%          13  12  llvm::DataLayout::getTypeSizeInBits(llvm::Type*) const
+   5.9    6.7  +12.8%       155   146   -5.8%          12  16  std::__1::pair<llvm::DenseMapIterator<std::__1::pair<llvm::AnalysisKey*, llvm::Function*>, std::__1::__list_it
+   5.7   10.7  +87.8%        48    50   +4.2%           0   0  mi_free
+   5.6    6.2  +10.6%        43    38  -11.6%           0   4  llvm::SmallPtrSetImplBase::FindBucketFor(void const*) const
+   5.5    6.4  +16.3%       958   856  -10.6%          12  16  llvm::BasicAAResult::DecomposeGEPExpression(llvm::Value const*, llvm::DataLayout const&, llvm::AssumptionCache
+   5.0    4.9   -2.9%       888   750  -15.5%          12  16  llvm::InstCombinerImpl::prepareWorklist(llvm::Function&, llvm::ReversePostOrderTraversal<llvm::BasicBlock*, ll
+   4.9    6.0  +22.2%        71    68   -4.2%           0   6  llvm::ValueHandleBase::RemoveFromUseList()
+   4.9    5.7  +16.8%        90   105  +16.7%           7   8  llvm::DenseMapBase<llvm::DenseMap<llvm::Value*, llvm::ValueHandleBase*, llvm::DenseMapInfo<llvm::Value*, void>
+   4.7    4.9   +5.0%       714   708   -0.8%          12  16  llvm::InterferenceCache::Entry::update(unsigned int)
+   4.6    4.3   -6.7%       694   711   +2.4%          12  16  llvm::InstCombinerImpl::run()
+   4.5    4.0  -10.4%      2335  2264   -3.0%          39  40  simplifyICmpInst(unsigned int, llvm::Value*, llvm::Value*, llvm::SimplifyQuery const&, unsigned int)
+   4.2    5.1  +19.9%       217   222   +2.3%          25  18  _mi_malloc_generic
+   4.2    4.5   +6.2%      2225  2238   +0.6%          12  16  llvm::ScalarEvolution::getAddExpr(llvm::SmallVectorImpl<llvm::SCEV const*>&, llvm::SCEV::NoWrapFlags, unsigned
+   4.2    3.9   -5.7%        27    22  -18.5%           0   0  llvm::AttributeList::hasAttributeAtIndex(unsigned int, llvm::Attribute::AttrKind) const
+   4.1    4.0   -3.0%      8928  9885  +10.7%          12  16  llvm::TargetLowering::SimplifyDemandedBits(llvm::SDValue, llvm::APInt const&, llvm::APInt const&, llvm::KnownB
+   4.1    5.3  +29.0%       541   527   -2.6%          12  16  llvm::computeKnownBitsFromContext(llvm::Value const*, llvm::KnownBits&, unsigned int, llvm::SimplifyQuery cons
+   4.0    5.3  +31.5%       171   224  +31.0%          12  16  llvm::Value::stripPointerCastsForAliasAnalysis() const
+   3.9    4.6  +18.5%        37    37   +0.0%           0   0  llvm::Instruction::getNumSuccessors() const
+   3.9    4.2   +8.7%        67    67   +0.0%           0   0  llvm::Instruction::getSuccessor(unsigned int) const
+   3.8    4.2  +10.8%       349   342   -2.0%          18  24  llvm::SparseSolver<llvm::PointerIntPair<llvm::Value*, 2u, (anonymous namespace)::IPOGrouping, llvm::PointerLik
+ 258.8  279.0   +7.8%  total of 34 functions with 100 or more samples on both

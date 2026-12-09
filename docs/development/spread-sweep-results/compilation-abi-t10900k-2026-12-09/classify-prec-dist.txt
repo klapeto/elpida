@@ -1,0 +1,22 @@
+M per compile, mean of the rounds (per-round totals in brackets); Windows = the Windows build under Wine
+
+instructions
+  total                    Linux   1532.21  Windows   1613.52  W-L   +81.31    [1533.3 1531.2 / 1612.8 1614.2]
+  16-byte SSE move         Linux     27.92  Windows     40.18  W-L   +12.25    15.1%
+  call                     Linux     52.71  Windows     52.26  W-L    -0.45    -0.6%
+  lea stack -> arg         Linux      6.75  Windows      7.79  W-L    +1.03     1.3%
+  other                    Linux   1216.30  Windows   1230.77  W-L   +14.47    17.8%
+  outside the executable   Linux      0.31  Windows      3.37  W-L    +3.07     3.8%
+  push/pop other           Linux    166.30  Windows    126.56  W-L   -39.75   -48.9%
+  push/pop rsi, rdi        Linux      0.00  Windows     77.88  W-L   +77.88    95.8%
+  ret                      Linux     36.27  Windows     33.14  W-L    -3.13    -3.8%
+  rsp adjust               Linux     25.96  Windows     39.89  W-L   +13.93    17.1%
+  stack probe              Linux      0.00  Windows      1.17  W-L    +1.17     1.4%
+  xmm6-15 save/restore     Linux      0.00  Windows      3.90  W-L    +3.90     4.8%
+
+br_inst_retired.near_call
+
+mem_inst_retired.all_loads
+
+mem_inst_retired.all_stores
+
