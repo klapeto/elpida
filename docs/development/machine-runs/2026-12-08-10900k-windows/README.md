@@ -72,9 +72,20 @@ Medians, Windows / Linux:
   SVG (3.2%), Regex (2.4%) and compilation (1.9%), faster in FFT (4.0%), XML (2.2%) and Zlib decompression (1.9%).
   FFT and JSON agree with Wine; compilation, SVG and XML differ from it by 2–3%.
 - **C++ Compilation multi-thread is 8.6% slower on Windows** (0.914), against 1.9% single-thread. Ray tracing
-  multi-thread is 1.0% slower. So the gap grows with threads for compilation only. Not analysed yet; compilation
-  allocates much more than ray tracing, so the allocator (mimalloc behind the Windows CRT hooks) and the kernel's
-  memory handling are the first candidates.
+  multi-thread is 1.0% slower. So the gap grows with threads for compilation only. Analysed since (not the allocator,
+  kernel time, huge pages or memory) — two parts:
+  - **The Windows x64 calling convention**, a constant 2.5–2.8% at a fixed clock at every thread count: the Windows
+    build runs 5.6% more instructions per compile, at least 69% of them code only that convention needs (saving
+    `rsi`, `rdi` and `xmm6`–`xmm15`, home space frames, stack probes), about 14% more most likely its struct passing
+    ([compilation-abi-t10900k-2026-12-09](../../spread-sweep-results/compilation-abi-t10900k-2026-12-09/README.md)).
+    Wine shows the same part ([2026-12-09-10900k-wine](../2026-12-09-10900k-wine/README.md)).
+  - **Windows itself at many threads**: 0 up to 5 threads, 1.1% at 10, 2.7% at 20, with its IPC dropping with two
+    threads per core ([compilation-threads-wine-t10900k-2026-12-09](../../spread-sweep-results/compilation-threads-wine-t10900k-2026-12-09/README.md),
+    [compilation-threads-t10900k-2026-12-08](../../spread-sweep-results/compilation-threads-t10900k-2026-12-08/README.md)).
+  Turbo widens the total from 5.4% at a fixed clock to 8.6%. Both parts are the platform's: the source is the same,
+  so the benchmark measures them as it should. mimalloc's fixed TLS slot would recover 0.26% at one thread only
+  ([mimalloc-fixed-tls-t10900k-2026-12-09](../../spread-sweep-results/mimalloc-fixed-tls-t10900k-2026-12-09/README.md));
+  not adopted.
 - This difference makes the multi-thread score 4.8% and the total 2.6% lower on Windows.
 
 ## Against the Linux base scores

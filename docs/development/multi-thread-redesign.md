@@ -223,6 +223,13 @@ A full run now takes about 3 minutes on the 10900K (turbo off).
 - Whether the multi-thread benchmarks should pin their threads: on the 1920X, at a fixed clock, pinning cuts
   compilation's spread from 7.7% to 1.7%
   ([compilation-pinning-t1920x-2026-12-07](spread-sweep-results/compilation-pinning-t1920x-2026-12-07/README.md)).
+  The full run's multi-thread block at default settings: on the 1920X pinning raises compilation 4.3% and cuts its
+  spread from 10.9% to 3.7%; on the 10900K (one L3) it changes neither score (+0.1%) and narrows both spreads; ray
+  tracing does not care on either ([pinning-mt-2026-12-09](spread-sweep-results/pinning-mt-2026-12-09/README.md)).
+  With a background process on Linux pinned loses the same or less than unpinned (one busy process: 10900K
+  compilation 6.2% against 8.1%). On Windows (10900K) pinning gains 3.2% on compilation without load, taking
+  Windows' gap to Linux from 5.7% to 3.0% (about the calling convention's part), and with load pinned compilation
+  loses 1–2.5 points more than unpinned but still scores higher. Not measured: hybrid CPUs.
 - C++ Compilation multi-thread is 8.6% slower on Windows than on Linux on the 10900K (single-thread 1.9%)
   ([2026-12-08-10900k-windows](machine-runs/2026-12-08-10900k-windows/README.md)). At a fixed clock the gap grows
   from 1.8% at one thread to 5.4% at 20, not from kernel time, huge pages or

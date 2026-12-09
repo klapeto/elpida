@@ -1,0 +1,29 @@
+none compilation unpinned  median      38.9248  spread  3.43%  cv  1.60%  runs 0.967 1.001 1.000
+none compilation pinned    median      40.1809  spread  6.43%  cv  3.10%  runs 0.936 1.000 1.000
+none compilation pinned / unpinned 1.0323  per round 0.9988 1.0309 1.0323
+
+none raytracing unpinned  median  4.69269e+07  spread  0.81%  cv  0.36%  runs 1.007 0.999 1.000
+none raytracing pinned    median  4.72379e+07  spread  1.51%  cv  0.71%  runs 0.985 1.000 1.000
+none raytracing pinned / unpinned 1.0066  per round 0.9844 1.0075 1.0068
+
+hog compilation unpinned  median      37.0411  spread  0.16%  cv  0.07%  runs 1.000 1.001 1.000
+hog compilation pinned    median      37.7858  spread  3.94%  cv  1.83%  runs 0.963 1.002 1.000
+hog compilation pinned / unpinned 1.0201  per round 0.9820 1.0209 1.0204
+
+hog raytracing unpinned  median  4.41261e+07  spread  0.18%  cv  0.08%  runs 1.000 0.998 1.000
+hog raytracing pinned    median    4.487e+07  spread  1.05%  cv  0.49%  runs 0.990 1.000 1.000
+hog raytracing pinned / unpinned 1.0169  per round 1.0064 1.0186 1.0170
+
+bursty compilation unpinned  median      37.3765  spread  0.19%  cv  0.08%  runs 1.000 1.001 0.999
+bursty compilation pinned    median      37.5534  spread  1.54%  cv  0.66%  runs 1.012 0.997 1.000
+bursty compilation pinned / unpinned 1.0047  per round 1.0169 1.0005 1.0058
+
+bursty raytracing unpinned  median  4.47732e+07  spread  0.35%  cv  0.16%  runs 1.000 0.997 1.000
+bursty raytracing pinned    median  4.49222e+07  spread  0.70%  cv  0.30%  runs 1.000 1.002 0.995
+bursty raytracing pinned / unpinned 1.0033  per round 1.0033 1.0081 0.9974
+
+against no background (median / median with none)
+hog compilation        unpinned 0.9516  pinned 0.9404
+hog raytracing         unpinned 0.9403  pinned 0.9499
+bursty compilation     unpinned 0.9602  pinned 0.9346
+bursty raytracing      unpinned 0.9541  pinned 0.9510
