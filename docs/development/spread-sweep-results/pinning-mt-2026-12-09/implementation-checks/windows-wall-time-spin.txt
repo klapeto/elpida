@@ -1,0 +1,13 @@
+# First ProcessorWaker version (wakers spin with CpuPause), Release build, same script (windows-wall-time.ps1)
+image-benchmarks.exe unpinned: 4.07 s  Score: 51.49 MRays/s
+image-benchmarks.exe pinned: 4.29 s  Score: 51.16 MRays/s
+image-rel.exe unpinned: 3.59 s  Score: 49.57 MRays/s
+image-rel.exe pinned: 5.6 s  Score: 51.45 MRays/s
+image-benchmarks.exe unpinned: 3.73 s  Score: 50.42 MRays/s
+image-benchmarks.exe pinned: 3.83 s  Score: 50.47 MRays/s
+image-rel.exe unpinned: 3.6 s  Score: 49.69 MRays/s
+image-rel.exe pinned: 5.37 s  Score: 51.15 MRays/s
+image-benchmarks.exe unpinned: 4.11 s  Score: 51.54 MRays/s
+image-benchmarks.exe pinned: 4.2 s  Score: 50.22 MRays/s
+image-rel.exe unpinned: 4.05 s  Score: 51.21 MRays/s
+image-rel.exe pinned: 5.78 s  Score: 51.04 MRays/s

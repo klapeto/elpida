@@ -1,0 +1,8 @@
+# Final ProcessorWaker version (yielding), local Android build, Galaxy S23 awake, 2026-12-10. 15 s idle before each
+# run; nproc read before the pinned runs (6 = two cores paused) but after the unpinned run (so 8 there);
+# 'bound' = tasks bound to one CPU 3 s into the run. Ray tracing 5 s.
+round 1: nproc before 6, bound 16, exit 0, 5220 ms, Score: 19.78 MRays/s
+round 2: nproc before 6, bound 16, exit 0, 5180 ms, Score: 19.90 MRays/s
+round 3: nproc before 6, bound 16, exit 0, 5190 ms, Score: 19.53 MRays/s
+unpinned: nproc before 8, 5130 ms, Score: 19.82 MRays/s
+mWakefulness=Awake

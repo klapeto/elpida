@@ -339,3 +339,45 @@ threads used every CPU (most samples on CPU 6, fewest on the little cores).
   from the heat.
 - To ship pinning on Android, the benchmark has to wake the cores itself (as in the patch) or fall back to unpinned
   when pinning fails. Otherwise `--pin-threads` ends the benchmark on any phone that pauses cores.
+
+## The implementation: checks (2026-12-09/10)
+
+Decided: the full run's multi-thread benchmarks always pin (thread i on processor i), on every platform. Before
+pinning, wake paused processors; if one still won't take a thread, run that benchmark unpinned instead of failing it.
+
+**Implementation:**
+- `ProcessorWaker` (include/Elpida/Core/ProcessorWaker.hpp, src/Elpida/Core/ProcessorWaker.cpp) starts one busy
+  thread per target processor, and each keeps trying to pin itself to its processor. A pin that succeeds proves the
+  processor is awake and allowed; the thread then stays busy there, so the processor stays up.
+- `Benchmark::ExecuteConcurrent`, when pinning is requested, starts the waker before preparing the threads and waits
+  until every waker is pinned. If one can't pin within 3 s, it runs unpinned. The wakers stop after every worker has
+  checked in at the start gate, before the gate opens, so they never overlap the measured work.
+- `FullBenchmarkInstance::RunMultiThread` passes `pinThreads = true`. Desktop, CLI and Android all run the full run
+  through it. Single-thread runs and custom runs are unchanged.
+
+The first version's wakers spun with `CpuPause`. On Windows that cost about 1.8 s of wall time per pinned run (the
+busy wakers took processor time from the thread preparing the workers); scores were not affected. The wakers now
+yield (`std::this_thread::yield`) instead: still full load on a processor nobody else wants, but they give way.
+
+Data and scripts in [implementation-checks/](implementation-checks/):
+
+| Check | Machine, build | Result |
+|---|---|---|
+| Pinned from idle (two cores paused) | Galaxy S23, first version | All 16 tasks bound, normal run ([phone-from-idle-spin.txt](implementation-checks/phone-from-idle-spin.txt)) |
+| Pinned from idle, 3 rounds | Galaxy S23, final version | nproc 6 before each run, all 16 tasks bound, 5.18-5.22 s against 5.13 s unpinned ([phone-from-idle-final.txt](implementation-checks/phone-from-idle-final.txt)) |
+| Fallback: process started with `start /affinity F` (CPUs 0-3) | 10900K Windows, first version, Debug | Pinned took 3.1 s longer (the time limit), then ran unpinned: same score as unpinned ([windows-fallback.txt](implementation-checks/windows-fallback.txt)) |
+| Wall time, ray tracing 3 s, against the CI build (1256) | 10900K Windows, Release | Spinning wakers: pinned 5.4-5.8 s against 3.6-4.1 s unpinned; CI build pinned 3.8-4.3 s ([windows-wall-time-spin.txt](implementation-checks/windows-wall-time-spin.txt)). Yielding: pinned 4.1-4.9 s against 4.0-4.3 s ([windows-wall-time-yield.txt](implementation-checks/windows-wall-time-yield.txt)) |
+| 30 pinned runs in a row, ray tracing 1 s | 10900K Windows, final version, Release | All normal, 1.9-3.2 s each, 50.5-54.2 MRays/s ([windows-stress-30-pinned.txt](implementation-checks/windows-stress-30-pinned.txt)) |
+| Wall time, fallback, 30 pinned runs | 10900K Linux, final version, Release, 5 min after boot | Pinned and unpinned within 0.02 s of each other and of the CI build; 30 pinned runs 1.03 s each, 49.3-49.8 MRays/s ([linux-checks.txt](implementation-checks/linux-checks.txt)) |
+
+- **The fallback can't be reached on Linux from outside.** With the process in a cgroup cpuset of CPUs 0-3, the
+  kernel does refuse a pin to CPU 7 (EINVAL). But hwloc leaves the disallowed CPUs out of the topology, so the
+  benchmark only targets CPUs 0-3 and pins fine (the CI build does the same). On Windows the process affinity mask
+  does not shrink the topology, so the fallback was checked there.
+- **Not checked:**
+  - the fallback on Android: the adb shell may not move a process into a restricted cpuset, and `taskset` doesn't
+    restrict a thread from pinning outside it;
+  - a pin that fails after the waker's succeeded (a processor taken away within milliseconds). The benchmark would
+    still end with an error;
+  - hybrid CPUs.
+- Nothing in the result says a run fell back to unpinned.

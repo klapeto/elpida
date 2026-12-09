@@ -237,6 +237,12 @@ A full run now takes about 3 minutes on the 10900K (turbo off).
   With the wake-up inside the benchmark (test build) and the phone awake, every pin took again, no run collapsed in
   either variant, and pinned scored +1.7% (compilation) and +3.0% (ray tracing), within the thermal drift.
   Not measured: hybrid CPUs.
+  **Decided 2026-12-09: always pin** (every platform and CPU, the full run's multi-thread benchmarks). Before pinning,
+  wake paused processors with brief busy threads (as in
+  [pinning-wake.patch](spread-sweep-results/pinning-mt-2026-12-09/pinning-wake.patch)); if a pin still fails, run that
+  benchmark unpinned instead of ending it. Implemented (`ProcessorWaker`, `FullBenchmarkInstance::RunMultiThread`;
+  checks in [pinning-mt-2026-12-09](spread-sweep-results/pinning-mt-2026-12-09/README.md#the-implementation-checks-2026-12-0910)).
+  Not checked yet: a hybrid CPU.
 - C++ Compilation multi-thread is 8.6% slower on Windows than on Linux on the 10900K (single-thread 1.9%)
   ([2026-12-08-10900k-windows](machine-runs/2026-12-08-10900k-windows/README.md)). At a fixed clock the gap grows
   from 1.8% at one thread to 5.4% at 20, not from kernel time, huge pages or

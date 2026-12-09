@@ -15,6 +15,7 @@ add_library(elpida-core
         ValueUtilities.cpp
         TimingInfo.cpp
         ThreadTask.cpp
+        ProcessorWaker.cpp
         BenchmarkGroup.cpp
         TaskConfiguration.cpp
         ElpidaException.cpp

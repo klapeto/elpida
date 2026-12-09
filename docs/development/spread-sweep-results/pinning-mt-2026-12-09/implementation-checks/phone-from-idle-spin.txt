@@ -1,0 +1,18 @@
+# First ProcessorWaker version (wakers spin with CpuPause), local Android build, Galaxy S23, from adb shell.
+# 15 s idle (nproc 6: two cores paused), then ray tracing 5 s with --pin-threads; Cpus_allowed_list of every task
+# of the process 4 s in. 16 tasks bound, two per CPU (as in the earlier phone runs), plus the main thread.
+6
+--- from idle
+      2 Cpus_allowed_list:	0
+      1 Cpus_allowed_list:	0-7
+      2 Cpus_allowed_list:	1
+      2 Cpus_allowed_list:	2
+      2 Cpus_allowed_list:	3
+      2 Cpus_allowed_list:	4
+      2 Cpus_allowed_list:	5
+      2 Cpus_allowed_list:	6
+      2 Cpus_allowed_list:	7
+exit 0 in 5 s
+Score: 19.81 MRays/s
+# `taskset 7` (CPUs 0-2) does not test the fallback: a thread can set its affinity outside the mask taskset gave the
+# process (it ran pinned on 0-7, 18.95 MRays/s). Joining the background cpuset needs more than the shell user may do.

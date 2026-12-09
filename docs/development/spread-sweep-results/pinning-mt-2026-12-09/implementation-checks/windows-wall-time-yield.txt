@@ -1,0 +1,12 @@
+21:10:34 image-benchmarks.exe unpinned: 3.88 s  Score: 50.26 MRays/s  
+21:10:38 image-benchmarks.exe pinned: 4.15 s  Score: 50.83 MRays/s  
+21:10:42 image-rel.exe unpinned: 4.28 s  Score: 51.91 MRays/s  
+21:10:46 image-rel.exe pinned: 4.09 s  Score: 50.31 MRays/s  
+21:10:50 image-benchmarks.exe unpinned: 4 s  Score: 51.42 MRays/s  
+21:10:54 image-benchmarks.exe pinned: 4.09 s  Score: 50.53 MRays/s  
+21:10:58 image-rel.exe unpinned: 4.01 s  Score: 51.40 MRays/s  
+21:11:03 image-rel.exe pinned: 4.73 s  Score: 50.58 MRays/s  
+21:11:06 image-benchmarks.exe unpinned: 3.1 s  Score: 48.84 MRays/s  
+21:11:10 image-benchmarks.exe pinned: 3.97 s  Score: 50.81 MRays/s  
+21:11:14 image-rel.exe unpinned: 4 s  Score: 51.35 MRays/s  
+21:11:19 image-rel.exe pinned: 4.92 s  Score: 50.48 MRays/s  

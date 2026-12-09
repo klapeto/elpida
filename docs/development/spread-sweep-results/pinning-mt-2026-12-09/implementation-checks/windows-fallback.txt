@@ -1,0 +1,7 @@
+# Fallback check, first ProcessorWaker version, Debug build (image-benchmarks.exe, ray tracing 3 s), 10900K Windows.
+# "CPUs 0-3" = started with `start /affinity F`: pinning a thread to CPU 4-19 fails, so the run falls back to unpinned
+# after the 3 s time limit.
+unpinned, CPUs 0-3: exit 0 in 3.98 s  Score: 1.67 MRays/s
+pinned, CPUs 0-3: exit 0 in 7.06 s  Score: 1.67 MRays/s
+unpinned: exit 0 in 3.76 s  Score: 8.01 MRays/s
+pinned: exit 0 in 5.64 s  Score: 7.98 MRays/s

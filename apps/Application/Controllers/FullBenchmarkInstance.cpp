@@ -106,13 +106,16 @@ namespace Elpida::Application
 
 	FullBenchmarkInstanceResult FullBenchmarkInstance::RunMultiThread() const
 	{
+		// Pin thread i to processor i: never lower than unpinned on any machine measured and steadier; it gains most
+		// where the OS spreads threads badly (Windows, CPUs with more than one L3). Falls back to unpinned when a
+		// processor won't take a thread (docs/development/spread-sweep-results/pinning-mt-2026-12-09).
 		auto benchmarkResult = _executionService.Execute(
 				_benchmark,
 				{},
 				_timingModel.GetNowOverhead().count(),
 				_timingModel.GetLoopOverhead().count(),
 				false,
-				false,
+				true,
 				GetMultiThreadConcurrencyMode(),
 				GetMultiThreadDuration().count()
 				);

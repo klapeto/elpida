@@ -27,6 +27,7 @@
 #include "Elpida/Core/RawTaskData.hpp"
 #include "Elpida/Core/TaskResult.hpp"
 #include "Elpida/Core/ThreadTask.hpp"
+#include "Elpida/Core/ProcessorWaker.hpp"
 #include "Elpida/Core/CpuPause.hpp"
 #include "Elpida/Core/ElpidaException.hpp"
 #include "Elpida/Core/TaskConfiguration.hpp"
@@ -206,6 +207,20 @@ namespace Elpida
 			bool pinThreads)
 	{
 		StartGate startGate;	// declared before the threads: their destructors open it
+
+		// Wake the processors before the threads pin themselves: pinning to a paused processor (Android) fails. If a
+		// processor still won't take a thread, run unpinned rather than fail the benchmark.
+		Optional<ProcessorWaker> processorWaker;
+		if (pinThreads)
+		{
+			processorWaker.emplace(targetProcessors, topologyInfo, Seconds(3));
+			if (!processorWaker->WaitUntilPinned())
+			{
+				processorWaker.reset();
+				pinThreads = false;
+			}
+		}
+
 		Vector<UniquePtr<ThreadTask>> threadTasks;
 
 		for (std::size_t i = 0; i < inputData.size(); ++i)
@@ -231,6 +246,7 @@ namespace Elpida
 		{
 			CpuPause();
 		}
+		processorWaker.reset();	// every thread is pinned and spinning: the processors stay up without it
 		startGate.go.store(true, std::memory_order_release);
 
 		// Each thread returns its own time per operation. The combined rate is the sum of the per-thread rates, so the

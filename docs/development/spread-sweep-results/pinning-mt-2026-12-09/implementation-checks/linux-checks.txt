@@ -1,0 +1,53 @@
+# 10900K Linux, 2026-12-10 00:58, 5 min after boot. image-ci = CI build 1256, image-new = Release build with ProcessorWaker (yielding).
+# In the CPUs 0-3 cpuset hwloc leaves out the disallowed CPUs, so both builds target CPUs 0-3 only and pin fine: no fallback.
+
+# wall time, ray tracing 3 s
+image-ci unpinned: 3.025 s exit 0 Score: 50.88 MRays/s  
+image-ci pinned: 3.025 s exit 0 Score: 50.72 MRays/s  
+image-new unpinned: 3.021 s exit 0 Score: 50.81 MRays/s  
+image-new pinned: 3.040 s exit 0 Score: 50.09 MRays/s  
+image-ci unpinned: 3.026 s exit 0 Score: 49.88 MRays/s  
+image-ci pinned: 3.023 s exit 0 Score: 49.72 MRays/s  
+image-new unpinned: 3.022 s exit 0 Score: 49.80 MRays/s  
+image-new pinned: 3.030 s exit 0 Score: 49.80 MRays/s  
+image-ci unpinned: 3.031 s exit 0 Score: 49.82 MRays/s  
+image-ci pinned: 3.026 s exit 0 Score: 49.81 MRays/s  
+image-new unpinned: 3.024 s exit 0 Score: 49.80 MRays/s  
+image-new pinned: 3.037 s exit 0 Score: 49.79 MRays/s  
+# fallback: cgroup cpuset CPUs 0-3
+image-ci unpinned, CPUs 0-3: 3.043 s exit 0 Score: 17.48 MRays/s  
+image-ci pinned, CPUs 0-3: 3.057 s exit 0 Score: 17.62 MRays/s  
+image-new unpinned, CPUs 0-3: 3.069 s exit 0 Score: 17.63 MRays/s  
+image-new pinned, CPUs 0-3: 3.078 s exit 0 Score: 17.66 MRays/s  
+# 30 pinned runs, ray tracing 1 s
+1 1.030 s exit 0 Score: 49.79 MRays/s  
+2 1.028 s exit 0 Score: 49.32 MRays/s  
+3 1.033 s exit 0 Score: 49.79 MRays/s  
+4 1.034 s exit 0 Score: 49.78 MRays/s  
+5 1.032 s exit 0 Score: 49.79 MRays/s  
+6 1.033 s exit 0 Score: 49.81 MRays/s  
+7 1.028 s exit 0 Score: 49.80 MRays/s  
+8 1.040 s exit 0 Score: 49.82 MRays/s  
+9 1.031 s exit 0 Score: 49.30 MRays/s  
+10 1.032 s exit 0 Score: 49.29 MRays/s  
+11 1.033 s exit 0 Score: 49.82 MRays/s  
+12 1.030 s exit 0 Score: 49.79 MRays/s  
+13 1.033 s exit 0 Score: 49.78 MRays/s  
+14 1.031 s exit 0 Score: 49.79 MRays/s  
+15 1.031 s exit 0 Score: 49.80 MRays/s  
+16 1.031 s exit 0 Score: 49.80 MRays/s  
+17 1.033 s exit 0 Score: 49.79 MRays/s  
+18 1.031 s exit 0 Score: 49.78 MRays/s  
+19 1.031 s exit 0 Score: 49.78 MRays/s  
+20 1.032 s exit 0 Score: 49.80 MRays/s  
+21 1.033 s exit 0 Score: 49.81 MRays/s  
+22 1.032 s exit 0 Score: 49.79 MRays/s  
+23 1.032 s exit 0 Score: 49.78 MRays/s  
+24 1.031 s exit 0 Score: 49.78 MRays/s  
+25 1.031 s exit 0 Score: 49.80 MRays/s  
+26 1.032 s exit 0 Score: 49.77 MRays/s  
+27 1.034 s exit 0 Score: 49.82 MRays/s  
+28 1.033 s exit 0 Score: 49.80 MRays/s  
+29 1.028 s exit 0 Score: 49.67 MRays/s  
+30 1.030 s exit 0 Score: 49.30 MRays/s  
+# python in the same kind of scope: before [0, 1, 2, 3]; sched_setaffinity({7}) -> [Errno 22] Invalid argument
