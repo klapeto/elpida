@@ -1,0 +1,8 @@
+compilation  unpinned  median      35.1736  spread  3.00%  cv  1.20%  runs 0.982 1.011 1.003 0.997 1.009 0.981
+compilation  pinned    median      36.5271  spread  4.41%  cv  1.40%  runs 1.004 0.990 1.027 1.005 0.983 0.996
+compilation  pinned / unpinned 1.0385  per round 1.0619 1.0169 1.0633 1.0468 1.0115 1.0544
+
+raytracing   unpinned  median  4.80007e+07  spread  0.07%  cv  0.03%  runs 1.000 1.000 1.000 1.000 1.000 1.000
+raytracing   pinned    median  4.80005e+07  spread  0.06%  cv  0.02%  runs 1.000 1.000 1.000 1.000 1.000 1.000
+raytracing   pinned / unpinned 1.0000  per round 1.0001 1.0007 1.0001 0.9999 1.0002 0.9995
+

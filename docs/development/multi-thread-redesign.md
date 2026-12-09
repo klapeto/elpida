@@ -229,7 +229,8 @@ A full run now takes about 3 minutes on the 10900K (turbo off).
   With a background process on Linux pinned loses the same or less than unpinned (one busy process: 10900K
   compilation 6.2% against 8.1%). On Windows (10900K) pinning gains 3.2% on compilation without load, taking
   Windows' gap to Linux from 5.7% to 3.0% (about the calling convention's part), and with load pinned compilation
-  loses 1–2.5 points more than unpinned but still scores higher. Not measured: hybrid CPUs.
+  loses 1–2.5 points more than unpinned but still scores higher. The 1920X in NUMA mode: no change (within
+  0.8%, pinning gains the same). Not measured: hybrid CPUs.
 - C++ Compilation multi-thread is 8.6% slower on Windows than on Linux on the 10900K (single-thread 1.9%)
   ([2026-12-08-10900k-windows](machine-runs/2026-12-08-10900k-windows/README.md)). At a fixed clock the gap grows
   from 1.8% at one thread to 5.4% at 20, not from kernel time, huge pages or

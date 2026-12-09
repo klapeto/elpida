@@ -157,3 +157,30 @@ Against Linux on the same machine (the Linux background-load run above, no load)
   larger than the extra loss.
 - 3 rounds, one of them right after boot: the 1–2.5 point differences are about the size of the pinned spreads
   (1.5–6.4%), so they are indicative, not settled.
+
+## Threadripper 1920X in NUMA mode (2026-12-09, same day)
+
+Why: the 1920X tests above ran with the BIOS's default memory interleaving (one NUMA node, memory interleaved across
+both dies). In NUMA mode each die is its own node with its own two memory channels, so a thread that runs on the
+other die than its memory pays a cross-die penalty, which could make thread placement matter more.
+
+The user set memory interleaving to Channel in the BIOS. After boot: node 0 CPUs 0-5,12-17 (31.1 GB), node 1 CPUs
+6-11,18-23 (29.4 GB), distance 10 local and 16 remote; each node holds two of the four L3 groups (CPUs 0-2,12-14 and
+3-5,15-17; 6-8,18-20 and 9-11,21-23). Boost on, `schedutil`, automatic NUMA balancing on (`kernel.numa_balancing` 1,
+the default), as for the morning's test. The same `pinning-mt.sh ~/pinning-mt-numa 6`, started after 180 s idle
+(the machine had just booted): 15:31–16:14 UTC. Data in [t1920x-numa/](t1920x-numa/).
+
+| Benchmark | Variant | One node (morning) | NUMA, two nodes | NUMA / one node |
+|---|---|---|---|---|
+| Compilation | Unpinned | 34.889 (spread 10.9%) | 35.174 (spread 3.0%) | 1.008 |
+| Compilation | Pinned | 36.376 (spread 3.7%) | 36.527 (spread 4.4%) | 1.004 |
+| Compilation | Pinned / unpinned | 1.043 | 1.039 | |
+| Ray tracing | Unpinned | 48.003 M | 48.001 M | 1.000 |
+| Ray tracing | Pinned | 48.013 M | 48.001 M | 1.000 |
+
+- **NUMA mode changes nothing measurable**: scores within 0.8%, pinning gains the same (3.9% against 4.3%), ray
+  tracing identical. The workloads are meant to stay in the CPU caches, so where the memory
+  is does not show; what pinning fixes on this CPU is the L3 split, which is the same in both modes.
+- The unpinned compilation spread was 3.0% here against 10.9% in the morning, but the afternoon's same-mode
+  background-load baseline (one node) had 2.2% over 3 runs, so the morning's 10.9% is not a one-node effect; the
+  unpinned spread varies between sessions.
