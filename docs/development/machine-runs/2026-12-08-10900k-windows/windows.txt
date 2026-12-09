@@ -1,0 +1,3 @@
+PS C:\Users\klapeto> rundll32.exe advapi32.dll,ProcessIdleTasks
+PS C:\Users\klapeto> powercfg /getactivescheme
+Power Scheme GUID: 486be9f2-1cd6-4798-9137-8c8672d0081d  (Κορυφαίες επιδόσεις)

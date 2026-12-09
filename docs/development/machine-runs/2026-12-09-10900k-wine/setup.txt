@@ -1,0 +1,5 @@
+Τετ 09 Δεκ 2026 11:48:51 EET
+ 11:48:51 up 2 min,  1 user,  load average: 0,31, 0,18, 0,07
+0
+powersave
+wine-10.0 (Staging)

@@ -1,0 +1,24 @@
+                                          Linux      Windows         Wine   Windows/Linux      Wine/Linux
+C++ Compilation MT                      41.0073       37.479      39.5282           0.914           0.964
+Json Parsing ST                     1.45697e+08  1.40381e+08  1.39216e+08           0.964           0.956
+Svg Rasterization ST                1.11774e+06  1.08241e+06  1.08069e+06           0.968           0.967
+Regex (Boost) ST                      1.697e+08  1.65579e+08  1.67273e+08           0.976           0.986
+C++ Compilation ST                       3.5169      3.45096      3.43698           0.981           0.977
+Tiled 3D Ray Tracing MT             4.60062e+07  4.55412e+07  4.50817e+07           0.990           0.980
+RSA Decryption ST                       20210.9      20122.1      19871.7           0.996           0.983
+NBody Simulation ST                 1.16853e+08  1.16461e+08  1.15951e+08           0.997           0.992
+Base64 Decode ST                    2.57283e+09  2.56533e+09   2.5689e+09           0.997           0.998
+Tiled 3D Ray Tracing ST             4.48377e+06  4.47517e+06  4.44709e+06           0.998           0.992
+RSA Encryption ST                        691039       689802       680155           0.998           0.984
+AES Encryption ST                    1.6291e+08  1.62737e+08  1.62797e+08           0.999           0.999
+Base64 Encode ST                    2.20697e+09  2.20484e+09  2.20279e+09           0.999           0.998
+Matrix multiplication (32x32) ST      6.094e+08  6.08879e+08   6.1055e+08           0.999           1.002
+AES Decryption ST                   1.61206e+08  1.61166e+08  1.61403e+08           1.000           1.001
+Matrix inverse (4x4) ST             8.93125e+08  8.93522e+08  8.92461e+08           1.000           0.999
+Zlib compression ST                 4.76351e+07  4.78232e+07  4.77235e+07           1.004           1.002
+Zlib decompression ST               1.13642e+08  1.15762e+08  1.15262e+08           1.019           1.014
+XML Parsing ST                      2.95749e+08   3.0213e+08  3.05323e+08           1.022           1.032
+FFT calculation in place ST         6.19947e+07  6.44668e+07  6.43394e+07           1.040           1.038
+multiThreadScore                        1228.91      1169.53      1195.92           0.952           0.973
+totalScore                              1299.15      1265.66       1278.2           0.974           0.984
+singleThreadScore                       1374.47      1369.75      1368.82           0.997           0.996

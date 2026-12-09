@@ -24,8 +24,10 @@ HP Z2 Tower G5 Workstation with an Intel Core i9-10900K (10 cores, 20 threads), 
 Intel's default power limits, no multi-core enhancement or overclocking options, memory at its JEDEC speed (no XMP).
 Its run-to-run spread in full runs is at most 0.3% single-thread and about 1.5% multi-thread (three full runs of CI build 1246, 2026-11-19).
 
-At its default settings (turbo on) the reference machine scores about 1380 single-thread, 1250 multi-thread and 1310
-total, not 1000 ([2026-12-04](reference-runs/2026-12-04/README.md#the-reference-machine-at-its-default-settings)).
+At its default settings (turbo on) the reference machine scores about 1374 single-thread, 1229 multi-thread and 1299
+total, not 1000 ([2026-12-08](machine-runs/2026-12-08-10900k-linux-turbo-on/README.md), the full run since 2026-12-07;
+1380, 1250 and 1310 with the earlier full run,
+[2026-12-04](reference-runs/2026-12-04/README.md#the-reference-machine-at-its-default-settings)).
 Single-thread is the clock ratio (5.1 / 3.7 GHz). Multi-thread with turbo depends on the power limit (PL1: 125 W with a 56 s time
 window, measured with `scripts/reference/power-log.sh`), so on the order
 of the benchmarks, how long the machine has been loaded and its cooling.

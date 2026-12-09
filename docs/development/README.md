@@ -30,6 +30,7 @@ Internal documentation for developers. The user documentation is the website in 
 | [reference-run.md](reference-run.md) | Measuring the base scores: the reference machine (i9-10900K), its frozen setup, the procedure and `scripts/reference/base-scores.py` |
 | [scoring.md](scoring.md) | How a full run becomes scores, step by step: micro task timing, results, the geometric mean of ratios, the total, base scores and scale, what changes scores |
 | [multi-thread-redesign.md](multi-thread-redesign.md) | Why the full run's multi-thread part is compilation (60 s, first) then Tiled 3D Ray Tracing (30 s): the fixed frame, tile layout and order, memory, image identity, durations, boost and order tests (2026-12-06/07) |
+| [machine-runs/](machine-runs/) | Full runs on machines other than the reference: setup, spread and scaling (Ryzen 7 PRO 8840HS on Windows, Threadripper 1920X on Ubuntu, i9-10900K on Windows, on Linux with turbo on and under Wine, 2026-12-07/09) |
 | [multi-thread-scoring.md](multi-thread-scoring.md) | How multi-thread results combine the threads: the harmonic mean, measurements of the unsynchronised thread windows |
 | [single-thread-affinity.md](single-thread-affinity.md) | Final decision: single-thread benchmarks run without affinity everywhere; measurements; `elpida-affinity-test` |
 | [virtualization-detection.md](virtualization-detection.md) | Detecting virtual machines: results from VMs are uploaded with a flag and left out of the statistics |

@@ -1,0 +1,4 @@
+PS C:\Users\iopanag> (Get-Process MsMpEng).CPU
+113
+PS C:\Users\iopanag> (Get-Process MsMpEng).CPU
+162,984375
