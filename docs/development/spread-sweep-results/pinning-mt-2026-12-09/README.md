@@ -184,3 +184,18 @@ the default), as for the morning's test. The same `pinning-mt.sh ~/pinning-mt-nu
 - The unpinned compilation spread was 3.0% here against 10.9% in the morning, but the afternoon's same-mode
   background-load baseline (one node) had 2.2% over 3 runs, so the morning's 10.9% is not a one-node effect; the
   unpinned spread varies between sessions.
+
+## Raspberry Pi 4 (2026-12-09, same day): not completed
+
+Why: an ARM CPU with one shared cache (4 Cortex-A72, one 1 MB L2, no L3), the layout of most phones, as a stand-in
+for Android's CPUs (not for Android's cpusets and core pausing, which plain Linux does not have).
+
+CI build 1256's aarch64 Linux package (job 18726455845, SHA256 checked) in `~/elpida-ci/1256` on the Pi 4 Model B
+Rev 1.4 (Ubuntu, `ondemand`, 1.8 GHz, Pi-hole and a gitlab-runner in Docker). A 3 s check ran compilation
+multi-thread unpinned and with `--pin-threads` (1.37 and 1.45). Then `pinning-mt.sh ~/pinning-mt 6` from 18:41 EET,
+with the temperature, clock and `vcgencmd get_throttled` logged every 5 s ([tpi/monitor.csv](tpi/monitor.csv)).
+
+The Pi reset itself about 1 minute into the first block (compilation unpinned, started 18:43): last sample 18:44:05,
+75.0 °C, 1.8 GHz, throttled 0x0; nothing in the journal (it stops at 18:41:29, not flushed), no kernel message,
+the hardware watchdog disabled. The user identified the cause: **the Pi's voltage regulator (VRM) overheats** under
+the sustained 4-core load. No results; Pi-hole was down for the few minutes of the reboot. Not retried.
