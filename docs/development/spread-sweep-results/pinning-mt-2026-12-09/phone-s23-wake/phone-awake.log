@@ -1,0 +1,25 @@
+21:50:10 mWakefulness=Awake isKeyguardShowing=false results=0 end=
+21:51:10 mWakefulness=Awake isKeyguardShowing=false results=0 end=
+21:52:10 mWakefulness=Awake isKeyguardShowing=false results=0 end=
+21:53:11 mWakefulness=Awake isKeyguardShowing=false results=1 end=
+21:54:11 mWakefulness=Awake isKeyguardShowing=false results=2 end=
+21:55:12 mWakefulness=Awake isKeyguardShowing=false results=2 end=
+21:56:12 mWakefulness=Awake isKeyguardShowing=false results=2 end=
+21:57:12 mWakefulness=Awake isKeyguardShowing=false results=4 end=
+21:58:12 mWakefulness=Awake isKeyguardShowing=false results=4 end=
+21:59:13 mWakefulness=Awake isKeyguardShowing=false results=4 end=
+22:00:13 mWakefulness=Awake isKeyguardShowing=false results=5 end=
+22:03:53 adb unreachable
+22:07:34 adb unreachable
+22:11:15 adb unreachable
+22:14:56 adb unreachable
+22:18:37 adb unreachable
+22:21:50 adb unreachable
+22:25:02 adb unreachable
+22:28:19 adb unreachable
+22:31:31 adb unreachable
+22:34:44 adb unreachable
+22:37:56 adb unreachable
+22:41:09 adb unreachable
+22:44:21 adb unreachable
+22:47:34 adb unreachable

@@ -1,0 +1,77 @@
+diff --git a/src/Elpida/Core/Benchmark.cpp b/src/Elpida/Core/Benchmark.cpp
+index fbaae813..a7df669b 100644
+--- a/src/Elpida/Core/Benchmark.cpp
++++ b/src/Elpida/Core/Benchmark.cpp
+@@ -33,6 +33,14 @@
+ #include "Elpida/Core/Vector.hpp"
+ #include "Elpida/Core/BenchmarkRunContext.hpp"
+ 
++// TEST ONLY (pinning-wake, docs/development/spread-sweep-results/pinning-mt-2026-12-09): wake paused cores before pinning
++#include <atomic>
++#include <chrono>
++#include <thread>
++#if defined(__linux__)
++#include <sched.h>
++#endif
++
+ namespace Elpida
+ {
+ 	BenchmarkResult Benchmark::Run(BenchmarkRunContext& context) const
+@@ -206,6 +214,49 @@ namespace Elpida
+ 			bool pinThreads)
+ 	{
+ 		StartGate startGate;	// declared before the threads: their destructors open it
++
++		// TEST ONLY (pinning-wake): Android pauses idle big cores and pinning to a paused core fails (EINVAL). Busy
++		// threads, one per target processor and not pinned, wake them; on Linux/Android paused processors are left out
++		// of sched_getaffinity, so wait (at most 2 s) until every target is back, and stop the busy threads once every
++		// worker has pinned itself and checked in at the start gate, before the gate opens.
++		struct Wakers
++		{
++			std::atomic<bool> stop{ false };
++			Vector<std::thread> threads;
++			void Stop()
++			{
++				stop.store(true, std::memory_order_relaxed);
++				for (auto& t : threads) t.join();
++				threads.clear();
++			}
++			~Wakers() { Stop(); }
++		} wakers;
++		if (pinThreads)
++		{
++			for (std::size_t i = 0; i < targetProcessors.size(); ++i)
++			{
++				wakers.threads.emplace_back([&wakers]()
++				{
++					while (!wakers.stop.load(std::memory_order_relaxed)) CpuPause();
++				});
++			}
++#if defined(__linux__)
++			auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
++			for (;;)
++			{
++				cpu_set_t set;
++				CPU_ZERO(&set);
++				bool all = sched_getaffinity(0, sizeof(set), &set) == 0;
++				for (std::size_t i = 0; all && i < targetProcessors.size(); ++i)
++				{
++					all = CPU_ISSET(targetProcessors[i].get().GetOsIndex().value(), &set);
++				}
++				if (all || std::chrono::steady_clock::now() > deadline) break;
++				std::this_thread::sleep_for(std::chrono::milliseconds(1));
++			}
++#endif
++		}
++
+ 		Vector<UniquePtr<ThreadTask>> threadTasks;
+ 
+ 		for (std::size_t i = 0; i < inputData.size(); ++i)
+@@ -231,6 +282,7 @@ namespace Elpida
+ 		{
+ 			CpuPause();
+ 		}
++		wakers.Stop();	// TEST ONLY (pinning-wake)
+ 		startGate.go.store(true, std::memory_order_release);
+ 
+ 		// Each thread returns its own time per operation. The combined rate is the sum of the per-thread rates, so the

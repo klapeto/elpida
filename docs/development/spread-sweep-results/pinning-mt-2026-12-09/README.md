@@ -199,3 +199,143 @@ The Pi reset itself about 1 minute into the first block (compilation unpinned, s
 75.0 °C, 1.8 GHz, throttled 0x0; nothing in the journal (it stops at 18:41:29, not flushed), no kernel message,
 the hardware watchdog disabled. The user identified the cause: **the Pi's voltage regulator (VRM) overheats** under
 the sustained 4-core load. No results; Pi-hole was down for the few minutes of the reboot. Not retried.
+
+## Android phone: pinning fails (Samsung Galaxy S23, 2026-12-09, same day)
+
+Why: whether `--pin-threads` works on Android at all, where apps are limited to their cpuset and the kernel pauses
+idle big cores ([cpu-availability.md](../../cpu-availability.md), [single-thread-affinity.md](../../single-thread-affinity.md)).
+
+The user's Galaxy S23 (SM-S911B, Snapdragon 8 Gen 2 `kalama`/SM8550, Android 16, API 36), connected over wireless
+adb. CPUs 0-2 little (capacity 266, 2.02 GHz), 3-6 mid (811, 2.80 GHz), 7 prime (1024, 3.36 GHz); one L3 shared by
+all 8 (`index3/shared_cpu_list` 0-7). cpusets: `top-app` 0-7 (the app on screen), `foreground` 0-6 (e.g. with the
+notification shade open), `background`/`system-background`/`restricted` 0-2. `adb shell` runs in the root cpuset
+(0-7, the same CPUs as `top-app`; not the same scheduler boosts). Thermal status 0, battery 70%, USB powered.
+
+The benchmark executables are build 1256's Android ones, from the APK of CI job 18726455854 (SHA256 checked):
+`lib/arm64-v8a/libcompilation-benchmarks.so` and `libimage-benchmarks.so` (static aarch64 executables packed as
+libraries) copied to `/data/local/tmp/elpida/Benchmarks/` and run from the shell with the same arguments as
+pinning-mt.sh.
+
+| Run | Result |
+|---|---|
+| Compilation unpinned, 3 s | 9.98 |
+| Compilation pinned, 3 s, 3 runs straight after it | failed (`Failed to set thread bind to (6): Invalid argument`, exit 1), 9.67, failed (CPU 5) |
+| Ray tracing pinned, 3 s, straight after | 18.83 M |
+| Compilation pinned, 1 s, 12 runs each after 2 s idle | **all 12 failed** (CPU 5, 6 or 7) |
+
+Before each of the 12 runs `nproc` was 6 and the shell's affinity mask `3f` (CPUs 6 and 7 left out) or `5f` (5
+and 7): the kernel had paused two big cores, and `sched_setaffinity` to a paused core returns `EINVAL`, which
+`TopologyInfo::PinThreadToProcessor` turns into an exception that ends the benchmark. The pinned runs that worked
+came right after another run had woken every core. Unpinned runs always work: their load wakes the paused cores.
+
+- **Pinning, as it is, cannot be used on Android**: from idle it fails every time, and a failed pin ends the
+  benchmark with an error instead of a result. Pinning everywhere would need a fallback (leave a thread unpinned
+  when its pin fails, or wake the cores first), and the result would then depend on which pins took.
+- The phone's CPUs share one L3, so a rule that pins only CPUs with more than one L3 leaves it unpinned anyway.
+- The score effect of pinning on the phone (when it works) was not measured.
+
+### Pinning with the cores woken first (same phone, same evening)
+
+Why: whether pinning works on the phone when the paused cores are woken just before the benchmark starts, and what
+it then changes.
+
+[pinning-wake.sh](../../../../scripts/parity/pinning-wake.sh) `run 6` from `/data/local/tmp/elpida` (the same block
+as pinning-mt.sh: compilation 60 s then ray tracing 30 s after 120 s idle, unpinned against `--pin-threads`, 6
+rounds alternating which goes first). Before every benchmark run 8 busy loops (no affinity) wake the cores (every
+CPU back within 0.04-1.6 s), the benchmark starts, and the loops stop 1 s later, the same for both variants; the
+script records how many of the benchmark's tasks are bound to one CPU at that moment, samples every task's current
+CPU and allowed CPUs every 5 s while it runs, and logs battery temperature and the clocks of CPUs 0, 3 and 7 (every
+16-19 s in practice: `dumpsys battery` is slow). A dry run first (one round of 3-6 s runs) checked the wake-up, the
+release and the placement sampling, and moved the release from "when the threads exist" (unpinned 150 ms, pinned
+500-700 ms: unequal overlap with the load) to a fixed 1 s.
+
+The phone stayed locked with its screen off (dozing, the always-on display holding a wake lock, on mains power).
+Stay-awake-while-charging and a maximal screen timeout were tried to keep the screen on, did not work on the lock
+screen, and were put back (stay-awake 0, timeout 60000) before the first benchmark ran. So this is not the app's
+state (on screen, `top-app` boosts). 20:21:47-21:16:53 EET. Data in [phone-s23/](phone-s23/): `results.csv`,
+`placement.csv`, `monitor.csv`, `summary.txt`.
+
+**Every pin succeeded**: all 12 pinned runs had 16 tasks bound (two per CPU) when the loops stopped, and at the 102
+sampling moments of pinned runs no bound task ran outside its CPU (1602 samples; one more read an exiting thread,
+with an empty CPU list).
+
+| Benchmark | Unpinned median (spread) | Pinned median (spread) | Pinned / unpinned | Without the three outliers |
+|---|---|---|---|---|
+| Compilation | 7.601 (44.1%) | 8.092 (3.0%) | 1.065 | 7.887 against 8.092: 1.026 |
+| Ray tracing | 15.53 M (51.5%) | 15.64 M (7.2%) | 1.007 | 15.56 M against 15.64 M: 1.005 |
+
+- **Three unpinned runs collapsed, no pinned one did**: compilation in rounds 2 (4.71, 0.62 of the median) and 4
+  (5.99, 0.79), ray tracing in round 2 (8.03 M, 0.52). Each took far longer in wall time than its duration (the
+  next run started 201, 128 and 233 s later instead of about 63 and 153), while the monitor kept sampling (no gap
+  over 40 s), so the phone did not suspend. Unpinned compilation round 1 (7.34) also took 107 s. The cause is not
+  established; the placement samples do not show it clearly (a sleeping helper thread keeps its last CPU, so the
+  per-CPU counts do not separate the workers).
+- Clocks: in every compilation run the prime core starts at 3.36 GHz and drops to 2.2-2.9 GHz within the minute
+  (battery 26-35 °C), pinned and unpinned alike.
+- So on this phone, with the cores woken first, pinning works, holds, and makes the multi-thread results steady;
+  without the collapsed runs it gains 2.6% (compilation) and 0.5% (ray tracing). The waking itself is outside the
+  benchmark here (a shell load before the start); the benchmark would have to do it itself, and the outliers should be
+  checked again in the app's state (screen on, `top-app`).
+
+### Pinning with the wake-up inside the benchmark, phone awake (same phone, same evening)
+
+Why: the shell wake-up above sits outside the benchmark, and the phone was dozing. This run puts the wake-up in the
+benchmark itself, with the phone awake and unlocked, as when the app runs.
+
+**Test build, not the user's code.** [pinning-wake.patch](pinning-wake.patch) changes `Benchmark::ExecuteConcurrent`
+(src/Elpida/Core/Benchmark.cpp). The patch was applied for a local build and then reverted.
+- When `--pin-threads` is set, it starts one busy, unpinned thread per target processor. On Linux/Android it then
+  waits (at most 2 s, 1 ms steps) until `sched_getaffinity` contains every target processor again.
+- It stops the busy threads once every worker has pinned itself and checked in at the start gate, before the gate
+  opens. So the load never overlaps the measured work.
+- Unpinned runs get no wake-up.
+- Before the run: from idle, the patched build pinned 7 of 7 times; the CI build failed 12 of 12.
+
+The build is a local Android build of the two benchmark executables (cmake, `ELPIDA_ANDROID_PART=benchmarks`,
+llvm-mingw `aarch64-linux-android29`). It is not the CI APK.
+
+**This build is not comparable with the CI build.** On the awake phone, unpinned compilation scored 8.68, 8.52 and
+8.45 with the CI build (build 1256 APK), and 11.74, 11.57 and 10.85 with the local build: about 35% higher. The cause
+is not investigated; it is a parity question for later (toolchain or flags). Pinned against unpinned below is within
+one build, so the difference doesn't affect the ratio.
+
+**Method.** [pinning-wake.sh](../../../../scripts/parity/pinning-wake.sh) `run 6` with `NOWAKE=1` (no shell busy
+loops), from `/data/local/tmp/elpida-wake`. It is the same block as before: compilation 60 s, then ray tracing 30 s,
+after 120 s idle. It alternates unpinned and `--pin-threads` over 6 rounds, swapping which goes first. `wake_ms` is
+0 or 10 here, the timer step of a no-op.
+
+**Keeping the phone awake.**
+- A device-admin policy on this phone (`mMaximumScreenOffTimeoutFromDeviceAdmin=900000`) blocks stay-awake while
+  charging. The lock screen also turns the screen off after 5 s.
+- So the phone was unlocked by hand, and a loop on the phone pressed Shift every 20 s for the whole run (`cmd input
+  keyevent KEYCODE_SHIFT_LEFT`, while a `keepalive.on` file exists; the file is removed at the end). No setting was
+  changed.
+- Before this, quick unpinned checks with the phone allowed to doze swung from 4 to 13. So the outliers in the run
+  above are most likely the dozing state, not the unpinned threads.
+- A minute-by-minute check from the PC ([phone-awake.log](phone-s23-wake/phone-awake.log)) shows the phone awake and
+  unlocked at every check until 22:00, after 5 results. Then wireless adb dropped (the LAN's DHCP failed for a
+  while), so there is no screen record for the remaining 19 runs. None of those runs collapsed.
+
+21:50:02-22:32:40 EET, on mains power. Battery 25.6 °C at the start, rising to 35-37 °C. Data in
+[phone-s23-wake/](phone-s23-wake/): `results.csv`, `placement.csv`, `monitor.csv`, `summary.txt`, `run.log`,
+`phone-awake.log`.
+
+**Every pin succeeded.** All 12 pinned runs had 16 tasks bound (two per CPU) when the gate opened, and there were no
+errors. In the placement samples of pinned runs, all 1581 samples of single-CPU tasks ran on their CPU. Unpinned
+threads used every CPU (most samples on CPU 6, fewest on the little cores).
+
+| Benchmark | Unpinned median (spread) | Pinned median (spread) | Pinned / unpinned | Rounds pinned ahead |
+|---|---|---|---|---|
+| Compilation | 10.547 (4.4%) | 10.728 (8.2%) | 1.017 | 4 of 6 (0.980-1.048) |
+| Ray tracing | 13.38 M (26.8%) | 13.78 M (24.0%) | 1.030 | 5 of 6 (0.978-1.089) |
+
+- **No run collapsed in either variant.** The collapses of the dozing run did not happen with the phone awake.
+- **Ray tracing falls by about a fifth over the run in both variants**, as the phone warms: round 1 is 16.3 M, round
+  6 is 12.7-13.0 M. That drift is the big spread; the alternating order spreads it evenly over the two variants.
+  Compilation drifts much less (about 4% unpinned, 5% pinned).
+- **So, with the wake-up inside the benchmark, pinning works on the phone, every time, and costs nothing.** The gain
+  is small (+1.7% compilation, +3.0% ray tracing) and within the thermal drift round to round, so it is not
+  established. The steadier pinned results of the dozing run don't show here: awake, both variants are steady apart
+  from the heat.
+- To ship pinning on Android, the benchmark has to wake the cores itself (as in the patch) or fall back to unpinned
+  when pinning fails. Otherwise `--pin-threads` ends the benchmark on any phone that pauses cores.
