@@ -1,0 +1,11 @@
+x86_64-linux-gnu 10368
+i386-linux-gnu 9687
+aarch64-linux-gnu 9440
+arm-linux-gnueabihf 10195
+riscv64-linux-gnu 17598
+x86_64-w64-mingw32 9765
+i386-w64-mingw32 9161
+aarch64-w64-mingw32 9047
+android-x86_64 10412
+android-arm64-v8a 9477
+android-armeabi-v7a 6934

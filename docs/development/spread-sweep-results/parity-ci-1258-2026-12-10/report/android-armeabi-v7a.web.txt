@@ -1,0 +1,12 @@
+pkg/android/lib/armeabi-v7a/libweb-benchmarks.so (elf32-littlearm)
+  Elpida::Benchmarks::Web::Base64DecodeTask::DoRunImpl(Elpida::CancellationToken const&)
+      385 functions, 43422 instructions, 74 indirect calls, 0 imported functions, 9 error paths not followed
+  Elpida::Benchmarks::Web::Base64EncodeTask::DoRunImpl(Elpida::CancellationToken const&)
+      385 functions, 43398 instructions, 74 indirect calls, 0 imported functions, 9 error paths not followed
+  Elpida::Benchmarks::Web::ParseJsonTask::DoRunImpl(Elpida::CancellationToken const&)
+      492 functions, 56420 instructions, 109 indirect calls, 0 imported functions, 14 error paths not followed
+  Elpida::Benchmarks::Web::RegexTask::DoRunImpl(Elpida::CancellationToken const&)
+      401 functions, 45058 instructions, 85 indirect calls, 0 imported functions, 15 error paths not followed
+  Elpida::ParseXmlTask::DoRunImpl(Elpida::CancellationToken const&)
+      415 functions, 47447 instructions, 74 indirect calls, 0 imported functions, 13 error paths not followed
+5 tasks, 0 violations

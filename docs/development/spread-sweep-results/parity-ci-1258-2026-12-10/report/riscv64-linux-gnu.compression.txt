@@ -1,0 +1,6 @@
+pkg/riscv64-linux-gnu/bin/Benchmarks/compression-benchmarks (elf64-littleriscv)
+  Elpida::Benchmarks::Compression::ZlibCompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      284 functions, 34939 instructions, 117 indirect calls, 28 imported functions, 13 error paths not followed
+  Elpida::Benchmarks::Compression::ZlibDecompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      272 functions, 33053 instructions, 118 indirect calls, 28 imported functions, 13 error paths not followed
+2 tasks, 0 violations

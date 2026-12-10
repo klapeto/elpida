@@ -1,0 +1,10 @@
+pkg/riscv64-linux-gnu/bin/Benchmarks/encryption-benchmarks (elf64-littleriscv)
+  Elpida::Benchmarks::Encryption::AESDecryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      1324 functions, 78216 instructions, 382 indirect calls, 41 imported functions, 30 error paths not followed
+  Elpida::Benchmarks::Encryption::AESEncryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      1324 functions, 77919 instructions, 382 indirect calls, 41 imported functions, 30 error paths not followed
+  Elpida::Benchmarks::Encryption::RSADecryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      259 functions, 29623 instructions, 190 indirect calls, 28 imported functions, 20 error paths not followed
+  Elpida::Benchmarks::Encryption::RSAEncryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      259 functions, 29620 instructions, 190 indirect calls, 28 imported functions, 20 error paths not followed
+4 tasks, 0 violations

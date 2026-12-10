@@ -1,0 +1,6 @@
+pkg/android/lib/armeabi-v7a/libcompression-benchmarks.so (elf32-littlearm)
+  Elpida::Benchmarks::Compression::ZlibCompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      490 functions, 53606 instructions, 149 indirect calls, 0 imported functions, 18 error paths not followed
+  Elpida::Benchmarks::Compression::ZlibDecompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      477 functions, 52642 instructions, 149 indirect calls, 0 imported functions, 18 error paths not followed
+2 tasks, 0 violations

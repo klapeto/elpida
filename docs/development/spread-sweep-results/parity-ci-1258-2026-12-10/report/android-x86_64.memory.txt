@@ -1,0 +1,4 @@
+pkg/android/lib/x86_64/libmemory-benchmarks.so (elf64-x86-64)
+  Elpida::Benchmarks::Memory::MemoryLatencyTask::DoRunImpl(Elpida::CancellationToken const&)
+      1 functions, 1013 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+1 tasks, 0 violations

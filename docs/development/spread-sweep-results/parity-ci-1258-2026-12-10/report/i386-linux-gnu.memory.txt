@@ -1,0 +1,4 @@
+pkg/i386-linux-gnu/bin/Benchmarks/memory-benchmarks (elf32-i386)
+  Elpida::Benchmarks::Memory::MemoryLatencyTask::DoRunImpl(Elpida::CancellationToken const&)
+      1 functions, 1023 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+1 tasks, 0 violations

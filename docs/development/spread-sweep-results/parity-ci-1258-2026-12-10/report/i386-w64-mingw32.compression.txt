@@ -1,0 +1,6 @@
+pkg/i386-w64-mingw32/Benchmarks/compression-benchmarks.exe (coff-i386)
+  Elpida::Benchmarks::Compression::ZlibCompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      276 functions, 40704 instructions, 466 indirect calls, 39 imported functions, 14 error paths not followed
+  Elpida::Benchmarks::Compression::ZlibDecompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      263 functions, 40384 instructions, 465 indirect calls, 39 imported functions, 14 error paths not followed
+2 tasks, 0 violations

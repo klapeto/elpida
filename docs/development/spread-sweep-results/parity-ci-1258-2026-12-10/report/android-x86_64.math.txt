@@ -1,0 +1,12 @@
+pkg/android/lib/x86_64/libmath-benchmarks.so (elf64-x86-64)
+  Elpida::Benchmarks::Math::CalculateFFTInPlaceTask::DoRunImpl(Elpida::CancellationToken const&)
+      9 functions, 1418 instructions, 1 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::DynamicMatrixMultiplicationTask::DoRunImpl(Elpida::CancellationToken const&)
+      411 functions, 51724 instructions, 90 indirect calls, 0 imported functions, 8 error paths not followed
+  Elpida::Benchmarks::Math::MatrixInverse4Task::DoRunImpl(Elpida::CancellationToken const&)
+      1 functions, 276 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::MatrixMultiplication32Task::DoRunImpl(Elpida::CancellationToken const&)
+      4 functions, 708 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::NBodyTask::DoRunImpl(Elpida::CancellationToken const&)
+      2 functions, 303 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+5 tasks, 0 violations

@@ -1,0 +1,14 @@
+pkg/android/lib/x86_64/libimage-benchmarks.so (elf64-x86-64)
+  Elpida::Benchmarks::Image::RayTracingTask::DoRunImpl(Elpida::CancellationToken const&)
+      4 functions, 641 instructions, 1 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Image::SvgCalculateTask::DoRunImpl(Elpida::CancellationToken const&)
+      591 functions, 78897 instructions, 145 indirect calls, 0 imported functions, 16 error paths not followed
+  Elpida::Benchmarks::Image::SvgParseTask::DoRunImpl(Elpida::CancellationToken const&)
+      535 functions, 70786 instructions, 111 indirect calls, 0 imported functions, 15 error paths not followed
+  Elpida::Benchmarks::Image::SvgRasterizationTask::DoRunImpl(Elpida::CancellationToken const&)
+      425 functions, 54165 instructions, 97 indirect calls, 0 imported functions, 9 error paths not followed
+  Elpida::Benchmarks::Image::TiledRayTracingRenderTask::DoRunImpl(Elpida::CancellationToken const&)
+      5 functions, 1011 instructions, 1 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::ParseXmlTask::DoRunImpl(Elpida::CancellationToken const&)
+      447 functions, 57325 instructions, 93 indirect calls, 0 imported functions, 12 error paths not followed
+6 tasks, 0 violations

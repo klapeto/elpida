@@ -1,0 +1,7 @@
+pkg/riscv64-linux-gnu/bin/Benchmarks/compilation-benchmarks (elf64-littleriscv)
+  Elpida::Benchmarks::Compilation::CompileWithClangTask::DoRunImpl(Elpida::CancellationToken const&)
+      38200 functions, 5073364 instructions, 15917 indirect calls, 90 imported functions, 19 error paths not followed
+      VIOLATION: calls the system library's rand (from llvm::sys::Process::GetRandomNumber())
+      VIOLATION: calls the system library's srand (from llvm::sys::Process::GetRandomNumber())
+      VIOLATION: calls the system library's strerror (from __xpg_strerror_r)
+1 tasks, 3 violations

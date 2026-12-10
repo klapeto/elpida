@@ -1,0 +1,10 @@
+pkg/arm-linux-gnueabihf/bin/Benchmarks/encryption-benchmarks (elf32-littlearm)
+  Elpida::Benchmarks::Encryption::AESDecryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      507 functions, 45997 instructions, 190 indirect calls, 31 imported functions, 22 error paths not followed
+  Elpida::Benchmarks::Encryption::AESEncryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      507 functions, 45684 instructions, 190 indirect calls, 31 imported functions, 22 error paths not followed
+  Elpida::Benchmarks::Encryption::RSADecryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      239 functions, 30514 instructions, 124 indirect calls, 22 imported functions, 21 error paths not followed
+  Elpida::Benchmarks::Encryption::RSAEncryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      239 functions, 30514 instructions, 124 indirect calls, 22 imported functions, 21 error paths not followed
+4 tasks, 0 violations

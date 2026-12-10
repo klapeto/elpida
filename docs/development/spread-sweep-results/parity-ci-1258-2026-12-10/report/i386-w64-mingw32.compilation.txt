@@ -1,0 +1,7 @@
+pkg/i386-w64-mingw32/Benchmarks/compilation-benchmarks.exe (coff-i386)
+  Elpida::Benchmarks::Compilation::CompileWithClangTask::DoRunImpl(Elpida::CancellationToken const&)
+      37333 functions, 5254678 instructions, 11807 indirect calls, 126 imported functions, 20 error paths not followed
+      VIOLATION: calls the system library's rand (from rand)
+      VIOLATION: calls the system library's srand (from srand)
+      VIOLATION: calls the system library's strerror (from strerror)
+1 tasks, 3 violations

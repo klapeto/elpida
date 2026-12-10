@@ -1,0 +1,12 @@
+pkg/x86_64-w64-mingw32/Benchmarks/math-benchmarks.exe (coff-x86-64)
+  Elpida::Benchmarks::Math::CalculateFFTInPlaceTask::DoRunImpl(Elpida::CancellationToken const&)
+      9 functions, 1472 instructions, 1 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::DynamicMatrixMultiplicationTask::DoRunImpl(Elpida::CancellationToken const&)
+      168 functions, 28034 instructions, 88 indirect calls, 27 imported functions, 3 error paths not followed
+  Elpida::Benchmarks::Math::MatrixInverse4Task::DoRunImpl(Elpida::CancellationToken const&)
+      1 functions, 290 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::MatrixMultiplication32Task::DoRunImpl(Elpida::CancellationToken const&)
+      5 functions, 737 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::NBodyTask::DoRunImpl(Elpida::CancellationToken const&)
+      2 functions, 314 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+5 tasks, 0 violations

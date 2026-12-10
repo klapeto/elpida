@@ -165,6 +165,20 @@ Android ABIs.
   and were listed as "only in A/B". When one side is a PE, both are now written with `long`, in the names and in the
   call targets. Before this, matrix inverse and Base64 looked identical between Linux and Windows.
 
+## Findings (2026-12-10, CI build 1258, all targets)
+
+The checks of 2026-11-15 again, on the first build with every Docker image rebuilt after the stale Android LLVM
+libraries ([parity-ci-1258-2026-12-10](spread-sweep-results/parity-ci-1258-2026-12-10/README.md)).
+
+- No stale `-fno-builtin`: 9,000-10,400 `memcpy` call sites per Compilation executable (armv7 Android 6,934, riscv64
+  17,598), against about 165,000 in the stale Android build.
+- `report`: only the known items. x86_64 and aarch64 Linux vs Android: the OS layer, as before.
+- The CI's Linux armhf build is ARMv6 (`arm-linux-gnueabihf`), not ARMv7 like Android; kept (decided 2026-12-10): see
+  [known-issues.md](known-issues.md#found-by-the-parity-checks).
+- The tool missed Windows imports: the CI binaries' `__imp_` symbols can have corrupted names, x86_64 `jmpq *X(%rip)`
+  thunks were not matched against the IAT, and the aarch64 adrp+ldr resolution didn't run on `coff-arm64`. It now
+  names IAT entries from the PE import directory. x86_64 and aarch64 Windows had shown no `strerror`/`rand`.
+
 ## Linux vs Windows on one machine (2026-11-15)
 
 The same code is compiled with the same compiler and flags for both, but the two x86_64 ABIs differ (System V on

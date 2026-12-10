@@ -1,0 +1,14 @@
+pkg/i386-linux-gnu/bin/Benchmarks/image-benchmarks (elf32-i386)
+  Elpida::Benchmarks::Image::RayTracingTask::DoRunImpl(Elpida::CancellationToken const&)
+      4 functions, 729 instructions, 1 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Image::SvgCalculateTask::DoRunImpl(Elpida::CancellationToken const&)
+      347 functions, 63829 instructions, 105 indirect calls, 19 imported functions, 11 error paths not followed
+  Elpida::Benchmarks::Image::SvgParseTask::DoRunImpl(Elpida::CancellationToken const&)
+      274 functions, 50741 instructions, 65 indirect calls, 22 imported functions, 11 error paths not followed
+  Elpida::Benchmarks::Image::SvgRasterizationTask::DoRunImpl(Elpida::CancellationToken const&)
+      161 functions, 32976 instructions, 49 indirect calls, 19 imported functions, 3 error paths not followed
+  Elpida::Benchmarks::Image::TiledRayTracingRenderTask::DoRunImpl(Elpida::CancellationToken const&)
+      6 functions, 1104 instructions, 1 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::ParseXmlTask::DoRunImpl(Elpida::CancellationToken const&)
+      185 functions, 35591 instructions, 47 indirect calls, 19 imported functions, 7 error paths not followed
+6 tasks, 0 violations

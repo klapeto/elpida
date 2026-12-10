@@ -1,0 +1,10 @@
+pkg/android/lib/x86_64/libencryption-benchmarks.so (elf64-x86-64)
+  Elpida::Benchmarks::Encryption::AESDecryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      1914 functions, 134590 instructions, 477 indirect calls, 0 imported functions, 35 error paths not followed
+  Elpida::Benchmarks::Encryption::AESEncryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      1914 functions, 134340 instructions, 477 indirect calls, 0 imported functions, 35 error paths not followed
+  Elpida::Benchmarks::Encryption::RSADecryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      497 functions, 57368 instructions, 166 indirect calls, 0 imported functions, 24 error paths not followed
+  Elpida::Benchmarks::Encryption::RSAEncryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      497 functions, 57372 instructions, 166 indirect calls, 0 imported functions, 24 error paths not followed
+4 tasks, 0 violations

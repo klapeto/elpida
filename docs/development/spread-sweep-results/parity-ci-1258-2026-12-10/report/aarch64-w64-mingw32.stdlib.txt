@@ -1,0 +1,1 @@
+pkg/aarch64-w64-mingw32/Benchmarks/stdlib-benchmarks.exe: all 8 tasks are excluded (^Elpida::Benchmarks::StdLib::); the StdLib benchmarks measure the platform's C library and are not held to parity. Use --exclude '' to check them anyway.

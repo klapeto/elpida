@@ -1,0 +1,4 @@
+pkg/riscv64-linux-gnu/bin/Benchmarks/memory-benchmarks (elf64-littleriscv)
+  Elpida::Benchmarks::Memory::MemoryLatencyTask::DoRunImpl(Elpida::CancellationToken const&)
+      1 functions, 1007 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+1 tasks, 0 violations

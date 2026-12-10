@@ -1,0 +1,6 @@
+pkg/x86_64-linux-gnu/bin/Benchmarks/compression-benchmarks (elf64-x86-64)
+  Elpida::Benchmarks::Compression::ZlibCompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      283 functions, 38937 instructions, 119 indirect calls, 23 imported functions, 13 error paths not followed
+  Elpida::Benchmarks::Compression::ZlibDecompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      271 functions, 38607 instructions, 120 indirect calls, 23 imported functions, 13 error paths not followed
+2 tasks, 0 violations

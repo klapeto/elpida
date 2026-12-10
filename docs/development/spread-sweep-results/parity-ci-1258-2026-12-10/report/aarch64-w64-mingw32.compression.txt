@@ -1,0 +1,6 @@
+pkg/aarch64-w64-mingw32/Benchmarks/compression-benchmarks.exe (coff-arm64)
+  Elpida::Benchmarks::Compression::ZlibCompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      295 functions, 36357 instructions, 480 indirect calls, 40 imported functions, 14 error paths not followed
+  Elpida::Benchmarks::Compression::ZlibDecompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      282 functions, 35121 instructions, 481 indirect calls, 40 imported functions, 14 error paths not followed
+2 tasks, 0 violations

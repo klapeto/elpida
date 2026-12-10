@@ -1,0 +1,4 @@
+pkg/android/lib/armeabi-v7a/libcompilation-benchmarks.so (elf32-littlearm)
+  Elpida::Benchmarks::Compilation::CompileWithClangTask::DoRunImpl(Elpida::CancellationToken const&)
+      37336 functions, 4864956 instructions, 12937 indirect calls, 0 imported functions, 23 error paths not followed
+1 tasks, 0 violations

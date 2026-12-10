@@ -1,0 +1,6 @@
+pkg/arm-linux-gnueabihf/bin/Benchmarks/compression-benchmarks (elf32-littlearm)
+  Elpida::Benchmarks::Compression::ZlibCompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      264 functions, 35773 instructions, 125 indirect calls, 22 imported functions, 14 error paths not followed
+  Elpida::Benchmarks::Compression::ZlibDecompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      251 functions, 34381 instructions, 125 indirect calls, 22 imported functions, 14 error paths not followed
+2 tasks, 0 violations

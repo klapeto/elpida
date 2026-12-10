@@ -1,0 +1,6 @@
+pkg/aarch64-linux-gnu/bin/Benchmarks/compression-benchmarks (elf64-littleaarch64)
+  Elpida::Benchmarks::Compression::ZlibCompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      285 functions, 35541 instructions, 121 indirect calls, 27 imported functions, 13 error paths not followed
+  Elpida::Benchmarks::Compression::ZlibDecompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      272 functions, 34313 instructions, 122 indirect calls, 27 imported functions, 13 error paths not followed
+2 tasks, 0 violations

@@ -1,0 +1,14 @@
+pkg/arm-linux-gnueabihf/bin/Benchmarks/image-benchmarks (elf32-littlearm)
+  Elpida::Benchmarks::Image::RayTracingTask::DoRunImpl(Elpida::CancellationToken const&)
+      4 functions, 562 instructions, 1 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Image::SvgCalculateTask::DoRunImpl(Elpida::CancellationToken const&)
+      354 functions, 51139 instructions, 93 indirect calls, 19 imported functions, 12 error paths not followed
+  Elpida::Benchmarks::Image::SvgParseTask::DoRunImpl(Elpida::CancellationToken const&)
+      283 functions, 43513 instructions, 65 indirect calls, 22 imported functions, 12 error paths not followed
+  Elpida::Benchmarks::Image::SvgRasterizationTask::DoRunImpl(Elpida::CancellationToken const&)
+      169 functions, 27438 instructions, 55 indirect calls, 19 imported functions, 4 error paths not followed
+  Elpida::Benchmarks::Image::TiledRayTracingRenderTask::DoRunImpl(Elpida::CancellationToken const&)
+      9 functions, 1031 instructions, 2 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::ParseXmlTask::DoRunImpl(Elpida::CancellationToken const&)
+      193 functions, 29655 instructions, 50 indirect calls, 19 imported functions, 8 error paths not followed
+6 tasks, 0 violations

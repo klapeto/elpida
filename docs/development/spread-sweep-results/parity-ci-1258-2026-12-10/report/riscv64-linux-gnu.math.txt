@@ -1,0 +1,12 @@
+pkg/riscv64-linux-gnu/bin/Benchmarks/math-benchmarks (elf64-littleriscv)
+  Elpida::Benchmarks::Math::CalculateFFTInPlaceTask::DoRunImpl(Elpida::CancellationToken const&)
+      9 functions, 1100 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::DynamicMatrixMultiplicationTask::DoRunImpl(Elpida::CancellationToken const&)
+      174 functions, 24464 instructions, 40 indirect calls, 24 imported functions, 2 error paths not followed
+  Elpida::Benchmarks::Math::MatrixInverse4Task::DoRunImpl(Elpida::CancellationToken const&)
+      1 functions, 315 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::MatrixMultiplication32Task::DoRunImpl(Elpida::CancellationToken const&)
+      3 functions, 417 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::NBodyTask::DoRunImpl(Elpida::CancellationToken const&)
+      2 functions, 191 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+5 tasks, 0 violations

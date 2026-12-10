@@ -1,0 +1,10 @@
+pkg/android/lib/armeabi-v7a/libencryption-benchmarks.so (elf32-littlearm)
+  Elpida::Benchmarks::Encryption::AESDecryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      767 functions, 70642 instructions, 218 indirect calls, 0 imported functions, 26 error paths not followed
+  Elpida::Benchmarks::Encryption::AESEncryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      767 functions, 70344 instructions, 218 indirect calls, 0 imported functions, 26 error paths not followed
+  Elpida::Benchmarks::Encryption::RSADecryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      465 functions, 48420 instructions, 148 indirect calls, 0 imported functions, 25 error paths not followed
+  Elpida::Benchmarks::Encryption::RSAEncryptTask::DoRunImpl(Elpida::CancellationToken const&)
+      465 functions, 48420 instructions, 148 indirect calls, 0 imported functions, 25 error paths not followed
+4 tasks, 0 violations

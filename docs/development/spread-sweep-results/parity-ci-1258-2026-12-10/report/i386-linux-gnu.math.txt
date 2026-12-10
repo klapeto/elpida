@@ -1,0 +1,12 @@
+pkg/i386-linux-gnu/bin/Benchmarks/math-benchmarks (elf32-i386)
+  Elpida::Benchmarks::Math::CalculateFFTInPlaceTask::DoRunImpl(Elpida::CancellationToken const&)
+      9 functions, 1556 instructions, 1 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::DynamicMatrixMultiplicationTask::DoRunImpl(Elpida::CancellationToken const&)
+      149 functions, 30048 instructions, 42 indirect calls, 19 imported functions, 2 error paths not followed
+  Elpida::Benchmarks::Math::MatrixInverse4Task::DoRunImpl(Elpida::CancellationToken const&)
+      1 functions, 299 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::MatrixMultiplication32Task::DoRunImpl(Elpida::CancellationToken const&)
+      4 functions, 757 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::NBodyTask::DoRunImpl(Elpida::CancellationToken const&)
+      2 functions, 308 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+5 tasks, 0 violations

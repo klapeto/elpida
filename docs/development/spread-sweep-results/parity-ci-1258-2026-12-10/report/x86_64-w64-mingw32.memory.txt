@@ -1,0 +1,4 @@
+pkg/x86_64-w64-mingw32/Benchmarks/memory-benchmarks.exe (coff-x86-64)
+  Elpida::Benchmarks::Memory::MemoryLatencyTask::DoRunImpl(Elpida::CancellationToken const&)
+      1 functions, 1013 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+1 tasks, 0 violations

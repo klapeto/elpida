@@ -1,0 +1,12 @@
+pkg/riscv64-linux-gnu/bin/Benchmarks/web-benchmarks (elf64-littleriscv)
+  Elpida::Benchmarks::Web::Base64DecodeTask::DoRunImpl(Elpida::CancellationToken const&)
+      177 functions, 24712 instructions, 42 indirect calls, 24 imported functions, 2 error paths not followed
+  Elpida::Benchmarks::Web::Base64EncodeTask::DoRunImpl(Elpida::CancellationToken const&)
+      177 functions, 24710 instructions, 42 indirect calls, 24 imported functions, 2 error paths not followed
+  Elpida::Benchmarks::Web::ParseJsonTask::DoRunImpl(Elpida::CancellationToken const&)
+      313 functions, 43032 instructions, 96 indirect calls, 25 imported functions, 8 error paths not followed
+  Elpida::Benchmarks::Web::RegexTask::DoRunImpl(Elpida::CancellationToken const&)
+      197 functions, 26283 instructions, 54 indirect calls, 27 imported functions, 10 error paths not followed
+  Elpida::ParseXmlTask::DoRunImpl(Elpida::CancellationToken const&)
+      213 functions, 30061 instructions, 42 indirect calls, 24 imported functions, 7 error paths not followed
+5 tasks, 0 violations

@@ -1,0 +1,12 @@
+pkg/i386-linux-gnu/bin/Benchmarks/web-benchmarks (elf32-i386)
+  Elpida::Benchmarks::Web::Base64DecodeTask::DoRunImpl(Elpida::CancellationToken const&)
+      152 functions, 30670 instructions, 44 indirect calls, 19 imported functions, 2 error paths not followed
+  Elpida::Benchmarks::Web::Base64EncodeTask::DoRunImpl(Elpida::CancellationToken const&)
+      152 functions, 30612 instructions, 44 indirect calls, 19 imported functions, 2 error paths not followed
+  Elpida::Benchmarks::Web::ParseJsonTask::DoRunImpl(Elpida::CancellationToken const&)
+      283 functions, 53379 instructions, 99 indirect calls, 20 imported functions, 8 error paths not followed
+  Elpida::Benchmarks::Web::RegexTask::DoRunImpl(Elpida::CancellationToken const&)
+      169 functions, 32076 instructions, 55 indirect calls, 22 imported functions, 10 error paths not followed
+  Elpida::ParseXmlTask::DoRunImpl(Elpida::CancellationToken const&)
+      185 functions, 35586 instructions, 47 indirect calls, 19 imported functions, 7 error paths not followed
+5 tasks, 0 violations

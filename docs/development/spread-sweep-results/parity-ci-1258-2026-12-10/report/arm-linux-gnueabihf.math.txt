@@ -1,0 +1,12 @@
+pkg/arm-linux-gnueabihf/bin/Benchmarks/math-benchmarks (elf32-littlearm)
+  Elpida::Benchmarks::Math::CalculateFFTInPlaceTask::DoRunImpl(Elpida::CancellationToken const&)
+      9 functions, 1083 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::DynamicMatrixMultiplicationTask::DoRunImpl(Elpida::CancellationToken const&)
+      157 functions, 25311 instructions, 48 indirect calls, 19 imported functions, 3 error paths not followed
+  Elpida::Benchmarks::Math::MatrixInverse4Task::DoRunImpl(Elpida::CancellationToken const&)
+      1 functions, 252 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::MatrixMultiplication32Task::DoRunImpl(Elpida::CancellationToken const&)
+      4 functions, 542 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Math::NBodyTask::DoRunImpl(Elpida::CancellationToken const&)
+      2 functions, 163 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+5 tasks, 0 violations

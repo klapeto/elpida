@@ -1,0 +1,6 @@
+pkg/android/lib/x86_64/libcompression-benchmarks.so (elf64-x86-64)
+  Elpida::Benchmarks::Compression::ZlibCompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      521 functions, 62891 instructions, 168 indirect calls, 0 imported functions, 17 error paths not followed
+  Elpida::Benchmarks::Compression::ZlibDecompressionTask::DoRunImpl(Elpida::CancellationToken const&)
+      509 functions, 62561 instructions, 169 indirect calls, 0 imported functions, 17 error paths not followed
+2 tasks, 0 violations

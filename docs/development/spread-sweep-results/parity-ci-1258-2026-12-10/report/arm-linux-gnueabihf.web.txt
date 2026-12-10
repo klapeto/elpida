@@ -1,0 +1,12 @@
+pkg/arm-linux-gnueabihf/bin/Benchmarks/web-benchmarks (elf32-littlearm)
+  Elpida::Benchmarks::Web::Base64DecodeTask::DoRunImpl(Elpida::CancellationToken const&)
+      160 functions, 25567 instructions, 50 indirect calls, 19 imported functions, 3 error paths not followed
+  Elpida::Benchmarks::Web::Base64EncodeTask::DoRunImpl(Elpida::CancellationToken const&)
+      160 functions, 25542 instructions, 50 indirect calls, 19 imported functions, 3 error paths not followed
+  Elpida::Benchmarks::Web::ParseJsonTask::DoRunImpl(Elpida::CancellationToken const&)
+      293 functions, 44087 instructions, 89 indirect calls, 20 imported functions, 9 error paths not followed
+  Elpida::Benchmarks::Web::RegexTask::DoRunImpl(Elpida::CancellationToken const&)
+      179 functions, 27281 instructions, 61 indirect calls, 22 imported functions, 11 error paths not followed
+  Elpida::ParseXmlTask::DoRunImpl(Elpida::CancellationToken const&)
+      193 functions, 29655 instructions, 50 indirect calls, 19 imported functions, 8 error paths not followed
+5 tasks, 0 violations

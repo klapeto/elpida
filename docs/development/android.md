@@ -109,7 +109,8 @@ devices are not built (they are rare). Notes:
 ### armv7 float ABI
 
 Linux (`armv7-linux-gnueabihf`) and Android (`armv7a-linux-androideabi`) use the same ISA features (ARMv7-A,
-VFPv3-D32, NEON), but Linux uses the `hard` float calling convention and Android `softfp`. On Android, float/double
+VFPv3-D32, NEON), but Linux uses the `hard` float calling convention and Android `softfp`. (The CI builds Linux armhf
+as `arm-linux-gnueabihf`, which is ARMv6, kept on purpose: see [known-issues.md](known-issues.md#found-by-the-parity-checks).) On Android, float/double
 arguments and return values of non-inlined calls go through core registers (extra `vmov`s), for example musl's math
 functions called from the Math tasks. This is fixed by the platform ABI: building the static benchmarks hard-float
 would silently break their calls into bionic's softfp `libc.a`.

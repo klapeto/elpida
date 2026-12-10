@@ -1,0 +1,12 @@
+pkg/x86_64-w64-mingw32/Benchmarks/web-benchmarks.exe (coff-x86-64)
+  Elpida::Benchmarks::Web::Base64DecodeTask::DoRunImpl(Elpida::CancellationToken const&)
+      174 functions, 28609 instructions, 90 indirect calls, 27 imported functions, 3 error paths not followed
+  Elpida::Benchmarks::Web::Base64EncodeTask::DoRunImpl(Elpida::CancellationToken const&)
+      174 functions, 28587 instructions, 90 indirect calls, 27 imported functions, 3 error paths not followed
+  Elpida::Benchmarks::Web::ParseJsonTask::DoRunImpl(Elpida::CancellationToken const&)
+      307 functions, 47060 instructions, 148 indirect calls, 31 imported functions, 9 error paths not followed
+  Elpida::Benchmarks::Web::RegexTask::DoRunImpl(Elpida::CancellationToken const&)
+      203 functions, 30189 instructions, 106 indirect calls, 35 imported functions, 11 error paths not followed
+  Elpida::ParseXmlTask::DoRunImpl(Elpida::CancellationToken const&)
+      208 functions, 33534 instructions, 91 indirect calls, 30 imported functions, 8 error paths not followed
+5 tasks, 0 violations

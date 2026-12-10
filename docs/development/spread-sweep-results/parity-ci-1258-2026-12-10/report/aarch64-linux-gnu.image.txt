@@ -1,0 +1,14 @@
+pkg/aarch64-linux-gnu/bin/Benchmarks/image-benchmarks (elf64-littleaarch64)
+  Elpida::Benchmarks::Image::RayTracingTask::DoRunImpl(Elpida::CancellationToken const&)
+      4 functions, 456 instructions, 1 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Image::SvgCalculateTask::DoRunImpl(Elpida::CancellationToken const&)
+      375 functions, 50513 instructions, 92 indirect calls, 24 imported functions, 11 error paths not followed
+  Elpida::Benchmarks::Image::SvgParseTask::DoRunImpl(Elpida::CancellationToken const&)
+      302 functions, 42771 instructions, 61 indirect calls, 27 imported functions, 11 error paths not followed
+  Elpida::Benchmarks::Image::SvgRasterizationTask::DoRunImpl(Elpida::CancellationToken const&)
+      188 functions, 27800 instructions, 51 indirect calls, 24 imported functions, 3 error paths not followed
+  Elpida::Benchmarks::Image::TiledRayTracingRenderTask::DoRunImpl(Elpida::CancellationToken const&)
+      5 functions, 695 instructions, 1 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::ParseXmlTask::DoRunImpl(Elpida::CancellationToken const&)
+      213 functions, 30084 instructions, 46 indirect calls, 24 imported functions, 7 error paths not followed
+6 tasks, 0 violations

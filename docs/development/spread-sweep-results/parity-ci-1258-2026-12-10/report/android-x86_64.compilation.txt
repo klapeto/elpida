@@ -1,0 +1,5 @@
+pkg/android/lib/x86_64/libcompilation-benchmarks.so (elf64-x86-64)
+  Elpida::Benchmarks::Compilation::CompileWithClangTask::DoRunImpl(Elpida::CancellationToken const&)
+      38795 functions, 5302335 instructions, 16325 indirect calls, 0 imported functions, 24 error paths not followed
+      VIOLATION in scudo::hasHardwareCRC32(): cpuid
+1 tasks, 1 violations

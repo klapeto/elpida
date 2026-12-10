@@ -247,7 +247,7 @@ class Binary:
     def _read_pe_imports(self):
         """Sort the __imp_ symbols into IAT entries (imports) and pointers the image defines itself (e.g. musl-lite's
         __imp_isalpha, which replaces msvcrt's). lld merges .idata into .rdata, so the IAT data directory tells."""
-        if not self.imp_symbols:
+        if not self.format.startswith(("pe", "coff")):
             return
         with open(self.path, "rb") as f:
             data = f.read(4096)
@@ -267,13 +267,15 @@ class Binary:
             for i in range(sections):
                 _, virtual_size, rva, raw_size, raw_offset = struct.unpack_from("<8sIIII", data, table + i * 40)
                 self.loaded.append((image_base + rva, raw_offset, min(virtual_size, raw_size)))
+            import_rva, import_size = struct.unpack_from("<II", data, directories + 1 * 8)
+        self._read_pe_import_directory(image_base, import_rva, import_size)
         iat = (image_base + iat_rva, image_base + iat_rva + iat_size)
         for name, address in self.imp_symbols.items():
             imported = name[6:]
             if self.coff_underscore and imported.startswith("_"):
                 imported = imported[1:]
             if iat[0] <= address < iat[1]:
-                self.iat[address] = imported
+                self.iat.setdefault(address, imported)
                 continue
             target = self.function_at.get(self.pointer_at(address))
             if target:
@@ -281,6 +283,43 @@ class Binary:
                 self.local_pointers[address] = target
             else:
                 self.iat[address] = imported  # unknown: treat it as an import, as before
+
+    def _read_pe_import_directory(self, image_base, import_rva, import_size):
+        """Name every IAT entry from the import directory. The CI Windows binaries have __imp_ symbols with corrupted
+        (non-UTF-8) names, such as `Fi\xef\xbf\xbd` for __imp_strerror, so the symbols alone miss those imports."""
+        if not import_rva or not import_size:
+            return
+
+        def read(rva, size):
+            for addr, offset, length in self.loaded:
+                if addr <= image_base + rva < addr + length:
+                    with open(self.path, "rb") as f:
+                        f.seek(offset + image_base + rva - addr)
+                        return f.read(size)
+            return b""
+
+        entry_size = self.pointer_size
+        ordinal_flag = 1 << (entry_size * 8 - 1)
+        descriptor = import_rva
+        while True:
+            fields = read(descriptor, 20)
+            if len(fields) < 20:
+                break
+            lookup, _, _, name_rva, first_thunk = struct.unpack("<IIIII", fields)
+            if not name_rva and not first_thunk:
+                break
+            lookup = lookup or first_thunk
+            i = 0
+            while True:
+                value = int.from_bytes(read(lookup + i * entry_size, entry_size), "little")
+                if not value:
+                    break
+                if not value & ordinal_flag:
+                    hint_name = read(value + 2, 256)
+                    self.iat[image_base + first_thunk + i * entry_size] = hint_name.split(b"\0")[0].decode(
+                        "ascii", "replace")
+                i += 1
+            descriptor += 20
 
     def local_pointer_call(self, insn):
         """The function an indirect call through a locally defined __imp_ pointer reaches (i386 `calll *0x50e490`)"""
@@ -379,7 +418,7 @@ class Binary:
             m = re.match(r"^ldr\s+(x\d+), \[(x\d+), #(0x[0-9a-fA-F]+|\d+)\]$", line)
             if m and m.group(2) in pages:
                 slot = pages[m.group(2)] + int(m.group(3), 0)
-                if slot in self.got:
+                if slot in self.got or slot in self.iat:
                     note = f" // 0x{slot:x}"
                 else:
                     target = self.pointer_at(slot)
@@ -400,7 +439,10 @@ class Binary:
 
     def import_of(self, insn):
         """The imported (shared library / DLL) function an instruction refers to, if any"""
-        for ref in REF_RE.finditer(insn):
+        # objdump names an aarch64 `adrp` page after whatever symbol starts the page (on a PE often an __imp_ slot):
+        # not a reference. The load from the page is resolved by _annotate_aarch64.
+        refs = () if insn.startswith("adrp") else REF_RE.finditer(insn)
+        for ref in refs:
             target = ref.group(1)
             if target.endswith("@plt"):
                 return target[:-4]
@@ -414,6 +456,8 @@ class Binary:
                 return self.got[address]
             if address in self.plt:
                 return self.plt[address]
+            if address in self.iat:  # x86_64 `jmpq *X(%rip)`, aarch64 adrp+ldr: objdump may name the slot wrongly
+                return self.iat[address]
         m = ABS_INDIRECT_RE.match(re.sub(r"\s+", " ", insn).strip())
         if m and int(m.group(1), 16) in self.iat:
             return self.iat[int(m.group(1), 16)]
@@ -475,7 +519,7 @@ class Binary:
                     raw[current].append((int(m.group(1), 16), m.group(2).strip()))
             for s in chunk:
                 lines = raw.get(s, [])
-                if "aarch64" in self.format:
+                if "aarch64" in self.format or "arm64" in self.format:  # elf64-littleaarch64, coff-arm64
                     self.listing[s] = self._annotate_aarch64([text for _, text in lines])
                 elif "riscv" in self.format:
                     self.listing[s] = self._annotate_riscv(lines)

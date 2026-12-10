@@ -1,0 +1,14 @@
+pkg/x86_64-w64-mingw32/Benchmarks/image-benchmarks.exe (coff-x86-64)
+  Elpida::Benchmarks::Image::RayTracingTask::DoRunImpl(Elpida::CancellationToken const&)
+      4 functions, 724 instructions, 1 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Image::SvgCalculateTask::DoRunImpl(Elpida::CancellationToken const&)
+      368 functions, 57300 instructions, 150 indirect calls, 30 imported functions, 12 error paths not followed
+  Elpida::Benchmarks::Image::SvgParseTask::DoRunImpl(Elpida::CancellationToken const&)
+      312 functions, 47461 instructions, 113 indirect calls, 35 imported functions, 12 error paths not followed
+  Elpida::Benchmarks::Image::SvgRasterizationTask::DoRunImpl(Elpida::CancellationToken const&)
+      182 functions, 30454 instructions, 95 indirect calls, 27 imported functions, 4 error paths not followed
+  Elpida::Benchmarks::Image::TiledRayTracingRenderTask::DoRunImpl(Elpida::CancellationToken const&)
+      5 functions, 1088 instructions, 1 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::ParseXmlTask::DoRunImpl(Elpida::CancellationToken const&)
+      208 functions, 33534 instructions, 91 indirect calls, 30 imported functions, 8 error paths not followed
+6 tasks, 0 violations

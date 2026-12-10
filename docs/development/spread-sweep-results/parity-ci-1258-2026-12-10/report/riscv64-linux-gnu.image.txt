@@ -1,0 +1,14 @@
+pkg/riscv64-linux-gnu/bin/Benchmarks/image-benchmarks (elf64-littleriscv)
+  Elpida::Benchmarks::Image::RayTracingTask::DoRunImpl(Elpida::CancellationToken const&)
+      4 functions, 629 instructions, 1 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::Benchmarks::Image::SvgCalculateTask::DoRunImpl(Elpida::CancellationToken const&)
+      383 functions, 54690 instructions, 139 indirect calls, 24 imported functions, 11 error paths not followed
+  Elpida::Benchmarks::Image::SvgParseTask::DoRunImpl(Elpida::CancellationToken const&)
+      303 functions, 44166 instructions, 99 indirect calls, 27 imported functions, 11 error paths not followed
+  Elpida::Benchmarks::Image::SvgRasterizationTask::DoRunImpl(Elpida::CancellationToken const&)
+      189 functions, 26677 instructions, 87 indirect calls, 24 imported functions, 3 error paths not followed
+  Elpida::Benchmarks::Image::TiledRayTracingRenderTask::DoRunImpl(Elpida::CancellationToken const&)
+      5 functions, 807 instructions, 1 indirect calls, 0 imported functions, 0 error paths not followed
+  Elpida::ParseXmlTask::DoRunImpl(Elpida::CancellationToken const&)
+      213 functions, 30130 instructions, 82 indirect calls, 24 imported functions, 7 error paths not followed
+6 tasks, 0 violations

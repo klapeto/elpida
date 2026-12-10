@@ -1,0 +1,153 @@
+pkg/android/lib/arm64-v8a/libweb-benchmarks.so (elf64-littleaarch64)
+  Elpida::Benchmarks::Web::Base64DecodeTask::DoRunImpl(Elpida::CancellationToken const&)
+      366 functions, 38038 instructions, 76 indirect calls, 0 imported functions, 8 error paths not followed
+      VIOLATION in FdTableImpl<128ul>::at(unsigned long): bl __aarch64_cas8_acq_rel
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_cas2_acq
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_cas2_relax
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_ldadd2_relax
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_swp2_acq
+      VIOLATION in PIMutexTimedLock(PIMutex&, bool, timespec const*): bl __aarch64_cas4_acq
+      VIOLATION in PIMutexUnlock(PIMutex&): bl __aarch64_cas4_rel
+      VIOLATION in android_fdsan_close_with_tag: bl __aarch64_cas8_acq_rel
+      VIOLATION in android_fdsan_exchange_owner_tag: bl __aarch64_cas8_acq_rel
+      VIOLATION in fdsan_error(char const*, ...): bl __aarch64_cas4_acq_rel
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_cas4_acq
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_swp4_acq
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_swp4_rel
+      VIOLATION in pthread_cond_broadcast: bl __aarch64_ldadd4_relax
+      VIOLATION in pthread_cond_wait: bl __aarch64_ldadd4_relax
+      VIOLATION in pthread_key_create: bl __aarch64_cas8_acq_rel
+      VIOLATION in pthread_mutex_destroy: bl __aarch64_cas2_relax
+      VIOLATION in pthread_mutex_destroy: bl __aarch64_cas4_relax
+      VIOLATION in pthread_mutex_lock: bl __aarch64_cas2_acq
+      VIOLATION in pthread_mutex_lock: bl __aarch64_cas4_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_cas2_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_cas4_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_ldadd2_relax
+      VIOLATION in pthread_mutex_unlock: bl __aarch64_ldadd2_relax
+      VIOLATION in pthread_mutex_unlock: bl __aarch64_swp2_rel
+      VIOLATION in should_trace(): bl __aarch64_cas4_acq
+      VIOLATION in should_trace(): bl __aarch64_swp4_acq
+      VIOLATION in should_trace(): bl __aarch64_swp4_rel
+  Elpida::Benchmarks::Web::Base64EncodeTask::DoRunImpl(Elpida::CancellationToken const&)
+      366 functions, 38024 instructions, 76 indirect calls, 0 imported functions, 8 error paths not followed
+      VIOLATION in FdTableImpl<128ul>::at(unsigned long): bl __aarch64_cas8_acq_rel
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_cas2_acq
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_cas2_relax
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_ldadd2_relax
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_swp2_acq
+      VIOLATION in PIMutexTimedLock(PIMutex&, bool, timespec const*): bl __aarch64_cas4_acq
+      VIOLATION in PIMutexUnlock(PIMutex&): bl __aarch64_cas4_rel
+      VIOLATION in android_fdsan_close_with_tag: bl __aarch64_cas8_acq_rel
+      VIOLATION in android_fdsan_exchange_owner_tag: bl __aarch64_cas8_acq_rel
+      VIOLATION in fdsan_error(char const*, ...): bl __aarch64_cas4_acq_rel
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_cas4_acq
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_swp4_acq
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_swp4_rel
+      VIOLATION in pthread_cond_broadcast: bl __aarch64_ldadd4_relax
+      VIOLATION in pthread_cond_wait: bl __aarch64_ldadd4_relax
+      VIOLATION in pthread_key_create: bl __aarch64_cas8_acq_rel
+      VIOLATION in pthread_mutex_destroy: bl __aarch64_cas2_relax
+      VIOLATION in pthread_mutex_destroy: bl __aarch64_cas4_relax
+      VIOLATION in pthread_mutex_lock: bl __aarch64_cas2_acq
+      VIOLATION in pthread_mutex_lock: bl __aarch64_cas4_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_cas2_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_cas4_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_ldadd2_relax
+      VIOLATION in pthread_mutex_unlock: bl __aarch64_ldadd2_relax
+      VIOLATION in pthread_mutex_unlock: bl __aarch64_swp2_rel
+      VIOLATION in should_trace(): bl __aarch64_cas4_acq
+      VIOLATION in should_trace(): bl __aarch64_swp4_acq
+      VIOLATION in should_trace(): bl __aarch64_swp4_rel
+  Elpida::Benchmarks::Web::ParseJsonTask::DoRunImpl(Elpida::CancellationToken const&)
+      482 functions, 51532 instructions, 117 indirect calls, 0 imported functions, 13 error paths not followed
+      VIOLATION in FdTableImpl<128ul>::at(unsigned long): bl __aarch64_cas8_acq_rel
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_cas2_acq
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_cas2_relax
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_ldadd2_relax
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_swp2_acq
+      VIOLATION in PIMutexTimedLock(PIMutex&, bool, timespec const*): bl __aarch64_cas4_acq
+      VIOLATION in PIMutexUnlock(PIMutex&): bl __aarch64_cas4_rel
+      VIOLATION in android_fdsan_close_with_tag: bl __aarch64_cas8_acq_rel
+      VIOLATION in android_fdsan_exchange_owner_tag: bl __aarch64_cas8_acq_rel
+      VIOLATION in fdsan_error(char const*, ...): bl __aarch64_cas4_acq_rel
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_cas4_acq
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_swp4_acq
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_swp4_rel
+      VIOLATION in pthread_cond_broadcast: bl __aarch64_ldadd4_relax
+      VIOLATION in pthread_cond_wait: bl __aarch64_ldadd4_relax
+      VIOLATION in pthread_key_create: bl __aarch64_cas8_acq_rel
+      VIOLATION in pthread_mutex_destroy: bl __aarch64_cas2_relax
+      VIOLATION in pthread_mutex_destroy: bl __aarch64_cas4_relax
+      VIOLATION in pthread_mutex_lock: bl __aarch64_cas2_acq
+      VIOLATION in pthread_mutex_lock: bl __aarch64_cas4_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_cas2_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_cas4_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_ldadd2_relax
+      VIOLATION in pthread_mutex_unlock: bl __aarch64_ldadd2_relax
+      VIOLATION in pthread_mutex_unlock: bl __aarch64_swp2_rel
+      VIOLATION in pthread_once: bl __aarch64_cas4_acq
+      VIOLATION in should_trace(): bl __aarch64_cas4_acq
+      VIOLATION in should_trace(): bl __aarch64_swp4_acq
+      VIOLATION in should_trace(): bl __aarch64_swp4_rel
+  Elpida::Benchmarks::Web::RegexTask::DoRunImpl(Elpida::CancellationToken const&)
+      387 functions, 39449 instructions, 88 indirect calls, 0 imported functions, 14 error paths not followed
+      VIOLATION in FdTableImpl<128ul>::at(unsigned long): bl __aarch64_cas8_acq_rel
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_cas2_acq
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_cas2_relax
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_ldadd2_relax
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_swp2_acq
+      VIOLATION in PIMutexTimedLock(PIMutex&, bool, timespec const*): bl __aarch64_cas4_acq
+      VIOLATION in PIMutexUnlock(PIMutex&): bl __aarch64_cas4_rel
+      VIOLATION in android_fdsan_close_with_tag: bl __aarch64_cas8_acq_rel
+      VIOLATION in android_fdsan_exchange_owner_tag: bl __aarch64_cas8_acq_rel
+      VIOLATION in fdsan_error(char const*, ...): bl __aarch64_cas4_acq_rel
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_cas4_acq
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_swp4_acq
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_swp4_rel
+      VIOLATION in pthread_cond_broadcast: bl __aarch64_ldadd4_relax
+      VIOLATION in pthread_cond_wait: bl __aarch64_ldadd4_relax
+      VIOLATION in pthread_key_create: bl __aarch64_cas8_acq_rel
+      VIOLATION in pthread_mutex_destroy: bl __aarch64_cas2_relax
+      VIOLATION in pthread_mutex_destroy: bl __aarch64_cas4_relax
+      VIOLATION in pthread_mutex_lock: bl __aarch64_cas2_acq
+      VIOLATION in pthread_mutex_lock: bl __aarch64_cas4_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_cas2_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_cas4_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_ldadd2_relax
+      VIOLATION in pthread_mutex_unlock: bl __aarch64_ldadd2_relax
+      VIOLATION in pthread_mutex_unlock: bl __aarch64_swp2_rel
+      VIOLATION in should_trace(): bl __aarch64_cas4_acq
+      VIOLATION in should_trace(): bl __aarch64_swp4_acq
+      VIOLATION in should_trace(): bl __aarch64_swp4_rel
+  Elpida::ParseXmlTask::DoRunImpl(Elpida::CancellationToken const&)
+      398 functions, 42001 instructions, 76 indirect calls, 0 imported functions, 12 error paths not followed
+      VIOLATION in FdTableImpl<128ul>::at(unsigned long): bl __aarch64_cas8_acq_rel
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_cas2_acq
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_cas2_relax
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_ldadd2_relax
+      VIOLATION in NonPI::MutexLockWithTimeout(pthread_mutex_internal_t*, bool, timespec const*): bl __aarch64_swp2_acq
+      VIOLATION in PIMutexTimedLock(PIMutex&, bool, timespec const*): bl __aarch64_cas4_acq
+      VIOLATION in PIMutexUnlock(PIMutex&): bl __aarch64_cas4_rel
+      VIOLATION in android_fdsan_close_with_tag: bl __aarch64_cas8_acq_rel
+      VIOLATION in android_fdsan_exchange_owner_tag: bl __aarch64_cas8_acq_rel
+      VIOLATION in fdsan_error(char const*, ...): bl __aarch64_cas4_acq_rel
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_cas4_acq
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_swp4_acq
+      VIOLATION in get_trace_marker_fd(): bl __aarch64_swp4_rel
+      VIOLATION in pthread_cond_broadcast: bl __aarch64_ldadd4_relax
+      VIOLATION in pthread_cond_wait: bl __aarch64_ldadd4_relax
+      VIOLATION in pthread_key_create: bl __aarch64_cas8_acq_rel
+      VIOLATION in pthread_mutex_destroy: bl __aarch64_cas2_relax
+      VIOLATION in pthread_mutex_destroy: bl __aarch64_cas4_relax
+      VIOLATION in pthread_mutex_lock: bl __aarch64_cas2_acq
+      VIOLATION in pthread_mutex_lock: bl __aarch64_cas4_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_cas2_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_cas4_acq
+      VIOLATION in pthread_mutex_trylock: bl __aarch64_ldadd2_relax
+      VIOLATION in pthread_mutex_unlock: bl __aarch64_ldadd2_relax
+      VIOLATION in pthread_mutex_unlock: bl __aarch64_swp2_rel
+      VIOLATION in should_trace(): bl __aarch64_cas4_acq
+      VIOLATION in should_trace(): bl __aarch64_swp4_acq
+      VIOLATION in should_trace(): bl __aarch64_swp4_rel
+5 tasks, 141 violations
