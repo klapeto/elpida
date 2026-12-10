@@ -296,7 +296,8 @@ llvm-mingw `aarch64-linux-android29`). It is not the CI APK.
 
 **This build is not comparable with the CI build.** On the awake phone, unpinned compilation scored 8.68, 8.52 and
 8.45 with the CI build (build 1256 APK), and 11.74, 11.57 and 10.85 with the local build: about 35% higher. The cause
-is not investigated; it is a parity question for later (toolchain or flags). Pinned against unpinned below is within
+(found 2026-12-10): the CI Android image's LLVM libraries still have `-fno-builtin`
+([android-ci-llvm-t10900k-2026-12-10](../android-ci-llvm-t10900k-2026-12-10/README.md)). Pinned against unpinned below is within
 one build, so the difference doesn't affect the ratio.
 
 **Method.** [pinning-wake.sh](../../../../scripts/parity/pinning-wake.sh) `run 6` with `NOWAKE=1` (no shell busy

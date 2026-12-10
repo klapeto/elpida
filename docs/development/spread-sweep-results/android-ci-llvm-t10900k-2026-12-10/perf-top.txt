@@ -1,0 +1,26 @@
+== ci (single-thread, 3 s, perf record -F 2000)
+    15.48%  [.] memcpy                                                                                                                      
+     0.99%  [.] mi_new                                                                                                                      
+     0.70%  [.] strlen                                                                                                                      
+     0.60%  [.] llvm::FoldingSetNodeID::AddInteger(unsigned long long)                                                                      
+     0.53%  [.] llvm::hashing::detail::hash_short(char const*, unsigned long, unsigned long)                                                
+     0.52%  [.] memcmp                                                                                                                      
+     0.45%  [.] computeKnownBitsFromOperator(llvm::Operator const*, llvm::APInt const&, llvm::KnownBits&, unsigned int, llvm::SimplifyQuery 
+     0.45%  [.] llvm::ScalarEvolution::getRangeRef(llvm::SCEV const*, llvm::ScalarEvolution::RangeSignHint, unsigned int)                   
+     0.45%  [.] llvm::FoldingSetBase::FindNodeOrInsertPos(llvm::FoldingSetNodeID const&, void*&, llvm::FoldingSetBase::FoldingSetInfo const&
+     0.43%  [.] llvm::SmallPtrSetImplBase::insert_imp_big(void const*)                                                                      
+     0.39%  [.] llvm::DenseMapBase<llvm::DenseMap<llvm::Value*, llvm::ValueHandleBase*, llvm::DenseMapInfo<llvm::Value*, void>, llvm::detail
+     0.37%  [.] clang::QualType::hasLocalQualifiers() const                                                                                 
+== local (single-thread, 3 s, perf record -F 2000)
+     1.34%  [.] mi_new                                                                                                                      
+     1.15%  [.] memcpy                                                                                                                      
+     0.74%  [.] llvm::FoldingSetBase::FindNodeOrInsertPos(llvm::FoldingSetNodeID const&, void*&, llvm::FoldingSetBase::FoldingSetInfo const&
+     0.65%  [.] llvm::hashing::detail::hash_short(char const*, unsigned long, unsigned long)                                                
+     0.60%  [.] mi_free                                                                                                                     
+     0.57%  [.] llvm::ScalarEvolution::getRangeRef(llvm::SCEV const*, llvm::ScalarEvolution::RangeSignHint, unsigned int)                   
+     0.54%  [.] memcmp                                                                                                                      
+     0.49%  [.] llvm::AnalysisManager<llvm::Function>::invalidate(llvm::Function&, llvm::PreservedAnalyses const&)                          
+     0.49%  [.] llvm::DenseMapBase<llvm::DenseMap<llvm::Value*, llvm::ValueHandleBase*, llvm::DenseMapInfo<llvm::Value*, void>, llvm::detail
+     0.48%  [.] computeKnownBitsFromOperator(llvm::Operator const*, llvm::APInt const&, llvm::KnownBits&, unsigned int, llvm::SimplifyQuery 
+     0.47%  [.] _mi_malloc_generic                                                                                                          
+     0.42%  [.] llvm::InstCombinerImpl::run()                                                                                               

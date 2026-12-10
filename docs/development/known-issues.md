@@ -14,7 +14,10 @@ Open problems and remaining divergences. See [code-parity.md](code-parity.md) fo
   functions, the ones that need one).
 
 - **LLVM libraries without `-fno-builtin` (2026-11-16):** `build-llvm.sh` no longer passes it; the libraries in the
-  local toolchain was rebuilt on 2026-11-17, the Docker images still have it until rebuilt. The arm64 Windows crash
+  local toolchain was rebuilt on 2026-11-17, the Docker images still have it until rebuilt. The Linux and Windows
+  images were rebuilt 2026-11-18/19; the **Android image was not** (its job was canceled), so the APK's C++
+  Compilation scores were about 31% low up to build 1257. Rebuilt 2026-12-10 (build 1258 scores as CI Linux;
+  [android-ci-llvm-t10900k-2026-12-10](spread-sweep-results/android-ci-llvm-t10900k-2026-12-10/README.md)). The arm64 Windows crash
   behind the flag (musl-lite's 32-bit `wchar_t` there) is fixed 2026-11-18, confirmed on arm64 Windows hardware. See
   [compilation-benchmark.md](compilation-benchmark.md).
 

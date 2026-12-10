@@ -1,0 +1,8 @@
+Direct call/jmp sites of memcpy in the C++ Compilation executable
+(llvm-objdump -d --no-show-raw-insn BIN | grep -cE "call.*<memcpy(@plt)?>|jmp.*<memcpy(@plt)?>")
+
+CI 1257 APK, lib/x86_64/libcompilation-benchmarks.so                 167105
+Local Android x86_64 build of 8f81e8f6 (LLVM libs rebuilt 2026-11-17)  10412
+CI 1256 x86_64 Linux CLI, bin/Benchmarks/compilation-benchmarks         10368
+
+memcpy itself is the same in both Android builds (musl-lite, 0x4e8 bytes).
