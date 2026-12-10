@@ -1,0 +1,21 @@
+Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz, Elpida 0.0.1.1257, 3 runs
+Benchmark                           single-thread  spread     multi-thread  spread
+AES Decryption                   117029476.716338   0.07%                -        
+AES Encryption                   118228140.902991   0.07%                -        
+Base64 Decode                    1866673267.570296   0.09%                -        
+Base64 Encode                    1602084838.546175   0.02%                -        
+C++ Compilation                          2.609417   1.41%        32.170078   0.99%
+FFT calculation in place          45870287.866465   0.20%                -        
+Json Parsing                     104664482.580652   1.08%                -        
+Matrix inverse (4x4)             647980614.364985   0.00%                -        
+Matrix multiplication (32x32)    440395546.377537   0.59%                -        
+NBody Simulation                  84774979.611977   0.38%                -        
+Tiled 3D Ray Tracing               3267853.825222   0.42%  38316277.212682   0.02%
+Regex (Boost)                    124667752.801753   0.50%                -        
+RSA Decryption                       14664.013277   0.27%                -        
+RSA Encryption                      500348.720574   0.16%                -        
+Svg Rasterization                   810838.248693   0.03%                -        
+XML Parsing                      218348539.521418   0.17%                -        
+Zlib compression                  35525979.781013   0.23%                -        
+Zlib decompression                82290415.617537   0.21%                -        
+largest spread (max-min)/median: 1.41%

@@ -381,3 +381,12 @@ Data and scripts in [implementation-checks/](implementation-checks/):
     still end with an error;
   - hybrid CPUs.
 - Nothing in the result says a run fell back to unpinned.
+
+## The CI build (1257) in the full run (2026-12-10)
+
+- **The CI build pins:** in the full run, every compilation worker thread is bound to one CPU
+  ([ci-1257-full-run](ci-1257-full-run/README.md)).
+- **Its first 3 full runs scored compilation multi-thread 1.2% below the base score**, 4 minutes after boot.
+- **Alternating with build 1256 (unpinned) under the reference settings, pinning changes nothing:**
+  pinned/unpinned 0.9992 (compilation) and 0.9990 (ray tracing), both at the base scores
+  ([ab-1256-1257](ab-1256-1257/README.md)). The base scores stay valid.

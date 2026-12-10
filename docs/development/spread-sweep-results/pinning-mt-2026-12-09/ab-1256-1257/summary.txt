@@ -1,0 +1,13 @@
+C++ Compilation MT
+  round 1 (1256 first): 1256 unpinned 32.68  1257 pinned 32.7  pinned/unpinned 1.0005
+  round 2 (1257 first): 1256 unpinned 32.34  1257 pinned 32.49  pinned/unpinned 1.0045
+  round 3 (1256 first): 1256 unpinned 32.67  1257 pinned 32.66  pinned/unpinned 0.9997
+  round 4 (1257 first): 1256 unpinned 32.62  1257 pinned 32.58  pinned/unpinned 0.9987
+  median: 1256 32.643  1257 32.618  ratio 0.9992
+Tiled Ray Tracing MT
+  round 1 (1256 first): 1256 unpinned 3.839e+07  1257 pinned 3.834e+07  pinned/unpinned 0.9987
+  round 2 (1257 first): 1256 unpinned 3.815e+07  1257 pinned 3.835e+07  pinned/unpinned 1.0052
+  round 3 (1256 first): 1256 unpinned 3.839e+07  1257 pinned 3.824e+07  pinned/unpinned 0.9962
+  round 4 (1257 first): 1256 unpinned 3.838e+07  1257 pinned 3.834e+07  pinned/unpinned 0.9991
+  median: 1256 3.8381e+07  1257 3.8342e+07  ratio 0.9990
+other 18 results (single-thread), geometric mean 1257/1256: 1.0034
