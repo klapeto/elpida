@@ -5,7 +5,8 @@ For the design, see [android.md](android.md).
 
 ## Requirements
 
-- The llvm-mingw toolchain (clang 21.1.8), built from the fork that contains `build-android-sysroots.sh`. Below it is at `/mnt/Dev/toolchains/llvm-mingw` (`$TOOLCHAIN`) and the fork is at
+- The llvm-mingw toolchain (clang 21.1.8 locally; the CI's Android image uses the base image's 21.1.0, see
+  [toolchain.md](toolchain.md)), built from the fork that contains `build-android-sysroots.sh`. Below it is at `/mnt/Dev/toolchains/llvm-mingw` (`$TOOLCHAIN`) and the fork is at
   `/mnt/Dev/sources/llvm-mingw`, with `llvm-project` checked out at `llvmorg-21.1.8`.
 - Android NDK r29 (`29.0.14206865`). Only its bionic sysroot is used (headers, crt objects, `libc`/`libm`/`liblog`/...);
   its clang, libc++ and compiler-rt are not used. `build-android-sysroots.sh` downloads it from Google into the fork's

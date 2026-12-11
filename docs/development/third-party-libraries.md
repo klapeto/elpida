@@ -116,10 +116,11 @@ See [code-parity.md](code-parity.md) for the policy and the compiler flags.
 - Character classification and case folding go through `std::locale`/`ctype` from libc++, whose locale backend is
   per-OS (glibc, msvcrt, bionic). The impact is small for ASCII patterns, but it is not identical code.
 
-## libc++ 21.1.8
+## libc++ 21.1
 
 All targets use llvm-mingw's `-stdlib=libc++ -rtlib=compiler-rt -unwindlib=libunwind` (`linux-common.cfg`,
-`mingw32-common.cfg`), and Android uses the same version, built by the fork's `build-libcxx.sh`. libstdc++, MSVC STL and
+`mingw32-common.cfg`), and Android uses the same version, built by the fork's `build-libcxx.sh`. The CI builds 21.1.0,
+local builds 21.1.8 ([toolchain.md](toolchain.md)). libstdc++, MSVC STL and
 the NDK's libc++ are not used.
 
 - **`<cmath>`** uses compiler builtins. See [code-parity.md](code-parity.md#cmath-and-compiler-builtins).
@@ -135,7 +136,7 @@ the NDK's libc++ are not used.
 
 ## LLVM/Clang 19.1.7 (Compilation benchmark)
 
-- The benchmark links the LLVM/Clang 19.1.7 libraries built by `scripts/docker/build-llvm.sh` (the 21.1.8 toolchain
+- The benchmark links the LLVM/Clang 19.1.7 libraries built by `scripts/docker/build-llvm.sh` (the 21.1 toolchain
   only compiles Elpida). See [toolchain.md](toolchain.md#llvm-libraries-for-the-compilation-benchmark).
 - `CompileWithClangTask` passes the cc1 arguments of `clang++ -O3 -c -target x86_64-none-none` (triple, CPU and
   options fixed), so every host does the same frontend, optimizer and codegen work. Until 2026-11-16 it reset the

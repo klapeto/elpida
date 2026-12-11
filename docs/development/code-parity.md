@@ -152,7 +152,7 @@ working set: 17.9 ns with THP (70 MB on huge pages), 24.2 ns without. Windows us
 | zlib 1.3.1 | Compression, PNG | Clean |
 | libpng 1.6.50 | Image | Clean: `PNG_HARDWARE_OPTIMIZATIONS` is `OFF` |
 | boost-regex | Web | Minor: locale/ctype comes from libc++'s per-OS backend |
-| libc++ 21.1.8 | everything | Same version everywhere. `<cmath>` builtins handled (see above). `<random>` distributions not handled yet. |
+| libc++ 21.1 | everything | Same version on every target of one build: 21.1.0 in the CI, 21.1.8 in local builds ([toolchain.md](toolchain.md)). `<cmath>` builtins handled (see above). `<random>` distributions not handled yet. |
 | LLVM/Clang 19.1.7 | Compilation | Clean once rebuilt: pinned tag, parity flags, Lexer SIMD and xxh3 NEON disabled |
 | mimalloc v3 | every allocation | Same allocator, TLS model and THP setting (off) everywhere, Android included; environment variables ignored |
 | compiler-rt | builtins, atomics | Clean once rebuilt with the parity flags |

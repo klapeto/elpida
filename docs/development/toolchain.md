@@ -1,7 +1,10 @@
 # Toolchain
 
-All targets are built with the llvm-mingw toolchain (clang 21.1.8 with lld, compiler-rt, libunwind and libc++),
-through `cmake-modules/llvm-cross.cmake`. Android is covered in [android-toolchain.md](android-toolchain.md).
+All targets are built with the llvm-mingw toolchain (clang 21.1 with lld, compiler-rt, libunwind and libc++),
+through `cmake-modules/llvm-cross.cmake`. Versions: the CI images use 21.1.0 for every target, Android included
+(`LLVM_VERSION=llvmorg-21.1.0` in `docker/build-environment-base/Dockerfile`; the CI binaries' `.comment` says
+"clang version 21.1.0"); local builds with the fork's default use 21.1.8 (`build-llvm.sh`). CI packages and local
+builds therefore differ in compiler and libc++ patch version; compare CI with CI, or local with local. Android is covered in [android-toolchain.md](android-toolchain.md).
 
 ## Targets
 

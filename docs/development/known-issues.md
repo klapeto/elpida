@@ -17,7 +17,12 @@ Open problems and remaining divergences. See [code-parity.md](code-parity.md) fo
   local toolchain was rebuilt on 2026-11-17, the Docker images still have it until rebuilt. The Linux and Windows
   images were rebuilt 2026-11-18/19; the **Android image was not** (its job was canceled), so the APK's C++
   Compilation scores were about 31% low up to build 1257. Rebuilt 2026-12-10 (build 1258 scores as CI Linux;
-  [android-ci-llvm-t10900k-2026-12-10](spread-sweep-results/android-ci-llvm-t10900k-2026-12-10/README.md)). The arm64 Windows crash
+  [android-ci-llvm-t10900k-2026-12-10](spread-sweep-results/android-ci-llvm-t10900k-2026-12-10/README.md)).
+  **Results to drop or flag:** C++ Compilation (single and multi-thread) from the APK, Elpida versions
+  `0.0.0.1246` to `0.0.0.1257` (the build number is the CI pipeline IID). 1245's Android jobs were canceled; 1244 and
+  earlier had `-fno-builtin` in Elpida and the libraries on every platform, so they are consistent with each other.
+  The benchmarks version was not bumped (beta), so only the Elpida version tells these results apart. The other
+  benchmarks and the Linux, Windows and CLI packages are not affected. The arm64 Windows crash
   behind the flag (musl-lite's 32-bit `wchar_t` there) is fixed 2026-11-18, confirmed on arm64 Windows hardware. See
   [compilation-benchmark.md](compilation-benchmark.md).
 
