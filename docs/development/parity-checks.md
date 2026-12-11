@@ -173,7 +173,8 @@ libraries ([parity-ci-1258-2026-12-10](spread-sweep-results/parity-ci-1258-2026-
 - No stale `-fno-builtin`: 9,000-10,400 `memcpy` call sites per Compilation executable (armv7 Android 6,934, riscv64
   17,598), against about 165,000 in the stale Android build.
 - `report`: only the known items. x86_64 and aarch64 Linux vs Android: the OS layer, as before.
-- The CI's Linux armhf build is ARMv6 (`arm-linux-gnueabihf`), not ARMv7 like Android; kept (decided 2026-12-10): see
+- The CI's Linux armhf build was ARMv6 (`arm-linux-gnueabihf`), not ARMv7 like Android, though the sysroot's startup
+  code already made it ARMv7-only. Switched to ARMv7-A, VFPv3-D16 on 2026-12-11: see
   [known-issues.md](known-issues.md#found-by-the-parity-checks).
 - The tool missed Windows imports: the CI binaries' `__imp_` symbols can have corrupted names, x86_64 `jmpq *X(%rip)`
   thunks were not matched against the IAT, and the aarch64 adrp+ldr resolution didn't run on `coff-arm64`. It now

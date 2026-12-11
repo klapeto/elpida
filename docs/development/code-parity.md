@@ -83,6 +83,7 @@ llvm-mingw build scripts use for the runtimes (`--additional-cflags-script=`, se
 | `-mfix-cortex-a53-835769`, `-Wl,--fix-cortex-a53-843419` (aarch64) | Cortex-A53 errata workarounds. clang enables both by default for Android only: 835769 puts a `nop` between a memory access and a 64-bit multiply-accumulate (14 in mimalloc's page queues alone), 843419 makes the linker patch some `adrp`. Enabled everywhere, since real A53 cores (Raspberry Pi 3, older phones) need them. lld has no 843419 fix for COFF, so Windows aarch64 only gets 835769. |
 | `-march=x86-64 -mtune=generic -mno-sse3 -mno-ssse3 -mno-sse4.1 -mno-sse4.2 -mno-popcnt -mno-cx16` (x86_64) | A fixed baseline. The Android triple enables SSE4.2/POPCNT/CX16 by default. |
 | `-march=pentium4 -mtune=generic -mno-sse3 -mno-ssse3` (i386) | A fixed baseline (llvm-mingw's default). The Android triple enables SSSE3 by default. |
+| `-march=armv7-a -mfpu=vfpv3-d16` (Linux armhf only) | A fixed baseline: the Ubuntu/Debian armhf one. clang defaults to ARMv6KZ for `arm-linux-gnueabihf` (the CI's triple; ARMv6 binaries that the sysroot's ARMv7 Thumb-2 startup code can't run on ARMv6 anyway) and to VFPv3-D32 + NEON for `armv7-linux-gnueabihf`. The CI image also puts the two flags into `arm-linux-gnueabihf.cfg`, so hwloc and Qt get them too. Android armv7 keeps its own baseline. |
 
 Not a parity flag, but set globally next to them: `-ffunction-sections -fdata-sections` and `-Wl,--gc-sections`
 (executables and shared libraries, ELF and MinGW). The linker drops unreachable functions and data, mostly LLVM/Clang
@@ -107,7 +108,7 @@ benchmarks (they measure the platform's functions). Clang may now also replace l
 | x86_64 | x86-64 (SSE2) | |
 | i386 | pentium4 (SSE2) | The i386/XP build requires SSE2 (it already did by default), so Pentium III and Athlon XP class CPUs are not supported. FP arithmetic uses SSE2; float return values still go through x87 (`st0`, i386 calling convention). |
 | aarch64 | ARMv8.0 (`generic`) | |
-| armv7 | ARMv7-A, VFPv3-D32, NEON | Linux uses the `hard` float ABI and Android uses `softfp`; see [android.md](android.md#armv7-float-abi). |
+| armv7 | Linux: ARMv7-A, VFPv3-D16, no NEON. Android: ARMv7-A, VFPv3-D32, NEON | Linux armhf has the Ubuntu/Debian armhf baseline (decided 2026-12-11, the Linux package runs on every ARMv7 the sysroot does), so its FP and vector code differs from Android. Linux uses the `hard` float ABI and Android uses `softfp`; see [android.md](android.md#armv7-float-abi). |
 | riscv64 | `generic-rv64` | |
 
 ### `<cmath>` and compiler builtins

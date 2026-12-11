@@ -42,7 +42,16 @@ i386|i586|i686)
     flags="$flags -march=pentium4 -mtune=generic -mno-sse3 -mno-ssse3"
     ;;
 *)
-    # armv7, riscv64, ...: no arch-specific flags, the common ones above are enough
+    # armv7 Android, riscv64, ...: no arch-specific flags, the common ones above are enough
+    ;;
+esac
+
+case $1 in
+arm*-linux-gnueabihf)
+    # Linux armhf: ARMv7-A with VFPv3-D16, no NEON, the baseline of the Ubuntu/Debian armhf sysroot (its crt1.o and
+    # libc_nonshared.a are ARMv7 Thumb-2, so the binaries need ARMv7 anyway). clang's defaults: ARMv6KZ for arm-,
+    # VFPv3-D32 + NEON for armv7-. Not Android (armv7a-linux-androideabi, VFPv3-D32 + NEON)
+    flags="$flags -march=armv7-a -mfpu=vfpv3-d16"
     ;;
 esac
 echo "$flags"

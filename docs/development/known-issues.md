@@ -87,13 +87,17 @@ See [parity-checks.md](parity-checks.md) for the tool and what was already fixed
   `TlsAlloc` slot), C++ compilation, XML, RSA decryption, regex, ray tracing, matrix inverse. Measured under Wine on
   one machine, not yet on real Windows. See
   [parity-checks.md](parity-checks.md#linux-vs-windows-on-one-machine-2026-11-15).
-- **The CI's Linux armhf build is ARMv6 (2026-12-10, kept):** the CI builds it with the triple `arm-linux-gnueabihf`,
-  for which clang defaults to ARMv6KZ (`arm1176jzf-s`: VFPv2, no NEON, strict alignment), while Android armv7 is
-  ARMv7-A, VFPv3-D32, NEON. So armv7 Linux and Android run different code everywhere (Compilation: 3,838 of 37,350
-  functions identical; on x86_64 and aarch64 about 97%). `armv7-linux-gnueabihf` would match Android but drop ARMv6
-  machines (Raspberry Pi 1/Zero) from the Linux armhf package. **Decided 2026-12-10: keep ARMv6** (run on as many
-  machines as possible); armv7 Linux and Android scores are not comparable. See
-  [parity-ci-1258-2026-12-10](spread-sweep-results/parity-ci-1258-2026-12-10/README.md).
+- **The CI's Linux armhf build was ARMv6 (found 2026-12-10, switched to ARMv7 2026-12-11):** the CI builds it with
+  the triple `arm-linux-gnueabihf`, for which clang defaults to ARMv6KZ (`arm1176jzf-s`: VFPv2, no NEON, strict
+  alignment), while Android armv7 is ARMv7-A, VFPv3-D32, NEON (Compilation: 3,838 of 37,350 functions identical; on
+  x86_64 and aarch64 about 97%). The package never ran on ARMv6 anyway: the Ubuntu 18.04 armhf sysroot's `crt1.o`
+  (`_start`), `libc_nonshared.a` (`stat`, `pthread_atfork`, ...) and `__libc_csu_init` are ARMv7 Thumb-2 (`mov.w`,
+  `ldr.w`; ARMv6 has Thumb-1 only), linked into every executable, and lld tags the binaries ARMv7 and uses ARMv7
+  (`movw`/`movt`) long-branch thunks. Since 2026-12-11 Linux armhf is built `-march=armv7-a -mfpu=vfpv3-d16`, the
+  Ubuntu/Debian armhf baseline (no NEON, chosen over NEON to run on every ARMv7 the sysroot runs on): the parity flags
+  (`CMakeLists.txt`, `scripts/docker/parity-flags.sh`) and the CI image's `arm-linux-gnueabihf.cfg` (hwloc, Qt). Linux
+  and Android armv7 still differ in FP/vector code and float ABI. Takes effect with the next rebuild of the
+  arm-linux-gnueabihf Docker image. See [parity-ci-1258-2026-12-10](spread-sweep-results/parity-ci-1258-2026-12-10/README.md).
 - **Outline atomics in bionic's `libc.a`** are reached from the timed code through mimalloc's locks
   (`pthread_mutex_lock` → `__aarch64_cas4_acq`). The report lists them as violations on Android aarch64.
 

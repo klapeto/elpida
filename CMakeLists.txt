@@ -50,6 +50,11 @@ if (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" OR CMAKE_CXX_COMPILER_ID STREQUAL "Clan
     elseif (CMAKE_SYSTEM_PROCESSOR MATCHES "^(i386|i586|i686)$")
         # Fixed baseline (llvm-mingw default). The Android triple otherwise uses i686+SSSE3
         set(ELPIDA_PARITY_FLAGS "${ELPIDA_PARITY_FLAGS} -march=pentium4 -mtune=generic -mno-sse3 -mno-ssse3")
+    elseif (CMAKE_SYSTEM_PROCESSOR MATCHES "^arm" AND CMAKE_SYSTEM_NAME STREQUAL "Linux" AND NOT ANDROID)
+        # Linux armhf: ARMv7-A with VFPv3-D16, no NEON, the Ubuntu/Debian armhf baseline (its crt1.o and
+        # libc_nonshared.a are ARMv7 Thumb-2, so the binaries need ARMv7 anyway). clang's defaults are ARMv6KZ for
+        # arm-linux-gnueabihf and VFPv3-D32 + NEON for armv7-linux-gnueabihf. Android armv7 keeps its own baseline.
+        set(ELPIDA_PARITY_FLAGS "${ELPIDA_PARITY_FLAGS} -march=armv7-a -mfpu=vfpv3-d16")
     endif ()
     set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} ${ELPIDA_PARITY_FLAGS}")
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${ELPIDA_PARITY_FLAGS}")

@@ -34,8 +34,27 @@ other build of either to compare with, and both are far from the stale count.
   (barriers through `mcr`), no `ubfx`/`bfi`, 1,351 `movw` against 125,681 on Android, no NEON. Android armv7 is
   ARMv7-A, VFPv3-D32, NEON. [android.md](../../android.md#armv7-float-abi) assumed `armv7-linux-gnueabihf`, which has
   the same ISA as Android; the comparison of 2026-11-12 (31,901 of 38,465 identical) used local `armv7-` builds.
-  `arm-linux-gnueabihf` is in the CI since the move to clang (3e7706dc, 2026-01-29). **Decided 2026-12-10: kept** (the
-  Linux armhf package keeps running on ARMv6 machines; [known-issues.md](../../known-issues.md#found-by-the-parity-checks)).
+  `arm-linux-gnueabihf` is in the CI since the move to clang (3e7706dc, 2026-01-29). First decided (2026-12-10) to
+  keep it for ARMv6 machines; reversed 2026-12-11, see below.
+
+## The package was ARMv7-only anyway (2026-12-11)
+
+The Elpida, LLVM, libc++, compiler-rt, hwloc and mimalloc code is ARMv6KZ in ARM mode (the only post-ARMv6 instructions
+are mimalloc's `ldrexd`/`strexd`, which ARMv6K has). But the Ubuntu 18.04 armhf sysroot's objects linked into every
+executable are ARMv7-A Thumb-2 (`.comment`: "GCC: (Ubuntu/Linaro 7.3.0-16ubuntu3) 7.3.0"): `_start` (`crt1.o`),
+`__libc_csu_init`/`__libc_csu_fini`, `stat`/`fstat`/`fstatat`/`lstat64` and `pthread_atfork` (`libc_nonshared.a`),
+`__aeabi_read_tp`. The 13 Thumb functions of `compilation-benchmarks` are exactly these. `_start` begins with
+`mov.w r11, #0` and `ldr.w`, Thumb-2 instructions that ARMv6 (ARM1176: Thumb-1 only) doesn't have, so the program
+can't start there. lld merges the input attributes to the highest (`llvm-readelf -A`: "ARM v7", "Thumb-2",
+"VFPv3-D16"; also on `elpida-cli`) and makes its 2,030 long-branch thunks ARMv7 (all 2,702 `movw`/`movt` of the
+executable are in them). The bundled `libnuma.so.1.0.0` and `ld-2.27.so` are ARMv7 Thumb-2 as well. Checked on the
+1258 CLI package (job 18859577398, SHA256 OK), by reading the binaries: no ARMv6 machine to run it on.
+
+**Decided 2026-12-11:** build Linux armhf as ARMv7-A with VFPv3-D16 and no NEON, the Ubuntu/Debian armhf baseline
+(NEON was the other option: the same ISA as Android, but it drops the few ARMv7 CPUs without it). `-march=armv7-a
+-mfpu=vfpv3-d16` in the parity flags (`CMakeLists.txt` for Linux arm but not Android, `scripts/docker/parity-flags.sh`
+for `arm*-linux-gnueabihf`) and appended to the CI image's `arm-linux-gnueabihf.cfg`, so hwloc, libxcb-cursor and Qt
+get it too ([known-issues.md](../../known-issues.md#found-by-the-parity-checks)).
 
 ## The checks missed Windows imports (fixed in disasm-parity.py)
 

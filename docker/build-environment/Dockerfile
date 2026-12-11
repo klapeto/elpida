@@ -34,8 +34,13 @@ RUN patch -p1 -d ./llvm-project < llvm.xp.toolchain.v3.patch
 # The base image built the host compiler. llvm.xp.toolchain.v3.patch only changes the runtimes and Windows-only code
 # in llvm/lib/Support, so the (Linux) compiler isn't rebuilt: what build-all.sh does without --no-tools, minus
 # build-llvm.sh and build-lldb-mi.sh. The runtimes get linked into the benchmarks, so they get the parity flags.
+# Linux armhf: everything built with the target's clang (runtimes, hwloc, LLVM libraries, Qt, Elpida) is ARMv7-A with
+# VFPv3-D16, the sysroot's baseline, instead of clang's ARMv6KZ default for arm-linux-gnueabihf (parity-flags.sh).
 RUN ./strip-llvm.sh /opt/toolchains/llvm && \
     TARGET_TRIPLES="$TARGET_TRIPLE" ./install-wrappers.sh /opt/toolchains/llvm && \
+    case "$TARGET_TRIPLE" in arm*-linux-gnueabihf) \
+        printf -- '-march=armv7-a\n-mfpu=vfpv3-d16\n' >> "/opt/toolchains/llvm/bin/$TARGET_TRIPLE.cfg";; \
+    esac && \
     TARGET_TRIPLES="$TARGET_TRIPLE" ./build-mingw-w64-tools.sh /opt/toolchains/llvm && \
     TARGET_TRIPLES="$TARGET_TRIPLE" ./build-all.sh /opt/toolchains/llvm --no-tools --with-default-msvcrt=msvcrt --with-default-win32-winnt=0x0501 --additional-cflags-script=/tmp/parity-flags.sh
 
