@@ -1,0 +1,54 @@
+A: pkg/arm-linux-gnueabihf/bin/Benchmarks/compilation-benchmarks (elf32-littlearm)
+B: pkg/android/lib/armeabi-v7a/libcompilation-benchmarks.so (elf32-littlearm)
+DIFFERENT  Elpida::Benchmarks::Compilation::CompileWithClangTask::DoRunImpl(Elpida::CancellationToken const&)  (22651 same, 14225 changed, 44 only in A, 430 only in B)
+1 of 1 tasks differ
+
+A: pkg/arm-linux-gnueabihf/bin/Benchmarks/compression-benchmarks (elf32-littlearm)
+B: pkg/android/lib/armeabi-v7a/libcompression-benchmarks.so (elf32-littlearm)
+DIFFERENT  Elpida::Benchmarks::Compression::ZlibCompressionTask::DoRunImpl(Elpida::CancellationToken const&)  (136 same, 116 changed, 11 only in A, 238 only in B)
+DIFFERENT  Elpida::Benchmarks::Compression::ZlibDecompressionTask::DoRunImpl(Elpida::CancellationToken const&)  (129 same, 110 changed, 11 only in A, 238 only in B)
+2 of 2 tasks differ
+
+A: pkg/arm-linux-gnueabihf/bin/Benchmarks/encryption-benchmarks (elf32-littlearm)
+B: pkg/android/lib/armeabi-v7a/libencryption-benchmarks.so (elf32-littlearm)
+DIFFERENT  Elpida::Benchmarks::Encryption::AESDecryptTask::DoRunImpl(Elpida::CancellationToken const&)  (370 same, 124 changed, 12 only in A, 273 only in B)
+DIFFERENT  Elpida::Benchmarks::Encryption::AESEncryptTask::DoRunImpl(Elpida::CancellationToken const&)  (370 same, 124 changed, 12 only in A, 273 only in B)
+DIFFERENT  Elpida::Benchmarks::Encryption::RSADecryptTask::DoRunImpl(Elpida::CancellationToken const&)  (121 same, 106 changed, 11 only in A, 238 only in B)
+DIFFERENT  Elpida::Benchmarks::Encryption::RSAEncryptTask::DoRunImpl(Elpida::CancellationToken const&)  (121 same, 106 changed, 11 only in A, 238 only in B)
+4 of 4 tasks differ
+
+A: pkg/arm-linux-gnueabihf/bin/Benchmarks/image-benchmarks (elf32-littlearm)
+B: pkg/android/lib/armeabi-v7a/libimage-benchmarks.so (elf32-littlearm)
+DIFFERENT  Elpida::Benchmarks::Image::RayTracingTask::DoRunImpl(Elpida::CancellationToken const&)  (1 same, 3 changed, 0 only in A, 0 only in B)
+DIFFERENT  Elpida::Benchmarks::Image::SvgCalculateTask::DoRunImpl(Elpida::CancellationToken const&)  (133 same, 216 changed, 4 only in A, 214 only in B)
+DIFFERENT  Elpida::Benchmarks::Image::SvgParseTask::DoRunImpl(Elpida::CancellationToken const&)  (99 same, 179 changed, 4 only in A, 225 only in B)
+DIFFERENT  Elpida::Benchmarks::Image::SvgRasterizationTask::DoRunImpl(Elpida::CancellationToken const&)  (66 same, 99 changed, 3 only in A, 229 only in B)
+DIFFERENT  Elpida::Benchmarks::Image::TiledRayTracingRenderTask::DoRunImpl(Elpida::CancellationToken const&)  (5 same, 4 changed, 0 only in A, 0 only in B)
+DIFFERENT  Elpida::ParseXmlTask::DoRunImpl(Elpida::CancellationToken const&)  (82 same, 106 changed, 4 only in A, 227 only in B)
+6 of 6 tasks differ
+
+A: pkg/arm-linux-gnueabihf/bin/Benchmarks/math-benchmarks (elf32-littlearm)
+B: pkg/android/lib/armeabi-v7a/libmath-benchmarks.so (elf32-littlearm)
+DIFFERENT  Elpida::Benchmarks::Math::CalculateFFTInPlaceTask::DoRunImpl(Elpida::CancellationToken const&)  (1 same, 8 changed, 0 only in A, 0 only in B)
+DIFFERENT  Elpida::Benchmarks::Math::DynamicMatrixMultiplicationTask::DoRunImpl(Elpida::CancellationToken const&)  (63 same, 90 changed, 3 only in A, 228 only in B)
+DIFFERENT  Elpida::Benchmarks::Math::MatrixInverse4Task::DoRunImpl(Elpida::CancellationToken const&)  (0 same, 1 changed, 0 only in A, 0 only in B)
+DIFFERENT  Elpida::Benchmarks::Math::MatrixMultiplication32Task::DoRunImpl(Elpida::CancellationToken const&)  (0 same, 3 changed, 1 only in A, 2 only in B)
+DIFFERENT  Elpida::Benchmarks::Math::NBodyTask::DoRunImpl(Elpida::CancellationToken const&)  (0 same, 2 changed, 0 only in A, 0 only in B)
+5 of 5 tasks differ
+
+A: pkg/arm-linux-gnueabihf/bin/Benchmarks/memory-benchmarks (elf32-littlearm)
+B: pkg/android/lib/armeabi-v7a/libmemory-benchmarks.so (elf32-littlearm)
+SAME       Elpida::Benchmarks::Memory::MemoryLatencyTask::DoRunImpl(Elpida::CancellationToken const&)  (1 functions)
+0 of 1 tasks differ
+
+pkg/arm-linux-gnueabihf/bin/Benchmarks/stdlib-benchmarks: all 8 tasks are excluded (^Elpida::Benchmarks::StdLib::); the StdLib benchmarks measure the platform's C library and are not held to parity. Use --exclude '' to check them anyway.
+
+A: pkg/arm-linux-gnueabihf/bin/Benchmarks/web-benchmarks (elf32-littlearm)
+B: pkg/android/lib/armeabi-v7a/libweb-benchmarks.so (elf32-littlearm)
+DIFFERENT  Elpida::Benchmarks::Web::Base64DecodeTask::DoRunImpl(Elpida::CancellationToken const&)  (64 same, 92 changed, 3 only in A, 229 only in B)
+DIFFERENT  Elpida::Benchmarks::Web::Base64EncodeTask::DoRunImpl(Elpida::CancellationToken const&)  (64 same, 92 changed, 3 only in A, 229 only in B)
+DIFFERENT  Elpida::Benchmarks::Web::ParseJsonTask::DoRunImpl(Elpida::CancellationToken const&)  (140 same, 149 changed, 3 only in A, 203 only in B)
+DIFFERENT  Elpida::Benchmarks::Web::RegexTask::DoRunImpl(Elpida::CancellationToken const&)  (78 same, 97 changed, 3 only in A, 226 only in B)
+DIFFERENT  Elpida::ParseXmlTask::DoRunImpl(Elpida::CancellationToken const&)  (82 same, 106 changed, 4 only in A, 227 only in B)
+5 of 5 tasks differ
+

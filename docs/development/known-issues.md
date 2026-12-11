@@ -96,8 +96,8 @@ See [parity-checks.md](parity-checks.md) for the tool and what was already fixed
   (`movw`/`movt`) long-branch thunks. Since 2026-12-11 Linux armhf is built `-march=armv7-a -mfpu=vfpv3-d16`, the
   Ubuntu/Debian armhf baseline (no NEON, chosen over NEON to run on every ARMv7 the sysroot runs on): the parity flags
   (`CMakeLists.txt`, `scripts/docker/parity-flags.sh`) and the CI image's `arm-linux-gnueabihf.cfg` (hwloc, Qt). Linux
-  and Android armv7 still differ in FP/vector code and float ABI. Takes effect with the next rebuild of the
-  arm-linux-gnueabihf Docker image. See [parity-ci-1258-2026-12-10](spread-sweep-results/parity-ci-1258-2026-12-10/README.md).
+  and Android armv7 still differ in FP/vector code and float ABI. Verified on build 1259: ARMv7 without NEON,
+  Compilation 22,651 of 36,920 functions identical to Android (before: 3,838). See [parity-ci-1258-2026-12-10](spread-sweep-results/parity-ci-1258-2026-12-10/README.md).
 - **Outline atomics in bionic's `libc.a`** are reached from the timed code through mimalloc's locks
   (`pthread_mutex_lock` → `__aarch64_cas4_acq`). The report lists them as violations on Android aarch64.
 

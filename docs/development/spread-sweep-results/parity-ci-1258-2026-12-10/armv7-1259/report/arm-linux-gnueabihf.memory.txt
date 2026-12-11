@@ -1,0 +1,4 @@
+pkg/arm-linux-gnueabihf/bin/Benchmarks/memory-benchmarks (elf32-littlearm)
+  Elpida::Benchmarks::Memory::MemoryLatencyTask::DoRunImpl(Elpida::CancellationToken const&)
+      1 functions, 1008 instructions, 0 indirect calls, 0 imported functions, 0 error paths not followed
+1 tasks, 0 violations

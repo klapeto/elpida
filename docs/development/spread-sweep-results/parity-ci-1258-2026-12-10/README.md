@@ -56,6 +56,35 @@ executable are in them). The bundled `libnuma.so.1.0.0` and `ld-2.27.so` are ARM
 for `arm*-linux-gnueabihf`) and appended to the CI image's `arm-linux-gnueabihf.cfg`, so hwloc, libxcb-cursor and Qt
 get it too ([known-issues.md](../../known-issues.md#found-by-the-parity-checks)).
 
+## Check of the ARMv7 build (1259, 2026-12-11)
+
+Build 1259 (pipeline 3184686700, commit 39476116, every Docker image rebuilt) is the first with
+`-march=armv7-a -mfpu=vfpv3-d16`. Packages: Linux armhf CLI (job 18875581887) and the APK (job 18875581898), SHA256
+checked. Files in [armv7-1259/](armv7-1259/): [armcheck.sh](armv7-1259/armcheck.sh) (build attributes of every
+executable, Thumb functions and instruction counts of `compilation-benchmarks`, `memcpy` call sites) on 1258 and 1259,
+`disasm-parity.py report` of the armhf executables ([report/](armv7-1259/report/)) and `compare` against Android armv7
+([compare-arm-linux-vs-android.txt](armv7-1259/compare-arm-linux-vs-android.txt), verdict lines only). The 1258 APK's
+artifacts are gone (404), so the 1259 Android reports were compared with the committed 1258 ones instead.
+
+| `compilation-benchmarks` | 1258 (ARMv6KZ) | 1259 (ARMv7-A, VFPv3-D16) |
+|---|---|---|
+| Barriers | 6,256 `mcr p15` | 6,264 `dmb` |
+| `movw`/`movt` outside the linker's thunks | 0 | 130,258 / 49,218 (plus conditional forms) |
+| `ubfx` / `bfi` / `rbit` | 0 | 17,052 / 7,529 / 1,048 |
+| NEON (`vld1`-`vld4`, `q` registers), `d16`-`d31` | none | none |
+| Thumb functions | 13 (the sysroot's) | 12 (`__aeabi_read_tp` gone: ARMv7 reads the thread pointer with `mrc`) |
+| `memcpy` call sites | 10,195 | 7,542 (Android armv7: 6,934) |
+
+- **ARMv7 without NEON**, as intended. Build attributes unchanged (ARM v7, Thumb-2, VFPv3-D16: the sysroot's objects
+  already set them).
+- **`report`:** the same imports and findings as 1258 in every group; only the function and instruction counts change
+  (1-20% fewer instructions, one function less: the `__aeabi_read_tp` stub).
+- **`compare` Linux armhf against Android armv7:** Compilation 22,651 of 36,920 functions identical (1258: 3,838 of
+  37,350). Every other task except memory latency still differs: VFPv3-D16 against D32 + NEON, and the `hard` against
+  `softfp` float ABI ([android.md](../../android.md#armv7-float-abi)). More functions are identical in every group
+  (e.g. AES 370 of 494, 1258: 107).
+- **Android:** the 1259 `report` of every Android ABI and group is byte-identical to 1258's.
+
 ## The checks missed Windows imports (fixed in disasm-parity.py)
 
 `report` showed no `strerror`/`rand` for x86_64 and aarch64 Windows, against the 2026-11-15 record, and 1 import
