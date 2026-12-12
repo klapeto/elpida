@@ -19,8 +19,9 @@
 
 #include "XmlParseBenchmark.hpp"
 
-#include "ParseXmlTask.hpp"
-#include "EmbeddedDocumentTask.hpp"
+#include "ParseXmlDocumentSetTask.hpp"
+#include "EmbeddedDocumentSetTask.hpp"
+#include "EmbeddedDocuments.hpp"
 #include "Elpida/Core/BenchmarkRunContext.hpp"
 
 namespace Elpida::Benchmarks::Web
@@ -35,8 +36,8 @@ namespace Elpida::Benchmarks::Web
 	{
 		std::vector<std::unique_ptr<Task>> returnTasks;
 
-		returnTasks.push_back(CreateTask<EmbeddedDocumentTask>(XmlBenchmarkDocument, XmlBenchmarkDocument_SIZE));
-		returnTasks.push_back(CreateTask<ParseXmlTask>());
+		returnTasks.push_back(CreateTask<EmbeddedDocumentSetTask>(XmlDocuments, XmlDocuments_OFFSETS, XmlDocuments_COUNT));
+		returnTasks.push_back(CreateTask<ParseXmlDocumentSetTask>());
 
 		return returnTasks;
 	}
@@ -45,11 +46,11 @@ namespace Elpida::Benchmarks::Web
 			size_t& taskToUseAsScoreIndex, std::vector<TaskInfo>& taskInfos) const
 	{
 		name = "XML Parsing";
-		description = "Parses an XML document to determine the parsing speed.";
+		description = "Parses real XML documents (bills of the US Congress) in turn to determine the parsing speed.";
 		taskToUseAsScoreIndex = 1;
 
-		taskInfos.push_back(EmbeddedDocumentTask(XmlBenchmarkDocument, XmlBenchmarkDocument_SIZE).GetInfo());
-		taskInfos.push_back(ParseXmlTask().GetInfo());
+		taskInfos.push_back(EmbeddedDocumentSetTask(XmlDocuments, XmlDocuments_OFFSETS, XmlDocuments_COUNT).GetInfo());
+		taskInfos.push_back(ParseXmlDocumentSetTask().GetInfo());
 	}
 
 } // Elpida

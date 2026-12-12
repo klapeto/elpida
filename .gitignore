@@ -12,6 +12,7 @@
 /AppDir/**
 /appimage-builder-cache/**
 *.AppImage
+.env
 
 # Python bytecode (scripts/parity)
 __pycache__/

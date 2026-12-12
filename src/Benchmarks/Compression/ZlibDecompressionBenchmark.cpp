@@ -20,18 +20,18 @@
 #include "ZlibDecompressionBenchmark.hpp"
 
 #include "Elpida/Core/BenchmarkRunContext.hpp"
-#include "GenerateLoremIpsum.hpp"
+#include "EmbeddedDocumentTask.hpp"
 #include "ZlibDecompressionTask.hpp"
-#include "ZlibCompressionTask.hpp"
 
 namespace Elpida::Benchmarks::Compression
 {
+	// A tar of real files compressed with zlib level 6, embedded at build time from Assets/ (see Assets/README.md)
+	extern const unsigned char ZlibDecompressionInput[];
+	extern const std::size_t ZlibDecompressionInput_SIZE;
 
 	Vector<TaskConfiguration> ZlibDecompressionBenchmark::GetRequiredConfiguration() const
 	{
-		return {
-				TaskConfiguration("Data size", ConfigurationType::Integer, "32768")
-		};
+		return {};
 	}
 
 	Vector<UniquePtr<Task>>
@@ -39,8 +39,7 @@ namespace Elpida::Benchmarks::Compression
 	{
 		Vector<UniquePtr<Task>> tasks;
 
-		tasks.push_back(CreateTask<GenerateLoremIpsum>(context.GetConfiguration().at(0).AsInteger()));
-		tasks.push_back(CreateTask<ZlibCompressionTask>());
+		tasks.push_back(CreateTask<EmbeddedDocumentTask>(ZlibDecompressionInput, ZlibDecompressionInput_SIZE));
 		tasks.push_back(CreateTask<ZlibDecompressionTask>());
 		return tasks;
 	}
@@ -49,11 +48,10 @@ namespace Elpida::Benchmarks::Compression
 			size_t& taskToUseAsScoreIndex, std::vector<TaskInfo>& taskInfos) const
 	{
 		name = "Zlib decompression";
-		description = "Decompresses a data with zlib";
-		taskToUseAsScoreIndex = 2;
+		description = "Decompresses real files (a book, bills and Wikidata items) with zlib";
+		taskToUseAsScoreIndex = 1;
 
-		taskInfos.push_back(GenerateLoremIpsum(4).GetInfo());
-		taskInfos.push_back(ZlibCompressionTask().GetInfo());
+		taskInfos.push_back(EmbeddedDocumentTask(ZlibDecompressionInput, ZlibDecompressionInput_SIZE).GetInfo());
 		taskInfos.push_back(ZlibDecompressionTask().GetInfo());
 	}
 } // Elpida

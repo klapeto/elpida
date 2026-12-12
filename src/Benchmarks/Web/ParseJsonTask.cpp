@@ -21,23 +21,28 @@
 
 #include "ParseJsonTask.hpp"
 #include "Elpida/Core/SimpleTaskData.hpp"
+#include "Elpida/Core/ElpidaException.hpp"
 
 namespace Elpida::Benchmarks::Web
 {
 	void ParseJsonTask::Prepare(SharedPtr<AbstractTaskData> inputData)
 	{
-		_inputData = std::move(inputData);
+		_documents = std::dynamic_pointer_cast<DocumentSetTaskData>(std::move(inputData));
+		if (_documents == nullptr)
+		{
+			throw ElpidaException("ParseJsonTask requires a DocumentSetTaskData input");
+		}
 	}
 
 	SharedPtr<AbstractTaskData> ParseJsonTask::Finalize()
 	{
-		return std::make_shared<SimpleTaskData<nlohmann::json>>(std::move(_parsedElement), _inputData->GetAllocator());
+		return std::make_shared<SimpleTaskData<nlohmann::json>>(std::move(_parsedElement), _documents->GetAllocator());
 	}
 
 	TaskInfo ParseJsonTask::DoGetInfo() const
 	{
 		return { "JSON Parsing",
-				 "Parses an JSON document and measures the parsing throughput",
+				 "Parses JSON documents in turn and measures the parsing throughput",
 				 "chars",
 				 "How many characters are processes in the time",
 				 ResultType::Throughput
@@ -46,19 +51,22 @@ namespace Elpida::Benchmarks::Web
 
 	Size ParseJsonTask::GetProcessedDataSize() const
 	{
-		return _inputData->GetSize();
+		return _documents->GetAverageDocumentSize();
 	}
 
 	void ParseJsonTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
-		const char* ptr = reinterpret_cast<char*>(_inputData.get()->GetData());
-		std::string_view str{ ptr, _inputData->GetSize() };
+		auto& documents = *_documents;
+		const auto count = documents.GetDocumentCount();
+		std::size_t next = 0;
 
 		Exec([&]()
 		{
 			// Release the previous result first, so only one parsed document is alive (keeps the footprint in cache)
 			_parsedElement = nullptr;
-			_parsedElement = nlohmann::json::parse(str);
+			_parsedElement = nlohmann::json::parse(
+					std::string_view{ documents.GetDocument(next), documents.GetDocumentSize(next) });
+			next = next + 1 == count ? 0 : next + 1;
 		});
 	}
 

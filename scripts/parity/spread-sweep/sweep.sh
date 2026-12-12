@@ -35,7 +35,7 @@ L=(
 "SVG Rasterization|$BENCH/image-benchmarks|--index=2 --config=1 --config=0.06 --config=32"
 "XML Parsing|$BENCH/web-benchmarks|--index=0"
 "Zlib compression|$BENCH/compression-benchmarks|--index=0 --config=16384"
-"Zlib decompression|$BENCH/compression-benchmarks|--index=1 --config=16384"
+"Zlib decompression|$BENCH/compression-benchmarks|--index=1"
 "$@"
 )
 for e in "${L[@]}"; do

@@ -33,7 +33,7 @@ LIST=(
 "SVG Rasterization|image|2|--config=1.0"
 "XML Parsing|web|0|--config=2048"
 "Zlib compression|compression|0|--config=16384"
-"Zlib decompression|compression|1|--config=16384"
+"Zlib decompression|compression|1|"
 )
 
 "$WINE" wineboot -i >/dev/null 2>&1

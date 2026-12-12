@@ -27,7 +27,7 @@ L=(
 "SVG Rasterization|image|--index=2 --config=1 --config=0.06 --config=32"
 "XML Parsing|web|--index=0"
 "Zlib compression|compression|--index=0 --config=16384"
-"Zlib decompression|compression|--index=1 --config=16384"
+"Zlib decompression|compression|--index=1"
 )
 echo "round,benchmark,duration,result" > "$OUT"
 for r in $(seq "$N"); do for e in "${L[@]}"; do IFS="|" read -r name g args <<< "$e"

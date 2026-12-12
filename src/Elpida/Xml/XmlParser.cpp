@@ -123,7 +123,8 @@ namespace Elpida
 			{
 				return NextNode::Content;
 			}
-			stream.Next();
+			// A skipped <?...?>, <!--...--> or <!DOCTYPE ...> leaves the stream after its '>': no Next() here, it would
+			// drop the first character of what follows (a following '<' broke the next tag)
 		}
 		return NextNode::Content;
 	}
@@ -192,7 +193,8 @@ namespace Elpida
 		}
 		return std::string(stream.GetStringViewWhile([](auto c)
 		{
-			return !CharacterStream::IsSpace(c) && c != '>';
+			// '/' ends the name of a self-closing element without a space before it (<name/>)
+			return !CharacterStream::IsSpace(c) && c != '>' && c != '/';
 		}));
 	}
 

@@ -20,7 +20,8 @@
 //
 
 #include "JsonParseBenchmark.hpp"
-#include "EmbeddedDocumentTask.hpp"
+#include "EmbeddedDocumentSetTask.hpp"
+#include "EmbeddedDocuments.hpp"
 #include "ParseJsonTask.hpp"
 #include "Elpida/Core/BenchmarkRunContext.hpp"
 
@@ -35,7 +36,7 @@ namespace Elpida::Benchmarks::Web
 	{
 		std::vector<std::unique_ptr<Task>> returnTasks;
 
-		returnTasks.push_back(CreateTask<EmbeddedDocumentTask>(JsonBenchmarkDocument, JsonBenchmarkDocument_SIZE));
+		returnTasks.push_back(CreateTask<EmbeddedDocumentSetTask>(JsonDocuments, JsonDocuments_OFFSETS, JsonDocuments_COUNT));
 		returnTasks.push_back(CreateTask<ParseJsonTask>());
 
 		return returnTasks;
@@ -45,10 +46,10 @@ namespace Elpida::Benchmarks::Web
 			std::vector<TaskInfo>& taskInfos) const
 	{
 		name = "Json Parsing";
-		description = "Parses a Json document to determine the parsing speed.";
+		description = "Parses real Json documents (Wikidata items) in turn to determine the parsing speed.";
 		taskToUseAsScoreIndex = 1;
 
-		taskInfos.push_back(EmbeddedDocumentTask(JsonBenchmarkDocument, JsonBenchmarkDocument_SIZE).GetInfo());
+		taskInfos.push_back(EmbeddedDocumentSetTask(JsonDocuments, JsonDocuments_OFFSETS, JsonDocuments_COUNT).GetInfo());
 		taskInfos.push_back(ParseJsonTask().GetInfo());
 	}
 } // Elpida

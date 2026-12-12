@@ -36,10 +36,10 @@
 #include "FullBenchmarkInstances/Regex.hpp"
 #include "FullBenchmarkInstances/RSADecryption.hpp"
 #include "FullBenchmarkInstances/RSAEncryption.hpp"
-#include "FullBenchmarkInstances/SvgRasterization.hpp"
 #include "FullBenchmarkInstances/TiledRayTracing.hpp"
+#include "FullBenchmarkInstances/TiledSvgRasterization.hpp"
+#include "FullBenchmarkInstances/ParallelZlibCompression.hpp"
 #include "FullBenchmarkInstances/XmlParsing.hpp"
-#include "FullBenchmarkInstances/ZlibCompression.hpp"
 #include "FullBenchmarkInstances/ZlibDecompression.hpp"
 
 namespace Elpida::Application
@@ -188,12 +188,15 @@ namespace Elpida::Application
                     }
                 },
                 {
+                    // PROVISIONAL base scores (2026-12-12, real-content input): medians of 3 runs on the 10900K at its
+                    // default settings (turbo on, docs/development/spread-sweep-results/input-pool-2026-12-12, run-base.sh),
+                    // not a reference session
                     "Json Parsing",
                     {
                         "cc53b078-75aa-41c0-8885-b381bc1a4bda",
-                        105749789.349996,
+                        139639675.0,
                         "35f22cbc-16e7-4c35-aebf-029dac328e46",
-                        1150522879.996039,
+                        1406965548.0,
                         Generate<JsonParsing>,
                         0,
                         false
@@ -284,48 +287,58 @@ namespace Elpida::Application
                     }
                 },
                 {
-                    "Svg Rasterization",
+                    // PROVISIONAL base scores (2026-12-12): medians of 3 runs on the 10900K at its default settings
+                    // (turbo on, docs/development/spread-sweep-results/tiled-svg-2026-12-12), not a reference session
+                    "Tiled Svg Rasterization",
                     {
-                        "e7ab603e-6c05-428b-9851-1e0a3729e022",
-                        810848.353899,
-                        "66087de6-f486-4d24-b58d-f90300458179",
-                        8916886.016231,
-                        Generate<SVGRasterization>,
-                        0,
+                        "22f1fcf8-96e8-4107-a3f2-14e6163a8dcb",
+                        1836845.0,
+                        "59f90eb8-c475-4699-ad5d-de9304be44ea",
+                        18874913.0,
+                        Generate<TiledSvgRasterization>,
+                        3,
                         false
                     }
                 },
                 {
+                    // PROVISIONAL base scores (2026-12-12, real-content input): medians of 3 runs on the 10900K at its
+                    // default settings (turbo on, docs/development/spread-sweep-results/input-pool-2026-12-12, run-base.sh),
+                    // not a reference session
                     "XML Parsing",
                     {
                         "70b7048f-face-4976-b68a-d8cd1004ad33",
-                        216248383.762354,
+                        264187936.0,
                         "2ac01731-f3de-4fb1-adfc-35937d009097",
-                        2182565866.831201,
+                        2861467222.0,
                         Generate<XmlParsing>,
                         0,
                         false
                     }
                 },
                 {
-                    "Zlib compression",
+                    // PROVISIONAL base scores (2026-12-12): medians of 3 runs on the 10900K at its default settings
+                    // (turbo on, docs/development/spread-sweep-results/parallel-zlib-2026-12-12), not a reference session
+                    "Parallel zlib compression",
                     {
-                        "895ff7fd-257d-411f-a8a6-de547b0f6485",
-                        34619870.664125,
-                        "1b4532fd-14f0-41af-ab33-5e4e3803f79b",
-                        468941201.789289,
-                        Generate<ZlibCompression>,
-                        0,
+                        "054e0cba-ef9d-4255-a55c-1d2b531b0b7c",
+                        24687649.0,
+                        "61ce69fb-b760-4fb6-b476-a7f15ab30c7f",
+                        318264098.0,
+                        Generate<ParallelZlibCompression>,
+                        4,
                         false
                     }
                 },
                 {
+                    // PROVISIONAL base scores (2026-12-12, real-content input): medians of 3 runs on the 10900K at its
+                    // default settings (turbo on, docs/development/spread-sweep-results/input-pool-2026-12-12, run-base.sh),
+                    // not a reference session
                     "Zlib decompression",
                     {
                         "d40517b1-b39f-4b82-8dc4-b440dd11da1b",
-                        82385911.093533,
+                        101085476.0,
                         "39d94225-34aa-479b-b9cb-b6e104fb17b9",
-                        960758077.135268,
+                        1265778921.0,
                         Generate<ZlibDecompression>,
                         0,
                         false

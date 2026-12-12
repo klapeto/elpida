@@ -130,3 +130,19 @@ Windows/Linux is 0.96 with both the old and the new source (0.972/0.961 with the
 `-fno-builtin`), not analyzed further.
 
 **TODO:** a run on the E5200 (base score) and, if possible, a Pentium 4 to confirm the 2.5 s budget.
+
+## Cache footprint (2026-12-11)
+
+The benchmark does not fit the cache budget of [web-benchmark-inputs.md](web-benchmark-inputs.md#keeping-the-footprint-in-cache)
+on small CPUs, and is kept as it is (decided 2026-12-11):
+
+- **Raspberry Pi 4** (4 Cortex-A72, one 1 MB L2, no L3): multi-thread is 2.1-2.6x single-thread on 4 cores (tiled
+  ray tracing 3.9x). With one thread it already misses the L2 about 10 times per 1000 instructions (XML, Json and
+  Regex: 0.004-0.14), and the misses almost double with 4 threads; every core's IPC falls from 0.43 to 0.26. Not heat:
+  1.8 GHz throughout, no throttling.
+- **i3-330M** (2 cores with Hyper-Threading, 256 KB L2 per core, 3 MB L3): 1.95x on 2 cores, 2.4x on 4 threads; 1.8
+  L3 misses per 1000 instructions single-thread, about 300 times XML, Json and Regex on the same CPU.
+- **Not the input:** compiling a third of the source, or only its library-like core, leaves the memory misses where
+  they are and raises the instruction misses. The footprint is clang's code and fixed state.
+
+Record: [pi-mt-scaling-2026-12-11](spread-sweep-results/pi-mt-scaling-2026-12-11/README.md).

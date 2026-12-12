@@ -7,6 +7,10 @@ add_library(elpida-common-tasks
         FileReadTask.cpp
         FileWriteTask.cpp
         ParseXmlTask.cpp
+        ParseXmlDocumentSetTask.cpp
+        EmbeddedDocumentTask.cpp
+        EmbeddedDocumentSetTask.cpp
+        DocumentSetTaskData.cpp
         AllocateMemoryTask.cpp
         GenerateRandomDataTask.cpp
         GenerateLoremIpsum.cpp)

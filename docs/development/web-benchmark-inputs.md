@@ -3,23 +3,68 @@
 Until 2026-11-19 the three benchmarks processed 2048 bytes of generated input: the Json and XML documents were one short
 element repeated (`JsonGenerationTask`, `XmlGenerationTask`), and the Regex text was generated lorem ipsum. After a few
 elements the branch predictor knows the whole input, so the parsers ran far more predictably than on any real document.
-They now process real documents, embedded at build time like the SVG and Compilation inputs (`EmbedFile.cmake`) and
-copied into the task data by `EmbeddedDocumentTask`. Sources and licenses: `src/Benchmarks/Web/Assets/README.md`.
+They now process real documents, embedded at build time like the SVG and Compilation inputs (`EmbedFile.cmake`, and
+`EmbedFileSet.cmake` for a set of documents) and copied into the task data by `EmbeddedDocumentTask` or
+`EmbeddedDocumentSetTask`. Sources and licenses: `src/Benchmarks/Web/Assets/README.md`.
 
 | Benchmark | Input | Size |
 |---|---|---|
-| Json Parsing | Wikidata entity Q2034599 (CC0): labels in 33 languages, 12 claims with references, `\u` escapes | 9,759 B |
-| XML Parsing | U.S. House bill H.R. 2225 (public domain): document XML, DOCTYPE, processing instructions, mixed content | 8,020 B |
+| Json Parsing | 64 random Wikidata items (CC0), one per iteration in turn, since 2026-12-12 (before: entity Q2034599) | 1.6-56 KB, 1,073,167 B in all |
+| XML Parsing | 64 random bills of the 119th U.S. Congress (public domain), one per iteration in turn, since 2026-12-12 (before: H.R. 2225) | 2.2-57 KB, 753,216 B in all |
 | Regex (Boost) | *Pride and Prejudice*, chapters 1-3 (public domain), UTF-8 punctuation | 11,726 B |
 
 The benchmarks no longer have a size configuration. The Regex benchmark still writes its match target over the last
 bytes of the text (`RegexTask`), so the whole text is searched.
 
+## Document sets (2026-12-12)
+
+One document parsed over and over is learned by large branch predictors: on the i7-1065G7 (Ice Lake) the 8 KB bill
+mispredicted 0.28 times per 1000 instructions, against 4.4 on real content, so the benchmark measured how much of its
+input a core can memorize rather than how it parses. Real content of natural sizes removes that without being tuned to
+any CPU. XML and Json now go through 64 documents each, sampled at random from real sources (bills: all bill files of
+the 119th Congress up to 64 KB, 95.6% of them, median 8.2 KB like all bills; Wikidata: random item ids, up to 64 KB),
+one document per iteration in the order of the set's `documents.txt`:
+
+- `EmbedFileSet.cmake` embeds a set as one array with an offset table; `EmbeddedDocumentSetTask` copies it into a
+  `DocumentSetTaskData` (a copy per thread in the multi-thread run, as before; a set is not split).
+- `ParseXmlDocumentSetTask` (new; `ParseXmlTask`, which the SVG benchmarks use, is unchanged) and `ParseJsonTask`
+  (now set-only) take a `DocumentSetTaskData`, throw on any other input, and parse the next document each iteration,
+  still releasing the previous tree first. The bytes per iteration are the mean document size
+  (`GetAverageDocumentSize`, rounded down: 11,769 B XML, 16,768 B Json).
+- The 64 KB cap keeps each parse tree (6-8x the document) in cache; the documents themselves are read once per parse
+  and prefetched, which costs little even from DRAM.
+
+**Zlib decompression** changed with them: instead of 16 KB of generated lorem ipsum compressed in setup, it decompresses
+an embedded zlib stream of real files (`src/Benchmarks/Compression/Assets/`: a 1.25 MB tar of the whole of *Pride and
+Prejudice*, 16 of the bills and 16 of the items, level 6, 365 KB). It has no size configuration any more; its result is
+still in compressed bytes per second.
+
+Measured on five machines before the change with a test build
+([input-pool-2026-12-12](spread-sweep-results/input-pool-2026-12-12/README.md#real-content-2026-12-12-1743-1745)):
+real content against the single input, relative to the i9-10900K, moves the single-thread score by +2.6% (i3-330M),
++1.5% (Pi 4), +1.4% (TR 1920X) and -3.8% (i7-1065G7, whose zlib decompression had run at 1.44x the 10900K on memorized
+input and runs at 0.80x on real content). DRAM reads stay negligible on x86 (no cycles stall on an L3 miss); the Pi
+reads more past its L2, its speed moves by -2.6% to +1.2%. Regex over the whole book was within 4% of the excerpt, so
+Regex keeps the excerpt. The base scores of the three benchmarks are measured again (provisional until a reference
+session).
+
 ## Keeping the footprint in cache
 
-Full-run benchmarks must stay in the CPU caches (DRAM speed must not affect the score), on small CPUs too. The budget
-that matters is the cache per core under the multi-thread run, where every thread parses its own copy: 256 KB on a
-Raspberry Pi 4 (1 MB L2 for 4 cores), 128 KB on quad-core Cortex-A53 devices (512 KB L2).
+Full-run benchmarks must depend as little as possible on memory performance (DRAM speed must not shape the score), on
+small CPUs too. Staying in the caches is not a requirement in itself (clarified 2026-12-12): data that is streamed once
+and prefetched costs little even from DRAM (1024 different documents cycled: at most 1.3% on x86, 4% on a Pi 4,
+[input-pool-2026-12-12](spread-sweep-results/input-pool-2026-12-12/README.md#1024-document-pools-dram-use-and-effect-2026-12-12-1724-1726)),
+while a structure used at random, like a parse tree, has to stay in cache (a spilled XML tree: 11-31%). For the trees
+the budget that matters is the cache per core under the multi-thread run, where every thread parses its own copy:
+256 KB on a Raspberry Pi 4 (1 MB L2 for 4 cores), 128 KB on quad-core Cortex-A53 devices (512 KB L2).
+
+**Exception: C++ Compilation** (decided 2026-12-11). Clang's own code and state do not fit these caches whatever the
+compiled source: on the Pi 4 it reaches memory about 10 times per 1000 instructions single-thread, on the i3-330M about
+1.8, with smaller inputs too, so it scales only about 2.3-2.6x on the Pi's 4 cores. It is kept as it is, as the one
+full-run benchmark with a large code footprint; its multi-thread scaling on CPUs with a small shared cache is expected.
+See [compilation-benchmark.md](compilation-benchmark.md#cache-footprint-2026-12-11).
+
+The measurements below were taken with the single documents used until 2026-12-12.
 
 The parsed result is several times the input: about 5.5x for the nlohmann Json tree and 6-8x for `XmlElement`. Both
 parse tasks assigned the new result over the previous one, so two trees were alive during each parse. They now release

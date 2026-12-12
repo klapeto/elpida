@@ -24,9 +24,11 @@
 
 #include "Elpida/Core/MicroTask.hpp"
 #include "json.hpp"
+#include "DocumentSetTaskData.hpp"
 
 namespace Elpida::Benchmarks::Web
 {
+	/// Parses the JSON documents of a DocumentSetTaskData in turn, one per iteration
 	class ParseJsonTask: public MicroTask
 	{
 	public:
@@ -52,7 +54,7 @@ namespace Elpida::Benchmarks::Web
 		[[nodiscard]]
 		UniquePtr<Task> DoDuplicate() const override;
 	private:
-		SharedPtr<AbstractTaskData> _inputData;
+		SharedPtr<DocumentSetTaskData> _documents;
 		nlohmann::json _parsedElement;
 	};
 } // Elpida

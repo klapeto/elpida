@@ -17,6 +17,7 @@
 
 #include "Elpida/Core/BenchmarkRunContext.hpp"
 #include "EmbeddedDocumentTask.hpp"
+#include "EmbeddedDocuments.hpp"
 #include "RegexTask.hpp"
 
 namespace Elpida::Benchmarks::Web

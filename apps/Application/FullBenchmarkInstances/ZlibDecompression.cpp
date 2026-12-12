@@ -40,7 +40,6 @@ namespace Elpida::Application
 
 	void ZlibDecompression::Configure()
 	{
-		_benchmark.GetConfigurations()[0].SetValue("16384");
 	}
 
 	ConcurrencyMode ZlibDecompression::GetMultiThreadConcurrencyMode() const

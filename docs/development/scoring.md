@@ -11,7 +11,7 @@ timed task is a micro task (`src/Elpida/Core/MicroTask.cpp`):
 
 - one **warm-up** iteration, not timed;
 - then iterations until the **minimum duration** has passed: in a full run 5 s single-thread, 60 s for C++
-  compilation multi-thread and 30 s for ray tracing multi-thread (`FullBenchmarkInstance::RunSingleThread`,
+  compilation multi-thread and 30 s for the other multi-thread benchmarks (`FullBenchmarkInstance::RunSingleThread`,
   `GetMultiThreadDuration`), at least 0.1 s otherwise;
 - the measured time, minus the clock's overhead (`now` overhead) and the loop's overhead per iteration (both measured
   by the info dumper and passed to the benchmark process), divided by the iterations and by the operations per iteration, gives the **time per
@@ -27,9 +27,12 @@ results of different benchmarks are never added or compared directly; only their
 - **Multi-thread**: one task per logical processor, unpinned. Each thread times its own window; the result is the
   sum of the per-thread throughputs, computed with the harmonic mean of the per-thread times
   ([multi-thread-scoring.md](multi-thread-scoring.md)). C++ compilation gives every thread its own copy of the input;
-  tiled ray tracing gives all threads the one frame, whose tiles they share (`ConcurrencyMode::ChunkInput`).
+  tiled ray tracing and tiled SVG rasterization give all threads the one frame or image, whose tiles they share
+  (`ConcurrencyMode::ChunkInput`); parallel zlib compression gives all threads the one input, whose blocks they take
+  from one counter (`ConcurrencyMode::ShareInput`, as pigz).
 - **Order and durations** (2026-12-07). A full run starts with the multi-thread block, C++ compilation for 60 s and
-  then ray tracing for 30 s, and ends with the 18 single-thread benchmarks. Laptops and desktops may draw more than
+  then ray tracing for 30 s (since 2026-12-12 followed by tiled SVG rasterization and parallel zlib compression, 30 s
+  each), and ends with the 18 single-thread benchmarks. Laptops and desktops may draw more than
   their sustained power for a while (Intel: PL2 until the average over a window of 28-56 s reaches PL1), and how much
   of that boost a result gets depends on what ran before it:
   - **Compilation uses the boost.** Builds during development come now and then, after some editing, with the budget
@@ -49,8 +52,8 @@ results of different benchmarks are never added or compared directly; only their
 
 ## 2. Single-thread and multi-thread scores
 
-A full run has 18 benchmarks, each run once single-thread; two of them, C++ compilation and tiled 3D ray tracing,
-also run multi-thread (20 results). For each set:
+A full run has 18 benchmarks, each run once single-thread; four of them, C++ compilation, tiled 3D ray tracing,
+tiled SVG rasterization and parallel zlib compression, also run multi-thread (22 results). For each set:
 
     score = 1000 × geometric mean over the benchmarks of (result / base score)
 
@@ -65,12 +68,32 @@ machine's results ([section 4](#4-base-scores-and-the-scale)).
   different strengths could swap places with another set of base scores. The geometric mean also treats a 2x gain on
   one benchmark and a 2x loss on another as cancelling, whatever their units.
 - **A slow benchmark is not hidden and not dominant.** Halving one benchmark's result lowers the single-thread score
-  by 1 - 2^(-1/18), about 3.8%, whichever benchmark it is; the multi-thread score by 1 - 2^(-1/2), about 29%.
+  by 1 - 2^(-1/18), about 3.8%, whichever benchmark it is; the multi-thread score by 1 - 2^(-1/4), about 16% (29% with the two multi-thread benchmarks before
+  2026-12-12).
 - **Why only two multi-thread benchmarks** (2026-12-06). The multi-thread score is meant to show how a machine does
   with work that really runs on all its cores together, as a build or a render does. Running the other 16 on every
   thread mostly multiplied their single-thread results by the thread count, and for small inputs that fit a core's
   caches it said little about the machine as a whole. Compilation (copies, large and branchy) and tiled ray tracing
   (one shared frame, floating point) are two different such loads.
+- **Four multi-thread benchmarks** (2026-12-12). With two, compilation was half the multi-thread score, and one
+  workload that suits a CPU badly moved it a lot: a Raspberry Pi 4, whose four cores share 1 MB of L2, scales 2.1x on
+  compilation and fell from 39% ahead of an i3-330M (all 18 multi-thread, the old design) to 10% behind. Two more
+  shared jobs of other kinds were added: tiled SVG rasterization (one image, 16x16 tiles; integer and floating point,
+  branchy) and parallel zlib compression (one input in 64 KB blocks, as pigz). They replace Svg Rasterization and
+  Zlib compression in the full run, single-thread too, so single-thread stays at 18. On five machines the order is
+  the same with them except the Pi and the 330M, now about level; the larger machines move by 1-8%. A parallel
+  N-body was built and dropped as not a real workload. Records:
+  [mt-design-old-vs-new-2026-12-11](spread-sweep-results/mt-design-old-vs-new-2026-12-11/README.md),
+  [tiled-svg-2026-12-12](spread-sweep-results/tiled-svg-2026-12-12/README.md),
+  [parallel-zlib-2026-12-12](spread-sweep-results/parallel-zlib-2026-12-12/README.md),
+  [parallel-nbody-2026-12-12](spread-sweep-results/parallel-nbody-2026-12-12/README.md). Their base scores are
+  provisional (10900K at default settings) until a reference session.
+- **Real content for XML, Json and Zlib decompression** (2026-12-12). XML and Json parse 64 real documents in turn
+  instead of one, and Zlib decompression decompresses real files instead of generated text, because large branch
+  predictors had memorized the single inputs (an i7-1065G7 decompressed at 1.44x an i9-10900K, 0.80x on real content).
+  Single-thread scores relative to the 10900K move by -3.8% to +2.6% on five machines. Their base scores are
+  provisional (10900K at default settings) until a reference session. See
+  [web-benchmark-inputs.md](web-benchmark-inputs.md#document-sets-2026-12-12).
 
 ## 3. Total score
 

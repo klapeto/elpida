@@ -26,6 +26,7 @@
 
 #include "ZlibCompressionBenchmark.hpp"
 #include "ZlibDecompressionBenchmark.hpp"
+#include "ParallelZlibCompressionBenchmark.hpp"
 
 using namespace Elpida;
 using namespace Elpida::Benchmarks::Compression;
@@ -36,6 +37,7 @@ ELPIDA_CREATE_BENCHMARK_GROUP_FUNC()
 
 	vec.push_back(std::make_unique<ZlibCompressionBenchmark>());
 	vec.push_back(std::make_unique<ZlibDecompressionBenchmark>());
+	vec.push_back(std::make_unique<ParallelZlibCompressionBenchmark>());
 
 	return new BenchmarkGroup("Compression benchmarks", std::move(vec));
 }

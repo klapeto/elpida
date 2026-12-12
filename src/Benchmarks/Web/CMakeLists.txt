@@ -6,7 +6,7 @@ project("Elpida Web benchmarks" VERSION ${ELPIDA_VERSION}
 # The real-world inputs of the Json, XML and Regex benchmarks, embedded so every platform processes the same bytes
 # (sources and licenses in Assets/README.md)
 set(WEB_BENCHMARK_EMBEDDED_SOURCES)
-foreach (ASSET JsonBenchmarkDocument.json XmlBenchmarkDocument.xml RegexBenchmarkText.txt)
+foreach (ASSET RegexBenchmarkText.txt)
     get_filename_component(ASSET_NAME "${ASSET}" NAME_WLE)
     set(ASSET_INPUT "${CMAKE_CURRENT_SOURCE_DIR}/Assets/${ASSET}")
     set(ASSET_CPP "${CMAKE_CURRENT_BINARY_DIR}/${ASSET_NAME}.cpp")
@@ -24,12 +24,33 @@ foreach (ASSET JsonBenchmarkDocument.json XmlBenchmarkDocument.xml RegexBenchmar
     list(APPEND WEB_BENCHMARK_EMBEDDED_SOURCES "${ASSET_CPP}")
 endforeach ()
 
+# Document sets: each Assets/<set>/documents.txt lists the documents of the set in order
+foreach (ASSET_SET JsonDocuments XmlDocuments)
+    set(ASSET_MANIFEST "${CMAKE_CURRENT_SOURCE_DIR}/Assets/${ASSET_SET}/documents.txt")
+    set(ASSET_CPP "${CMAKE_CURRENT_BINARY_DIR}/${ASSET_SET}.cpp")
+    file(STRINGS "${ASSET_MANIFEST}" ASSET_SET_FILES)
+    list(TRANSFORM ASSET_SET_FILES PREPEND "${CMAKE_CURRENT_SOURCE_DIR}/Assets/${ASSET_SET}/")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${ASSET_MANIFEST}")
+    add_custom_command(
+            OUTPUT "${ASSET_CPP}"
+            COMMAND ${CMAKE_COMMAND}
+            -DMANIFEST=${ASSET_MANIFEST}
+            -DOUTPUT=${ASSET_CPP}
+            -DNAMESPACE=Elpida::Benchmarks::Web
+            -DNAME=${ASSET_SET}
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/../../../cmake-modules/EmbedFileSet.cmake"
+            DEPENDS "${ASSET_MANIFEST}" ${ASSET_SET_FILES}
+            "${CMAKE_CURRENT_SOURCE_DIR}/../../../cmake-modules/EmbedFileSet.cmake"
+            COMMENT "Embedding the ${ASSET_SET} set"
+            VERBATIM)
+    list(APPEND WEB_BENCHMARK_EMBEDDED_SOURCES "${ASSET_CPP}")
+endforeach ()
+
 add_library(elpida-web-benchmarks
         ${WEB_BENCHMARK_EMBEDDED_SOURCES}
         Plugin.cpp
         XmlParseBenchmark.cpp
         ParseJsonTask.cpp
-        EmbeddedDocumentTask.cpp
         JsonParseBenchmark.cpp
         Base64.cpp
         Base64EncodeTask.cpp
