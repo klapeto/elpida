@@ -1,0 +1,18 @@
+== full
+cpus       result speedup    IPC l2_rqsts.reference      l2_rqsts.miss longest_lat_cache. offcore_requests.d  (per ki)
+0           0.925    1.00  0.648             83.680             34.209              1.831             15.265
+0,2         1.800    1.95  0.632             83.841             34.247              1.901             15.224
+0,2,1       2.044    2.21  0.477             70.350             29.046              3.192             11.637
+0,1,2,3     2.244    2.43  0.406             94.873             41.559              4.579             19.560
+== geometry
+cpus       result speedup    IPC l2_rqsts.reference      l2_rqsts.miss longest_lat_cache. offcore_requests.d  (per ki)
+0           2.861    1.00  0.579            101.823             42.241              1.666             21.425
+0,2         5.554    1.94  0.563            102.535             42.573              1.734             21.581
+0,2,1       6.390    2.23  0.433             85.915             35.922              2.923             16.675
+0,1,2,3     7.098    2.48  0.366            103.381             46.176              3.992             23.377
+== core
+cpus       result speedup    IPC l2_rqsts.reference      l2_rqsts.miss longest_lat_cache. offcore_requests.d  (per ki)
+0           6.654    1.00  0.430            154.525             65.583              1.607             36.774
+0,2        13.025    1.96  0.421            154.740             65.878              1.738             36.981
+0,2,1      15.806    2.38  0.341            127.525             55.197              2.072             28.642
+0,1,2,3    18.092    2.72  0.297            143.313             66.448              2.450             36.264

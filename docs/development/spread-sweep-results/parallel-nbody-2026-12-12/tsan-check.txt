@@ -1,0 +1,4 @@
+threads 2 steps 20: 0 of 5 differ from 1 thread; sample x0 -0.056910686194896698
+threads 20 steps 20: 0 of 5 differ from 1 thread; sample x0 -0.056910686194896698
+threads 40 steps 20: stopped after 31 min (40 spinning threads on 20 CPUs under ThreadSanitizer); no ThreadSanitizer report before that (before the yield fallback)
+threads 40 steps 20: 0 of 5 differ from 1 thread; sample x0 -0.056910686194896698 (with the yield fallback)

@@ -1,0 +1,15 @@
+set                             t330m MT   t330m tot      tpi MT     tpi tot   Pi/330M MT
+new design (actual)               0.0554      0.1230      0.0501      0.1076   0.904
++ zlib compression                0.0641      0.1323      0.0594      0.1172   0.927
++ matrix multiplication           0.0577      0.1255      0.0567      0.1144   0.983
++ SVG rasterization               0.0553      0.1229      0.0613      0.1190   1.109
++ zlib + matmul                   0.0637      0.1319      0.0625      0.1201   0.981
++ zlib + matmul + SVG             0.0618      0.1300      0.0675      0.1248   1.091
+old design (actual, 18)           0.0619                  0.0858            
+
+per benchmark, MT relative to the 10900K:
+  CppCompilation         t330m: 0.0546 (MT/ST 2.41) tpi: 0.0296 (MT/ST 2.13)
+  TiledRayTracing        t330m: 0.0562 (MT/ST 2.37) tpi: 0.0848 (MT/ST 3.96)
+  ZlibCompression        t330m: 0.0857 (MT/ST 2.84) tpi: 0.0836 (MT/ST 3.77)
+  MatrixMultiplication   t330m: 0.0624 (MT/ST 2.56) tpi: 0.0725 (MT/ST 3.90)
+  SVGRasterization       t330m: 0.0551 (MT/ST 2.18) tpi: 0.0919 (MT/ST 3.90)

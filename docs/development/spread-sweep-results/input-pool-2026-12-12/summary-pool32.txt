@@ -1,0 +1,86 @@
+t10900k
+  workload input         MB/s vs 512KB br-miss/ki   L2/ki  per-round MB/s
+  xml      same         296.8    1.243       1.49    0.07  296.3 296.8 299.3
+  xml      pool 8       257.9    1.080       4.77    0.09  256.9 257.9 258.9
+  xml      pool 16      256.1    1.073       4.98    0.08  259.4 256.1 253.2
+  xml      pool 32      254.5    1.066       5.09    0.13  255.5 254.5 254.5
+  xml      big 512KB    238.8    1.000       5.19    0.70  239.3 234.8 238.8
+  json     same         144.4    1.062       1.30    0.02  143.5 144.4 144.8
+  json     pool 8       139.5    1.026       1.88    0.04  139.4 139.5 140.1
+  json     pool 16      139.1    1.024       1.95    0.03  138.3 139.1 139.3
+  json     pool 32      138.9    1.022       1.98    0.04  139.9 138.9 138.1
+  json     big 512KB    135.9    1.000       1.88    0.33  136.1 135.5 135.9
+t330m
+  workload input         MB/s vs 512KB br-miss/ki   L2/ki  per-round MB/s
+  xml      same          73.2    1.082       6.99    0.07  72.6 74.2 73.2
+  xml      pool 8        76.9    1.137       8.11    0.14  75.4 76.9 77.0
+  xml      pool 16       76.7    1.133       8.12    0.12  76.7 76.3 77.5
+  xml      pool 32       75.8    1.121       8.34    0.17  75.8 77.0 74.2
+  xml      big 512KB     67.7    1.000       8.08    1.67  67.7 68.4 67.1
+  json     same          34.3    1.032       5.73    0.04  34.1 34.5 34.3
+  json     pool 8        34.9    1.050       5.80    0.09  34.5 35.3 34.9
+  json     pool 16       34.6    1.041       5.78    0.11  35.2 34.6 34.6
+  json     pool 32       34.9    1.051       5.75    0.11  35.5 34.9 34.4
+  json     big 512KB     33.2    1.000       5.63    0.66  33.7 33.2 33.2
+tpi
+  workload input         MB/s vs 512KB br-miss/ki   L2/ki  per-round MB/s
+  xml      same          66.9    1.358       5.60    0.02  66.9 67.2 66.3
+  xml      pool 8        67.9    1.379       7.19    0.03  67.7 67.9 69.3
+  xml      pool 16       68.6    1.392       7.28    0.14  67.8 68.6 68.9
+  xml      pool 32       67.9    1.379       7.58    0.06  68.2 65.5 67.9
+  xml      big 512KB     49.3    1.000       7.34    4.14  50.1 49.3 48.9
+  json     same          29.3    1.218       4.40    0.01  28.8 29.3 29.4
+  json     pool 8        29.4    1.223       4.87    0.02  29.4 29.4 29.4
+  json     pool 16       29.1    1.209       4.89    0.04  28.7 29.1 29.1
+  json     pool 32       29.1    1.210       4.89    0.08  29.3 28.9 29.1
+  json     big 512KB     24.0    1.000       4.70    1.94  24.3 23.9 24.0
+t1065g7
+  workload input         MB/s vs 512KB br-miss/ki   L2/ki  per-round MB/s
+  xml      same         310.1    1.351       0.19    0.00  310.1 310.6 307.0
+  xml      pool 8       270.4    1.178       2.21    0.00  270.4 268.9 270.7
+  xml      pool 16      253.0    1.102       3.04    0.01  252.6 253.0 254.0
+  xml      pool 32      245.3    1.069       3.48    0.01  243.8 245.3 245.5
+  xml      big 512KB    229.6    1.000       3.59    0.50  231.0 229.6 228.8
+  json     same         137.3    1.058       0.95    0.00  137.3 137.8 135.8
+  json     pool 8       136.1    1.048       1.08    0.00  136.1 137.5 134.6
+  json     pool 16      134.8    1.038       1.19    0.00  134.8 135.5 132.8
+  json     pool 32      134.6    1.037       1.29    0.00  132.4 134.6 134.8
+  json     big 512KB    129.8    1.000       1.39    0.28  129.8 130.0 129.6
+t1920x
+  workload input         MB/s vs 512KB br-miss/ki   L2/ki  per-round MB/s
+  xml      same         192.7    1.068       3.58    0.01  194.0 192.7 188.9
+  xml      pool 8       188.4    1.044       5.14    0.02  188.4 188.1 192.5
+  xml      pool 16      190.5    1.055       5.26    0.06  189.2 190.5 190.8
+  xml      pool 32      187.1    1.037       5.54    0.09  185.9 187.1 187.8
+  xml      big 512KB    180.5    1.000       5.44    2.21  182.5 180.5 179.7
+  json     same          87.1    1.020       3.35    0.01  87.1 86.9 87.1
+  json     pool 8        86.9    1.017       3.55    0.02  86.9 86.7 86.9
+  json     pool 16       86.3    1.010       3.60    0.02  86.1 86.3 86.4
+  json     pool 32       86.3    1.010       3.61    0.03  86.5 86.3 86.2
+  json     big 512KB     85.4    1.000       3.62    1.02  85.4 84.8 85.8
+
+Machine / t10900k (xml, json) and the single-thread score relative to t10900k, against today
+t330m
+  today      xml 0.247  json 0.238   score x1.0000
+  pool 8     xml 0.298  json 0.250   score x1.0135
+  pool 16    xml 0.299  json 0.249   score x1.0134
+  pool 32    xml 0.298  json 0.252   score x1.0137
+  big 512KB  xml 0.283  json 0.245   score x1.0093
+tpi
+  today      xml 0.225  json 0.203   score x1.0000
+  pool 8     xml 0.263  json 0.211   score x1.0109
+  pool 16    xml 0.268  json 0.209   score x1.0113
+  pool 32    xml 0.267  json 0.210   score x1.0113
+  big 512KB  xml 0.206  json 0.177   score x0.9876
+t1065g7
+  today      xml 1.045  json 0.951   score x1.0000
+  pool 8     xml 1.049  json 0.976   score x1.0016
+  pool 16    xml 0.988  json 0.969   score x0.9979
+  pool 32    xml 0.964  json 0.969   score x0.9966
+  big 512KB  xml 0.961  json 0.955   score x0.9956
+t1920x
+  today      xml 0.649  json 0.603   score x1.0000
+  pool 8     xml 0.731  json 0.623   score x1.0084
+  pool 16    xml 0.744  json 0.620   score x1.0091
+  pool 32    xml 0.735  json 0.621   score x1.0086
+  big 512KB  xml 0.756  json 0.628   score x1.0108

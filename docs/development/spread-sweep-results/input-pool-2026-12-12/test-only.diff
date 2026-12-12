@@ -1,0 +1,1040 @@
+--- /dev/null
++++ b/include/Elpida/Core/TestPool.hpp
+@@ -0,0 +1,97 @@
++// TEST ONLY (out-of-tree copy for docs/development/spread-sweep-results/input-pool-2026-12-12): when
++// ELPIDA_TEST_POOL=<dir> is set, a task takes its input from <dir>/<i>.<ext> for the indices in
++// ELPIDA_TEST_POOL_FILES (comma separated), cycling through them one per iteration.
++#ifndef ELPIDA_TESTPOOL_HPP
++#define ELPIDA_TESTPOOL_HPP
++#include <cstdlib>
++#include <fstream>
++#include <iterator>
++#include <sstream>
++#include <string>
++#include <vector>
++namespace Elpida
++{
++	void TestLoremIpsum(unsigned char* data, std::size_t size, unsigned seed);	// GenerateLoremIpsum.cpp (test copy)
++
++	// ELPIDA_TEST_SEEDS=<i,j,...>: generated inputs, one per listed seed offset (seed 12345 + i); i repeated = copies
++	inline std::vector<unsigned> TestSeeds()
++	{
++		std::vector<unsigned> seeds;
++		const char* list = std::getenv("ELPIDA_TEST_SEEDS");
++		if (list == nullptr) return seeds;
++		std::stringstream in(list);
++		std::string item;
++		while (std::getline(in, item, ',')) seeds.push_back(12345u + static_cast<unsigned>(std::stoul(item)));
++		return seeds;
++	}
++
++	// ELPIDA_TEST_TILES=<a,b,...>: the tiles / blocks to process, cycled one per iteration (per thread); -1 = not set
++	inline long TestTile()
++	{
++		static const std::vector<long> tiles = []()
++		{
++			std::vector<long> t;
++			const char* list = std::getenv("ELPIDA_TEST_TILES");
++			if (list == nullptr) return t;
++			std::stringstream in(list);
++			std::string item;
++			while (std::getline(in, item, ',')) t.push_back(std::stol(item));
++			return t;
++		}();
++		if (tiles.empty()) return -1;
++		thread_local std::size_t next = 0;
++		const auto t = tiles[next];
++		next = next + 1 == tiles.size() ? 0 : next + 1;
++		return t;
++	}
++
++	struct TestPool
++	{
++		std::vector<std::vector<char>> docs;
++		std::size_t next = 0;
++
++		bool Active() const { return !docs.empty(); }
++
++		std::size_t AverageSize() const
++		{
++			std::size_t total = 0;
++			for (auto& d : docs) total += d.size();
++			return docs.empty() ? 0 : total / docs.size();
++		}
++
++		std::vector<char>& Next()
++		{
++			auto& d = docs[next];
++			next = next + 1 == docs.size() ? 0 : next + 1;
++			return d;
++		}
++
++		static TestPool Lorem(std::size_t size)
++		{
++			TestPool pool;
++			for (auto seed : TestSeeds())
++			{
++				pool.docs.emplace_back(size);
++				TestLoremIpsum(reinterpret_cast<unsigned char*>(pool.docs.back().data()), size, seed);
++			}
++			return pool;
++		}
++
++		static TestPool Load(const char* extension)
++		{
++			TestPool pool;
++			const char* dir = std::getenv("ELPIDA_TEST_POOL");
++			const char* files = std::getenv("ELPIDA_TEST_POOL_FILES");
++			if (dir == nullptr || files == nullptr) return pool;
++			std::stringstream list(files);
++			std::string index;
++			while (std::getline(list, index, ','))
++			{
++				std::ifstream in(std::string(dir) + "/" + index + "." + extension, std::ios::binary);
++				pool.docs.emplace_back(std::istreambuf_iterator<char>(in), std::istreambuf_iterator<char>());
++			}
++			return pool;
++		}
++	};
++}
++#endif
+--- a/src/Benchmarks/Compilation/CompileWithClangTask.cpp
++++ b/src/Benchmarks/Compilation/CompileWithClangTask.cpp
+@@ -35,6 +35,14 @@
+         _sourceBuffer = llvm::MemoryBuffer::getMemBuffer(reinterpret_cast<const char*>(_input->GetData()));
+         _compiler.getInvocation().getPreprocessorOpts().clearRemappedFiles();
+         _compiler.getInvocation().getPreprocessorOpts().addRemappedFile("test.cpp", _sourceBuffer.get());
++
++        _pool = TestPool::Load("cpp");
++        _testBuffers.clear();
++        for (auto& d : _pool.docs)
++        {
++            d.push_back('\0');
++            _testBuffers.push_back(llvm::MemoryBuffer::getMemBuffer(llvm::StringRef(d.data(), d.size() - 1), "test.cpp"));
++        }
+     }
+ 
+     SharedPtr<AbstractTaskData> CompileWithClangTask::Finalize()
+@@ -51,6 +59,13 @@
+     {
+         Exec([&]()
+         {
++            if (!_testBuffers.empty())
++            {
++                auto& opts = _compiler.getInvocation().getPreprocessorOpts();
++                opts.clearRemappedFiles();
++                opts.addRemappedFile("test.cpp", _testBuffers[_testNext].get());
++                _testNext = _testNext + 1 == _testBuffers.size() ? 0 : _testNext + 1;
++            }
+             _compiler.setOutputStream(_compiler.createNullOutputFile());
+             _compiler.ExecuteAction(_action);
+         });
+--- a/src/Benchmarks/Compilation/CompileWithClangTask.hpp
++++ b/src/Benchmarks/Compilation/CompileWithClangTask.hpp
+@@ -22,6 +22,7 @@
+ #ifndef ELPIDA_COMPILEWITHCLANGTASK_HPP
+ #define ELPIDA_COMPILEWITHCLANGTASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include <memory>
+ #include <optional>
+ 
+@@ -69,6 +70,9 @@
+ 		std::unique_ptr<clang::DiagnosticsEngine> _diagnosticsEngine;
+ 		clang::EmitObjAction _action;
+ 		std::unique_ptr<llvm::MemoryBuffer> _sourceBuffer;
++        TestPool _pool;
++        std::vector<std::unique_ptr<llvm::MemoryBuffer>> _testBuffers;
++        std::size_t _testNext = 0;
+ 	};
+ 
+ } // Elpida
+--- a/src/Benchmarks/Compression/ParallelZlibCompressionTask.cpp
++++ b/src/Benchmarks/Compression/ParallelZlibCompressionTask.cpp
+@@ -19,6 +19,7 @@
+ 
+ #include "Elpida/Core/ElpidaException.hpp"
+ #include "Elpida/Core/RawTaskData.hpp"
++#include "Elpida/Core/TestPool.hpp"
+ 
+ #include <algorithm>
+ #include <cstring>
+@@ -96,7 +97,8 @@
+ 
+ 		Exec([&]()
+ 		{
+-			const auto block = static_cast<std::size_t>(_counter->next.fetch_add(1, std::memory_order_relaxed)
++			const long fixed = TestTile();
++			const auto block = fixed >= 0 ? static_cast<std::size_t>(fixed) : static_cast<std::size_t>(_counter->next.fetch_add(1, std::memory_order_relaxed)
+ 					% _blockCount);
+ 			const auto start = block * _blockSize;
+ 			const auto length = std::min(_blockSize, size - start);
+--- a/src/Benchmarks/Compression/ZlibCompressionTask.cpp
++++ b/src/Benchmarks/Compression/ZlibCompressionTask.cpp
+@@ -54,6 +54,7 @@
+ 	{
+ 		_output.reset();
+ 		_input = std::move(inputData);
++		_pool = TestPool::Load("txt");
+ 		_output = MemoryStream(_input->GetAllocator());
+ 
+ 		_zStream.zalloc = Allocate;
+@@ -74,7 +75,7 @@
+ 
+ 	Size ZlibCompressionTask::GetProcessedDataSize() const
+ 	{
+-		return _input->GetSize();
++		return _pool.Active() ? _pool.AverageSize() : _input->GetSize();
+ 	}
+ 
+ 	void ZlibCompressionTask::DoRunImpl(const CancellationToken& cancellationToken)
+@@ -90,8 +91,17 @@
+ 			output.Reset();
+ 
+ 			deflateReset(&_zStream);
+-			_zStream.next_in = reinterpret_cast<Bytef*>(input);
+-			_zStream.avail_in = size;
++			if (_pool.Active())
++			{
++				auto& d = _pool.Next();
++				_zStream.next_in = reinterpret_cast<Bytef*>(d.data());
++				_zStream.avail_in = d.size();
++			}
++			else
++			{
++				_zStream.next_in = reinterpret_cast<Bytef*>(input);
++				_zStream.avail_in = size;
++			}
+ 
+ 			unsigned char buffer[ChunkSize];
+ 
+--- a/src/Benchmarks/Compression/ZlibCompressionTask.hpp
++++ b/src/Benchmarks/Compression/ZlibCompressionTask.hpp
+@@ -22,6 +22,7 @@
+ #ifndef ELPIDA_ZLIBCOMPRESSIONTASK_HPP
+ #define ELPIDA_ZLIBCOMPRESSIONTASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include "Elpida/Core/MicroTask.hpp"
+ #include "Elpida/Core/MemoryStream.hpp"
+ 
+@@ -57,6 +58,7 @@
+ 		[[nodiscard]]
+ 		UniquePtr<Task> DoDuplicate() const override;
+ 	private:
++		TestPool _pool;
+ 		z_stream _zStream;
+ 		SharedPtr<AbstractTaskData> _input;
+ 		std::optional<MemoryStream> _output;
+--- a/src/Benchmarks/Compression/ZlibDecompressionTask.cpp
++++ b/src/Benchmarks/Compression/ZlibDecompressionTask.cpp
+@@ -20,6 +20,8 @@
+ //
+ 
+ #include "ZlibDecompressionTask.hpp"
++#include <string>
++#include <vector>
+ 
+ namespace Elpida::Benchmarks::Compression
+ {
+@@ -58,6 +60,15 @@
+ 		_zStream.zfree = Free;
+ 		_zStream.opaque = _output->GetAllocator().get();
+ 
++		_pool = TestSeeds().empty() ? TestPool() : TestPool::Lorem(static_cast<std::size_t>(std::stoul(std::getenv("ELPIDA_TEST_LOREM_SIZE"))));
++		for (auto& d : _pool.docs)
++		{
++			uLongf n = compressBound(d.size());
++			std::vector<char> c(n);
++			compress2(reinterpret_cast<Bytef*>(c.data()), &n, reinterpret_cast<const Bytef*>(d.data()), d.size(), Z_BEST_COMPRESSION);
++			c.resize(n);
++			d = std::move(c);
++		}
+ 		auto result = inflateInit(&_zStream);
+ 		if (result != Z_OK)
+ 		{
+@@ -73,7 +84,7 @@
+ 
+ 	Size ZlibDecompressionTask::GetProcessedDataSize() const
+ 	{
+-		return _input->GetSize();
++		return _pool.Active() ? static_cast<std::size_t>(std::stoul(std::getenv("ELPIDA_TEST_LOREM_SIZE"))) : _input->GetSize();	// test: plaintext bytes
+ 	}
+ 
+ 	void ZlibDecompressionTask::DoRunImpl(const CancellationToken& cancellationToken)
+@@ -89,8 +100,17 @@
+ 			output.Reset();
+ 
+ 			inflateReset(&_zStream);
+-			_zStream.next_in = reinterpret_cast<Bytef*>(input);
+-			_zStream.avail_in = size;
++			if (_pool.Active())
++			{
++				auto& d = _pool.Next();
++				_zStream.next_in = reinterpret_cast<Bytef*>(d.data());
++				_zStream.avail_in = d.size();
++			}
++			else
++			{
++				_zStream.next_in = reinterpret_cast<Bytef*>(input);
++				_zStream.avail_in = size;
++			}
+ 
+ 			unsigned char buffer[ChunkSize];
+ 
+--- a/src/Benchmarks/Compression/ZlibDecompressionTask.hpp
++++ b/src/Benchmarks/Compression/ZlibDecompressionTask.hpp
+@@ -22,6 +22,7 @@
+ #ifndef ELPIDA_ZLIBDECOMPRESSIONTASK_HPP
+ #define ELPIDA_ZLIBDECOMPRESSIONTASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include "Elpida/Core/MicroTask.hpp"
+ #include "Elpida/Core/MemoryStream.hpp"
+ 
+@@ -57,6 +58,7 @@
+ 		[[nodiscard]]
+ 		UniquePtr<Task> DoDuplicate() const override;
+ 	private:
++		TestPool _pool;
+ 		z_stream _zStream;
+ 		SharedPtr<AbstractTaskData> _input;
+ 		std::optional<MemoryStream> _output;
+--- a/src/Benchmarks/Encryption/AESDecryptTask.cpp
++++ b/src/Benchmarks/Encryption/AESDecryptTask.cpp
+@@ -22,6 +22,8 @@
+ #include "AESDecryptTask.hpp"
+ 
+ #include "Utilities.hpp"
++#include "Elpida/Core/ElpidaException.hpp"
++#include <string>
+ #include "OpenSslPtr.hpp"
+ 
+ #include <openssl/evp.h>
+@@ -41,6 +43,19 @@
+ 	void AESDecryptTask::Prepare(SharedPtr<AbstractTaskData> inputData)
+ 	{
+ 		_input = std::move(inputData);
++		_pool = TestSeeds().empty() ? TestPool() : TestPool::Lorem(static_cast<std::size_t>(std::stoul(std::getenv("ELPIDA_TEST_LOREM_SIZE"))));
++		for (auto& d : _pool.docs)
++		{
++			std::vector<char> ct(d.size() + BlockSize);
++			auto c = EvpCipherCtxPtr(EVP_CIPHER_CTX_new());
++			int n1 = (int)ct.size(), n2 = 0;
++			EVP_EncryptInit_ex(c.get(), EVP_aes_256_cbc(), nullptr, reinterpret_cast<unsigned char*>(_key.data()), _initializationVector);
++			EVP_EncryptUpdate(c.get(), reinterpret_cast<unsigned char*>(ct.data()), &n1, reinterpret_cast<unsigned char*>(d.data()), (int)d.size());
++			EVP_EncryptFinal_ex(c.get(), reinterpret_cast<unsigned char*>(ct.data()) + n1, &n2);
++			ct.resize(n1 + n2);
++			if (ct.size() != _input->GetSize()) throw ElpidaException("test pool: ciphertext size differs");
++			d = std::move(ct);
++		}
+ 
+ 		_output = std::make_shared<RawTaskData>(_input->GetAllocator());
+ 		_output->Allocate(_input->GetSize());
+@@ -91,7 +106,8 @@
+ 			}
+ 
+ 			int outSize = outputCapacity;
+-			if (EVP_DecryptUpdate(context.get(), out, &outSize, input, inputSize) != 1)
++			auto in = _pool.Active() ? reinterpret_cast<unsigned char*>(_pool.Next().data()) : input;
++			if (EVP_DecryptUpdate(context.get(), out, &outSize, in, inputSize) != 1)
+ 			{
+ 				Utilities::ThrowOpenSSLError("Failed to decrypt: ");
+ 			}
+--- a/src/Benchmarks/Encryption/AESDecryptTask.hpp
++++ b/src/Benchmarks/Encryption/AESDecryptTask.hpp
+@@ -22,6 +22,7 @@
+ #ifndef ELPIDA_AESDECRYPTTASK_HPP
+ #define ELPIDA_AESDECRYPTTASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include <openssl/evp.h>
+ #include "Elpida/Core/MicroTask.hpp"
+ 
+@@ -42,6 +43,7 @@
+ 		AESDecryptTask& operator=(const AESDecryptTask&) = delete;
+ 		~AESDecryptTask() override = default;
+ 	private:
++		TestPool _pool;
+ 		static constexpr std::size_t BlockSize = 16;
+ 
+ 		SharedPtr<AbstractTaskData> _input;
+--- a/src/Benchmarks/Encryption/AESEncryptTask.cpp
++++ b/src/Benchmarks/Encryption/AESEncryptTask.cpp
+@@ -37,6 +37,7 @@
+ 	void AESEncryptTask::Prepare(SharedPtr<AbstractTaskData> inputData)
+ 	{
+ 		_input = std::move(inputData);
++		_pool = TestPool::Lorem(_input->GetSize());
+ 
+ 		_output = std::make_shared<RawTaskData>(_input->GetAllocator());
+ 		_output->Allocate(_input->GetSize() + BlockSize);
+@@ -87,7 +88,8 @@
+ 			}
+ 
+ 			int outSize = outputCapacity;
+-			if (EVP_EncryptUpdate(context.get(), out, &outSize, input, inputSize) != 1)
++			auto in = _pool.Active() ? reinterpret_cast<unsigned char*>(_pool.Next().data()) : input;
++			if (EVP_EncryptUpdate(context.get(), out, &outSize, in, inputSize) != 1)
+ 			{
+ 				Utilities::ThrowOpenSSLError("Failed to encrypt: ");
+ 			}
+--- a/src/Benchmarks/Encryption/AESEncryptTask.hpp
++++ b/src/Benchmarks/Encryption/AESEncryptTask.hpp
+@@ -22,6 +22,7 @@
+ #ifndef ELPIDA_AESENCRYPTTASK_HPP
+ #define ELPIDA_AESENCRYPTTASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include <openssl/evp.h>
+ #include "Elpida/Core/MicroTask.hpp"
+ 
+@@ -42,6 +43,7 @@
+ 		AESEncryptTask& operator=(const AESEncryptTask&) = delete;
+ 		~AESEncryptTask() override = default;
+ 	private:
++		TestPool _pool;
+ 		static constexpr std::size_t BlockSize = 16;
+ 
+ 		SharedPtr<AbstractTaskData> _input;
+--- a/src/Benchmarks/Encryption/RSADecryptTask.cpp
++++ b/src/Benchmarks/Encryption/RSADecryptTask.cpp
+@@ -22,6 +22,8 @@
+ #include "RSADecryptTask.hpp"
+ 
+ #include <utility>
++#include <string>
++#include <vector>
+ #include <fstream>
+ #include <filesystem>
+ #include "Elpida/Core/ElpidaException.hpp"
+@@ -146,7 +148,8 @@
+ 		{
+ 			auto outputSize = outputSizeC;
+ 
+-			if (EVP_PKEY_decrypt(context, output, &outputSize, input, inputSize) <= 0)
++			auto in = _pool.Active() ? reinterpret_cast<const unsigned char*>(_pool.Next().data()) : input;
++			if (EVP_PKEY_decrypt(context, output, &outputSize, in, inputSize) <= 0)
+ 			{
+ 				Utilities::ThrowOpenSSLError("Failed decrypt: ");
+ 			}
+@@ -201,6 +204,30 @@
+ 
+ 		_output = std::make_shared<RawTaskData>(_input->GetAllocator());
+ 		_output->Allocate(outputSize);
++
++		{
++			auto seeds = TestSeeds();
++			if (!seeds.empty())
++			{
++				auto plain = TestPool::Lorem(static_cast<std::size_t>(std::stoul(std::getenv("ELPIDA_TEST_LOREM_SIZE"))));
++				auto ectx = EvpPKeyCtxPtr(EVP_PKEY_CTX_new_from_pkey(nullptr, _key.get(), nullptr));
++				EVP_PKEY_encrypt_init_ex(ectx.get(), nullptr);
++				std::vector<std::vector<char>> cts;
++				for (std::size_t i = 0; i < seeds.size(); ++i)
++				{
++					std::size_t first = i;
++					for (std::size_t j = 0; j < i; ++j) if (seeds[j] == seeds[i]) { first = j; break; }
++					if (first != i) { cts.push_back(cts[first]); continue; }
++					std::vector<char> ct(_input->GetSize());
++					std::size_t n = ct.size();
++					if (EVP_PKEY_encrypt(ectx.get(), reinterpret_cast<unsigned char*>(ct.data()), &n,
++							reinterpret_cast<unsigned char*>(plain.docs[i].data()), plain.docs[i].size()) <= 0 || n != ct.size())
++						throw ElpidaException("test pool: RSA encrypt failed");
++					cts.push_back(std::move(ct));
++				}
++				_pool.docs = std::move(cts);
++			}
++		}
+ 	}
+ 
+ 	SharedPtr<AbstractTaskData> RSADecryptTask::Finalize()
+--- a/src/Benchmarks/Encryption/RSADecryptTask.hpp
++++ b/src/Benchmarks/Encryption/RSADecryptTask.hpp
+@@ -22,6 +22,7 @@
+ #ifndef ELPIDA_RSADECRYPTTASK_HPP
+ #define ELPIDA_RSADECRYPTTASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include "Elpida/Core/MicroTask.hpp"
+ #include "OpenSslPtr.hpp"
+ 
+@@ -47,6 +48,7 @@
+ 		RSADecryptTask& operator=(const RSADecryptTask&) = delete;
+ 		~RSADecryptTask() override = default;
+ 	private:
++		TestPool _pool;
+ 		SharedPtr<AbstractTaskData> _output;
+ 		SharedPtr<AbstractTaskData> _input;
+ 		EvpPKeyCtxPtr _context;
+--- a/src/Benchmarks/Encryption/RSAEncryptTask.cpp
++++ b/src/Benchmarks/Encryption/RSAEncryptTask.cpp
+@@ -64,7 +64,9 @@
+ 		auto input = _input->GetData();
+ 		Exec([&]()
+ 		{
+-			if (EVP_PKEY_encrypt(context, output, &outputSize, input, inputSize) <= 0)
++			auto in = _pool.Active() ? reinterpret_cast<unsigned char*>(_pool.Next().data()) : input;
++			outputSize = _output->GetSize();
++			if (EVP_PKEY_encrypt(context, output, &outputSize, in, inputSize) <= 0)
+ 			{
+ 				Utilities::ThrowOpenSSLError("Failed encrypt: ");
+ 			}
+@@ -79,6 +81,7 @@
+ 	void RSAEncryptTask::Prepare(SharedPtr<AbstractTaskData> inputData)
+ 	{
+ 		_input = std::move(inputData);
++		_pool = TestPool::Lorem(_input->GetSize());
+ 		const unsigned char* data = publicKeyDer;
+ 		size_t data_len = sizeof(publicKeyDer);
+ 
+--- a/src/Benchmarks/Encryption/RSAEncryptTask.hpp
++++ b/src/Benchmarks/Encryption/RSAEncryptTask.hpp
+@@ -22,6 +22,7 @@
+ #ifndef ELPIDA_RSAENCRYPTTASK_HPP
+ #define ELPIDA_RSAENCRYPTTASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include "Elpida/Core/MicroTask.hpp"
+ 
+ #include <openssl/err.h>
+@@ -49,6 +50,7 @@
+ 		RSAEncryptTask& operator=(const RSAEncryptTask&) = delete;
+ 		~RSAEncryptTask() override = default;
+ 	private:
++		TestPool _pool;
+ 		SharedPtr<AbstractTaskData> _input;
+ 		SharedPtr<AbstractTaskData> _output;
+ 		EvpPKeyCtxPtr _context;
+--- a/src/Benchmarks/Image/TiledRayTracingFrame.cpp
++++ b/src/Benchmarks/Image/TiledRayTracingFrame.cpp
+@@ -18,6 +18,7 @@
+ #include "TiledRayTracingFrame.hpp"
+ 
+ #include "SceneCreator.hpp"
++#include "Elpida/Core/TestPool.hpp"
+ 
+ namespace Elpida::Benchmarks::Image
+ {
+@@ -47,7 +48,8 @@
+ 		std::size_t tile, column, row;
+ 		do
+ 		{
+-			GetTile(static_cast<std::size_t>(_nextTile.fetch_add(1, std::memory_order_relaxed) % tileCount), column, row);
++			const long fixed = TestTile();
++			GetTile(fixed >= 0 ? static_cast<std::size_t>(fixed) : static_cast<std::size_t>(_nextTile.fetch_add(1, std::memory_order_relaxed) % tileCount), column, row);
+ 			tile = row * _tilesPerRow + column;
+ 		}
+ 		while (_tiles[tile].busy.exchange(true, std::memory_order_acquire));	// skip tiles another thread renders
+--- a/src/Benchmarks/Image/TiledSvgImage.cpp
++++ b/src/Benchmarks/Image/TiledSvgImage.cpp
+@@ -18,6 +18,7 @@
+ #include "TiledSvgImage.hpp"
+ 
+ #include "Elpida/Core/ElpidaException.hpp"
++#include "Elpida/Core/TestPool.hpp"
+ 
+ #include <cmath>
+ 
+@@ -56,7 +57,8 @@
+ 		std::size_t tile;
+ 		do
+ 		{
+-			tile = GetTile(static_cast<std::size_t>(_nextTile.fetch_add(1, std::memory_order_relaxed) % tileCount));
++			const long fixed = TestTile();
++			tile = GetTile(fixed >= 0 ? static_cast<std::size_t>(fixed) : static_cast<std::size_t>(_nextTile.fetch_add(1, std::memory_order_relaxed) % tileCount));
+ 		}
+ 		while (_tiles[tile].busy.exchange(true, std::memory_order_acquire));	// skip tiles another thread rasterizes
+ 
+--- a/src/Benchmarks/Math/CalculateFFTInPlaceTask.cpp
++++ b/src/Benchmarks/Math/CalculateFFTInPlaceTask.cpp
+@@ -53,6 +53,15 @@
+ 		}
+ 
+ 		_output = std::move(inputData);
++
++		for (auto seed : TestSeeds())
++		{
++			auto g = std::mt19937(seed);
++			std::normal_distribution d(0.0, 1.0);
++			std::vector<std::complex<Float>> v(totalValues);
++			for (auto& x : v) { const auto re = d(g); const auto im = d(g); x = std::complex<Float>(re, im); }
++			_testValues.push_back(std::move(v));
++		}
+ 	}
+ 
+ 	SharedPtr<AbstractTaskData> CalculateFFTInPlaceTask::Finalize()
+@@ -82,6 +91,15 @@
+ 
+ 	void CalculateFFTInPlaceTask::DoRunImpl(const CancellationToken& cancellationToken)
+ 	{
++		if (!_testValues.empty())
++		{
++			Exec([this]()
++			{
++				FFTCalculator::CalculateFFTInPlace(_testValues[_testNext]);
++				_testNext = _testNext + 1 == _testValues.size() ? 0 : _testNext + 1;
++			});
++			return;
++		}
+ 		Exec([this]()
+ 		{
+ 			FFTCalculator::CalculateFFTInPlace(_values);
+--- a/src/Benchmarks/Math/CalculateFFTInPlaceTask.hpp
++++ b/src/Benchmarks/Math/CalculateFFTInPlaceTask.hpp
+@@ -22,6 +22,7 @@
+ #ifndef ELPIDA_CALCULATEFFTINPLACETASK_HPP
+ #define ELPIDA_CALCULATEFFTINPLACETASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include "Elpida/Core/MicroTask.hpp"
+ #include "Elpida/Core/Float.hpp"
+ #include <vector>
+@@ -44,6 +45,8 @@
+ 		CalculateFFTInPlaceTask& operator=(const CalculateFFTInPlaceTask&) = delete;
+ 		~CalculateFFTInPlaceTask() override = default;
+ 	private:
++		std::vector<std::vector<std::complex<Float>>> _testValues;
++		std::size_t _testNext = 0;
+ 		std::vector<std::complex<Float>> _values;
+ 		SharedPtr<AbstractTaskData> _output;
+ 		std::size_t _size;
+--- a/src/Benchmarks/Math/MatrixInverse4Task.cpp
++++ b/src/Benchmarks/Math/MatrixInverse4Task.cpp
+@@ -33,6 +33,13 @@
+ 				9.0, -10.0, -1.0, 1.0,
+ 				945.13, 51.0, 12.1, 121.4
+ 		};	// Don't randomize, we might fall into matrix with no determinant
++
++		for (auto seed : TestSeeds())
++		{
++			auto m = _input;
++			for (std::size_t i = 0; i < 4; ++i) m.Get(i, i) += static_cast<Float>(0.37 * (seed - 12345u));
++			_testInputs.push_back(m);
++		}
+ 	}
+ 
+ 	SharedPtr<AbstractTaskData> MatrixInverse4Task::Finalize()
+@@ -47,6 +54,17 @@
+ 
+ 	void MatrixInverse4Task::DoRunImpl(const CancellationToken& cancellationToken)
+ 	{
++		if (!_testInputs.empty())
++		{
++			Exec([this]()
++			{
++				auto& m = _testInputs[_testNext];
++				DoNotOptimize(m);
++				_matrix = m.CalculateInverseClosedForm();
++				_testNext = _testNext + 1 == _testInputs.size() ? 0 : _testNext + 1;
++			});
++			return;
++		}
+ 		Exec([this]()
+ 		{
+ 			// The input never changes: without this the compiler may compute the inverse once, outside the loop.
+--- a/src/Benchmarks/Math/MatrixInverse4Task.hpp
++++ b/src/Benchmarks/Math/MatrixInverse4Task.hpp
+@@ -18,6 +18,7 @@
+ #ifndef ELPIDA_MATRIXINVERSE4TASK_HPP
+ #define ELPIDA_MATRIXINVERSE4TASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include "Elpida/Core/MicroTask.hpp"
+ #include "Elpida/Core/Float.hpp"
+ #include "Elpida/Math/Matrix.hpp"
+@@ -50,6 +51,8 @@
+ 		[[nodiscard]]
+ 		UniquePtr<Task> DoDuplicate() const override;
+ 	private:
++		std::vector<Elpida::Math::Matrix<Float, 4, 4>> _testInputs;
++		std::size_t _testNext = 0;
+ 		Elpida::Math::Matrix<Float, 4, 4> _matrix;
+ 		Elpida::Math::Matrix<Float, 4, 4> _input;
+ 		SharedPtr<AbstractTaskData> _inputData;
+--- a/src/Benchmarks/Math/MatrixMultiplication32Task.cpp
++++ b/src/Benchmarks/Math/MatrixMultiplication32Task.cpp
+@@ -40,6 +40,20 @@
+ 				_b.Get(i, j) = distribution(generator);
+ 			}
+ 		}
++
++		for (auto seed : TestSeeds())
++		{
++			auto g = std::mt19937(seed);
++			std::normal_distribution d(0.0, 100.0);
++			_testA.push_back(_a);
++			_testB.push_back(_b);
++			for (std::size_t i = 0; i < _matrix.GetRows(); ++i)
++				for (std::size_t j = 0; j < _matrix.GetColumns(); ++j)
++				{
++					_testA.back().Get(i, j) = d(g);
++					_testB.back().Get(i, j) = d(g);
++				}
++		}
+ 	}
+ 
+ 	SharedPtr<AbstractTaskData> MatrixMultiplication32Task::Finalize()
+@@ -54,6 +68,19 @@
+ 
+ 	void MatrixMultiplication32Task::DoRunImpl(const CancellationToken& cancellationToken)
+ 	{
++		if (!_testA.empty())
++		{
++			Exec([this]()
++			{
++				auto& a = _testA[_testNext];
++				auto& b = _testB[_testNext];
++				DoNotOptimize(a);
++				DoNotOptimize(b);
++				_matrix = a * b;
++				_testNext = _testNext + 1 == _testA.size() ? 0 : _testNext + 1;
++			});
++			return;
++		}
+ 		Exec([this]()
+ 		{
+ 			// The inputs never change: without this the compiler may compute the product once, outside the loop
+--- a/src/Benchmarks/Math/MatrixMultiplication32Task.hpp
++++ b/src/Benchmarks/Math/MatrixMultiplication32Task.hpp
+@@ -18,6 +18,7 @@
+ #ifndef ELPIDA_MATRIXMULTIPLICATION32TASK_HPP
+ #define ELPIDA_MATRIXMULTIPLICATION32TASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include "Elpida/Core/MicroTask.hpp"
+ #include "Elpida/Core/Float.hpp"
+ #include "Elpida/Math/Matrix.hpp"
+@@ -49,6 +50,8 @@
+ 		[[nodiscard]]
+ 		UniquePtr<Task> DoDuplicate() const override;
+ 	private:
++		std::vector<Elpida::Math::Matrix<Float, 32, 32>> _testA, _testB;
++		std::size_t _testNext = 0;
+ 		Elpida::Math::Matrix<Float, 32, 32> _matrix;
+ 		Elpida::Math::Matrix<Float, 32, 32> _a;
+ 		Elpida::Math::Matrix<Float, 32, 32> _b;
+--- a/src/Benchmarks/Math/NBodyTask.cpp
++++ b/src/Benchmarks/Math/NBodyTask.cpp
+@@ -83,6 +83,13 @@
+ 		_system = NBodySystem<Float, 5>({
+ 				Sun(), Jupiter(), Saturn(), Uranus(), Neptune()
+ 		});
++		for (auto seed : TestSeeds())
++		{
++			std::array<Body<Float>, 5> b{ Sun(), Jupiter(), Saturn(), Uranus(), Neptune() };
++			const Float f = 1 + 0.01 * (seed - 12345u);
++			for (auto& x : b) { x.GetVx() *= f; x.GetVy() *= f; x.GetVz() *= f; }
++			_testSystems.emplace_back(std::move(b));
++		}
+ 	}
+ 
+ 	SharedPtr<AbstractTaskData> NBodyTask::Finalize()
+@@ -97,6 +104,15 @@
+ 
+ 	void NBodyTask::DoRunImpl(const CancellationToken& cancellationToken)
+ 	{
++		if (!_testSystems.empty())
++		{
++			Exec([this]()
++			{
++				_testSystems[_testNext].Advance(0.01);
++				_testNext = _testNext + 1 == _testSystems.size() ? 0 : _testNext + 1;
++			});
++			return;
++		}
+ 		Exec([this]()
+ 		{
+ 			_system.Advance(0.01);
+--- a/src/Benchmarks/Math/NBodyTask.hpp
++++ b/src/Benchmarks/Math/NBodyTask.hpp
+@@ -18,6 +18,7 @@
+ #ifndef ELPIDA_NBODYTASK_HPP
+ #define ELPIDA_NBODYTASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include "Elpida/Core/MicroTask.hpp"
+ #include "Elpida/Core/Float.hpp"
+ #include "NBodySystem.hpp"
+@@ -50,6 +51,8 @@
+ 		[[nodiscard]]
+ 		UniquePtr<Task> DoDuplicate() const override;
+ 	private:
++		std::vector<NBodySystem<Float, 5>> _testSystems;
++		std::size_t _testNext = 0;
+ 		NBodySystem<Float, 5> _system;
+ 		SharedPtr<AbstractTaskData> _inputData;
+ 	};
+--- a/src/Benchmarks/Web/Base64DecodeTask.cpp
++++ b/src/Benchmarks/Web/Base64DecodeTask.cpp
+@@ -27,6 +27,12 @@
+ 	void Base64DecodeTask::Prepare(SharedPtr<AbstractTaskData> inputData)
+ 	{
+ 		_inputData = std::move(inputData);
++		_pool = TestSeeds().empty() ? TestPool() : TestPool::Lorem(static_cast<std::size_t>(std::stoul(std::getenv("ELPIDA_TEST_LOREM_SIZE"))));
++		for (auto& d : _pool.docs)
++		{
++			auto e = Base64::Encode(reinterpret_cast<const unsigned char*>(d.data()), d.size());
++			d.assign(e.begin(), e.end());
++		}
+ 	}
+ 
+ 	SharedPtr<AbstractTaskData> Base64DecodeTask::Finalize()
+@@ -48,6 +54,7 @@
+ 
+ 		Exec([&]()
+ 		{
++			if (_pool.Active()) { auto& d = _pool.Next(); _outputData = Base64::Decode(reinterpret_cast<const unsigned char*>(d.data()), d.size()); return; }
+ 			_outputData = Base64::Decode(data, size);
+ 		});
+ 	}
+--- a/src/Benchmarks/Web/Base64DecodeTask.hpp
++++ b/src/Benchmarks/Web/Base64DecodeTask.hpp
+@@ -18,6 +18,7 @@
+ #ifndef ELPIDA_BASE64DECODETASK_HPP
+ #define ELPIDA_BASE64DECODETASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include "Elpida/Core/MicroTask.hpp"
+ 
+ #include <string>
+@@ -50,6 +51,7 @@
+ 		[[nodiscard]]
+ 		UniquePtr<Task> DoDuplicate() const override;
+ 	private:
++		TestPool _pool;
+ 		std::string _outputData;
+ 		SharedPtr<AbstractTaskData> _inputData;
+ 	};
+--- a/src/Benchmarks/Web/Base64EncodeTask.cpp
++++ b/src/Benchmarks/Web/Base64EncodeTask.cpp
+@@ -27,6 +27,7 @@
+ 	void Base64EncodeTask::Prepare(SharedPtr<AbstractTaskData> inputData)
+ 	{
+ 		_inputData = std::move(inputData);
++		_pool = TestPool::Lorem(_inputData->GetSize());
+ 	}
+ 
+ 	SharedPtr<AbstractTaskData> Base64EncodeTask::Finalize()
+@@ -48,6 +49,7 @@
+ 
+ 		Exec([&]()
+ 		{
++			if (_pool.Active()) { auto& d = _pool.Next(); _outputData = Base64::Encode(reinterpret_cast<const unsigned char*>(d.data()), d.size()); return; }
+ 			_outputData = Base64::Encode(data, size);
+ 		});
+ 	}
+--- a/src/Benchmarks/Web/Base64EncodeTask.hpp
++++ b/src/Benchmarks/Web/Base64EncodeTask.hpp
+@@ -18,6 +18,7 @@
+ #ifndef ELPIDA_BASE64ENCODETASK_HPP
+ #define ELPIDA_BASE64ENCODETASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include "Elpida/Core/MicroTask.hpp"
+ 
+ #include <string>
+@@ -50,6 +51,7 @@
+ 		[[nodiscard]]
+ 		UniquePtr<Task> DoDuplicate() const override;
+ 	private:
++		TestPool _pool;
+ 		std::string _outputData;
+ 		SharedPtr<AbstractTaskData> _inputData;
+ 	};
+--- a/src/Benchmarks/Web/ParseJsonTask.cpp
++++ b/src/Benchmarks/Web/ParseJsonTask.cpp
+@@ -27,6 +27,7 @@
+ 	void ParseJsonTask::Prepare(SharedPtr<AbstractTaskData> inputData)
+ 	{
+ 		_inputData = std::move(inputData);
++		_pool = TestPool::Load("json");
+ 	}
+ 
+ 	SharedPtr<AbstractTaskData> ParseJsonTask::Finalize()
+@@ -46,7 +47,7 @@
+ 
+ 	Size ParseJsonTask::GetProcessedDataSize() const
+ 	{
+-		return _inputData->GetSize();
++		return _pool.Active() ? _pool.AverageSize() : _inputData->GetSize();
+ 	}
+ 
+ 	void ParseJsonTask::DoRunImpl(const CancellationToken& cancellationToken)
+@@ -54,6 +55,16 @@
+ 		const char* ptr = reinterpret_cast<char*>(_inputData.get()->GetData());
+ 		std::string_view str{ ptr, _inputData->GetSize() };
+ 
++		if (_pool.Active())
++		{
++			Exec([&]()
++			{
++				auto& d = _pool.Next();
++				_parsedElement = nullptr;
++				_parsedElement = nlohmann::json::parse(std::string_view(d.data(), d.size()));
++			});
++			return;
++		}
+ 		Exec([&]()
+ 		{
+ 			// Release the previous result first, so only one parsed document is alive (keeps the footprint in cache)
+--- a/src/Benchmarks/Web/ParseJsonTask.hpp
++++ b/src/Benchmarks/Web/ParseJsonTask.hpp
+@@ -22,6 +22,7 @@
+ #ifndef ELPIDA_PARSEJSONTASK_HPP
+ #define ELPIDA_PARSEJSONTASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include "Elpida/Core/MicroTask.hpp"
+ #include "json.hpp"
+ 
+@@ -52,6 +53,7 @@
+ 		[[nodiscard]]
+ 		UniquePtr<Task> DoDuplicate() const override;
+ 	private:
++		TestPool _pool;
+ 		SharedPtr<AbstractTaskData> _inputData;
+ 		nlohmann::json _parsedElement;
+ 	};
+--- a/src/Benchmarks/Web/RegexTask.cpp
++++ b/src/Benchmarks/Web/RegexTask.cpp
+@@ -32,6 +32,8 @@
+ 			throw ElpidaException("Too small data for Regex. It needs at least ", sizeof(last));
+ 		}
+ 		std::memcpy(&_inputData->GetData()[_inputData->GetSize() - 1 - sizeof(last)], last, sizeof(last));
++		_pool = TestPool::Load("txt");
++		for (auto& d : _pool.docs) std::memcpy(&d[d.size() - 1 - sizeof(last)], last, sizeof(last));
+ 	}
+ 
+ 	SharedPtr<AbstractTaskData> RegexTask::Finalize()
+@@ -41,7 +43,7 @@
+ 
+ 	Size RegexTask::GetProcessedDataSize() const
+ 	{
+-		return _inputData->GetSize();
++		return _pool.Active() ? _pool.AverageSize() : _inputData->GetSize();
+ 	}
+ 
+ 	void RegexTask::DoRunImpl(const CancellationToken& cancellationToken)
+@@ -49,6 +51,15 @@
+ 		auto data = _inputData->GetData();
+ 		auto size = _inputData->GetSize();
+ 
++		if (_pool.Active())
++		{
++			Exec([&]()
++			{
++				auto& d = _pool.Next();
++				_found = boost::regex_search(d.data(), d.data() + d.size(), _regex);
++			});
++			return;
++		}
+ 		Exec([&]()
+ 		{
+ 			_found = boost::regex_search(data, data + size, _regex);
+--- a/src/Benchmarks/Web/RegexTask.hpp
++++ b/src/Benchmarks/Web/RegexTask.hpp
+@@ -19,6 +19,7 @@
+ #define ELPIDA_REGEXTASK_HPP
+ 
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include "Elpida/Core/MicroTask.hpp"
+ #include "boost/regex.hpp"
+ 
+@@ -50,6 +51,7 @@
+ 		[[nodiscard]]
+ 		UniquePtr<Task> DoDuplicate() const override;
+ 	private:
++		TestPool _pool;
+ 		SharedPtr<AbstractTaskData> _inputData;
+ 		boost::regex _regex;
+ 		bool _found = false;
+--- a/src/CommonTasks/GenerateLoremIpsum.cpp
++++ b/src/CommonTasks/GenerateLoremIpsum.cpp
+@@ -77,7 +77,8 @@
+ 
+ 	}
+ 
+-	void GenerateLoremIpsum::DoRun()
++	// TEST ONLY: the generator with a seed, for the input pools (TestPool.hpp)
++	void TestLoremIpsum(unsigned char* data, std::size_t _size, unsigned seed)
+ 	{
+ 		const std::size_t initialWords = 19;
+ 		const std::size_t sentenceMinWordCount = 5;
+@@ -85,8 +86,7 @@
+ 		const std::size_t paragraphMinSentenceCount = 5;
+ 		const std::size_t paragraphMaxSentenceCount = 10;
+ 
+-		auto data = _outputData->GetData();
+-		auto generator = std::mt19937(12345); // NOLINT(*-msc51-cpp)
++		auto generator = std::mt19937(seed); // NOLINT(*-msc51-cpp)
+ 
+ 		std::size_t i = 0;
+ 		std::size_t initialWordIndex = 0;
+@@ -182,6 +182,11 @@
+ 		}
+ 	}
+ 
++	void GenerateLoremIpsum::DoRun()
++	{
++		TestLoremIpsum(_outputData->GetData(), _size, 12345);
++	}
++
+ 	std::unique_ptr<Task> GenerateLoremIpsum::DoDuplicate() const
+ 	{
+ 		return std::make_unique<GenerateLoremIpsum>(_size);
+--- a/src/CommonTasks/ParseXmlTask.cpp
++++ b/src/CommonTasks/ParseXmlTask.cpp
+@@ -43,6 +43,7 @@
+ 	void ParseXmlTask::Prepare(SharedPtr<AbstractTaskData> inputData)
+ 	{
+ 		_inputData = std::move(inputData);
++		_pool = TestPool::Load("xml");
+ 	}
+ 
+ 	SharedPtr<AbstractTaskData> ParseXmlTask::Finalize()
+@@ -52,7 +53,7 @@
+ 
+ 	Size ParseXmlTask::GetProcessedDataSize() const
+ 	{
+-		return _inputData->GetSize();
++		return _pool.Active() ? _pool.AverageSize() : _inputData->GetSize();
+ 	}
+ 
+ 	void ParseXmlTask::DoRunImpl(const CancellationToken& cancellationToken)
+@@ -60,6 +61,16 @@
+ 		const char* ptr = reinterpret_cast<char*>(_inputData.get()->GetData());
+ 		auto size = _inputData->GetSize();
+ 
++		if (_pool.Active())
++		{
++			Exec([&]()
++			{
++				auto& d = _pool.Next();
++				_parsedElement = XmlElement();
++				_parsedElement = XmlParser::Parse(d.data(), d.size());
++			});
++			return;
++		}
+ 		Exec([&]()
+ 		{
+ 			// Release the previous result first, so only one parsed document is alive (keeps the footprint in cache)
+--- a/src/CommonTasks/ParseXmlTask.hpp
++++ b/src/CommonTasks/ParseXmlTask.hpp
+@@ -22,6 +22,7 @@
+ #ifndef ELPIDA_PARSEXMLTASK_HPP
+ #define ELPIDA_PARSEXMLTASK_HPP
+ 
++#include "Elpida/Core/TestPool.hpp"
+ #include "Elpida/Core/MicroTask.hpp"
+ #include "Elpida/Xml/XmlElement.hpp"
+ 
+@@ -53,6 +54,7 @@
+ 		[[nodiscard]]
+ 		UniquePtr<Task> DoDuplicate() const override;
+ 	private:
++		TestPool _pool;
+ 		SharedPtr<AbstractTaskData> _inputData;
+ 		XmlElement _parsedElement;
+ 	};

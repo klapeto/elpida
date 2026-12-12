@@ -1,0 +1,33 @@
+# file i.xml = line i (0.xml is XmlBenchmarkDocument.xml); 2.xml replaced 2026-12-12: BILLS-119hr1531rh.xml has <pagebreak/>, which Elpida's XML parser rejects ("Unexpected end of element name")
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr3074rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr248rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr3339rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr3657rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr2261rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr3187rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr1737rh.xml
+# 8-31 added 2026-12-12 for the 32-document pool: reported-in-House bills of 7.0-9.2 KB without <pagebreak/>, in name order
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr1069rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr1286rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr1327rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr1450rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr1526rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr1642rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr1676rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr1823rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr183rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr188rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr1948rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr2201rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr2293rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr2302rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr2306rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr2388rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr2399rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr2458rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr2571rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr2791rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr2965rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr2966rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr3123rh.xml
+https://www.govinfo.gov/bulkdata/BILLS/119/1/hr/BILLS-119hr3170rh.xml

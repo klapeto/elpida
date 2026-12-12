@@ -1,0 +1,8 @@
+# started on Fri Dec 11 21:36:58 2026
+
+90447967870,,cycles,28502107893,66,63,,
+33278498410,,instructions,35624120082,83,27,0,insn per cycle
+3301062490,,l2_rqsts.references,35653693034,83,34,,
+1471402968,,l2_rqsts.miss,35639142441,83,31,,
+128644622,,longest_lat_cache.miss,35653543787,83,34,,
+735061774,,offcore_requests.demand.read_code,35668253105,83,38,,

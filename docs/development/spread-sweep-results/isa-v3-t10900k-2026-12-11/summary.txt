@@ -1,0 +1,29 @@
+benchmark                      base median     v3 median  v3/base  per round
+AESDecryption ST                1.1708e+08    1.1713e+08   1.0005  0.9993 1.0002 1.0008 1.0014
+AESEncryption ST                1.1824e+08    1.1821e+08   0.9997  0.9992 1.0009 0.9999 0.9996
+Base64Decode ST                 1.8675e+09    1.8287e+09   0.9792  0.9787 0.9791 0.9806 0.9789
+Base64Encode ST                 1.5999e+09    1.3212e+09   0.8258  0.8299 0.8243 0.8232 0.8269
+CppCompilation ST                   2.5943        2.5951   1.0003  0.9989 0.9987 1.0004 1.0060
+FFT ST                          4.5848e+07    5.2725e+07   1.1500  1.1440 1.1514 1.1463 1.1519
+JsonParsing ST                  1.0634e+08    1.0614e+08   0.9982  0.9997 0.9977 1.0040 0.9791
+MatrixInverse ST                6.4798e+08    8.9826e+08   1.3862  1.3862 1.3864 1.3863 1.3862
+MatrixMultiplication ST         4.3916e+08    7.3874e+08   1.6822  1.7266 1.6648 1.7082 1.6548
+NBody ST                        8.4704e+07     8.797e+07   1.0386  1.0376 1.0409 1.0386 1.0393
+RSADecryption ST                     14601         14626   1.0017  1.0069 0.9795 0.9966 1.0166
+RSAEncryption ST                4.9921e+05     5.011e+05   1.0038  1.0047 0.9870 0.9951 1.0132
+Regex ST                        1.2267e+08    1.1977e+08   0.9764  0.9735 0.9826 0.9801 0.9687
+SVGRasterization ST             8.1089e+05    8.8484e+05   1.0912  1.0913 1.0915 1.0915 1.0875
+TiledRayTracing ST              3.2709e+06    3.1648e+06   0.9676  0.9701 0.9679 0.9638 0.9734
+XmlParsing ST                   2.1515e+08    2.1773e+08   1.0120  1.0154 1.0307 1.0065 0.9482
+ZlibCompression ST              3.4689e+07    3.4719e+07   1.0009  1.0015 1.0113 0.9997 0.9984
+ZlibDecompression ST            8.3197e+07    8.5068e+07   1.0225  1.0210 1.0307 1.0179 1.0223
+CppCompilation MT                   32.602        32.559   0.9987  0.9960 1.0074 0.9978 0.9988
+TiledRayTracing MT               3.836e+07    3.7661e+07   0.9818  0.9827 0.9750 0.9908 0.9824
+geometric mean v3/base ST (18): 1.0502
+geometric mean v3/base MT (2): 0.9902
+base singleThreadScore: 999.2 998.9 1001.5 999.6
+base multiThreadScore: 1000.8 996.4 996.5 1000.0
+base totalScore: 1000.0 997.6 999.0 999.8
+v3 singleThreadScore: 1051.2 1048.7 1051.4 1045.4
+v3 multiThreadScore: 990.1 987.5 990.8 990.6
+v3 totalScore: 1020.2 1017.6 1020.6 1017.6
