@@ -29,6 +29,9 @@
 #include "MatrixMultiplication32Benchmark.hpp"
 #include "MatrixInverse4Benchmark.hpp"
 #include "NBodyBenchmark.hpp"
+#include "SpectrogramBenchmark.hpp"
+#include "PhysicsSimulationBenchmark.hpp"
+#include "RouteFindingBenchmark.hpp"
 
 using namespace Elpida;
 using namespace Elpida::Benchmarks::Math;
@@ -42,6 +45,9 @@ ELPIDA_CREATE_BENCHMARK_GROUP_FUNC()
 	vec.push_back(std::make_unique<MatrixMultiplication32Benchmark>());
 	vec.push_back(std::make_unique<MatrixInverse4Benchmark>());
 	vec.push_back(std::make_unique<NBodyBenchmark>());
+	vec.push_back(std::make_unique<SpectrogramBenchmark>());
+	vec.push_back(std::make_unique<PhysicsSimulationBenchmark>());
+	vec.push_back(std::make_unique<RouteFindingBenchmark>());
 
 	return new BenchmarkGroup("Math benchmarks", std::move(vec));
 }

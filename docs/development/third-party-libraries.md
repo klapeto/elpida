@@ -109,12 +109,46 @@ See [code-parity.md](code-parity.md) for the policy and the compiler flags.
   on some targets), and VSX/MSA elsewhere.
 - Those optimizations only affect **reading** (row unfiltering). The scored task of `PngEncodingBenchmark` is the
   encoding (`coreTaskIndex = 2`), so scores were not affected yet, but a decode benchmark would have diverged.
+  The PNG decoding and Photo filters benchmarks (2026-12-13) decode with these settings.
 
 ## boost-regex (`extern/boost-regex`, standalone)
 
 - C++ with no SIMD or CPU detection.
 - Character classification and case folding go through `std::locale`/`ctype` from libc++, whose locale backend is
   per-OS (glibc, msvcrt, bionic). The impact is small for ASCII patterns, but it is not identical code.
+
+## Libraries of the application benchmarks (2026-12-13)
+
+Added with the final benchmark set ([scoring.md](scoring.md#2-single-thread-and-multi-thread-scores)). All are C, built
+in `extern/CMakeLists.txt` without their SIMD code, so every target runs the same C code (audited for `cpuid`,
+`getauxval` and per-target SIMD `#if`s). Windows XP needed three small changes; they are made in copies of the files in
+the build directory (`elpida_copy_with_changes`, which fails the configure step if the text to change is not found), so
+the submodules stay as upstream has them. Each new executable's i386 imports were checked against the XP-proven
+`compression-benchmarks`: everything else they import exists on XP
+([final-set-2026-12-13](spread-sweep-results/final-set-2026-12-13/README.md)).
+
+- **stb_image v2.34** (`extern/stb`, public domain or MIT; JPEG decoding). The implementation is compiled in
+  `src/Benchmarks/Image/StbImage.c` with `STBI_NO_SIMD` (otherwise SSE2 on x86, chosen by `cpuid` on i386, and NEON when
+  `STBI_NEON` is set) and `STBI_ONLY_JPEG`.
+- **dr_flac 0.13.5** (`extern/dr-libs`, public domain or MIT-0; FLAC decoding). Compiled in
+  `src/Benchmarks/Audio/DrFlac.c` with `DR_FLAC_NO_SIMD`, which removes its SSE2/SSE4.1/NEON paths and its `cpuid` checks.
+  One per-architecture difference stays: counting leading zeros (in its bit reader) uses the CLZ instruction on ARM,
+  where every core has it, and a C table lookup on x86, because x86's `LZCNT` is not in the baseline and dr_flac only
+  uses it after a `cpuid` check (left out with `DR_FLAC_NO_SIMD`). Not changed (it would need a patch).
+- **Box2D v3.2.0** (`extern/box2d`, MIT; Physics simulation). `BOX2D_DISABLE_SIMD`: the scalar math instead of SSE2 on
+  x86, AVX2 when `cpuid` reports it, and NEON on aarch64. The benchmark uses one worker, so no threads.
+  Windows XP: `timer.c`'s semaphore (for its thread scheduler, not created with one worker) uses `CreateSemaphoreW`
+  instead of the Vista `CreateSemaphoreExW`.
+- **SQLite 3.55.0** (`extern/sqlite`, the amalgamation, public domain; SQLite). `SQLITE_THREADSAFE=0`, FTS5, no
+  extension loading, temporary tables in memory. `SQLITE_OMIT_RANDOMNESS`: its random numbers start from a fixed seed
+  on every target instead of the OS's entropy. SQLite calls the Windows API through its own table of function
+  pointers. Windows XP: with no entropy gathering, nothing calls `GetTickCount64` (Vista), so it is left out of the
+  table. No `long double` in the amalgamation.
+- **QuickJS-ng 0.18.0** (`extern/quickjs-ng`, MIT; JavaScript). The engine only (`quickjs.c`, `dtoa.c`, `libregexp.c`,
+  `libunicode.c`), without `quickjs-libc`. Windows XP: its thread helpers (`cutils.h`) use `InitOnceExecuteOnce` and
+  condition variables, and only `Atomics.wait` needs them. So on every target the `Atomics` object is left out
+  (`CONFIG_ATOMICS`) and the helpers are not compiled (`JS_HAVE_THREADS 0`). The benchmark's JavaScript (marked and
+  acorn) does not use `Atomics`.
 
 ## libc++ 21.1
 

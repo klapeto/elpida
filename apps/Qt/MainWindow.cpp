@@ -55,6 +55,8 @@ namespace Elpida::Application
 		"as well as extensible by the community. It comes with a library (libelpida), a Qt application and a "
 		"set of predefined benchmarks for measuring computer hardware capabilities.</p>"
 		"<p>Copyright (C) 2026  Ioannis Panagiotopoulos</p>"
+		"<p>The Route finding benchmark uses road data &copy; <a href=\"https://www.openstreetmap.org/copyright\">"
+		"OpenStreetMap contributors</a>, available under the Open Database License (ODbL).</p>"
 		"More info at: <a href=\"" ELPIDA_WEBSITE_URL "\">" ELPIDA_WEBSITE_URL "</a>";
 
 	MainWindow::MainWindow(

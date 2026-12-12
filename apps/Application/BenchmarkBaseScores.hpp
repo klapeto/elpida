@@ -23,19 +23,21 @@
 #include <string>
 #include <memory>
 
-#include "FullBenchmarkInstances/AESDecryption.hpp"
-#include "FullBenchmarkInstances/AESEncryption.hpp"
-#include "FullBenchmarkInstances/Base64Decode.hpp"
-#include "FullBenchmarkInstances/Base64Encode.hpp"
 #include "FullBenchmarkInstances/CppCompilation.hpp"
-#include "FullBenchmarkInstances/FFT.hpp"
-#include "FullBenchmarkInstances/MatrixInverse.hpp"
-#include "FullBenchmarkInstances/MatrixMultiplication.hpp"
-#include "FullBenchmarkInstances/NBody.hpp"
+#include "FullBenchmarkInstances/Sha256.hpp"
+#include "FullBenchmarkInstances/AesGcm.hpp"
+#include "FullBenchmarkInstances/EcdsaSign.hpp"
+#include "FullBenchmarkInstances/PngDecoding.hpp"
+#include "FullBenchmarkInstances/JpegDecoding.hpp"
+#include "FullBenchmarkInstances/PhotoFilters.hpp"
+#include "FullBenchmarkInstances/Spectrogram.hpp"
+#include "FullBenchmarkInstances/PhysicsSimulation.hpp"
+#include "FullBenchmarkInstances/RouteFinding.hpp"
+#include "FullBenchmarkInstances/FlacDecoding.hpp"
+#include "FullBenchmarkInstances/Sqlite.hpp"
+#include "FullBenchmarkInstances/JavaScript.hpp"
 #include "FullBenchmarkInstances/JsonParsing.hpp"
 #include "FullBenchmarkInstances/Regex.hpp"
-#include "FullBenchmarkInstances/RSADecryption.hpp"
-#include "FullBenchmarkInstances/RSAEncryption.hpp"
 #include "FullBenchmarkInstances/TiledRayTracing.hpp"
 #include "FullBenchmarkInstances/TiledSvgRasterization.hpp"
 #include "FullBenchmarkInstances/ParallelZlibCompression.hpp"
@@ -116,54 +118,6 @@ namespace Elpida::Application
             return
             {
                 {
-                    "AES Decryption",
-                    {
-                        "9a44b227-39b1-41d6-b8fc-18243d9c9744",
-                        117026478.741501,
-                        "eb8aa408-5d7f-4d8e-8a37-e57edc011c63",
-                        1214261300.317479,
-                        Generate<AESDecryption>,
-                        0,
-                        false
-                    }
-                },
-                {
-                    "AES Encryption",
-                    {
-                        "59248a7c-5d7f-4f1e-b01f-3c3cbe2e7437",
-                        118199788.712554,
-                        "9e2fb41c-146f-4725-8ca0-1e19503b03c7",
-                        1203324573.965304,
-                        Generate<AESEncryption>,
-                        0,
-                        false
-                    }
-                },
-                {
-                    "Base64 Decode",
-                    {
-                        "0a48078b-b924-43a9-97d9-6a9fcb2ebb45",
-                        1864934868.728190,
-                        "060af447-f649-4a5b-b60a-0579616cada0",
-                        18754556201.089821,
-                        Generate<Base64Decode>,
-                        0,
-                        false
-                    }
-                },
-                {
-                    "Base64 Encode",
-                    {
-                        "b793d108-7603-4aa7-b2ae-4c2f8eba98a7",
-                        1601678707.353792,
-                        "00a8b5a5-eb3e-45b5-bced-f90895103f7d",
-                        16098936983.402740,
-                        Generate<Base64Encode>,
-                        0,
-                        false
-                    }
-                },
-                {
                     "C++ Compilation",
                     {
                         "a60442f2-1bc7-4df6-9d83-18dcda067b51",
@@ -172,18 +126,6 @@ namespace Elpida::Application
                         32.557421,
                         Generate<CppCompilation>,
                         1,
-                        false
-                    }
-                },
-                {
-                    "FFT calculation in place",
-                    {
-                        "a8946ba5-049f-4626-9b1a-d5d31211cea1",
-                        44971511.147611,
-                        "554f2321-95df-43c0-af46-90554e26c8cd",
-                        565032744.989430,
-                        Generate<FFT>,
-                        0,
                         false
                     }
                 },
@@ -198,42 +140,6 @@ namespace Elpida::Application
                         "35f22cbc-16e7-4c35-aebf-029dac328e46",
                         1406965548.0,
                         Generate<JsonParsing>,
-                        0,
-                        false
-                    }
-                },
-                {
-                    "Matrix inverse (4x4)",
-                    {
-                        "7930adf1-fd99-420a-9a39-b4e147f1bdf2",
-                        647971270.667194,
-                        "3faca5e9-d9ac-47a5-a8d4-c331666c6e6a",
-                        6433452494.195914,
-                        Generate<MatrixInverse>,
-                        0,
-                        false
-                    }
-                },
-                {
-                    "Matrix multiplication (32x32)",
-                    {
-                        "56834364-d449-4d3e-bc50-197c697c6c6f",
-                        442827866.671676,
-                        "a28c475e-4541-4dcb-80d4-14583c325a7c",
-                        5776083762.865887,
-                        Generate<MatrixMultiplication>,
-                        0,
-                        false
-                    }
-                },
-                {
-                    "NBody Simulation",
-                    {
-                        "9196f126-391f-452b-9ca0-0dd39d7f70ae",
-                        84978646.357367,
-                        "6b01f47a-4f41-4f13-96e9-836baf6bed90",
-                        962002688.927547,
-                        Generate<NBody>,
                         0,
                         false
                     }
@@ -258,30 +164,6 @@ namespace Elpida::Application
                         "142291f8-3c83-4f1b-ab02-ad1914e08885",
                         1295960755.766355,
                         Generate<Regex>,
-                        0,
-                        false
-                    }
-                },
-                {
-                    "RSA Decryption",
-                    {
-                        "4a4e3a1d-df8b-48d8-8a86-b49fafea79fc",
-                        14679.671846,
-                        "bae420c9-3297-456c-bbc2-6b884af15bb7",
-                        177619.777316,
-                        Generate<RSADecryption>,
-                        0,
-                        false
-                    }
-                },
-                {
-                    "RSA Encryption",
-                    {
-                        "32e5628d-aa9a-4ddc-84d0-17779647e22b",
-                        501037.370108,
-                        "021876da-05b4-4408-8d9a-7637035927c2",
-                        5998869.126241,
-                        Generate<RSAEncryption>,
                         0,
                         false
                     }
@@ -340,6 +222,187 @@ namespace Elpida::Application
                         "39d94225-34aa-479b-b9cb-b6e104fb17b9",
                         1265778921.0,
                         Generate<ZlibDecompression>,
+                        0,
+                        false
+                    }
+                },
+
+                {
+                    // PROVISIONAL base score (2026-12-13, new benchmark): median of 3 runs on the 10900K at its default
+                    // settings (turbo on, docs/development/spread-sweep-results/final-set-2026-12-13, run-base.sh), not a
+                    // reference session; single-thread only, the multi-thread entry is unused
+                    "SHA-256",
+                    {
+                        "1556cd49-b0d7-4f61-ae4a-e59e37fde4ab",
+                        129166865.0,
+                        "93b2a79f-44e7-4151-8737-3093395b5df9",
+                        0.0,
+                        Generate<Sha256>,
+                        0,
+                        false
+                    }
+                },
+                {
+                    // PROVISIONAL base score (2026-12-13, new benchmark): median of 3 runs on the 10900K at its default
+                    // settings (turbo on, docs/development/spread-sweep-results/final-set-2026-12-13, run-base.sh), not a
+                    // reference session; single-thread only, the multi-thread entry is unused
+                    "AES-256-GCM",
+                    {
+                        "93355ee2-931f-42d9-aedc-9d595bfe6da2",
+                        72272872.0,
+                        "7fb597c0-1d38-4521-a4e3-0f7845ad6555",
+                        0.0,
+                        Generate<AesGcm>,
+                        0,
+                        false
+                    }
+                },
+                {
+                    // PROVISIONAL base score (2026-12-13, new benchmark): median of 3 runs on the 10900K at its default
+                    // settings (turbo on, docs/development/spread-sweep-results/final-set-2026-12-13, run-base.sh), not a
+                    // reference session; single-thread only, the multi-thread entry is unused
+                    "ECDSA P-256 signing",
+                    {
+                        "97f2f16b-cb65-49d3-a8b9-a0283f78471a",
+                        442.2,
+                        "602f6ba1-2c50-4a4c-9bbd-9d000a36df99",
+                        0.0,
+                        Generate<EcdsaSign>,
+                        0,
+                        false
+                    }
+                },
+                {
+                    // PROVISIONAL base score (2026-12-13, new benchmark): median of 3 runs on the 10900K at its default
+                    // settings (turbo on, docs/development/spread-sweep-results/final-set-2026-12-13, run-base.sh), not a
+                    // reference session; single-thread only, the multi-thread entry is unused
+                    "PNG decoding",
+                    {
+                        "1c47168c-33a7-4b74-a32c-d4436240c52b",
+                        97491351.0,
+                        "b06f7660-0f0f-4317-a6f1-0eb7f34567d7",
+                        0.0,
+                        Generate<PngDecoding>,
+                        0,
+                        false
+                    }
+                },
+                {
+                    // PROVISIONAL base score (2026-12-13, new benchmark): median of 3 runs on the 10900K at its default
+                    // settings (turbo on, docs/development/spread-sweep-results/final-set-2026-12-13, run-base.sh), not a
+                    // reference session; single-thread only, the multi-thread entry is unused
+                    "JPEG decoding",
+                    {
+                        "0689ba9a-e8f7-4717-96e5-f9430c6d5f16",
+                        32716465.0,
+                        "65290bbe-cc52-4de4-b3da-3fb4c40bf2d7",
+                        0.0,
+                        Generate<JpegDecoding>,
+                        0,
+                        false
+                    }
+                },
+                {
+                    // PROVISIONAL base score (2026-12-13, new benchmark): median of 3 runs on the 10900K at its default
+                    // settings (turbo on, docs/development/spread-sweep-results/final-set-2026-12-13, run-base.sh), not a
+                    // reference session; single-thread only, the multi-thread entry is unused
+                    "Photo filters",
+                    {
+                        "05a2f24c-5538-485d-bf5b-c933203cb860",
+                        53100713.0,
+                        "d8a33e29-5590-4d68-8478-efe1ddf13b51",
+                        0.0,
+                        Generate<PhotoFilters>,
+                        0,
+                        false
+                    }
+                },
+                {
+                    // PROVISIONAL base score (2026-12-13, new benchmark): median of 3 runs on the 10900K at its default
+                    // settings (turbo on, docs/development/spread-sweep-results/final-set-2026-12-13, run-base.sh), not a
+                    // reference session; single-thread only, the multi-thread entry is unused
+                    "Spectrogram",
+                    {
+                        "d6993624-9853-4b4f-afa7-011d026b5776",
+                        22167273.0,
+                        "8bae3821-6401-4af7-8abb-e487e570940f",
+                        0.0,
+                        Generate<Spectrogram>,
+                        0,
+                        false
+                    }
+                },
+                {
+                    // PROVISIONAL base score (2026-12-13, new benchmark): median of 3 runs on the 10900K at its default
+                    // settings (turbo on, docs/development/spread-sweep-results/final-set-2026-12-13, run-base.sh), not a
+                    // reference session; single-thread only, the multi-thread entry is unused
+                    "Physics simulation",
+                    {
+                        "dc19a5f6-642d-481c-b7b6-b1b454a23cb3",
+                        218.3,
+                        "f910dec0-ac4d-4ca0-894b-9b149971a9c0",
+                        0.0,
+                        Generate<PhysicsSimulation>,
+                        0,
+                        false
+                    }
+                },
+                {
+                    // PROVISIONAL base score (2026-12-13, new benchmark): median of 3 runs on the 10900K at its default
+                    // settings (turbo on, docs/development/spread-sweep-results/final-set-2026-12-13, run-base.sh), not a
+                    // reference session; single-thread only, the multi-thread entry is unused
+                    "Route finding",
+                    {
+                        "23e28466-5928-4100-8d00-94afddcb8282",
+                        4051.5,
+                        "857c026c-bab1-496c-8b0e-2c9ffa561829",
+                        0.0,
+                        Generate<RouteFinding>,
+                        0,
+                        false
+                    }
+                },
+                {
+                    // PROVISIONAL base score (2026-12-13, new benchmark): median of 3 runs on the 10900K at its default
+                    // settings (turbo on, docs/development/spread-sweep-results/final-set-2026-12-13, run-base.sh), not a
+                    // reference session; single-thread only, the multi-thread entry is unused
+                    "FLAC decoding",
+                    {
+                        "f75394c8-e6b7-42f3-96bc-28e93a04a7ae",
+                        138700420.0,
+                        "8cb928b5-af90-4801-9825-828d45da188d",
+                        0.0,
+                        Generate<FlacDecoding>,
+                        0,
+                        false
+                    }
+                },
+                {
+                    // PROVISIONAL base score (2026-12-13, new benchmark): median of 3 runs on the 10900K at its default
+                    // settings (turbo on, docs/development/spread-sweep-results/final-set-2026-12-13, run-base.sh), not a
+                    // reference session; single-thread only, the multi-thread entry is unused
+                    "SQLite",
+                    {
+                        "b21ed203-f60a-411a-a305-cbc079bb5da0",
+                        19267.5,
+                        "5cd8554d-c054-4bc9-8d28-6044c504d426",
+                        0.0,
+                        Generate<Sqlite>,
+                        0,
+                        false
+                    }
+                },
+                {
+                    // PROVISIONAL base score (2026-12-13, new benchmark): median of 3 runs on the 10900K at its default
+                    // settings (turbo on, docs/development/spread-sweep-results/final-set-2026-12-13, run-base.sh), not a
+                    // reference session; single-thread only, the multi-thread entry is unused
+                    "JavaScript",
+                    {
+                        "b8a53be6-7912-4437-a3ab-4e1cef13d721",
+                        486563.0,
+                        "15e04b6d-3d5c-453a-a8bd-b96f8dfd03b0",
+                        0.0,
+                        Generate<JavaScript>,
                         0,
                         false
                     }

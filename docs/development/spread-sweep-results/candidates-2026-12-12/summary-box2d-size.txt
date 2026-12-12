@@ -1,0 +1,2 @@
+Box2D 15 rows / 8 rows, relative to the 10900K: t1065g7 1.043 t1920x 1.027 t330m 0.999 tpi 0.983
+15 rows / 10900K: t1065g7 0.881 t1920x 0.806 t330m 0.292 tpi 0.246

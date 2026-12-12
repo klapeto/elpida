@@ -42,6 +42,12 @@ if (ELPIDA_ENABLE_BENCHMARKS)
             "Performs memory benchmarks and outputs the results" elpida-entry-point)
     AddBenchmarkExecutable(web-benchmarks elpida-web-benchmarks "Elpida Web Benchmarks"
             "Performs web benchmarks and outputs the results" elpida-entry-point)
+    AddBenchmarkExecutable(audio-benchmarks elpida-audio-benchmarks "Elpida Audio Benchmarks"
+            "Performs audio benchmarks and outputs the results" elpida-entry-point)
+    AddBenchmarkExecutable(database-benchmarks elpida-database-benchmarks "Elpida Database Benchmarks"
+            "Performs database benchmarks and outputs the results" elpida-entry-point)
+    AddBenchmarkExecutable(scripting-benchmarks elpida-scripting-benchmarks "Elpida Scripting Benchmarks"
+            "Performs scripting benchmarks and outputs the results" elpida-entry-point)
 endif ()
 
 if (ELPIDA_ENABLE_STDLIB_BENCHMARKS)

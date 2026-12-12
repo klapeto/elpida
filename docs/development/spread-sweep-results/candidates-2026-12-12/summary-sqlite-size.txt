@@ -1,0 +1,25 @@
+t10900k
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  sqlite-step1                19.1191    0.0%  3.13       0.91     0.024          0.0%
+  sqlite-step4                 67.628    0.2%  2.82       1.62     0.025          0.0%
+t1065g7
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  sqlite-step1                17.2601    0.4%  3.70       0.74     0.233          0.3%
+  sqlite-step4                 60.772    0.4%  3.32       1.32     0.026          0.0%
+t1920x
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  sqlite-step1                12.0271    0.2%  2.41       1.48     0.700             -
+  sqlite-step4                43.2674    0.4%  2.21       2.20     0.246             -
+t330m
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  sqlite-step1                4.85659    0.6%  1.89       1.74     7.039             -
+  sqlite-step4                17.7011    2.4%  1.76       2.60     1.863             -
+tpi
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  sqlite-step1                3.89377    0.3%  1.58       1.85   226.539             -
+  sqlite-step4                13.9899    0.7%  1.46       2.98   157.158             -
+
+Result / t10900k
+  workload              t1065g7   t1920x    t330m      tpi
+  sqlite-step1            0.903    0.629    0.254    0.204
+  sqlite-step4            0.899    0.640    0.262    0.207

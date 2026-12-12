@@ -28,6 +28,9 @@
 #include "RSAEncryptionBenchmark.hpp"
 #include "AESDecryptionBenchmark.hpp"
 #include "AESEncryptionBenchmark.hpp"
+#include "AesGcmBenchmark.hpp"
+#include "EcdsaSignBenchmark.hpp"
+#include "Sha256Benchmark.hpp"
 
 using namespace Elpida;
 using namespace Elpida::Benchmarks::Encryption;
@@ -40,6 +43,9 @@ ELPIDA_CREATE_BENCHMARK_GROUP_FUNC()
 	vec.emplace_back(new RSADecryptionBenchmark());
 	vec.emplace_back(new AESEncryptionBenchmark());
 	vec.emplace_back(new AESDecryptionBenchmark());
+	vec.emplace_back(new AesGcmBenchmark());
+	vec.emplace_back(new EcdsaSignBenchmark());
+	vec.emplace_back(new Sha256Benchmark());
 
 	return new BenchmarkGroup("Encryption benchmarks", std::move(vec));
 }

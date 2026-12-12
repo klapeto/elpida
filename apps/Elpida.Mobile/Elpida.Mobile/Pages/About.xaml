@@ -31,6 +31,12 @@
                 <controls:GroupBox Title="{x:Static strings:Resources.PrivacyDisclaimer}">
 	                <Label TextType="Html" Text="{x:Static strings:Resources.PrivacyDisclaimerText}"/> 
                 </controls:GroupBox>
+                <controls:GroupBox Title="Data">
+	                <VerticalStackLayout Spacing="5">
+		                <Label Text="The Route finding benchmark uses road data © OpenStreetMap contributors, available under the Open Database License (ODbL)."/>
+		                <controls:Hyperlink Text="https://www.openstreetmap.org/copyright" Url="https://www.openstreetmap.org/copyright" />
+	                </VerticalStackLayout>
+                </controls:GroupBox>
                 <Label Style="{StaticResource Header2}" Text="{x:Static strings:Resources.MoreInfo}"/>
                 <controls:Hyperlink Style="{StaticResource Header2}" Text="https://www.elpida.dev" Url="https://www.elpida.dev" />
             </VerticalStackLayout>

@@ -1,0 +1,53 @@
+t10900k
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  routes-full                 81.6587    0.3%  1.17      11.49     0.058          0.0%
+  routes-small                155.792    1.3%  1.26      11.20     0.038          0.0%
+  box2d-full                  30.5816    1.1%  3.06       0.30     0.020          0.0%
+  box2d-small                 218.107    0.1%  2.98       0.23     0.018          0.0%
+  jpeg-full                3.2846e+07    0.6%  2.68       2.30     0.027          0.0%
+  jpeg-small              3.62319e+07    0.2%  2.63       2.52     0.022          0.0%
+t1065g7
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  routes-full                 66.5652    0.4%  1.25      10.86     0.055          0.0%
+  routes-small                125.802    2.1%  1.33      10.37     0.036          0.0%
+  box2d-full                  28.4514    0.3%  3.71       0.19     0.012          0.0%
+  box2d-small                 189.907    0.1%  3.43       0.11     0.028          0.0%
+  jpeg-full               2.65371e+07    0.1%  2.84       2.18     0.025          0.0%
+  jpeg-small              2.92277e+07    0.1%  2.78       2.31     0.016          0.0%
+t1920x
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  routes-full                 66.3042    1.4%  1.17       9.50     0.398             -
+  routes-small                123.612    1.0%  1.23       9.20     0.255             -
+  box2d-full                  25.0193    0.5%  3.10       0.31     0.134             -
+  box2d-small                 173.997    2.5%  2.97       0.34     0.130             -
+  jpeg-full                2.4271e+07    0.3%  2.43       2.31     1.174             -
+  jpeg-small              2.67892e+07    0.2%  2.38       2.47     0.123             -
+t330m
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  routes-full                 29.8266    0.6%  1.02      11.17     0.305             -
+  routes-small                55.1012    1.1%  1.06      11.03     0.771             -
+  box2d-full                  9.06172    3.2%  2.15       0.41     0.163             -
+  box2d-small                 64.2747    0.7%  2.09       0.58     0.084             -
+  jpeg-full               1.00157e+07    1.3%  1.95       2.69     0.765             -
+  jpeg-small              1.10123e+07    1.1%  1.91       2.98     0.105             -
+tpi
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  routes-full                 23.8878    1.0%  0.87      13.09   185.713             -
+  routes-small                45.8451    1.7%  0.93      12.76     8.913             -
+  box2d-full                   6.5799   16.1%  1.17       0.63   680.898             -
+  box2d-small                 53.7023    1.8%  1.36       1.00    53.660             -
+  jpeg-full               8.51419e+06    0.8%  1.51       2.91   323.598             -
+  jpeg-small              9.41538e+06    0.2%  1.50       3.14   226.370             -
+
+Result / t10900k
+  workload              t1065g7   t1920x    t330m      tpi
+  routes-full             0.815    0.812    0.365    0.293
+  routes-small            0.807    0.793    0.354    0.294
+  box2d-full              0.930    0.818    0.296    0.215
+  box2d-small             0.871    0.798    0.295    0.246
+  jpeg-full               0.808    0.739    0.305    0.259
+  jpeg-small              0.807    0.739    0.304    0.260
+full/small, relative to the 10900K (below 1 = loses more at full size)
+  routes  t1065g7 1.009 t1920x 1.023 t330m 1.033 tpi 0.994
+  box2d   t1065g7 1.068 t1920x 1.026 t330m 1.005 tpi 0.874
+  jpeg    t1065g7 1.002 t1920x 0.999 t330m 1.003 tpi 0.998

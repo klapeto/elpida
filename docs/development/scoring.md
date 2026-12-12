@@ -32,7 +32,7 @@ results of different benchmarks are never added or compared directly; only their
   from one counter (`ConcurrencyMode::ShareInput`, as pigz).
 - **Order and durations** (2026-12-07). A full run starts with the multi-thread block, C++ compilation for 60 s and
   then ray tracing for 30 s (since 2026-12-12 followed by tiled SVG rasterization and parallel zlib compression, 30 s
-  each), and ends with the 18 single-thread benchmarks. Laptops and desktops may draw more than
+  each), and ends with the 20 single-thread benchmarks. Laptops and desktops may draw more than
   their sustained power for a while (Intel: PL2 until the average over a window of 28-56 s reaches PL1), and how much
   of that boost a result gets depends on what ran before it:
   - **Compilation uses the boost.** Builds during development come now and then, after some editing, with the budget
@@ -52,8 +52,8 @@ results of different benchmarks are never added or compared directly; only their
 
 ## 2. Single-thread and multi-thread scores
 
-A full run has 18 benchmarks, each run once single-thread; four of them, C++ compilation, tiled 3D ray tracing,
-tiled SVG rasterization and parallel zlib compression, also run multi-thread (22 results). For each set:
+A full run has 20 benchmarks, each run once single-thread; four of them, C++ compilation, tiled 3D ray tracing,
+tiled SVG rasterization and parallel zlib compression, also run multi-thread (24 results). For each set:
 
     score = 1000 × geometric mean over the benchmarks of (result / base score)
 
@@ -68,7 +68,7 @@ machine's results ([section 4](#4-base-scores-and-the-scale)).
   different strengths could swap places with another set of base scores. The geometric mean also treats a 2x gain on
   one benchmark and a 2x loss on another as cancelling, whatever their units.
 - **A slow benchmark is not hidden and not dominant.** Halving one benchmark's result lowers the single-thread score
-  by 1 - 2^(-1/18), about 3.8%, whichever benchmark it is; the multi-thread score by 1 - 2^(-1/4), about 16% (29% with the two multi-thread benchmarks before
+  by 1 - 2^(-1/20), about 3.4%, whichever benchmark it is; the multi-thread score by 1 - 2^(-1/4), about 16% (29% with the two multi-thread benchmarks before
   2026-12-12).
 - **Why only two multi-thread benchmarks** (2026-12-06). The multi-thread score is meant to show how a machine does
   with work that really runs on all its cores together, as a build or a render does. Running the other 16 on every
@@ -94,6 +94,16 @@ machine's results ([section 4](#4-base-scores-and-the-scale)).
   Single-thread scores relative to the 10900K move by -3.8% to +2.6% on five machines. Their base scores are
   provisional (10900K at default settings) until a reference session. See
   [web-benchmark-inputs.md](web-benchmark-inputs.md#document-sets-2026-12-12).
+- **The final set** (2026-12-13). The single-thread set was reviewed for realism: each benchmark should be work
+  people's computers do, on real data, with the libraries real programs use. Dropped from the full run (still in their
+  groups): AES-256-CBC encryption and decryption, RSA encryption and decryption, Base64 encode and decode, the 4x4
+  matrix inverse, the 32x32 matrix multiplication, the generated-data FFT and the 5-body N-body. Added: SHA-256 and
+  AES-256-GCM in TLS 1.3 records over real files, ECDSA P-256 signing (a TLS 1.3 handshake signature), PNG and JPEG
+  decoding of a photo, photo filters (blur, unsharp mask, downscale), a spectrogram of a recording (the same FFT code),
+  FLAC decoding, a Box2D physics scene, A* route finding on OpenStreetMap roads, an SQLite application database and
+  JavaScript (marked and acorn in QuickJS). 20 single-thread benchmarks. The measurements on five machines that chose
+  them: [candidates-2026-12-12](spread-sweep-results/candidates-2026-12-12/README.md); the implementation and the
+  provisional base scores of the new ones: [final-set-2026-12-13](spread-sweep-results/final-set-2026-12-13/README.md).
 
 ## 3. Total score
 

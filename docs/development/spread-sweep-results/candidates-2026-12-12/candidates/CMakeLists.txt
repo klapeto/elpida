@@ -1,0 +1,17 @@
+# TEST-ONLY candidate benchmarks
+add_library(cand-sqlite STATIC sqlite/sqlite3.c)
+target_compile_definitions(cand-sqlite PRIVATE SQLITE_THREADSAFE=0 SQLITE_OMIT_LOAD_EXTENSION SQLITE_ENABLE_FTS5
+        SQLITE_DEFAULT_MEMSTATUS=0 SQLITE_DQS=0 SQLITE_OMIT_DEPRECATED SQLITE_TEMP_STORE=3)
+target_link_libraries(cand-sqlite PUBLIC musl-lite)
+add_library(cand-quickjs STATIC quickjs/dtoa.c quickjs/libregexp.c quickjs/libunicode.c quickjs/quickjs.c)
+target_compile_definitions(cand-quickjs PRIVATE _GNU_SOURCE)
+target_link_libraries(cand-quickjs PUBLIC musl-lite)
+file(GLOB CAND_BOX2D_SOURCES box2d/src/*.c)
+add_library(cand-box2d STATIC ${CAND_BOX2D_SOURCES})
+target_include_directories(cand-box2d PUBLIC box2d/include PRIVATE box2d/src)
+target_compile_definitions(cand-box2d PRIVATE BOX2D_DISABLE_SIMD)
+set_target_properties(cand-box2d PROPERTIES C_STANDARD 17)
+target_link_libraries(cand-box2d PUBLIC musl-lite)
+add_library(elpida-candidate-benchmarks Plugin.cpp Candidates.cpp Batch2.cpp Batch3.cpp)
+target_include_directories(elpida-candidate-benchmarks PRIVATE box2d/include)
+target_link_libraries(elpida-candidate-benchmarks PUBLIC cand-sqlite cand-quickjs cand-box2d crypto ${CRYPTO_CUSTOM_LIB_PATH} png_static zlibstatic elpida-core elpida-platform elpida-common-tasks musl-lite)

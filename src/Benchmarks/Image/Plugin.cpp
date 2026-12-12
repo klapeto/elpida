@@ -31,6 +31,9 @@
 #include "RayTracingBenchmark.hpp"
 #include "TiledRayTracingBenchmark.hpp"
 #include "TiledSvgRasterizationBenchmark.hpp"
+#include "PngDecodingBenchmark.hpp"
+#include "JpegDecodingBenchmark.hpp"
+#include "PhotoFiltersBenchmark.hpp"
 
 using namespace Elpida;
 using namespace Elpida::Benchmarks::Image;
@@ -46,6 +49,9 @@ ELPIDA_CREATE_BENCHMARK_GROUP_FUNC()
 	vec.emplace_back(new RayTracingBenchmark());
 	vec.emplace_back(new TiledRayTracingBenchmark());
 	vec.emplace_back(new TiledSvgRasterizationBenchmark());
+	vec.emplace_back(new PngDecodingBenchmark());
+	vec.emplace_back(new JpegDecodingBenchmark());
+	vec.emplace_back(new PhotoFiltersBenchmark());
 
 	return new BenchmarkGroup("Image benchmarks", std::move(vec));
 }

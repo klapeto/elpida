@@ -1,0 +1,67 @@
+t10900k
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  spectrogram             2.15463e+07    0.5%  2.85       0.34     0.025          0.0%
+  flac-decode             1.55911e+08    1.5%  2.65       1.06     0.021          0.0%
+  jpeg-decode             3.36219e+07    0.7%  2.74       2.29     0.026          0.0%
+  photo-filters           3.09163e+07    2.0%  3.29       0.05     0.034          0.0%
+  box2d                       30.5146    1.7%  3.04       0.29     0.019          0.0%
+  routes                      81.4232    0.3%  1.17      11.83     0.048          0.0%
+  fft                     6.34086e+07    0.2%  2.88       0.71     0.014          0.0%
+  matmul32                6.04404e+08    0.7%  1.74       0.07     0.017          0.0%
+  nbody                   1.17039e+08    0.0%  2.44       0.00     0.012          0.0%
+t1065g7
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  spectrogram             1.89842e+07    0.2%  3.29       0.32     0.020          0.0%
+  flac-decode             1.35955e+08    0.3%  3.03       1.00     0.020          0.0%
+  jpeg-decode             2.67597e+07    0.6%  2.87       2.18     0.025          0.0%
+  photo-filters           2.88418e+07    0.5%  4.02       0.05     0.032          0.0%
+  box2d                        28.378    0.7%  3.70       0.19     0.012          0.0%
+  routes                      67.0735    0.4%  1.26      10.72     0.044          0.0%
+  fft                     5.71712e+07    0.7%  3.41       0.10     0.008          0.0%
+  matmul32                5.17302e+08    1.1%  1.95       0.10     0.014          0.0%
+  nbody                   1.09895e+08    0.1%  3.01       0.00     0.009          0.0%
+t1920x
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  spectrogram             1.76664e+07    0.8%  2.89       0.51     0.287             -
+  flac-decode             1.36785e+08    0.2%  2.86       1.08     0.168             -
+  jpeg-decode             2.41953e+07    0.1%  2.42       2.31     1.064             -
+  photo-filters           2.11866e+07    0.4%  2.79       0.11     1.761             -
+  box2d                       25.0988    0.3%  3.11       0.31     0.107             -
+  routes                      66.1031    0.3%  1.17       9.52     0.392             -
+  fft                     5.06125e+07    0.1%  2.85       1.12     0.051             -
+  matmul32                 6.0772e+08    0.3%  2.17       0.12     0.067             -
+  nbody                   8.41928e+07    0.1%  2.18       0.05     0.067             -
+t330m
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  spectrogram              6.2266e+06    1.3%  1.96       0.67     0.274             -
+  flac-decode             4.78883e+07    1.3%  2.16       2.04     0.303             -
+  jpeg-decode             9.88693e+06    1.3%  1.93       2.73     0.759             -
+  photo-filters           8.46509e+06    1.5%  2.15       0.18     0.355             -
+  box2d                       8.96785    1.4%  2.13       0.42     0.155             -
+  routes                      29.7013    0.9%  1.01      11.29     0.243             -
+  fft                     1.83743e+07    1.5%  1.99       1.88     0.055             -
+  matmul32                1.81929e+08    2.0%  1.25       0.08     0.086             -
+  nbody                   2.49658e+07    1.1%  1.25       0.04     0.085             -
+tpi
+  workload                     result  spread   IPC br-miss/ki DRAM B/ki L3-miss stall
+  spectrogram             5.28685e+06    0.5%  1.83       0.77    15.571             -
+  flac-decode             4.13478e+07    0.2%  1.31       1.59    68.351             -
+  jpeg-decode             8.47982e+06    1.2%  1.50       2.90   323.338             -
+  photo-filters           7.99437e+06    1.8%  1.79       0.09    54.637             -
+  box2d                         7.141    0.5%  1.26       0.61   414.554             -
+  routes                      23.7798    1.1%  0.86      13.47   182.147             -
+  fft                     1.62327e+07    0.1%  1.88       1.45     1.400             -
+  matmul32                1.39347e+08    3.4%  1.10       0.15     2.611             -
+  nbody                   2.33526e+07    0.3%  1.11       0.04     2.911             -
+
+Result / t10900k
+  workload              t1065g7   t1920x    t330m      tpi
+  spectrogram             0.881    0.820    0.289    0.245
+  flac-decode             0.872    0.877    0.307    0.265
+  jpeg-decode             0.796    0.720    0.294    0.252
+  photo-filters           0.933    0.685    0.274    0.259
+  box2d                   0.930    0.823    0.294    0.234
+  routes                  0.824    0.812    0.365    0.292
+  fft                     0.902    0.798    0.290    0.256
+  matmul32                0.856    1.005    0.301    0.231
+  nbody                   0.939    0.719    0.213    0.200

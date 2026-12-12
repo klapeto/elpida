@@ -13,3 +13,15 @@
 [submodule "extern/detours"]
 	path = extern/detours
 	url = https://github.com/microsoft/Detours.git
+[submodule "extern/stb"]
+	path = extern/stb
+	url = https://github.com/nothings/stb.git
+[submodule "extern/dr-libs"]
+	path = extern/dr-libs
+	url = https://github.com/mackron/dr_libs.git
+[submodule "extern/box2d"]
+	path = extern/box2d
+	url = https://github.com/erincatto/box2d.git
+[submodule "extern/quickjs-ng"]
+	path = extern/quickjs-ng
+	url = https://github.com/quickjs-ng/quickjs.git

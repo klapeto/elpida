@@ -121,8 +121,8 @@ While Elpida is in beta, changed base scores do not need a benchmarks version bu
    ((max - min) / median) of every benchmark. Expect at most about 1% single-thread and 2% multi-thread. If a benchmark is
    far above that, look for the cause (a background job, thermal limits) and run again rather than accept it.
 7. **Write the base scores.**
-   `python3 scripts/reference/base-scores.py --write reference-*.json` replaces the 20 base scores (18 single-thread,
-   2 multi-thread) in `apps/Application/BenchmarkBaseScores.hpp` with the medians; the unused multi-thread entries of
+   `python3 scripts/reference/base-scores.py --write reference-*.json` replaces the 24 base scores (20 single-thread,
+   4 multi-thread) in `apps/Application/BenchmarkBaseScores.hpp` with the medians; the unused multi-thread entries of
    the single-thread-only benchmarks are left as they are. This is the only place to change: the Android app and
    the website get the base scores from the info dumpers (`apps/BackEndInfoDumper` writes `baseScore`), which read this
    header.

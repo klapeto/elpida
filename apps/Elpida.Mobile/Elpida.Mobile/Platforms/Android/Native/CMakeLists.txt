@@ -57,6 +57,9 @@ if (ELPIDA_ANDROID_PART STREQUAL "benchmarks")
             math-benchmarks
             memory-benchmarks
             web-benchmarks
+            audio-benchmarks
+            database-benchmarks
+            scripting-benchmarks
     )
 
     add_custom_target(elpida-android-benchmarks ALL)
