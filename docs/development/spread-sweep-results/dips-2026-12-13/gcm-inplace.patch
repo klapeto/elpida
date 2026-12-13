@@ -1,0 +1,10 @@
+Test-only variant (not in the repository): AES-GCM records encrypted in place, as OpenSSL's TLS record layer does.
+--- a/src/Benchmarks/Encryption/AesGcmRecordsTask.cpp
++++ b/src/Benchmarks/Encryption/AesGcmRecordsTask.cpp
+@@
+ 				int written = 0;
++				std::memcpy(out, input + offset, length);	// TEST VARIANT: TLS write buffer, encrypted in place
+ 				if (EVP_EncryptInit_ex(context, nullptr, nullptr, nullptr, nonce) != 1
+ 					|| EVP_EncryptUpdate(context, nullptr, &written, header, sizeof(header)) != 1
+-					|| EVP_EncryptUpdate(context, out, &written, input + offset, length) != 1
++					|| EVP_EncryptUpdate(context, out, &written, out, length) != 1

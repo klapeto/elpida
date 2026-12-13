@@ -94,7 +94,7 @@ machine's results ([section 4](#4-base-scores-and-the-scale)).
   Single-thread scores relative to the 10900K move by -3.8% to +2.6% on five machines. Their base scores are
   provisional (10900K at default settings) until a reference session. See
   [web-benchmark-inputs.md](web-benchmark-inputs.md#document-sets-2026-12-12).
-- **The final set** (2026-12-13). The single-thread set was reviewed for realism: each benchmark should be work
+- **The 20-benchmark set** (2026-12-13). The single-thread set was reviewed for realism: each benchmark should be work
   people's computers do, on real data, with the libraries real programs use. Dropped from the full run (still in their
   groups): AES-256-CBC encryption and decryption, RSA encryption and decryption, Base64 encode and decode, the 4x4
   matrix inverse, the 32x32 matrix multiplication, the generated-data FFT and the 5-body N-body. Added: SHA-256 and

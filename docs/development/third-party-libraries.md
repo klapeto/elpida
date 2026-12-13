@@ -119,7 +119,7 @@ See [code-parity.md](code-parity.md) for the policy and the compiler flags.
 
 ## Libraries of the application benchmarks (2026-12-13)
 
-Added with the final benchmark set ([scoring.md](scoring.md#2-single-thread-and-multi-thread-scores)). All are C, built
+Added with the 20-benchmark set of 2026-12-13 ([scoring.md](scoring.md#2-single-thread-and-multi-thread-scores)). All are C, built
 in `extern/CMakeLists.txt` without their SIMD code, so every target runs the same C code (audited for `cpuid`,
 `getauxval` and per-target SIMD `#if`s). Windows XP needed three small changes; they are made in copies of the files in
 the build directory (`elpida_copy_with_changes`, which fails the configure step if the text to change is not found), so

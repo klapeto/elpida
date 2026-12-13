@@ -1,6 +1,6 @@
-# Final benchmark set: implementation and provisional base scores (2026-12-13)
+# The 20-benchmark set: implementation and provisional base scores (2026-12-13)
 
-The owner chose the final 20-benchmark single-thread set after the candidate measurements
+The owner chose the 20-benchmark single-thread set to try next after the candidate measurements
 ([candidates-2026-12-12](../candidates-2026-12-12/README.md)): "go with 20, use stb and dr_flac, patch QuickJS for XP,
 attribution is ok"; vendoring as submodules (SQLite's amalgamation committed), new benchmarks grouped by domain, the
 replaced benchmarks kept in their groups but out of the full run.
