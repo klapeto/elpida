@@ -85,6 +85,12 @@ See [parity-checks.md](parity-checks.md) for the tool and what was already fixed
 - **`mallinfo` (2026-11-15, every target):** LLVM's `sys::Process::GetMallocUsage()` in the Compilation benchmark calls
   the platform's `mallinfo` (mimalloc doesn't provide it; on Android it is bionic's scudo, which runs `cpuid`).
   Reachable, not executed: only `-track-memory` calls it. Accepted like `strerror`.
+- **QuickJS `printf` (2026-12-13, x86_64 Linux, CI build 1260 and a local build):** `report` flags the platform's
+  `printf` in the JavaScript benchmark, from `js_free_rt` (inlined into `js_free_value_rt`): QuickJS-ng v0.18.0 prints
+  "malloc_size underflow" and calls `abort()` when its allocation accounting would go below zero
+  (`extern/quickjs-ng/quickjs.c:2039`). Reachable, not executed: a run that took it would abort. Accepted like
+  `strerror`, the vendored code is not patched. The other benchmark modules report no violations except
+  Compilation's known `rand`/`srand`/`strerror`.
 - **x86_64 Linux vs Windows ABI (2026-11-15):** structs of floats returned by value come back in SSE registers on
   Linux and in `rax` or memory on Windows, Windows saves `xmm6`-`xmm15` in every function that uses them, and
   `operator new`/`delete` went through the CRT hooks on Windows. Fixed where it cost score: FFT (Windows was 9%

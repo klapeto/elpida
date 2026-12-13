@@ -63,8 +63,8 @@ Record of the setup (keep it current; a change here means measuring the base sco
 | Held packages | `linux-image-generic`, `linux-headers-generic`, `linux-image-7.0.0-43-generic`, `intel-microcode` (`apt-mark showhold`) |
 | Boot target | `multi-user.target` (no display manager) |
 | Kernel command line | `drm_kms_helper.poll=0` added to `GRUB_CMDLINE_LINUX_DEFAULT` (2026-12-06): no display connector polling. With no monitor attached the i915 driver polled every few seconds for tens of ms on one CPU, lowering a single-thread result by up to 1.5% in about one run in five ([run-to-run-spread.md](run-to-run-spread.md#matrix-inverse-the-low-runs-2026-12-06)). The 2026-12-05 base scores were measured with polling on (medians, not affected beyond their spread) |
-| Disabled (2026-12-05) | `unattended-upgrades`; timers `apt-daily`, `apt-daily-upgrade`, `fwupd-refresh`, `update-notifier-download`, `motd-news`, `sysstat-collect`, `sysstat-summary`, `sysstat-rotate`; services and sockets `snapd`, `cups`, `cups-browsed`, `avahi-daemon`, `bluetooth`, `ModemManager`, `fwupd`; user timers `ubuntu-insights-collect`, `ubuntu-insights-upload` (2026-12-06, `sudo systemctl --global disable`: the upload ran during the 2026-12-06 spread test) |
-| Left running | `thermald` (stock; the power limits read Intel's defaults, 125 W / 250 W / 56 s) the user timers `launchpadlib-cache-clean` (skips: no cache) and `snap.firmware-updater.firmware-notifier` (fails: snapd is disabled), and the housekeeping timers (`anacron`, `logrotate`, `man-db`, `dpkg-db-backup`, `fstrim`, `e2scrub_all`, `systemd-tmpfiles-clean`, `update-notifier-motd`) |
+| Disabled (2026-12-05) | `unattended-upgrades`; timers `apt-daily`, `apt-daily-upgrade`, `fwupd-refresh`, `update-notifier-download`, `motd-news`, `sysstat-collect`, `sysstat-summary`, `sysstat-rotate`; services and sockets `snapd`, `cups`, `cups-browsed`, `avahi-daemon`, `bluetooth`, `ModemManager`, `fwupd`; user timers `ubuntu-insights-collect`, `ubuntu-insights-upload` (2026-12-06, `sudo systemctl --global disable`: the upload ran during the 2026-12-06 spread test). **`snapd` masked (2026-12-13):** `snapd.seeded.service` (still enabled) had started it at every boot since at least 2026-12-11, and it had refreshed itself 80 s before the second 2026-12-13 session (no effect on the results, [reference-runs/2026-12-13](reference-runs/2026-12-13/README.md)). Now masked: `snapd` (service and socket), `snapd.seeded`, `snapd.autoimport`, `snapd.core-fixup`, `snapd.recovery-chooser-trigger`, `snapd.snap-repair` (timer and service); globally for users `snapd.session-agent` (socket and service). Disabled (snap-installed units in `/etc/systemd`, which cannot be masked): `snap.hwctl.hwctl-daemon.hwctl-socket`; for users `snap.firmware-updater.firmware-notifier.timer`, `snap.prompting-client.daemon`, `snap.snapd-desktop-integration` (also the user's own `~/.config` enablement of `prompting-client`). Snap auto-refresh also held (`snap refresh --hold`). After a reboot no snap process runs. Snap mounts, `snapd.apparmor` and `snapd.system-shutdown` (one-shot helpers, no daemon) are left |
+| Left running | `thermald` (stock; the power limits read Intel's defaults, 125 W / 250 W / 56 s) the user timer `launchpadlib-cache-clean` (skips: no cache), and the housekeeping timers (`anacron`, `logrotate`, `man-db`, `dpkg-db-backup`, `fstrim`, `e2scrub_all`, `systemd-tmpfiles-clean`, `update-notifier-motd`) |
 
 Keep the machine frozen: no BIOS or microcode updates and no automatic upgrades, unless the base scores are measured
 again afterwards. Until 2026-12-05 the holds described here had not been applied and unattended upgrades were on (they
@@ -72,6 +72,13 @@ ran on 2026-11-13, -15, -17 and -20, without changing the kernel or the microcod
 
 ```
 sudo apt-mark hold linux-image-generic linux-headers-generic linux-image-7.0.0-43-generic intel-microcode
+sudo snap refresh --hold
+sudo systemctl mask snapd.service snapd.socket snapd.seeded.service snapd.autoimport.service snapd.core-fixup.service \
+    snapd.recovery-chooser-trigger.service snapd.snap-repair.timer snapd.snap-repair.service
+sudo systemctl --global mask snapd.session-agent.socket snapd.session-agent.service
+sudo systemctl disable snap.hwctl.hwctl-daemon.hwctl-socket.socket
+sudo systemctl --global disable snap.firmware-updater.firmware-notifier.timer snap.prompting-client.daemon.service \
+    snap.snapd-desktop-integration.snapd-desktop-integration.service
 sudo systemctl disable --now unattended-upgrades apt-daily.timer apt-daily-upgrade.timer fwupd-refresh.timer \
     update-notifier-download.timer motd-news.timer
 ```
@@ -108,7 +115,8 @@ While Elpida is in beta, changed base scores do not need a benchmarks version bu
    Check `systemctl list-timers` (and `systemctl --user list-timers`) and start when no timer is due during the session (about 31 minutes per 10 runs); do not log in to the machine while it runs (an ssh login starts a user session on some CPU);
    `anacron` fires every hour but runs its daily jobs only once a day. `apt-mark showhold` must list the held packages
    of the setup record, and `/proc/cmdline` must contain `drm_kms_helper.poll=0`.
-5. **Run** full runs, 10 per CLI invocation, until there are at least 20 (the 2026-12-07 base scores come from 20):
+5. **Run** full runs, 10 per CLI invocation, until there are at least 20 (the 2026-12-13 base scores come from 40, two
+   sessions of 20):
 
    ```
    ./elpida-cli --iterations=10 --format=json --quiet --output=reference-$(date +%Y%m%d).json

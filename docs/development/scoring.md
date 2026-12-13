@@ -104,6 +104,8 @@ machine's results ([section 4](#4-base-scores-and-the-scale)).
   JavaScript (marked and acorn in QuickJS). 20 single-thread benchmarks. The measurements on five machines that chose
   them: [candidates-2026-12-12](spread-sweep-results/candidates-2026-12-12/README.md); the implementation and the
   provisional base scores of the new ones: [final-set-2026-12-13](spread-sweep-results/final-set-2026-12-13/README.md).
+  All base scores of the set, including the provisional ones above, come from the reference session of 2026-12-13
+  (40 runs, [reference-runs/2026-12-13](reference-runs/2026-12-13/README.md)).
 
 ## 3. Total score
 

@@ -46,7 +46,7 @@ real content against the single input, relative to the i9-10900K, moves the sing
 input and runs at 0.80x on real content). DRAM reads stay negligible on x86 (no cycles stall on an L3 miss); the Pi
 reads more past its L2, its speed moves by -2.6% to +1.2%. Regex over the whole book was within 4% of the excerpt, so
 Regex keeps the excerpt. The base scores of the three benchmarks are measured again (provisional until a reference
-session).
+session; measured in the reference session of 2026-12-13, [reference-runs/2026-12-13](reference-runs/2026-12-13/README.md)).
 
 ## Keeping the footprint in cache
 
