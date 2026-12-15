@@ -169,6 +169,22 @@ on aarch64 Windows, fixed 2026-11-18 ([compilation-benchmark.md](compilation-ben
   `docker build -f <dir>/docker/build-environment-base/Dockerfile <dir>` and the target image with
   `--build-arg IMAGE=<base tag> --build-arg TARGET_TRIPLE=<triple>`.
 
+## Building in the CI images
+
+`scripts/docker/ci-build.sh <triple|android> [cmake arguments]` builds the working tree (uncommitted changes
+included) in the target's CI build image, with the commands of `ci/build.yml`, so the binaries come from the CI
+toolchain (clang 21.1.0) and can be compared with the CI packages directly; a local llvm-mingw (21.1.8) cannot. It
+writes `out/ci-<triple>` (kept between calls, so later builds are incremental) and `out/ci-<triple>-install` (the
+installed tree, like the CI artifact). The image tag defaults to the one CI gives the current branch (`latest` for
+`master`, `staging`, else the branch's slug); `IMAGE_TAG` picks another. The images are not pulled: a GitLab runner on
+the machine has them after a pipeline, or `docker pull` them (about 3 GB each, Android 12.5 GB). Android runs
+`dotnet build` like its CI job, with the NuGet cache in the build directory.
+
+zlib's CMake renames `extern/zlib/zconf.h` to `zconf.h.included` when it configures out of source; the script puts it
+back afterwards so the submodule stays clean (a local build with CMake directly leaves it renamed).
+
+`scripts/gitlab-ci-local.sh` is different: it runs a whole CI job with `gitlab-runner exec` from a clean clone.
+
 ## Checks
 
 ```sh

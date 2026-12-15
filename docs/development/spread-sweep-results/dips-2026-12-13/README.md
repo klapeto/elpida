@@ -28,7 +28,8 @@ smallest 250 ms interval's instructions over the median interval's: well below 1
   0.999). Encrypting in place, as OpenSSL's TLS record layer does, does not help (spread 4.35% against 2.77% in the
   same rounds; 52.33 against 52.47 MB/s): the aliasing is not between the input and output buffers but inside
   OpenSSL's data (its static AES tables and its heap context, which the randomisation places independently;
-  unverified which). Not changed; like SVG ([run-to-run-spread.md](../../run-to-run-spread.md#svg-rasterization-the-low-runs-2026-12-06)),
+  unverified which). Located later: the main stack's offset within its page decides it, a band of 31 of the 256
+  positions ([stack-offset-10900k-2026-12-14](../stack-offset-10900k-2026-12-14/README.md)). Not changed; like SVG ([run-to-run-spread.md](../../run-to-run-spread.md#svg-rasterization-the-low-runs-2026-12-06)),
   only downwards, so base scores (medians) are not affected; a single result can be up to about 6% low.
 - **Parallel zlib (single-thread): L2 conflicts, decided by the physical pages.** Spread 12.0%, 19.4% and 17.5% with
   randomisation on, 7.7%, 8.5% and 11.7% with it off: not the virtual layout. Mispredicts and L1 replacements are the

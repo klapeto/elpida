@@ -1,0 +1,229 @@
+Getting system information...
+Pinned mode: --affinity=0 (from --processor)
+20 benchmarks, 5 runs per mode, about 20 minutes
+
+  AES-256-GCM (Single thread) [pinned 1/5] 123.70 MB/s
+  AES-256-GCM (Single thread) [OS-scheduled 1/5] 123.63 MB/s
+  AES-256-GCM (Single thread) [OS-scheduled 2/5] 123.81 MB/s
+  AES-256-GCM (Single thread) [pinned 2/5] 123.57 MB/s
+  AES-256-GCM (Single thread) [pinned 3/5] 123.62 MB/s
+  AES-256-GCM (Single thread) [OS-scheduled 3/5] 123.84 MB/s
+  AES-256-GCM (Single thread) [OS-scheduled 4/5] 123.60 MB/s
+  AES-256-GCM (Single thread) [pinned 4/5] 123.55 MB/s
+  AES-256-GCM (Single thread) [pinned 5/5] 123.55 MB/s
+  AES-256-GCM (Single thread) [OS-scheduled 5/5] 123.79 MB/s
+  C++ Compilation (Single thread) [pinned 1/5] 5.01 Files/s
+  C++ Compilation (Single thread) [OS-scheduled 1/5] 5.02 Files/s
+  C++ Compilation (Single thread) [OS-scheduled 2/5] 5.01 Files/s
+  C++ Compilation (Single thread) [pinned 2/5] 5.00 Files/s
+  C++ Compilation (Single thread) [pinned 3/5] 5.02 Files/s
+  C++ Compilation (Single thread) [OS-scheduled 3/5] 5.03 Files/s
+  C++ Compilation (Single thread) [OS-scheduled 4/5] 5.01 Files/s
+  C++ Compilation (Single thread) [pinned 4/5] 5.01 Files/s
+  C++ Compilation (Single thread) [pinned 5/5] 5.02 Files/s
+  C++ Compilation (Single thread) [OS-scheduled 5/5] 5.01 Files/s
+  ECDSA P-256 signing (Single thread) [pinned 1/5] 929.72 Signatures/s
+  ECDSA P-256 signing (Single thread) [OS-scheduled 1/5] 931.60 Signatures/s
+  ECDSA P-256 signing (Single thread) [OS-scheduled 2/5] 932.03 Signatures/s
+  ECDSA P-256 signing (Single thread) [pinned 2/5] 930.21 Signatures/s
+  ECDSA P-256 signing (Single thread) [pinned 3/5] 930.86 Signatures/s
+  ECDSA P-256 signing (Single thread) [OS-scheduled 3/5] 931.26 Signatures/s
+  ECDSA P-256 signing (Single thread) [OS-scheduled 4/5] 930.57 Signatures/s
+  ECDSA P-256 signing (Single thread) [pinned 4/5] 917.67 Signatures/s
+  ECDSA P-256 signing (Single thread) [pinned 5/5] 916.06 Signatures/s
+  ECDSA P-256 signing (Single thread) [OS-scheduled 5/5] 929.92 Signatures/s
+  FLAC decoding (Single thread) [pinned 1/5] 172.75 MB/s
+  FLAC decoding (Single thread) [OS-scheduled 1/5] 172.94 MB/s
+  FLAC decoding (Single thread) [OS-scheduled 2/5] 172.89 MB/s
+  FLAC decoding (Single thread) [pinned 2/5] 173.11 MB/s
+  FLAC decoding (Single thread) [pinned 3/5] 173.12 MB/s
+  FLAC decoding (Single thread) [OS-scheduled 3/5] 173.01 MB/s
+  FLAC decoding (Single thread) [OS-scheduled 4/5] 172.98 MB/s
+  FLAC decoding (Single thread) [pinned 4/5] 173.08 MB/s
+  FLAC decoding (Single thread) [pinned 5/5] 173.05 MB/s
+  FLAC decoding (Single thread) [OS-scheduled 5/5] 172.61 MB/s
+  JPEG decoding (Single thread) [pinned 1/5] 43.46 MB/s
+  JPEG decoding (Single thread) [OS-scheduled 1/5] 43.49 MB/s
+  JPEG decoding (Single thread) [OS-scheduled 2/5] 43.51 MB/s
+  JPEG decoding (Single thread) [pinned 2/5] 43.38 MB/s
+  JPEG decoding (Single thread) [pinned 3/5] 43.46 MB/s
+  JPEG decoding (Single thread) [OS-scheduled 3/5] 43.49 MB/s
+  JPEG decoding (Single thread) [OS-scheduled 4/5] 43.44 MB/s
+  JPEG decoding (Single thread) [pinned 4/5] 43.46 MB/s
+  JPEG decoding (Single thread) [pinned 5/5] 43.39 MB/s
+  JPEG decoding (Single thread) [OS-scheduled 5/5] 43.49 MB/s
+  JavaScript (Single thread) [pinned 1/5] 599.48 KB/s
+  JavaScript (Single thread) [OS-scheduled 1/5] 597.74 KB/s
+  JavaScript (Single thread) [OS-scheduled 2/5] 597.95 KB/s
+  JavaScript (Single thread) [pinned 2/5] 598.72 KB/s
+  JavaScript (Single thread) [pinned 3/5] 598.27 KB/s
+  JavaScript (Single thread) [OS-scheduled 3/5] 598.00 KB/s
+  JavaScript (Single thread) [OS-scheduled 4/5] 598.22 KB/s
+  JavaScript (Single thread) [pinned 4/5] 597.88 KB/s
+  JavaScript (Single thread) [pinned 5/5] 598.52 KB/s
+  JavaScript (Single thread) [OS-scheduled 5/5] 599.01 KB/s
+  Json Parsing (Single thread) [pinned 1/5] 194.33 Mchars/s
+  Json Parsing (Single thread) [OS-scheduled 1/5] 193.96 Mchars/s
+  Json Parsing (Single thread) [OS-scheduled 2/5] 194.29 Mchars/s
+  Json Parsing (Single thread) [pinned 2/5] 194.51 Mchars/s
+  Json Parsing (Single thread) [pinned 3/5] 194.78 Mchars/s
+  Json Parsing (Single thread) [OS-scheduled 3/5] 194.90 Mchars/s
+  Json Parsing (Single thread) [OS-scheduled 4/5] 194.31 Mchars/s
+  Json Parsing (Single thread) [pinned 4/5] 194.50 Mchars/s
+  Json Parsing (Single thread) [pinned 5/5] 191.99 Mchars/s
+  Json Parsing (Single thread) [OS-scheduled 5/5] 194.74 Mchars/s
+  PNG decoding (Single thread) [pinned 1/5] 115.87 MB/s
+  PNG decoding (Single thread) [OS-scheduled 1/5] 116.20 MB/s
+  PNG decoding (Single thread) [OS-scheduled 2/5] 116.29 MB/s
+  PNG decoding (Single thread) [pinned 2/5] 116.26 MB/s
+  PNG decoding (Single thread) [pinned 3/5] 116.19 MB/s
+  PNG decoding (Single thread) [OS-scheduled 3/5] 116.23 MB/s
+  PNG decoding (Single thread) [OS-scheduled 4/5] 116.28 MB/s
+  PNG decoding (Single thread) [pinned 4/5] 116.23 MB/s
+  PNG decoding (Single thread) [pinned 5/5] 116.20 MB/s
+  PNG decoding (Single thread) [OS-scheduled 5/5] 116.21 MB/s
+  Parallel Zlib Compression (Single thread) [pinned 1/5] 25.91 MB/s
+  Parallel Zlib Compression (Single thread) [OS-scheduled 1/5] 25.89 MB/s
+  Parallel Zlib Compression (Single thread) [OS-scheduled 2/5] 25.89 MB/s
+  Parallel Zlib Compression (Single thread) [pinned 2/5] 25.92 MB/s
+  Parallel Zlib Compression (Single thread) [pinned 3/5] 25.86 MB/s
+  Parallel Zlib Compression (Single thread) [OS-scheduled 3/5] 25.91 MB/s
+  Parallel Zlib Compression (Single thread) [OS-scheduled 4/5] 25.85 MB/s
+  Parallel Zlib Compression (Single thread) [pinned 4/5] 25.91 MB/s
+  Parallel Zlib Compression (Single thread) [pinned 5/5] 25.91 MB/s
+  Parallel Zlib Compression (Single thread) [OS-scheduled 5/5] 25.90 MB/s
+  Photo filters (Single thread) [pinned 1/5] 86.98 MB/s
+  Photo filters (Single thread) [OS-scheduled 1/5] 86.56 MB/s
+  Photo filters (Single thread) [OS-scheduled 2/5] 86.54 MB/s
+  Photo filters (Single thread) [pinned 2/5] 87.15 MB/s
+  Photo filters (Single thread) [pinned 3/5] 87.10 MB/s
+  Photo filters (Single thread) [OS-scheduled 3/5] 86.49 MB/s
+  Photo filters (Single thread) [OS-scheduled 4/5] 86.33 MB/s
+  Photo filters (Single thread) [pinned 4/5] 87.14 MB/s
+  Photo filters (Single thread) [pinned 5/5] 87.16 MB/s
+  Photo filters (Single thread) [OS-scheduled 5/5] 86.53 MB/s
+  Physics simulation (Single thread) [pinned 1/5] 337.65 Simulations/s
+  Physics simulation (Single thread) [OS-scheduled 1/5] 337.38 Simulations/s
+  Physics simulation (Single thread) [OS-scheduled 2/5] 337.10 Simulations/s
+  Physics simulation (Single thread) [pinned 2/5] 337.65 Simulations/s
+  Physics simulation (Single thread) [pinned 3/5] 337.11 Simulations/s
+  Physics simulation (Single thread) [OS-scheduled 3/5] 337.14 Simulations/s
+  Physics simulation (Single thread) [OS-scheduled 4/5] 336.94 Simulations/s
+  Physics simulation (Single thread) [pinned 4/5] 336.05 Simulations/s
+  Physics simulation (Single thread) [pinned 5/5] 336.74 Simulations/s
+  Physics simulation (Single thread) [OS-scheduled 5/5] 329.96 Simulations/s
+  Regex (Single thread) [pinned 1/5] 269.65 MChars/s
+  Regex (Single thread) [OS-scheduled 1/5] 272.81 MChars/s
+  Regex (Single thread) [OS-scheduled 2/5] 270.93 MChars/s
+  Regex (Single thread) [pinned 2/5] 272.39 MChars/s
+  Regex (Single thread) [pinned 3/5] 272.11 MChars/s
+  Regex (Single thread) [OS-scheduled 3/5] 272.60 MChars/s
+  Regex (Single thread) [OS-scheduled 4/5] 272.65 MChars/s
+  Regex (Single thread) [pinned 4/5] 272.41 MChars/s
+  Regex (Single thread) [pinned 5/5] 271.27 MChars/s
+  Regex (Single thread) [OS-scheduled 5/5] 272.95 MChars/s
+  Route finding (Single thread) [pinned 1/5] 4.95 KRoutes/s
+  Route finding (Single thread) [OS-scheduled 1/5] 4.96 KRoutes/s
+  Route finding (Single thread) [OS-scheduled 2/5] 4.94 KRoutes/s
+  Route finding (Single thread) [pinned 2/5] 4.94 KRoutes/s
+  Route finding (Single thread) [pinned 3/5] 4.95 KRoutes/s
+  Route finding (Single thread) [OS-scheduled 3/5] 4.94 KRoutes/s
+  Route finding (Single thread) [OS-scheduled 4/5] 4.94 KRoutes/s
+  Route finding (Single thread) [pinned 4/5] 4.94 KRoutes/s
+  Route finding (Single thread) [pinned 5/5] 4.93 KRoutes/s
+  Route finding (Single thread) [OS-scheduled 5/5] 4.95 KRoutes/s
+  SHA-256 (Single thread) [pinned 1/5] 212.75 MB/s
+  SHA-256 (Single thread) [OS-scheduled 1/5] 207.16 MB/s
+  SHA-256 (Single thread) [OS-scheduled 2/5] 209.05 MB/s
+  SHA-256 (Single thread) [pinned 2/5] 212.94 MB/s
+  SHA-256 (Single thread) [pinned 3/5] 212.96 MB/s
+  SHA-256 (Single thread) [OS-scheduled 3/5] 207.97 MB/s
+  SHA-256 (Single thread) [OS-scheduled 4/5] 211.14 MB/s
+  SHA-256 (Single thread) [pinned 4/5] 213.00 MB/s
+  SHA-256 (Single thread) [pinned 5/5] 212.84 MB/s
+  SHA-256 (Single thread) [OS-scheduled 5/5] 207.64 MB/s
+  SQLite (Single thread) [pinned 1/5] 26.18 KStatements/s
+  SQLite (Single thread) [OS-scheduled 1/5] 26.22 KStatements/s
+  SQLite (Single thread) [OS-scheduled 2/5] 26.23 KStatements/s
+  SQLite (Single thread) [pinned 2/5] 26.29 KStatements/s
+  SQLite (Single thread) [pinned 3/5] 26.23 KStatements/s
+  SQLite (Single thread) [OS-scheduled 3/5] 26.26 KStatements/s
+  SQLite (Single thread) [OS-scheduled 4/5] 26.24 KStatements/s
+  SQLite (Single thread) [pinned 4/5] 26.29 KStatements/s
+  SQLite (Single thread) [pinned 5/5] 26.28 KStatements/s
+  SQLite (Single thread) [OS-scheduled 5/5] 26.21 KStatements/s
+  Spectrogram (Single thread) [pinned 1/5] 30.46 MB/s
+  Spectrogram (Single thread) [OS-scheduled 1/5] 30.36 MB/s
+  Spectrogram (Single thread) [OS-scheduled 2/5] 30.39 MB/s
+  Spectrogram (Single thread) [pinned 2/5] 30.46 MB/s
+  Spectrogram (Single thread) [pinned 3/5] 30.52 MB/s
+  Spectrogram (Single thread) [OS-scheduled 3/5] 30.38 MB/s
+  Spectrogram (Single thread) [OS-scheduled 4/5] 30.49 MB/s
+  Spectrogram (Single thread) [pinned 4/5] 30.33 MB/s
+  Spectrogram (Single thread) [pinned 5/5] 30.36 MB/s
+  Spectrogram (Single thread) [OS-scheduled 5/5] 30.45 MB/s
+  Tiled Ray Tracing (Single thread) [pinned 1/5] 6.63 MRays/s
+  Tiled Ray Tracing (Single thread) [OS-scheduled 1/5] 6.62 MRays/s
+  Tiled Ray Tracing (Single thread) [OS-scheduled 2/5] 6.62 MRays/s
+  Tiled Ray Tracing (Single thread) [pinned 2/5] 6.62 MRays/s
+  Tiled Ray Tracing (Single thread) [pinned 3/5] 6.62 MRays/s
+  Tiled Ray Tracing (Single thread) [OS-scheduled 3/5] 6.62 MRays/s
+  Tiled Ray Tracing (Single thread) [OS-scheduled 4/5] 6.62 MRays/s
+  Tiled Ray Tracing (Single thread) [pinned 4/5] 6.61 MRays/s
+  Tiled Ray Tracing (Single thread) [pinned 5/5] 6.63 MRays/s
+  Tiled Ray Tracing (Single thread) [OS-scheduled 5/5] 6.63 MRays/s
+  Tiled SVG Rasterization (Single thread) [pinned 1/5] 2.97 Mpixels/s
+  Tiled SVG Rasterization (Single thread) [OS-scheduled 1/5] 2.97 Mpixels/s
+  Tiled SVG Rasterization (Single thread) [OS-scheduled 2/5] 2.97 Mpixels/s
+  Tiled SVG Rasterization (Single thread) [pinned 2/5] 2.97 Mpixels/s
+  Tiled SVG Rasterization (Single thread) [pinned 3/5] 2.97 Mpixels/s
+  Tiled SVG Rasterization (Single thread) [OS-scheduled 3/5] 2.97 Mpixels/s
+  Tiled SVG Rasterization (Single thread) [OS-scheduled 4/5] 2.96 Mpixels/s
+  Tiled SVG Rasterization (Single thread) [pinned 4/5] 2.97 Mpixels/s
+  Tiled SVG Rasterization (Single thread) [pinned 5/5] 2.97 Mpixels/s
+  Tiled SVG Rasterization (Single thread) [OS-scheduled 5/5] 2.97 Mpixels/s
+  Xml Parsing (Single thread) [pinned 1/5] 348.30 Mchars/s
+  Xml Parsing (Single thread) [OS-scheduled 1/5] 350.18 Mchars/s
+  Xml Parsing (Single thread) [OS-scheduled 2/5] 350.53 Mchars/s
+  Xml Parsing (Single thread) [pinned 2/5] 352.60 Mchars/s
+  Xml Parsing (Single thread) [pinned 3/5] 351.38 Mchars/s
+  Xml Parsing (Single thread) [OS-scheduled 3/5] 349.87 Mchars/s
+  Xml Parsing (Single thread) [OS-scheduled 4/5] 350.31 Mchars/s
+  Xml Parsing (Single thread) [pinned 4/5] 349.94 Mchars/s
+  Xml Parsing (Single thread) [pinned 5/5] 343.28 Mchars/s
+  Xml Parsing (Single thread) [OS-scheduled 5/5] 350.79 Mchars/s
+  Zlib Decompression (Single thread) [pinned 1/5] 112.22 MB/s
+  Zlib Decompression (Single thread) [OS-scheduled 1/5] 111.77 MB/s
+  Zlib Decompression (Single thread) [OS-scheduled 2/5] 112.25 MB/s
+  Zlib Decompression (Single thread) [pinned 2/5] 112.42 MB/s
+  Zlib Decompression (Single thread) [pinned 3/5] 112.12 MB/s
+  Zlib Decompression (Single thread) [OS-scheduled 3/5] 112.39 MB/s
+  Zlib Decompression (Single thread) [OS-scheduled 4/5] 112.30 MB/s
+  Zlib Decompression (Single thread) [pinned 4/5] 112.48 MB/s
+  Zlib Decompression (Single thread) [pinned 5/5] 112.11 MB/s
+  Zlib Decompression (Single thread) [OS-scheduled 5/5] 112.31 MB/s
+
+Benchmark                                             Pinned (0)    CV%            OS-scheduled    CV%   Diff%
+AES-256-GCM (Single thread)                          123.60 MB/s    0.1             123.73 MB/s    0.1     0.1
+C++ Compilation (Single thread)                     5.01 Files/s    0.1            5.02 Files/s    0.2     0.1
+ECDSA P-256 signing (Single thread)          924.90 Signatures/s    0.8     931.08 Signatures/s    0.1     0.7
+FLAC decoding (Single thread)                        173.02 MB/s    0.1             172.89 MB/s    0.1    -0.1
+JPEG decoding (Single thread)                         43.43 MB/s    0.1              43.48 MB/s    0.1     0.1
+JavaScript (Single thread)                           598.57 KB/s    0.1             598.18 KB/s    0.1    -0.1
+Json Parsing (Single thread)                     194.02 Mchars/s    0.6         194.44 Mchars/s    0.2     0.2
+PNG decoding (Single thread)                         116.15 MB/s    0.1             116.24 MB/s    0.0     0.1
+Parallel Zlib Compression (Single thread)              25.90 MB/s    0.1              25.89 MB/s    0.1    -0.1
+Photo filters (Single thread)                         87.10 MB/s    0.1              86.49 MB/s    0.1    -0.7
+Physics simulation (Single thread)          337.04 Simulations/s    0.2    335.70 Simulations/s    1.0    -0.4
+Regex (Single thread)                            271.57 MChars/s    0.4         272.39 MChars/s    0.3     0.3
+Route finding (Single thread)                     4.94 KRoutes/s    0.2          4.95 KRoutes/s    0.2     0.1
+SHA-256 (Single thread)                              212.90 MB/s    0.0             208.59 MB/s    0.8    -2.0
+SQLite (Single thread)                       26.25 KStatements/s    0.2     26.23 KStatements/s    0.1    -0.1
+Spectrogram (Single thread)                           30.42 MB/s    0.3              30.41 MB/s    0.2    -0.0
+Tiled Ray Tracing (Single thread)                   6.62 MRays/s    0.1            6.62 MRays/s    0.1     0.0
+Tiled SVG Rasterization (Single thread)           2.97 Mpixels/s    0.1          2.96 Mpixels/s    0.2    -0.2
+Xml Parsing (Single thread)                      349.10 Mchars/s    1.0         350.34 Mchars/s    0.1     0.4
+Zlib Decompression (Single thread)                   112.27 MB/s    0.2             112.21 MB/s    0.2    -0.1
+
+Single-thread score: pinned 1941, OS-scheduled 1939 (-0.1%)
+Diff% > 0: faster when the OS schedules. Compare it with the CV% (run-to-run spread): a difference smaller than the spread is noise.

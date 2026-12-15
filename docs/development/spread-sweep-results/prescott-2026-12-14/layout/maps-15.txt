@@ -1,0 +1,50 @@
+0046d000-0069b000 r--p 00000000 08:01 9175066    /home/klapeto/elpida/bin/Benchmarks/web-benchmarks
+0069b000-007b5000 r-xp 0022d000 08:01 9175066    /home/klapeto/elpida/bin/Benchmarks/web-benchmarks
+007b5000-007bc000 r--p 00346000 08:01 9175066    /home/klapeto/elpida/bin/Benchmarks/web-benchmarks
+007bc000-007bd000 rw-p 0034c000 08:01 9175066    /home/klapeto/elpida/bin/Benchmarks/web-benchmarks
+007bd000-007cb000 rw-p 00000000 00:00 0 
+ae000000-b6000000 rw-p 00000000 00:00 0 
+b7449000-b744a000 ---p 00000000 00:00 0 
+b744a000-b7c4a000 rw-p 00000000 00:00 0 
+b7c4a000-b7c5b000 rw-p 00000000 00:00 0 
+b7c5b000-b7c5d000 rw-p 00000000 00:00 0 
+b7c5d000-b7c5e000 r--p 00000000 08:01 9701668    /usr/lib/i386-linux-gnu/libdl.so.2
+b7c5e000-b7c5f000 r-xp 00001000 08:01 9701668    /usr/lib/i386-linux-gnu/libdl.so.2
+b7c5f000-b7c60000 r--p 00002000 08:01 9701668    /usr/lib/i386-linux-gnu/libdl.so.2
+b7c60000-b7c61000 r--p 00002000 08:01 9701668    /usr/lib/i386-linux-gnu/libdl.so.2
+b7c61000-b7c62000 rw-p 00003000 08:01 9701668    /usr/lib/i386-linux-gnu/libdl.so.2
+b7c62000-b7c63000 r--p 00000000 08:01 9701680    /usr/lib/i386-linux-gnu/librt.so.1
+b7c63000-b7c64000 r-xp 00001000 08:01 9701680    /usr/lib/i386-linux-gnu/librt.so.1
+b7c64000-b7c65000 r--p 00002000 08:01 9701680    /usr/lib/i386-linux-gnu/librt.so.1
+b7c65000-b7c66000 r--p 00002000 08:01 9701680    /usr/lib/i386-linux-gnu/librt.so.1
+b7c66000-b7c67000 rw-p 00003000 08:01 9701680    /usr/lib/i386-linux-gnu/librt.so.1
+b7c67000-b7c89000 r--p 00000000 08:01 9701666    /usr/lib/i386-linux-gnu/libc.so.6
+b7c89000-b7e02000 r-xp 00022000 08:01 9701666    /usr/lib/i386-linux-gnu/libc.so.6
+b7e02000-b7e82000 r--p 0019b000 08:01 9701666    /usr/lib/i386-linux-gnu/libc.so.6
+b7e82000-b7e84000 r--p 0021b000 08:01 9701666    /usr/lib/i386-linux-gnu/libc.so.6
+b7e84000-b7e85000 rw-p 0021d000 08:01 9701666    /usr/lib/i386-linux-gnu/libc.so.6
+b7e85000-b7e8f000 rw-p 00000000 00:00 0 
+b7e8f000-b7e9c000 r--p 00000000 08:01 9701670    /usr/lib/i386-linux-gnu/libm.so.6
+b7e9c000-b7f5c000 r-xp 0000d000 08:01 9701670    /usr/lib/i386-linux-gnu/libm.so.6
+b7f5c000-b7f92000 r--p 000cd000 08:01 9701670    /usr/lib/i386-linux-gnu/libm.so.6
+b7f92000-b7f93000 r--p 00103000 08:01 9701670    /usr/lib/i386-linux-gnu/libm.so.6
+b7f93000-b7f94000 rw-p 00104000 08:01 9701670    /usr/lib/i386-linux-gnu/libm.so.6
+b7f94000-b7f95000 r--p 00000000 08:01 9701678    /usr/lib/i386-linux-gnu/libpthread.so.0
+b7f95000-b7f96000 r-xp 00001000 08:01 9701678    /usr/lib/i386-linux-gnu/libpthread.so.0
+b7f96000-b7f97000 r--p 00002000 08:01 9701678    /usr/lib/i386-linux-gnu/libpthread.so.0
+b7f97000-b7f98000 r--p 00002000 08:01 9701678    /usr/lib/i386-linux-gnu/libpthread.so.0
+b7f98000-b7f99000 rw-p 00003000 08:01 9701678    /usr/lib/i386-linux-gnu/libpthread.so.0
+b7f99000-b7f9c000 r--p 00000000 08:01 9733147    /usr/lib/i386-linux-gnu/libnuma.so.1.0.0
+b7f9c000-b7fa2000 r-xp 00003000 08:01 9733147    /usr/lib/i386-linux-gnu/libnuma.so.1.0.0
+b7fa2000-b7fa6000 r--p 00009000 08:01 9733147    /usr/lib/i386-linux-gnu/libnuma.so.1.0.0
+b7fa6000-b7fa7000 r--p 0000c000 08:01 9733147    /usr/lib/i386-linux-gnu/libnuma.so.1.0.0
+b7fa7000-b7fa8000 rw-p 0000d000 08:01 9733147    /usr/lib/i386-linux-gnu/libnuma.so.1.0.0
+b7fad000-b7faf000 rw-p 00000000 00:00 0 
+b7faf000-b7fb3000 r--p 00000000 00:00 0          [vvar]
+b7fb3000-b7fb5000 r-xp 00000000 00:00 0          [vdso]
+b7fb5000-b7fb6000 r--p 00000000 08:01 9701663    /usr/lib/i386-linux-gnu/ld-linux.so.2
+b7fb6000-b7fd9000 r-xp 00001000 08:01 9701663    /usr/lib/i386-linux-gnu/ld-linux.so.2
+b7fd9000-b7fe7000 r--p 00024000 08:01 9701663    /usr/lib/i386-linux-gnu/ld-linux.so.2
+b7fe7000-b7fe9000 r--p 00031000 08:01 9701663    /usr/lib/i386-linux-gnu/ld-linux.so.2
+b7fe9000-b7fea000 rw-p 00033000 08:01 9701663    /usr/lib/i386-linux-gnu/ld-linux.so.2
+bf8df000-bf900000 rw-p 00000000 00:00 0          [stack]

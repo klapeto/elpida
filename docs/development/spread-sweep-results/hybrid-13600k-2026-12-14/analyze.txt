@@ -1,0 +1,40 @@
+== Multi-thread block: pinned against unpinned (6 rounds each)
+benchmark      pinned median  spread%   unpinned median  spread%  unpinned/pinned
+compilation          56.7776     2.39           56.3713     1.77           0.9928
+raytracing       7.48655e+07     0.20       7.45884e+07     0.52           0.9963
+svg              2.85158e+07     0.44       2.85071e+07     1.42           0.9997
+pzlib            3.66082e+08     0.07       3.65921e+08     0.25           0.9996
+
+== Placement of the OS-scheduled single-thread benchmarks (busy samples: pcpu >= 50)
+scheduled  samples on P-cores 1882, on E-cores 16 (0.84% on E)
+pinned     samples on P-cores 948, on E-cores 934 (49.63% on E)
+scheduled processes: 200, with any busy sample on an E-core: 16
+  pid 675273: P 9 E 1
+  pid 682468: P 10 E 1
+  pid 682863: P 9 E 1
+  pid 683257: P 9 E 1
+  pid 686538: P 9 E 1
+  pid 686924: P 9 E 1
+  pid 687822: P 9 E 1
+  pid 688729: P 9 E 1
+  pid 689816: P 9 E 1
+  pid 690547: P 8 E 1
+  pid 691622: P 9 E 1
+  pid 692347: P 9 E 1
+  pid 694318: P 9 E 1
+  pid 696155: P 9 E 1
+  pid 696870: P 9 E 1
+  pid 699571: P 9 E 1
+
+== Full runs (elpida-cli, default settings)
+full/full-1.json: single-thread 1939.0, multi-thread 1773.7, total 1854.5
+full/full-2.json: single-thread 1938.2, multi-thread 1772.7, total 1853.6
+full/full-3.json: single-thread 1938.7, multi-thread 1776.2, total 1855.7
+full/full-4.json: single-thread 1940.3, multi-thread 1769.9, total 1853.2
+full/full-5.json: single-thread 1938.4, multi-thread 1772.1, total 1853.4
+per-result spread over the runs (max-min over median, %), above 1%:
+  result 0 (b7c330be-90ba-4ac5-a84f-03cd8c77fd85): 1.70%
+  result 10 (cc53b078-75aa-41c0-8885-b381bc1a4bda): 1.21%
+  result 14 (dc19a5f6-642d-481c-b7b6-b1b454a23cb3): 1.59%
+  result 15 (bd0d8849-b988-40ac-9961-5e3528327da3): 2.24%
+  result 17 (1556cd49-b0d7-4f61-ae4a-e59e37fde4ab): 1.24%

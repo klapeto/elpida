@@ -1,0 +1,33 @@
+run 1: single-thread 223.2 multi-thread 19.5 total 66.0
+run 2: single-thread 228.2 multi-thread 19.5 total 66.7
+run 3: single-thread 228.2 multi-thread 19.5 total 66.7
+
+ST: geomean of medians 228.2, Celeron M ratio geomean 1.35
+  benchmark                         median  /geo  spread  P4/CelM
+  C++ Compilation                    171.0  0.75   0.25%     0.94
+  Parallel zlib compression          311.1  1.36   0.19%     0.99
+  ECDSA P-256 signing                176.4  0.77   0.16%     1.00
+  JavaScript                         213.2  0.93   0.62%     1.11
+  XML Parsing                        246.6  1.08   0.86%     1.16
+  Json Parsing                       226.2  0.99  39.28%     1.18
+  Route finding                      217.6  0.95   1.24%     1.18
+  Tiled Svg Rasterization            111.1  0.49   0.08%     1.28
+  Regex (Boost)                      282.4  1.24   1.18%     1.31
+  SQLite                             210.2  0.92   0.57%     1.31
+  Zlib decompression                 373.4  1.64   0.87%     1.38
+  Photo filters                      215.6  0.94   0.71%     1.44
+  Tiled 3D Ray Tracing               161.7  0.71   0.11%     1.48
+  Spectrogram                        180.7  0.79   0.74%     1.52
+  PNG decoding                       314.8  1.38   0.10%     1.56
+  FLAC decoding                      203.8  0.89   0.17%     1.56
+  AES-256-GCM                        336.1  1.47   0.04%     1.60
+  SHA-256                            380.2  1.67   0.15%     1.71
+  JPEG decoding                      266.0  1.17   0.27%     1.77
+  Physics simulation                 179.4  0.79   2.82%     2.16
+
+MT: geomean of medians 19.5, Celeron M ratio geomean 1.56
+  benchmark                         median  /geo  spread  P4/CelM
+  C++ Compilation                     17.4  0.89   0.13%     1.21
+  Parallel zlib compression           31.0  1.59   0.19%     1.35
+  Tiled Svg Rasterization             14.9  0.76   0.36%     1.86
+  Tiled 3D Ray Tracing                18.1  0.93   0.03%     1.97

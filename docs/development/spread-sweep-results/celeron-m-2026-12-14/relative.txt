@@ -1,0 +1,26 @@
+single-thread: geometric mean 168.8
+  Physics simulation                  83.1   0.49x
+  Tiled Svg Rasterization             87.0   0.52x
+  Tiled 3D Ray Tracing               109.0   0.65x
+  Spectrogram                        118.6   0.70x
+  FLAC decoding                      130.6   0.77x
+  Photo filters                      149.3   0.88x
+  JPEG decoding                      150.2   0.89x
+  SQLite                             160.2   0.95x
+  ECDSA P-256 signing                176.6   1.05x
+  C++ Compilation                    182.0   1.08x
+  Route finding                      183.9   1.09x
+  Json Parsing                       191.8   1.14x
+  JavaScript                         192.6   1.14x
+  PNG decoding                       202.0   1.20x
+  AES-256-GCM                        210.5   1.25x
+  XML Parsing                        212.4   1.26x
+  Regex (Boost)                      215.6   1.28x
+  SHA-256                            222.2   1.32x
+  Zlib decompression                 271.0   1.61x
+  Parallel zlib compression          315.0   1.87x
+multi-thread: geometric mean 12.5
+  Tiled Svg Rasterization              8.0   0.64x
+  Tiled 3D Ray Tracing                 9.2   0.74x
+  C++ Compilation                     14.4   1.15x
+  Parallel zlib compression           22.9   1.84x

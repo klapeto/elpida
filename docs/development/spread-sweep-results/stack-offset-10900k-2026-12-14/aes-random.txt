@@ -1,0 +1,61 @@
+run 50: 0.9414  padding 2080  BAND  sweep 0.9413
+run 24: 0.9499  padding 2096  BAND  sweep 0.9501
+run 29: 0.9702  padding 1984  BAND  sweep 0.9701
+run 42: 0.9705  padding 1968  BAND  sweep 0.9705
+run  5: 0.9767  padding 1936  BAND  sweep 0.9767
+run 26: 0.9811  padding 1744  BAND  sweep 0.9812
+run 27: 0.9813  padding 1904  BAND  sweep 0.9813
+run 32: 0.9817  padding 1808  BAND  sweep 0.9817
+run 47: 0.9962  padding 2048  BAND  sweep 0.9962
+run 10: 0.9979  padding 1376        sweep 0.9979
+run 20: 0.9986  padding 1632        sweep 0.9984
+run 15: 0.9988  padding 1648        sweep 0.9988
+run 39: 0.9995  padding 1456        sweep 0.9996
+run 13: 0.9995  padding 3552        sweep 0.9995
+run 33: 0.9997  padding 1520        sweep 0.9995
+run 55: 0.9997  padding 3152        sweep 0.9995
+run 58: 0.9998  padding 2576        sweep 0.9999
+run 12: 0.9998  padding 2592        sweep 1.0000
+run 16: 0.9998  padding 2624        sweep 0.9998
+run 43: 0.9999  padding 2560        sweep 0.9999
+run 56: 0.9999  padding 2736        sweep 1.0000
+run 36: 0.9999  padding 2288        sweep 1.0001
+run 41: 1.0000  padding 1168        sweep 1.0000
+run  2: 1.0000  padding 2704        sweep 1.0000
+run 28: 1.0000  padding  976        sweep 0.9999
+run 52: 1.0000  padding 2416        sweep 1.0000
+run 54: 1.0000  padding 3616        sweep 1.0000
+run 46: 1.0000  padding 3056        sweep 1.0001
+run  8: 1.0000  padding 2672        sweep 1.0001
+run  9: 1.0000  padding 1296        sweep 1.0000
+run 60: 1.0000  padding 3520        sweep 0.9999
+run 44: 1.0000  padding 3600        sweep 1.0001
+run 17: 1.0000  padding 3216        sweep 1.0001
+run 19: 1.0001  padding 2256        sweep 1.0000
+run 31: 1.0001  padding 1104        sweep 1.0001
+run 11: 1.0001  padding 1152        sweep 1.0001
+run 37: 1.0001  padding 2704        sweep 1.0000
+run 34: 1.0001  padding 2688        sweep 1.0000
+run 21: 1.0001  padding 3232        sweep 1.0001
+run 22: 1.0001  padding  656        sweep 1.0001
+run 30: 1.0001  padding  768        sweep 1.0000
+run 35: 1.0001  padding 3424        sweep 1.0001
+run 48: 1.0001  padding 2720        sweep 1.0002
+run 23: 1.0001  padding 3232        sweep 1.0001
+run 18: 1.0001  padding 2384        sweep 1.0000
+run 45: 1.0002  padding 2928        sweep 0.9999
+run 49: 1.0002  padding  128        sweep 1.0002
+run 25: 1.0002  padding 3760        sweep 1.0001
+run 53: 1.0002  padding  160        sweep 1.0002
+run 51: 1.0002  padding  368        sweep 1.0002
+run  1: 1.0002  padding  592        sweep 1.0004
+run  7: 1.0002  padding  576        sweep 1.0003
+run 59: 1.0003  padding  288        sweep 1.0001
+run  6: 1.0003  padding  320        sweep 1.0000
+run 38: 1.0003  padding   32        sweep 1.0002
+run  4: 1.0004  padding  160        sweep 1.0002
+run 40: 1.0004  padding   64        sweep 1.0000
+run 57: 1.0004  padding   32        sweep 1.0002
+run 14: 1.0004  padding 3744        sweep 1.0002
+run  3: 1.0004  padding 4000        sweep 1.0003
+in band: 9 runs, 0.9414-0.9962; outside: 51 runs, 0.9979-1.0004

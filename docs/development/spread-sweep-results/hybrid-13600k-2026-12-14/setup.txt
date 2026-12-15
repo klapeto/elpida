@@ -1,0 +1,13 @@
+Δευ 14 Δεκ 2026 18:37:27 EET
+7.0.0-42-generic
+CPU(s):                                  20
+Model name:                              13th Gen Intel(R) Core(TM) i5-13600K
+CPU(s) scaling MHz:                      61%
+CPU max MHz:                             5100,0000
+CPU min MHz:                             800,0000
+0
+powersave
+balance_performance
+5100000
+3900000
+0-1 10-11 12 13 14 15 16 17 18 19 2-3 4-5 6-7 8-9 

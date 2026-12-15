@@ -124,6 +124,36 @@ See [parity-checks.md](parity-checks.md) for the tool and what was already fixed
   It resolves to musl-lite's `bcmp.c`, which calls `memcmp`, so the same code runs plus one call.
 - **C++ Compilation Windows/Linux 0.96** (i9-10900K, Wine), with the old and the new source. Not analyzed.
 
+## Accepted run-to-run effects
+
+- **The main stack's offset within its page (2026-12-14):** the kernel randomizes it in 16-byte steps per process, and
+  for two results it decides the speed of a whole run: AES-256-GCM on the 10900K (4K aliasing, low in 31 of the 256
+  positions, down to 0.884; [stack-offset-10900k-2026-12-14](spread-sweep-results/stack-offset-10900k-2026-12-14/README.md))
+  and Json Parsing on a Pentium 4 Prescott with the i386 build (an 8-byte counter update in nlohmann's lexer splits a
+  cache line in 1 position of 4: 0.625×; [prescott-2026-12-14](spread-sweep-results/prescott-2026-12-14/README.md)).
+  Decided by the user: accepted as it is. Real programs get the same lottery; fixing the stack position would only
+  move it from each run to each build, and averaging over positions in the harness (sketched: K time slices at
+  shifted stack positions in `MicroTask::Run`) was judged too much and unrealistic. The base scores are medians, so a
+  1-in-8 or 1-in-4 low run does not move them; a single user result can be low by chance.
+
+  Public references (checked 2026-12-15):
+  - Mytkowicz, Diwan, Hauswirth, Sweeney, *Producing Wrong Data Without Doing Anything Obviously Wrong!*, ASPLOS 2009
+    (pp. 265-276, [doi:10.1145/1508244.1508275](https://doi.org/10.1145/1508244.1508275)): the size of the UNIX
+    environment moves the stack and changes run time, enough to reverse the conclusion of an -O2 against -O3
+    comparison. Our `PAD` sweeps are their experiment.
+  - Curtsinger, Berger, *STABILIZER: Statistically Sound Performance Evaluation*, ASPLOS 2013
+    ([doi:10.1145/2451116.2451141](https://doi.org/10.1145/2451116.2451141),
+    [PDF](https://people.cs.umass.edu/~emery/pubs/stabilizer-asplos13.pdf)): re-randomizes code, stack and heap layout
+    during the run so results average over layouts. This is the averaging idea we rejected, taken further (it needs a
+    compiler pass and runtime; under 7% median overhead; unmaintained, LLVM 3.1).
+  - The mechanisms are documented in general: 4K aliasing (a load held up by an earlier store with the same address
+    bits 11:0; `LD_BLOCKS_PARTIAL.ADDRESS_ALIAS`) in Intel's *64 and IA-32 Architectures Optimization Reference
+    Manual*, and the Pentium 4's cache-line-split and aliasing penalties in the same manual and Agner Fog's
+    microarchitecture guide.
+  - The two instances themselves have no public write-up that we found: nothing on nlohmann's `position_t` update
+    becoming an 8-byte SLP-vectorized access that splits a cache line on i386, and nothing on OpenSSL's C (`no-asm`)
+    `gcm_ghash_4bit`/`AES_encrypt` spills 4K-aliasing with the GCM context.
+
 ## Not verified
 
 - XML parsing after builtins were enabled (i9-10900K): −4.2% on Windows (Wine), equal on Linux. About half was

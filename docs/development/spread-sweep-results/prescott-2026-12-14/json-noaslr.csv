@@ -1,0 +1,9 @@
+benchmark,unit,mode,run,result
+"Json Parsing (Single thread)",chars,pinned,1,23082815.623238705
+"Json Parsing (Single thread)",chars,scheduled,1,23007715.490414519
+"Json Parsing (Single thread)",chars,scheduled,2,23016372.484254397
+"Json Parsing (Single thread)",chars,pinned,2,23055417.153744664
+"Json Parsing (Single thread)",chars,pinned,3,23072083.486118432
+"Json Parsing (Single thread)",chars,scheduled,3,23005037.415518448
+"Json Parsing (Single thread)",chars,scheduled,4,23013490.829272676
+"Json Parsing (Single thread)",chars,pinned,4,23097990.496766739
