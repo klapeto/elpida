@@ -94,5 +94,5 @@ Checked with the CI images (`scripts/docker/ci-build.sh`):
   measured.
 
 Not measured: the i386 build on the Prescott and the Celeron M, where `BSR` is slower than on current cores, and armv7.
-The FLAC base score was measured with the C table, so FLAC results on x86 are now about 13% higher than before
-against the same base score.
+New base scores, all 24 from CI build 1263 of this change: [reference-runs/2026-12-15](../../reference-runs/2026-12-15/README.md)
+(FLAC decoding 1.136× the 2026-12-13 base score, the others within 0.3%).

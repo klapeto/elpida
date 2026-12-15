@@ -121,9 +121,9 @@ namespace Elpida::Application
                     "C++ Compilation",
                     {
                         "a60442f2-1bc7-4df6-9d83-18dcda067b51",
-                        2.602483,
+                        2.601548,
                         "b7c330be-90ba-4ac5-a84f-03cd8c77fd85",
-                        32.681941,
+                        32.630578,
                         Generate<CppCompilation>,
                         1,
                         false
@@ -133,7 +133,7 @@ namespace Elpida::Application
                     "Json Parsing",
                     {
                         "cc53b078-75aa-41c0-8885-b381bc1a4bda",
-                        101771410.250273,
+                        101565980.155943,
                         "35f22cbc-16e7-4c35-aebf-029dac328e46",
                         1406965548.0,
                         Generate<JsonParsing>,
@@ -145,9 +145,9 @@ namespace Elpida::Application
                     "Tiled 3D Ray Tracing",
                     {
                         "741299ed-4ef4-4f5b-b42a-9409ed533d6a",
-                        3263049.324697,
+                        3265450.596159,
                         "5d3aea23-bb93-4138-be86-ce77e68f2578",
-                        38327959.644772,
+                        38330319.114223,
                         Generate<TiledRayTracing>,
                         2,
                         false
@@ -157,7 +157,7 @@ namespace Elpida::Application
                     "Regex (Boost)",
                     {
                         "bd0d8849-b988-40ac-9961-5e3528327da3",
-                        122618105.187488,
+                        122746068.517006,
                         "142291f8-3c83-4f1b-ab02-ad1914e08885",
                         1295960755.766355,
                         Generate<Regex>,
@@ -169,9 +169,9 @@ namespace Elpida::Application
                     "Tiled Svg Rasterization",
                     {
                         "22f1fcf8-96e8-4107-a3f2-14e6163a8dcb",
-                        1333328.998711,
+                        1333132.832904,
                         "59f90eb8-c475-4699-ad5d-de9304be44ea",
-                        14611073.837076,
+                        14622888.801382,
                         Generate<TiledSvgRasterization>,
                         3,
                         false
@@ -181,7 +181,7 @@ namespace Elpida::Application
                     "XML Parsing",
                     {
                         "70b7048f-face-4976-b68a-d8cd1004ad33",
-                        188804532.877913,
+                        189328434.117005,
                         "2ac01731-f3de-4fb1-adfc-35937d009097",
                         2861467222.0,
                         Generate<XmlParsing>,
@@ -193,9 +193,9 @@ namespace Elpida::Application
                     "Parallel zlib compression",
                     {
                         "054e0cba-ef9d-4255-a55c-1d2b531b0b7c",
-                        18102242.576112,
+                        18096807.776514,
                         "61ce69fb-b760-4fb6-b476-a7f15ab30c7f",
-                        248878603.492975,
+                        249102792.967381,
                         Generate<ParallelZlibCompression>,
                         4,
                         false
@@ -205,7 +205,7 @@ namespace Elpida::Application
                     "Zlib decompression",
                     {
                         "d40517b1-b39f-4b82-8dc4-b440dd11da1b",
-                        73326580.280572,
+                        73313999.061933,
                         "39d94225-34aa-479b-b9cb-b6e104fb17b9",
                         1265778921.0,
                         Generate<ZlibDecompression>,
@@ -219,7 +219,7 @@ namespace Elpida::Application
                     "SHA-256",
                     {
                         "1556cd49-b0d7-4f61-ae4a-e59e37fde4ab",
-                        93379229.420480,
+                        93417980.675251,
                         "93b2a79f-44e7-4151-8737-3093395b5df9",
                         0.0,
                         Generate<Sha256>,
@@ -232,7 +232,7 @@ namespace Elpida::Application
                     "AES-256-GCM",
                     {
                         "93355ee2-931f-42d9-aedc-9d595bfe6da2",
-                        52489512.958066,
+                        52492870.047770,
                         "7fb597c0-1d38-4521-a4e3-0f7845ad6555",
                         0.0,
                         Generate<AesGcm>,
@@ -245,7 +245,7 @@ namespace Elpida::Application
                     "ECDSA P-256 signing",
                     {
                         "97f2f16b-cb65-49d3-a8b9-a0283f78471a",
-                        320.531685,
+                        320.623417,
                         "602f6ba1-2c50-4a4c-9bbd-9d000a36df99",
                         0.0,
                         Generate<EcdsaSign>,
@@ -258,7 +258,7 @@ namespace Elpida::Application
                     "PNG decoding",
                     {
                         "1c47168c-33a7-4b74-a32c-d4436240c52b",
-                        70940809.729235,
+                        70951880.300865,
                         "b06f7660-0f0f-4317-a6f1-0eb7f34567d7",
                         0.0,
                         Generate<PngDecoding>,
@@ -271,7 +271,7 @@ namespace Elpida::Application
                     "JPEG decoding",
                     {
                         "0689ba9a-e8f7-4717-96e5-f9430c6d5f16",
-                        23786585.039948,
+                        23794351.414194,
                         "65290bbe-cc52-4de4-b3da-3fb4c40bf2d7",
                         0.0,
                         Generate<JpegDecoding>,
@@ -284,7 +284,7 @@ namespace Elpida::Application
                     "Photo filters",
                     {
                         "05a2f24c-5538-485d-bf5b-c933203cb860",
-                        38463095.979740,
+                        38516344.273683,
                         "d8a33e29-5590-4d68-8478-efe1ddf13b51",
                         0.0,
                         Generate<PhotoFilters>,
@@ -297,7 +297,7 @@ namespace Elpida::Application
                     "Spectrogram",
                     {
                         "d6993624-9853-4b4f-afa7-011d026b5776",
-                        16008713.101925,
+                        16030170.287479,
                         "8bae3821-6401-4af7-8abb-e487e570940f",
                         0.0,
                         Generate<Spectrogram>,
@@ -310,7 +310,7 @@ namespace Elpida::Application
                     "Physics simulation",
                     {
                         "dc19a5f6-642d-481c-b7b6-b1b454a23cb3",
-                        157.923318,
+                        157.986525,
                         "f910dec0-ac4d-4ca0-894b-9b149971a9c0",
                         0.0,
                         Generate<PhysicsSimulation>,
@@ -323,7 +323,7 @@ namespace Elpida::Application
                     "Route finding",
                     {
                         "23e28466-5928-4100-8d00-94afddcb8282",
-                        2948.640744,
+                        2945.422077,
                         "857c026c-bab1-496c-8b0e-2c9ffa561829",
                         0.0,
                         Generate<RouteFinding>,
@@ -336,7 +336,7 @@ namespace Elpida::Application
                     "FLAC decoding",
                     {
                         "f75394c8-e6b7-42f3-96bc-28e93a04a7ae",
-                        100731409.128143,
+                        114401442.339646,
                         "8cb928b5-af90-4801-9825-828d45da188d",
                         0.0,
                         Generate<FlacDecoding>,
@@ -349,7 +349,7 @@ namespace Elpida::Application
                     "SQLite",
                     {
                         "b21ed203-f60a-411a-a305-cbc079bb5da0",
-                        14065.947211,
+                        14066.258003,
                         "5cd8554d-c054-4bc9-8d28-6044c504d426",
                         0.0,
                         Generate<Sqlite>,
@@ -362,7 +362,7 @@ namespace Elpida::Application
                     "JavaScript",
                     {
                         "b8a53be6-7912-4437-a3ab-4e1cef13d721",
-                        355081.645660,
+                        355282.843756,
                         "15e04b6d-3d5c-453a-a8bd-b96f8dfd03b0",
                         0.0,
                         Generate<JavaScript>,
