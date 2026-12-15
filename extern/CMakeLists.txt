@@ -56,21 +56,23 @@ endif ()
 # and without runtime CPU detection, so every target runs the same C code.
 
 # Copies a source file into the build directory, replacing each FIND text (which must be there) with its REPLACE text:
-# for the few changes Windows XP needs, so the submodules stay as upstream has them.
+# for the few changes Windows XP and code parity need, so the submodules stay as upstream has them.
 # elpida_copy_with_changes(<input> <output> [<find> <replace>]...)
 function(elpida_copy_with_changes INPUT OUTPUT)
     file(READ "${INPUT}" CONTENT)
-    set(CHANGES ${ARGN})
-    list(LENGTH CHANGES CHANGE_ITEMS)
-    while (CHANGE_ITEMS GREATER 0)
-        list(POP_FRONT CHANGES FIND REPLACE)
-        string(FIND "${CONTENT}" "${FIND}" POSITION)
-        if (POSITION EQUAL -1)
-            message(FATAL_ERROR "${INPUT} changed: \"${FIND}\" was not found")
-        endif ()
-        string(REPLACE "${FIND}" "${REPLACE}" CONTENT "${CONTENT}")
-        list(LENGTH CHANGES CHANGE_ITEMS)
-    endwhile ()
+    # Each pair is read from ARGV<n>, not from the ARGN list, so texts may contain semicolons (C code)
+    if (ARGC GREATER 2)
+        math(EXPR LAST_FIND "${ARGC} - 2")
+        foreach (FIND_INDEX RANGE 2 ${LAST_FIND} 2)
+            math(EXPR REPLACE_INDEX "${FIND_INDEX} + 1")
+            set(FIND "${ARGV${FIND_INDEX}}")
+            string(FIND "${CONTENT}" "${FIND}" POSITION)
+            if (POSITION EQUAL -1)
+                message(FATAL_ERROR "${INPUT} changed: \"${FIND}\" was not found")
+            endif ()
+            string(REPLACE "${FIND}" "${ARGV${REPLACE_INDEX}}" CONTENT "${CONTENT}")
+        endforeach ()
+    endif ()
     # configure_file only rewrites the copy when it changed, so it is not rebuilt at every configure
     file(WRITE "${OUTPUT}.tmp" "${CONTENT}")
     configure_file("${OUTPUT}.tmp" "${OUTPUT}" COPYONLY)
@@ -82,9 +84,16 @@ endfunction()
 add_library(stb-image INTERFACE)
 target_include_directories(stb-image INTERFACE ${ELPIDA_EXTERN_PATH}/stb)
 
-# dr_flac (FLAC decoding): header only, the implementation is compiled in src/Benchmarks/Audio/DrFlac.c
+# dr_flac (FLAC decoding): header only, the implementation is compiled in src/Benchmarks/Audio/DrFlac.c. Its leading-zero
+# count (the bit reader, for most samples) is made the same source on every target: its aarch64 code (a zero check and
+# __builtin_clzll, or __builtin_clzl with the 32-bit cache), which compiles to CLZ on ARM and BSR on x86. Upstream uses
+# CLZ on ARM, but on x86 only LZCNT after a cpuid check, which DR_FLAC_NO_SIMD leaves out, so x86 got its C table
+# instead (13% slower on the 10900K: docs/development/spread-sweep-results/flac-clz-10900k-2026-12-15).
+elpida_copy_with_changes(${ELPIDA_EXTERN_PATH}/dr-libs/dr_flac.h ${CMAKE_CURRENT_BINARY_DIR}/dr-libs/dr_flac.h
+        "static DRFLAC_INLINE drflac_uint32 drflac__clz(drflac_cache_t x)\n{\n"
+        "static DRFLAC_INLINE drflac_uint32 drflac__clz(drflac_cache_t x)\n{\n    /* Elpida: the same code on every target (extern/CMakeLists.txt) */\n    if (x == 0) {\n        return sizeof(x)*8;\n    }\n#ifdef DRFLAC_64BIT\n    return (drflac_uint32)__builtin_clzll((drflac_uint64)x);\n#else\n    return (drflac_uint32)__builtin_clzl((drflac_uint32)x);\n#endif\n\n")
 add_library(dr-flac INTERFACE)
-target_include_directories(dr-flac INTERFACE ${ELPIDA_EXTERN_PATH}/dr-libs)
+target_include_directories(dr-flac INTERFACE ${CMAKE_CURRENT_BINARY_DIR}/dr-libs)
 
 # Box2D (physics simulation): its scalar code path; the SSE2/AVX2/NEON paths are chosen per target and AVX2 by cpuid.
 # Windows XP: the semaphore of its thread scheduler (not used with one worker) is created with CreateSemaphoreW instead

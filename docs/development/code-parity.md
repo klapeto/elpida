@@ -151,7 +151,7 @@ working set: 17.9 ns with THP (70 MB on huge pages), 24.2 ns without. Windows us
 | OpenSSL 3.6.0 (`no-asm`) | Encryption | Clean: no CPU dispatch. `BN_ULONG` is 32/64-bit per target (unavoidable). |
 | zlib 1.3.1 | Compression, PNG | Clean |
 | libpng 1.6.50 | Image | Clean: `PNG_HARDWARE_OPTIMIZATIONS` is `OFF` |
-| stb_image 2.34, dr_flac 0.13.5 | Image (JPEG), Audio | Clean with their SIMD off, except dr_flac's leading-zero count: CLZ on ARM, C on x86 |
+| stb_image 2.34, dr_flac 0.13.5 | Image (JPEG), Audio | Clean with their SIMD off; dr_flac's leading-zero count made the same source on every target (CLZ on ARM, BSR on x86; third-party-libraries.md) |
 | Box2D 3.2.0, SQLite 3.55.0, QuickJS-ng 0.18.0 | Math (physics), Database, Scripting | Clean: scalar Box2D, no CPU detection |
 | boost-regex | Web | Minor: locale/ctype comes from libc++'s per-OS backend |
 | libc++ 21.1 | everything | Same version on every target of one build: 21.1.0 in the CI, 21.1.8 in local builds ([toolchain.md](toolchain.md)). `<cmath>` builtins handled (see above). `<random>` distributions not handled yet. |

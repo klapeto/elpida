@@ -1,0 +1,10 @@
+2867a2868,2876
+>     /* TEST ONLY (Elpida, not committed): the aarch64 path's code on every target */
+>     if (x == 0) {
+>         return sizeof(x)*8;
+>     }
+> #ifdef DRFLAC_64BIT
+>     return (drflac_uint32)__builtin_clzll((drflac_uint64)x);
+> #else
+>     return (drflac_uint32)__builtin_clzl((drflac_uint32)x);
+> #endif

@@ -1,0 +1,8 @@
+== results.csv
+ci1260  n=20 median 100.871 MB/s, min 98.715, max 100.943, spread 2.21%, / local 1.0001
+local   n=20 median 100.859 MB/s, min 100.166, max 100.934, spread 0.76%, / local 1.0000
+lzcnt   n=20 median 114.321 MB/s, min 113.872, max 114.456, spread 0.51%, / local 1.1335
+== bsr/results.csv
+local   n=20 median 100.871 MB/s, min 97.941, max 100.938, spread 2.97%, / local 1.0000
+lzcnt   n=20 median 114.397 MB/s, min 110.385, max 114.455, spread 3.56%, / local 1.1341
+bsr     n=20 median 114.431 MB/s, min 110.591, max 114.524, spread 3.44%, / local 1.1344

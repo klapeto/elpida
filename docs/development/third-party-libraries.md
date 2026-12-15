@@ -132,9 +132,13 @@ the submodules stay as upstream has them. Each new executable's i386 imports wer
   `STBI_NEON` is set) and `STBI_ONLY_JPEG`.
 - **dr_flac 0.13.5** (`extern/dr-libs`, public domain or MIT-0; FLAC decoding). Compiled in
   `src/Benchmarks/Audio/DrFlac.c` with `DR_FLAC_NO_SIMD`, which removes its SSE2/SSE4.1/NEON paths and its `cpuid` checks.
-  One per-architecture difference stays: counting leading zeros (in its bit reader) uses the CLZ instruction on ARM,
-  where every core has it, and a C table lookup on x86, because x86's `LZCNT` is not in the baseline and dr_flac only
-  uses it after a `cpuid` check (left out with `DR_FLAC_NO_SIMD`). Not changed (it would need a patch).
+  Counting leading zeros (in its bit reader, for most samples) is changed in a copy of `dr_flac.h` in the build
+  directory (`extern/CMakeLists.txt`, 2026-12-15). Upstream uses the CLZ instruction on ARM (inline assembly on
+  armv7, `__builtin_clzll` on aarch64), but on x86 only `LZCNT` after a `cpuid` check, which `DR_FLAC_NO_SIMD` leaves
+  out, so x86 got a C table lookup, 13% slower on the 10900K. The copy uses its aarch64 code on every target: a zero
+  check and `__builtin_clzll` (`__builtin_clzl` with the 32-bit cache of i386 and armv7). That compiles to CLZ on ARM
+  and `BSR` on x86, which every x86 CPU has
+  ([flac-clz-10900k-2026-12-15](spread-sweep-results/flac-clz-10900k-2026-12-15/README.md)).
 - **Box2D v3.2.0** (`extern/box2d`, MIT; Physics simulation). `BOX2D_DISABLE_SIMD`: the scalar math instead of SSE2 on
   x86, AVX2 when `cpuid` reports it, and NEON on aarch64. The benchmark uses one worker, so no threads.
   Windows XP: `timer.c`'s semaphore (for its thread scheduler, not created with one worker) uses `CreateSemaphoreW`

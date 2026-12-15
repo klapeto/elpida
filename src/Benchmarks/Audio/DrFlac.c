@@ -16,9 +16,9 @@
  */
 
 // The dr_flac implementation for the FLAC decoding benchmark, from memory, without its SSE2/SSE4.1/NEON code (which it
-// selects per target and, on x86, by cpuid at runtime). On x86 this also leaves out the LZCNT instruction (selected by
-// cpuid), so x86 counts leading zeros in C while ARM uses its CLZ instruction
-// (docs/development/third-party-libraries.md)
+// selects per target and, on x86, by cpuid at runtime). dr_flac.h is a copy in the build directory whose leading-zero
+// count is the same source on every target: CLZ on ARM, BSR on x86 (extern/CMakeLists.txt,
+// docs/development/third-party-libraries.md)
 #define DR_FLAC_IMPLEMENTATION
 #define DR_FLAC_NO_STDIO
 #define DR_FLAC_NO_OGG
