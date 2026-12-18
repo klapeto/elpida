@@ -1,0 +1,11 @@
+benchmark,unit,mode,run,result
+"FLAC decoding (Single thread)",B,pinned,1,202607241.06468073
+"FLAC decoding (Single thread)",B,scheduled,1,202166342.61811885
+"FLAC decoding (Single thread)",B,scheduled,2,202413801.41528016
+"FLAC decoding (Single thread)",B,pinned,2,202681890.14620745
+"FLAC decoding (Single thread)",B,pinned,3,202645373.07102907
+"FLAC decoding (Single thread)",B,scheduled,3,202323444.06183904
+"FLAC decoding (Single thread)",B,scheduled,4,202714957.65193307
+"FLAC decoding (Single thread)",B,pinned,4,202704670.16405532
+"FLAC decoding (Single thread)",B,pinned,5,202664210.19570252
+"FLAC decoding (Single thread)",B,scheduled,5,202373542.89784232

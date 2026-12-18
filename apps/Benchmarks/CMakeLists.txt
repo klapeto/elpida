@@ -48,6 +48,8 @@ if (ELPIDA_ENABLE_BENCHMARKS)
             "Performs database benchmarks and outputs the results" elpida-entry-point)
     AddBenchmarkExecutable(scripting-benchmarks elpida-scripting-benchmarks "Elpida Scripting Benchmarks"
             "Performs scripting benchmarks and outputs the results" elpida-entry-point)
+    AddBenchmarkExecutable(games-benchmarks elpida-games-benchmarks "Elpida Games Benchmarks"
+            "Performs games benchmarks and outputs the results" elpida-entry-point)
 endif ()
 
 if (ELPIDA_ENABLE_STDLIB_BENCHMARKS)

@@ -1,0 +1,58 @@
+current benchmarks: 20, candidates: 9
+== Run-to-run spread of the candidates (max-min over median, %)
+  zstd decompression               K10 0.75  P 0.36  E 1.67  Pi386 1.70  PR 0.48
+  xz decompression                 K10 0.02  P 0.27  E 0.90  Pi386 0.45  PR 0.89
+  Chess search                     K10 0.41  P 0.19  E 0.53  Pi386 0.28  PR 0.63
+  Text shaping                     K10 0.58  P 0.30  E 0.70  Pi386 0.19  PR 0.35
+  H.264 decoding                   K10 0.26  P 0.31  E 0.40  Pi386 0.59  PR 0.45
+  H.264 encoding                   K10 0.14  P 0.18  E 0.26  Pi386 0.34  PR 0.25
+  Opus encoding                    K10 0.04  P 0.42  E 0.49  Pi386 0.25  PR 0.29
+  WebP encoding                    K10 0.14  P 0.26  E 0.25  Pi386 0.17  PR 0.25
+  Image classification             K10 0.45  P 0.23  E 0.10  Pi386 0.25  PR 0.16
+  H.264 encoding (MT)              K10 0.83  P 2.13  E 2.07  Pi386 4.81  PR 0.47
+
+== Deviation (ratio / geometric mean of the 20 current benchmarks' ratios)
+  benchmark                                  K10/P             E/P        PR/Pi386
+  AES-256-GCM                                0.822           1.000           1.173
+  C++ Compilation                            1.029           0.969           0.775
+  ECDSA P-256 signing                        0.670           0.779           0.932
+  FLAC decoding                              1.092           1.161           0.891
+  JPEG decoding                              1.061           1.006           1.149
+  JavaScript                                 1.154           1.011           1.022
+  Json Parsing                               1.017           1.092           0.590
+  PNG decoding                               1.184           1.091           1.619
+  Parallel zlib compression                  1.363           0.979           1.782
+  Photo filters                              0.855           1.030           0.738
+  Physics simulation                         0.913           0.953           0.663
+  Regex (Boost)                              0.873           0.970           1.041
+  Route finding                              1.164           0.971           1.274
+  SHA-256                                    0.851           1.048           1.179
+  SQLite                                     1.042           1.018           0.971
+  Spectrogram                                1.021           0.909           0.758
+  Tiled 3D Ray Tracing                       0.956           0.975           0.646
+  Tiled Svg Rasterization                    0.870           0.838           0.805
+  XML Parsing                                1.060           1.085           1.136
+  Zlib decompression                         1.268           1.210           1.989
+* zstd decompression                         1.092           1.166           0.852
+* xz decompression                           1.288           1.247           1.518
+* Chess search                               1.175           1.249           0.978
+* Text shaping                               1.104           1.017           1.263
+* H.264 decoding                             1.039           1.087           0.838
+* H.264 encoding                             1.025           1.065           0.929
+* Opus encoding                              1.028           0.985           1.054
+* WebP encoding                              1.129           1.098           1.342
+* Image classification                       0.632           0.772           0.636
+
+== Each candidate: nearest current benchmarks and nearest other candidate (distance %)
+  zstd decompression       FLAC decoding 2.6, SQLite 11.2, C++ Compilation 12.5  | H.264 decoding 5.1
+  xz decompression         PNG decoding 9.8, Zlib decompression 15.7, Parallel zlib compression 17.1  | WebP encoding 12.8
+  Chess search             FLAC decoding 8.0, JavaScript 12.5, XML Parsing 13.3  | zstd decompression 9.8
+  Text shaping             Route finding 4.1, JPEG decoding 6.0, XML Parsing 7.5  | WebP encoding 5.8
+  H.264 decoding           FLAC decoding 5.9, C++ Compilation 8.1, SQLite 9.3  | zstd decompression 5.1
+  H.264 encoding           SQLite 3.7, FLAC decoding 6.6, JavaScript 9.3  | H.264 decoding 6.1
+  Opus encoding            SQLite 5.2, JPEG decoding 5.5, JavaScript 7.1  | H.264 encoding 8.5
+  WebP encoding            Route finding 7.9, XML Parsing 10.3, JPEG decoding 10.9  | Text shaping 5.8
+  Image classification     ECDSA P-256 signing 22.4, Tiled Svg Rasterization 23.4, Physics simulation 24.6  | H.264 decoding 38.3
+
+== Nearest-neighbour distance within the 20 current benchmarks, for comparison
+  median 7.3, range 3.3-17.9

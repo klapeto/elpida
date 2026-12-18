@@ -1,0 +1,148 @@
+== K10/P: geometric mean of the ratios 0.5168
+  ECDSA P-256 signing          ratio   0.3460   / mean 0.670
+  AES-256-GCM                  ratio   0.4247   / mean 0.822
+  SHA-256                      ratio   0.4400   / mean 0.851
+  Photo filters                ratio   0.4417   / mean 0.855
+  Tiled Svg Rasterization      ratio   0.4497   / mean 0.870
+  Regex (Boost)                ratio   0.4510   / mean 0.873
+  Physics simulation           ratio   0.4719   / mean 0.913
+  Tiled 3D Ray Tracing         ratio   0.4943   / mean 0.956
+  Json Parsing                 ratio   0.5257   / mean 1.017
+  Spectrogram                  ratio   0.5278   / mean 1.021
+  C++ Compilation              ratio   0.5319   / mean 1.029
+  SQLite                       ratio   0.5387   / mean 1.042
+  XML Parsing                  ratio   0.5477   / mean 1.060
+  JPEG decoding                ratio   0.5482   / mean 1.061
+  FLAC decoding                ratio   0.5645   / mean 1.092
+  JavaScript                   ratio   0.5966   / mean 1.154
+  Route finding                ratio   0.6017   / mean 1.164
+  PNG decoding                 ratio   0.6119   / mean 1.184
+  Zlib decompression           ratio   0.6554   / mean 1.268
+  Parallel zlib compression    ratio   0.7044   / mean 1.363
+
+== E/P: geometric mean of the ratios 0.5980
+  ECDSA P-256 signing          ratio   0.4659   / mean 0.779
+  Tiled Svg Rasterization      ratio   0.5014   / mean 0.838
+  Spectrogram                  ratio   0.5439   / mean 0.909
+  Physics simulation           ratio   0.5702   / mean 0.953
+  C++ Compilation              ratio   0.5794   / mean 0.969
+  Regex (Boost)                ratio   0.5799   / mean 0.970
+  Route finding                ratio   0.5806   / mean 0.971
+  Tiled 3D Ray Tracing         ratio   0.5832   / mean 0.975
+  Parallel zlib compression    ratio   0.5856   / mean 0.979
+  AES-256-GCM                  ratio   0.5979   / mean 1.000
+  JPEG decoding                ratio   0.6014   / mean 1.006
+  JavaScript                   ratio   0.6047   / mean 1.011
+  SQLite                       ratio   0.6089   / mean 1.018
+  Photo filters                ratio   0.6159   / mean 1.030
+  SHA-256                      ratio   0.6268   / mean 1.048
+  XML Parsing                  ratio   0.6487   / mean 1.085
+  PNG decoding                 ratio   0.6524   / mean 1.091
+  Json Parsing                 ratio   0.6528   / mean 1.092
+  FLAC decoding                ratio   0.6943   / mean 1.161
+  Zlib decompression           ratio   0.7233   / mean 1.210
+
+== PR/Pi386: geometric mean of the ratios 0.1332
+  Json Parsing                 ratio   0.0786   / mean 0.590
+  Tiled 3D Ray Tracing         ratio   0.0860   / mean 0.646
+  Physics simulation           ratio   0.0883   / mean 0.663
+  Photo filters                ratio   0.0983   / mean 0.738
+  Spectrogram                  ratio   0.1010   / mean 0.758
+  C++ Compilation              ratio   0.1032   / mean 0.775
+  Tiled Svg Rasterization      ratio   0.1072   / mean 0.805
+  FLAC decoding                ratio   0.1187   / mean 0.891
+  ECDSA P-256 signing          ratio   0.1242   / mean 0.932
+  SQLite                       ratio   0.1293   / mean 0.971
+  JavaScript                   ratio   0.1362   / mean 1.022
+  Regex (Boost)                ratio   0.1387   / mean 1.041
+  XML Parsing                  ratio   0.1514   / mean 1.136
+  JPEG decoding                ratio   0.1531   / mean 1.149
+  AES-256-GCM                  ratio   0.1563   / mean 1.173
+  SHA-256                      ratio   0.1571   / mean 1.179
+  Route finding                ratio   0.1697   / mean 1.274
+  PNG decoding                 ratio   0.2157   / mean 1.619
+  Parallel zlib compression    ratio   0.2374   / mean 1.782
+  Zlib decompression           ratio   0.2650   / mean 1.989
+
+== CM/Pi386: geometric mean of the ratios 0.1021
+  Physics simulation           ratio   0.0402   / mean 0.394
+  Tiled 3D Ray Tracing         ratio   0.0580   / mean 0.568
+  Spectrogram                  ratio   0.0662   / mean 0.648
+  Photo filters                ratio   0.0680   / mean 0.666
+  Tiled Svg Rasterization      ratio   0.0839   / mean 0.822
+  JPEG decoding                ratio   0.0863   / mean 0.845
+  SHA-256                      ratio   0.0917   / mean 0.898
+  AES-256-GCM                  ratio   0.0981   / mean 0.960
+  SQLite                       ratio   0.0984   / mean 0.963
+  Regex (Boost)                ratio   0.1058   / mean 1.036
+  Json Parsing                 ratio   0.1068   / mean 1.045
+  C++ Compilation              ratio   0.1095   / mean 1.072
+  JavaScript                   ratio   0.1231   / mean 1.205
+  ECDSA P-256 signing          ratio   0.1238   / mean 1.212
+  XML Parsing                  ratio   0.1300   / mean 1.273
+  PNG decoding                 ratio   0.1379   / mean 1.350
+  Route finding                ratio   0.1428   / mean 1.398
+  Zlib decompression           ratio   0.1914   / mean 1.874
+  Parallel zlib compression    ratio   0.2401   / mean 2.351
+
+== Deviation (ratio / geometric mean of the comparison)
+  benchmark                                K10/P               E/P          PR/Pi386          CM/Pi386
+  AES-256-GCM                              0.822             1.000             1.173             0.960
+  C++ Compilation                          1.029             0.969             0.775             1.072
+  ECDSA P-256 signing                      0.670             0.779             0.932             1.212
+  FLAC decoding                            1.092             1.161             0.891                 -
+  JPEG decoding                            1.061             1.006             1.149             0.845
+  JavaScript                               1.154             1.011             1.022             1.205
+  Json Parsing                             1.017             1.092             0.590             1.045
+  PNG decoding                             1.184             1.091             1.619             1.350
+  Parallel zlib compression                1.363             0.979             1.782             2.351
+  Photo filters                            0.855             1.030             0.738             0.666
+  Physics simulation                       0.913             0.953             0.663             0.394
+  Regex (Boost)                            0.873             0.970             1.041             1.036
+  Route finding                            1.164             0.971             1.274             1.398
+  SHA-256                                  0.851             1.048             1.179             0.898
+  SQLite                                   1.042             1.018             0.971             0.963
+  Spectrogram                              1.021             0.909             0.758             0.648
+  Tiled 3D Ray Tracing                     0.956             0.975             0.646             0.568
+  Tiled Svg Rasterization                  0.870             0.838             0.805             0.822
+  XML Parsing                              1.060             1.085             1.136             1.273
+  Zlib decompression                       1.268             1.210             1.989             1.874
+
+== Nearest benchmark (distance: RMS difference of the deviations, %)
+  AES-256-GCM                  SHA-256 4.5, Regex (Boost) 7.8, JPEG decoding 14.3
+  C++ Compilation              SQLite 12.7, FLAC decoding 13.6, Json Parsing 14.9
+  ECDSA P-256 signing          Regex (Boost) 19.7, AES-256-GCM 23.0, Tiled Svg Rasterization 24.8
+  FLAC decoding                SQLite 9.4, JavaScript 11.7, C++ Compilation 13.6
+  JPEG decoding                SQLite 10.7, SHA-256 11.7, AES-256-GCM 14.3
+  JavaScript                   XML Parsing 8.1, FLAC decoding 11.7, SQLite 12.6
+  Json Parsing                 C++ Compilation 14.9, FLAC decoding 24.4, Tiled Svg Rasterization 24.9
+  PNG decoding                 Route finding 13.5, XML Parsing 18.8, Zlib decompression 20.3
+  Parallel zlib compression    Zlib decompression 16.8, PNG decoding 29.5, Route finding 31.9
+  Photo filters                Spectrogram 11.0, Tiled 3D Ray Tracing 12.1, Tiled Svg Rasterization 15.4
+  Physics simulation           Tiled 3D Ray Tracing 18.5, FLAC decoding 23.0, Spectrogram 26.5
+  Regex (Boost)                AES-256-GCM 7.8, SHA-256 10.3, SQLite 10.5
+  Route finding                XML Parsing 10.4, JavaScript 13.4, PNG decoding 13.5
+  SHA-256                      AES-256-GCM 4.5, Regex (Boost) 10.3, JPEG decoding 11.7
+  SQLite                       FLAC decoding 9.4, Regex (Boost) 10.5, JPEG decoding 10.7
+  Spectrogram                  Photo filters 11.0, Tiled 3D Ray Tracing 11.4, Tiled Svg Rasterization 15.2
+  Tiled 3D Ray Tracing         Spectrogram 11.4, Photo filters 12.1, Physics simulation 18.5
+  Tiled Svg Rasterization      Spectrogram 15.2, Photo filters 15.4, C++ Compilation 17.4
+  XML Parsing                  JavaScript 8.1, Route finding 10.4, FLAC decoding 14.7
+  Zlib decompression           Parallel zlib compression 16.8, PNG decoding 20.3, Route finding 29.2
+
+== Closest pairs
+    4.5  AES-256-GCM / SHA-256
+    7.8  AES-256-GCM / Regex (Boost)
+    8.1  JavaScript / XML Parsing
+    9.4  FLAC decoding / SQLite
+   10.3  Regex (Boost) / SHA-256
+   10.4  Route finding / XML Parsing
+   10.5  Regex (Boost) / SQLite
+   10.7  JPEG decoding / SQLite
+   11.0  Photo filters / Spectrogram
+   11.4  Spectrogram / Tiled 3D Ray Tracing
+   11.7  JPEG decoding / SHA-256
+   11.7  FLAC decoding / JavaScript
+   12.1  Photo filters / Tiled 3D Ray Tracing
+   12.6  JavaScript / SQLite
+   12.7  C++ Compilation / SQLite

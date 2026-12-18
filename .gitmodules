@@ -25,3 +25,6 @@
 [submodule "extern/quickjs-ng"]
 	path = extern/quickjs-ng
 	url = https://github.com/quickjs-ng/quickjs.git
+[submodule "extern/stockfish"]
+	path = extern/stockfish
+	url = https://github.com/official-stockfish/Stockfish.git

@@ -154,6 +154,30 @@ the submodules stay as upstream has them. Each new executable's i386 imports wer
   (`CONFIG_ATOMICS`) and the helpers are not compiled (`JS_HAVE_THREADS 0`). The benchmark's JavaScript (marked and
   acorn) does not use `Atomics`.
 
+## Libraries of the trial benchmarks (2026-12-17)
+
+Added for the trial of Xz decompression and Chess search, the two candidates of
+[candidates-2026-12-16](spread-sweep-results/candidates-2026-12-16/README.md) that differ most from the 20-benchmark
+set ([trial-xz-chess-2026-12-17](spread-sweep-results/trial-xz-chess-2026-12-17/README.md)). Chess search was kept
+(2026-12-18); Xz decompression and liblzma were removed again (that record has its build settings). Built in
+`extern/CMakeLists.txt` with no changes to the sources.
+
+- **Stockfish 11** (`extern/stockfish`, GPL-3.0 like Elpida; Chess search). The last release with only the classical
+  evaluation, so no neural network file and no SIMD inference. Built without `USE_POPCNT`/`USE_PEXT` (its software
+  popcount and multiply magics, as its Makefile's general builds) and without `main.cpp`. `__builtin_ctzll`,
+  `__builtin_clzll` and `__builtin_prefetch` compile per ISA (BSF/BSR, RBIT/CLZ, prefetch instructions).
+  - `IS_64BIT` is defined on every target. Upstream defines it only on 64-bit targets and uses another source path on
+    32-bit ones (other magic seeds, the index from two 32-bit multiplies). With it everywhere, i386 and armv7 compile the
+    64-bit multiply to 32-bit multiplies, slower than an upstream 32-bit build. The search is the same on every target:
+    the benchmark checks the node count (1,208,996), and i386 and x86_64 match.
+  - Windows XP: its processor group code finds `GetLogicalProcessorInformationEx` and `SetThreadGroupAffinity` with
+    `GetProcAddress` and only binds when more than 8 threads are set. Its threads are winpthreads threads on MinGW.
+  - Threads: the benchmark runs the search on the measured thread (it does `ThreadPool::start_thinking()`'s setup
+    itself and calls `MainThread::search()`), so it is pinned like the other single-thread benchmarks on every OS.
+    Stockfish's own pool thread is created and stays idle. Windows does not give new threads the creating thread's
+    affinity, so searching on that thread would have run unpinned. Clearing the hash table (`TT::clear()`, each
+    iteration) still starts one short thread that zeroes the 4 MB table.
+
 ## libc++ 21.1
 
 All targets use llvm-mingw's `-stdlib=libc++ -rtlib=compiler-rt -unwindlib=libunwind` (`linux-common.cfg`,

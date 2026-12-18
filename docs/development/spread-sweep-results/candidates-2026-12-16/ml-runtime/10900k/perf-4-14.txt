@@ -1,0 +1,8 @@
+# started on Thu Dec 17 14:28:50 2026
+
+18605742624,,cycles,3370139016,66.00,,
+71442496923,,instructions,4213981402,83.00,,
+213572,,offcore_requests.l3_miss_demand_data_rd,4213925152,83.00,,
+26737227,,cycle_activity.stalls_l3_miss,4213867269,83.00,,
+141888608,,cycle_activity.stalls_l2_miss,4214409484,83.00,,
+461624025,,l2_rqsts.miss,4214869171,83.00,,

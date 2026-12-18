@@ -1,0 +1,5 @@
+start 2026-12-17 12:45:17
+x86_64
+ 12:45:17 up 46 min,  2 users,  load average: 0,00, 0,00, 0,00
+EV=cycles,instructions,offcore_requests.l3_miss_demand_data_rd,cycle_activity.stalls_l3_miss,cycle_activity.stalls_l2_miss,l2_rqsts.miss
+end 2026-12-17 12:46:36

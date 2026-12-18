@@ -26,10 +26,11 @@ Contents:
   19. Box2D 3.2.0
   20. SQLite 3.55.0
   21. QuickJS-ng 0.18.0
-  22. marked 18.4.1
-  23. acorn 8.19.2
-  24. Benchmark input data
-  25. Shared libraries bundled in the Linux packages
+  22. Stockfish 11
+  23. marked 18.4.1
+  24. acorn 8.19.2
+  25. Benchmark input data
+  26. Shared libraries bundled in the Linux packages
 
 
 ===============================================================================
@@ -3014,7 +3015,26 @@ THE SOFTWARE.
 
 
 ===============================================================================
-22. marked 18.4.1
+22. Stockfish 11
+===============================================================================
+
+Used by the Chess search benchmark.
+https://stockfishchess.org/  https://github.com/official-stockfish/Stockfish
+
+Copyright (C) 2004-2008 Tord Romstad (Glaurung author)
+Copyright (C) 2008-2015 Marco Costalba, Joona Kiiski, Tord Romstad
+Copyright (C) 2015-2020 Marco Costalba, Joona Kiiski, Gary Linscott, Tord Romstad
+
+Stockfish is free software: you can redistribute it and/or modify it under the
+terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version. The license text is the one of Elpida (the LICENSE file). Its source
+is in the Elpida source repository (extern/stockfish, tag sf_11) and at the
+address above.
+
+
+===============================================================================
+23. marked 18.4.1
 ===============================================================================
 
 JavaScript run by the JavaScript benchmark (embedded).
@@ -3067,7 +3087,7 @@ This software is provided by the copyright holders and contributors “as is” 
 
 
 ===============================================================================
-23. acorn 8.19.2
+24. acorn 8.19.2
 ===============================================================================
 
 JavaScript run by the JavaScript benchmark (embedded).
@@ -3097,7 +3117,7 @@ THE SOFTWARE.
 
 
 ===============================================================================
-24. Benchmark input data
+25. Benchmark input data
 ===============================================================================
 
 Road data (route finding benchmark)
@@ -3118,7 +3138,7 @@ Public-domain inputs
 
 
 ===============================================================================
-25. Shared libraries bundled in the Linux packages
+26. Shared libraries bundled in the Linux packages
 ===============================================================================
 
 

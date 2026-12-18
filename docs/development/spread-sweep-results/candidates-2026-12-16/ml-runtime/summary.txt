@@ -1,0 +1,13 @@
+== Inferences per second at 224 (medians of 5 runs; onnx2c: medians of 3 runs of ml-memory)
+  core            runtime   onnx2c  speed-up  rt 160/224  rt 112/224
+  10900k           23.753    4.660      5.10       0.978       0.912
+  13600k-p         45.417   14.235      3.19       0.982       0.917
+  13600k-e         29.503    6.578      4.49       0.985       0.921
+  13600k-p-i386    41.708                          0.987       0.921
+  prescott          4.794    1.197      4.00       0.982       0.918
+  Prescott against the 10900K, per-pixel speed: 160 1.005, 112 1.007
+
+== 10900K counters, runtime kernels (medians of 5 runs, whole process)
+  224: IPC 3.85, stalls on L3 miss 0.31%, on L2 miss 0.81%, L3 demand misses per 1000 instr. 0.0060, L2 misses per 1000 instr. 5.65
+  160: IPC 3.83, stalls on L3 miss 0.31%, on L2 miss 0.88%, L3 demand misses per 1000 instr. 0.0058, L2 misses per 1000 instr. 5.88
+  112: IPC 3.84, stalls on L3 miss 0.20%, on L2 miss 0.82%, L3 demand misses per 1000 instr. 0.0035, L2 misses per 1000 instr. 6.44

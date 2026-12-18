@@ -96,3 +96,10 @@ Checked with the CI images (`scripts/docker/ci-build.sh`):
 Not measured: the i386 build on the Prescott and the Celeron M, where `BSR` is slower than on current cores, and armv7.
 New base scores, all 24 from CI build 1263 of this change: [reference-runs/2026-12-15](../../reference-runs/2026-12-15/README.md)
 (FLAC decoding 1.136× the 2026-12-13 base score, the others within 0.3%).
+
+## The Prescott (2026-12-16)
+
+Measured afterwards with build 1263 on the Pentium 4 Prescott
+([overlap-2026-12-16](../overlap-2026-12-16/README.md#side-finding-flac-on-the-prescott-with-bsr)): FLAC decoding with
+`BSR` is 0.919× the C table of build 1000 on the same machine (18.84 against 20.52 MB/s). The other 19 benchmarks are
+within 1.1%. The Pentium 4's `BSR` is slower than the table. Real dr_flac would use the table there too (no LZCNT).

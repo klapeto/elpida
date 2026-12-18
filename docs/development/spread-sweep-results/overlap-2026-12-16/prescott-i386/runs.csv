@@ -1,0 +1,201 @@
+benchmark,unit,mode,run,result
+"AES-256-GCM (Single thread)",B,pinned,1,17639686.395177726
+"AES-256-GCM (Single thread)",B,scheduled,1,16374888.247049289
+"AES-256-GCM (Single thread)",B,scheduled,2,17589726.856971912
+"AES-256-GCM (Single thread)",B,pinned,2,17610166.40176915
+"AES-256-GCM (Single thread)",B,pinned,3,17571548.348006152
+"AES-256-GCM (Single thread)",B,scheduled,3,17633635.912254993
+"AES-256-GCM (Single thread)",B,scheduled,4,17643153.412302878
+"AES-256-GCM (Single thread)",B,pinned,4,17602224.711335231
+"AES-256-GCM (Single thread)",B,pinned,5,17614881.019684229
+"AES-256-GCM (Single thread)",B,scheduled,5,17612022.828969494
+"C++ Compilation (Single thread)",Files,pinned,1,0.44681727104838614
+"C++ Compilation (Single thread)",Files,scheduled,1,0.44550253803017081
+"C++ Compilation (Single thread)",Files,scheduled,2,0.44628044654287585
+"C++ Compilation (Single thread)",Files,pinned,2,0.44559999234439301
+"C++ Compilation (Single thread)",Files,pinned,3,0.44573033006848817
+"C++ Compilation (Single thread)",Files,scheduled,3,0.44452984374202698
+"C++ Compilation (Single thread)",Files,scheduled,4,0.44548206997123369
+"C++ Compilation (Single thread)",Files,pinned,4,0.44662658862122612
+"C++ Compilation (Single thread)",Files,pinned,5,0.4463513467781216
+"C++ Compilation (Single thread)",Files,scheduled,5,0.44561266469650329
+"ECDSA P-256 signing (Single thread)",Signatures,pinned,1,56.7997927573265
+"ECDSA P-256 signing (Single thread)",Signatures,scheduled,1,56.436035718901159
+"ECDSA P-256 signing (Single thread)",Signatures,scheduled,2,56.37243074787613
+"ECDSA P-256 signing (Single thread)",Signatures,pinned,2,56.792430725558496
+"ECDSA P-256 signing (Single thread)",Signatures,pinned,3,56.675327053114593
+"ECDSA P-256 signing (Single thread)",Signatures,scheduled,3,56.439645102035634
+"ECDSA P-256 signing (Single thread)",Signatures,scheduled,4,56.45291261304201
+"ECDSA P-256 signing (Single thread)",Signatures,pinned,4,56.805830555670333
+"ECDSA P-256 signing (Single thread)",Signatures,pinned,5,56.825938419438103
+"ECDSA P-256 signing (Single thread)",Signatures,scheduled,5,56.545962641864172
+"FLAC decoding (Single thread)",B,pinned,1,18844603.57030502
+"FLAC decoding (Single thread)",B,scheduled,1,18830328.65675794
+"FLAC decoding (Single thread)",B,scheduled,2,18857137.882932745
+"FLAC decoding (Single thread)",B,pinned,2,18819929.902885813
+"FLAC decoding (Single thread)",B,pinned,3,18840516.112486113
+"FLAC decoding (Single thread)",B,scheduled,3,18821871.439154092
+"FLAC decoding (Single thread)",B,scheduled,4,18847528.852491457
+"FLAC decoding (Single thread)",B,pinned,4,18828478.922207355
+"FLAC decoding (Single thread)",B,pinned,5,18848393.800077293
+"FLAC decoding (Single thread)",B,scheduled,5,18815113.219195023
+"JPEG decoding (Single thread)",B,pinned,1,6336909.7849512454
+"JPEG decoding (Single thread)",B,scheduled,1,6338534.6238701418
+"JPEG decoding (Single thread)",B,scheduled,2,6339646.1598124476
+"JPEG decoding (Single thread)",B,pinned,2,6328303.6384945316
+"JPEG decoding (Single thread)",B,pinned,3,6343810.8946926221
+"JPEG decoding (Single thread)",B,scheduled,3,6351236.3450840376
+"JPEG decoding (Single thread)",B,scheduled,4,6339077.3187575666
+"JPEG decoding (Single thread)",B,pinned,4,6329417.2136720205
+"JPEG decoding (Single thread)",B,pinned,5,6348799.7683392102
+"JPEG decoding (Single thread)",B,scheduled,5,6333891.5749369888
+"JavaScript (Single thread)",B,pinned,1,75661.051254131758
+"JavaScript (Single thread)",B,scheduled,1,75704.344534468371
+"JavaScript (Single thread)",B,scheduled,2,75636.729481823961
+"JavaScript (Single thread)",B,pinned,2,75792.600274394048
+"JavaScript (Single thread)",B,pinned,3,75736.50087122868
+"JavaScript (Single thread)",B,scheduled,3,75653.496815703256
+"JavaScript (Single thread)",B,scheduled,4,75788.565502990212
+"JavaScript (Single thread)",B,pinned,4,75534.171755431598
+"JavaScript (Single thread)",B,pinned,5,75569.040125089188
+"JavaScript (Single thread)",B,scheduled,5,75622.741623740731
+"Json Parsing (Single thread)",chars,pinned,1,14374232.659465494
+"Json Parsing (Single thread)",chars,scheduled,1,22982640.497138012
+"Json Parsing (Single thread)",chars,scheduled,2,22982676.768364731
+"Json Parsing (Single thread)",chars,pinned,2,23045900.35200993
+"Json Parsing (Single thread)",chars,pinned,3,14376255.123692047
+"Json Parsing (Single thread)",chars,scheduled,3,22805406.825790022
+"Json Parsing (Single thread)",chars,scheduled,4,23090098.170187585
+"Json Parsing (Single thread)",chars,pinned,4,14373377.238598002
+"Json Parsing (Single thread)",chars,pinned,5,23426273.922460824
+"Json Parsing (Single thread)",chars,scheduled,5,23098456.309380725
+"PNG decoding (Single thread)",B,pinned,1,22368789.153543282
+"PNG decoding (Single thread)",B,scheduled,1,22399516.421233896
+"PNG decoding (Single thread)",B,scheduled,2,22420043.852021277
+"PNG decoding (Single thread)",B,pinned,2,22400232.569253866
+"PNG decoding (Single thread)",B,pinned,3,22429074.006760832
+"PNG decoding (Single thread)",B,scheduled,3,22391032.169691876
+"PNG decoding (Single thread)",B,scheduled,4,21566090.864184786
+"PNG decoding (Single thread)",B,pinned,4,22410721.945640922
+"PNG decoding (Single thread)",B,pinned,5,22405764.076224711
+"PNG decoding (Single thread)",B,scheduled,5,22411868.145645767
+"Parallel Zlib Compression (Single thread)",B,pinned,1,5616852.9059029147
+"Parallel Zlib Compression (Single thread)",B,scheduled,1,5636175.8970115446
+"Parallel Zlib Compression (Single thread)",B,scheduled,2,5624775.0060347775
+"Parallel Zlib Compression (Single thread)",B,pinned,2,5608093.5187954251
+"Parallel Zlib Compression (Single thread)",B,pinned,3,5637927.1231678724
+"Parallel Zlib Compression (Single thread)",B,scheduled,3,5646933.8651060592
+"Parallel Zlib Compression (Single thread)",B,scheduled,4,5653195.5317766294
+"Parallel Zlib Compression (Single thread)",B,pinned,4,5653183.8259471413
+"Parallel Zlib Compression (Single thread)",B,pinned,5,5645315.6985412901
+"Parallel Zlib Compression (Single thread)",B,scheduled,5,5640579.723331064
+"Photo filters (Single thread)",B,pinned,1,8296191.0642340006
+"Photo filters (Single thread)",B,scheduled,1,8311497.3373838309
+"Photo filters (Single thread)",B,scheduled,2,8309234.0519516496
+"Photo filters (Single thread)",B,pinned,2,8295384.2296892377
+"Photo filters (Single thread)",B,pinned,3,8300168.0393698784
+"Photo filters (Single thread)",B,scheduled,3,8310940.5274449578
+"Photo filters (Single thread)",B,scheduled,4,8306020.8378209155
+"Photo filters (Single thread)",B,pinned,4,8284785.9717263132
+"Photo filters (Single thread)",B,pinned,5,8301778.9851388047
+"Photo filters (Single thread)",B,scheduled,5,8304142.0508551905
+"Physics simulation (Single thread)",Simulations,pinned,1,28.798310599993176
+"Physics simulation (Single thread)",Simulations,scheduled,1,28.771495367053365
+"Physics simulation (Single thread)",Simulations,scheduled,2,28.371105971590598
+"Physics simulation (Single thread)",Simulations,pinned,2,28.289470140095009
+"Physics simulation (Single thread)",Simulations,pinned,3,28.34684839742232
+"Physics simulation (Single thread)",Simulations,scheduled,3,28.255370328983386
+"Physics simulation (Single thread)",Simulations,scheduled,4,28.259234943079214
+"Physics simulation (Single thread)",Simulations,pinned,4,29.224568677244068
+"Physics simulation (Single thread)",Simulations,pinned,5,28.822201717666626
+"Physics simulation (Single thread)",Simulations,scheduled,5,29.205060756804624
+"Regex (Single thread)",Chars,pinned,1,34668832.937983803
+"Regex (Single thread)",Chars,scheduled,1,34311194.932236165
+"Regex (Single thread)",Chars,scheduled,2,34531492.335050754
+"Regex (Single thread)",Chars,pinned,2,34686184.691594578
+"Regex (Single thread)",Chars,pinned,3,34347023.149200045
+"Regex (Single thread)",Chars,scheduled,3,34604482.60233333
+"Regex (Single thread)",Chars,scheduled,4,34314664.085279308
+"Regex (Single thread)",Chars,pinned,4,34634944.000121579
+"Regex (Single thread)",Chars,pinned,5,34656329.795201756
+"Regex (Single thread)",Chars,scheduled,5,34608784.432960011
+"Route finding (Single thread)",Routes,pinned,1,644.39216314938892
+"Route finding (Single thread)",Routes,scheduled,1,656.03138952256757
+"Route finding (Single thread)",Routes,scheduled,2,654.65178088275013
+"Route finding (Single thread)",Routes,pinned,2,639.95143759919313
+"Route finding (Single thread)",Routes,pinned,3,645.90405023046026
+"Route finding (Single thread)",Routes,scheduled,3,655.79582984565923
+"Route finding (Single thread)",Routes,scheduled,4,651.18868860428347
+"Route finding (Single thread)",Routes,pinned,4,645.27188652641303
+"Route finding (Single thread)",Routes,pinned,5,638.49810090003973
+"Route finding (Single thread)",Routes,scheduled,5,654.00091498759377
+"SHA-256 (Single thread)",B,pinned,1,35546456.943055205
+"SHA-256 (Single thread)",B,scheduled,1,35550328.597076602
+"SHA-256 (Single thread)",B,scheduled,2,35555455.609376386
+"SHA-256 (Single thread)",B,pinned,2,35528476.200516962
+"SHA-256 (Single thread)",B,pinned,3,35521539.307379454
+"SHA-256 (Single thread)",B,scheduled,3,35515689.372263335
+"SHA-256 (Single thread)",B,scheduled,4,35575815.070050731
+"SHA-256 (Single thread)",B,pinned,4,35518287.881504975
+"SHA-256 (Single thread)",B,pinned,5,35547032.466240481
+"SHA-256 (Single thread)",B,scheduled,5,35511046.789983094
+"SQLite (Single thread)",Statements,pinned,1,2947.5947626282091
+"SQLite (Single thread)",Statements,scheduled,1,2885.0620387749163
+"SQLite (Single thread)",Statements,scheduled,2,2967.6548332959374
+"SQLite (Single thread)",Statements,pinned,2,2971.0566396805252
+"SQLite (Single thread)",Statements,pinned,3,2961.8500745242923
+"SQLite (Single thread)",Statements,scheduled,3,2744.2958578298258
+"SQLite (Single thread)",Statements,scheduled,4,2790.552257621835
+"SQLite (Single thread)",Statements,pinned,4,2966.8328478979247
+"SQLite (Single thread)",Statements,pinned,5,2900.8887082498959
+"SQLite (Single thread)",Statements,scheduled,5,2951.484742564533
+"Spectrogram (Single thread)",B,pinned,1,2890605.2518309439
+"Spectrogram (Single thread)",B,scheduled,1,2888951.0253797174
+"Spectrogram (Single thread)",B,scheduled,2,2897280.2127862228
+"Spectrogram (Single thread)",B,pinned,2,2893568.5223081056
+"Spectrogram (Single thread)",B,pinned,3,2895144.0453866087
+"Spectrogram (Single thread)",B,scheduled,3,2876392.8748412463
+"Spectrogram (Single thread)",B,scheduled,4,2887188.6924781478
+"Spectrogram (Single thread)",B,pinned,4,2895781.4512659302
+"Spectrogram (Single thread)",B,pinned,5,2896235.7834625142
+"Spectrogram (Single thread)",B,scheduled,5,2891352.5321232914
+"Tiled Ray Tracing (Single thread)",Rays,pinned,1,528006.75236142299
+"Tiled Ray Tracing (Single thread)",Rays,scheduled,1,526629.31497831317
+"Tiled Ray Tracing (Single thread)",Rays,scheduled,2,527310.80551384506
+"Tiled Ray Tracing (Single thread)",Rays,pinned,2,527075.24306266755
+"Tiled Ray Tracing (Single thread)",Rays,pinned,3,526884.09037679422
+"Tiled Ray Tracing (Single thread)",Rays,scheduled,3,526462.58136110753
+"Tiled Ray Tracing (Single thread)",Rays,scheduled,4,526306.06038914353
+"Tiled Ray Tracing (Single thread)",Rays,pinned,4,527971.86572201026
+"Tiled Ray Tracing (Single thread)",Rays,pinned,5,527248.38904064021
+"Tiled Ray Tracing (Single thread)",Rays,scheduled,5,527405.23383139132
+"Tiled SVG Rasterization (Single thread)",pixels,pinned,1,148180.64124758961
+"Tiled SVG Rasterization (Single thread)",pixels,scheduled,1,148103.66898100247
+"Tiled SVG Rasterization (Single thread)",pixels,scheduled,2,147943.45280016362
+"Tiled SVG Rasterization (Single thread)",pixels,pinned,2,148109.91436505166
+"Tiled SVG Rasterization (Single thread)",pixels,pinned,3,148158.58238581161
+"Tiled SVG Rasterization (Single thread)",pixels,scheduled,3,148090.87482681512
+"Tiled SVG Rasterization (Single thread)",pixels,scheduled,4,148160.22864125107
+"Tiled SVG Rasterization (Single thread)",pixels,pinned,4,147996.20034467155
+"Tiled SVG Rasterization (Single thread)",pixels,pinned,5,148182.03425945257
+"Tiled SVG Rasterization (Single thread)",pixels,scheduled,5,147912.43266354734
+"Xml Parsing (Single thread)",chars,pinned,1,46776095.651092872
+"Xml Parsing (Single thread)",chars,scheduled,1,46672113.110731132
+"Xml Parsing (Single thread)",chars,scheduled,2,39642169.547451824
+"Xml Parsing (Single thread)",chars,pinned,2,46638054.348159686
+"Xml Parsing (Single thread)",chars,pinned,3,46733971.55946973
+"Xml Parsing (Single thread)",chars,scheduled,3,46636737.584154502
+"Xml Parsing (Single thread)",chars,scheduled,4,46715013.905879594
+"Xml Parsing (Single thread)",chars,pinned,4,46647311.961277217
+"Xml Parsing (Single thread)",chars,pinned,5,46681293.142400578
+"Xml Parsing (Single thread)",chars,scheduled,5,46773828.641471535
+"Zlib Decompression (Single thread)",B,pinned,1,27488231.56328984
+"Zlib Decompression (Single thread)",B,scheduled,1,27475583.190807145
+"Zlib Decompression (Single thread)",B,scheduled,2,27355346.570024095
+"Zlib Decompression (Single thread)",B,pinned,2,27509639.085021615
+"Zlib Decompression (Single thread)",B,pinned,3,27507062.588159222
+"Zlib Decompression (Single thread)",B,scheduled,3,27467443.678399466
+"Zlib Decompression (Single thread)",B,scheduled,4,27473158.045141555
+"Zlib Decompression (Single thread)",B,pinned,4,27461823.563506711
+"Zlib Decompression (Single thread)",B,pinned,5,27516167.455163758
+"Zlib Decompression (Single thread)",B,scheduled,5,27480763.522783548

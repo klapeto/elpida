@@ -1,0 +1,9 @@
+zstd f8745da6ff1ad1e7bab384bd1f9d742439278e99 https://github.com/facebook/zstd.git
+xz a522a226545730551f7e7c2685fab27cf567746c https://github.com/tukaani-project/xz.git
+stockfish c3483fa9a7d7c0ffa9fcc32b467ca844cfb63790 https://github.com/official-stockfish/Stockfish.git
+harfbuzz 33a3f8de60dcad7535f14f07d6710144548853ac https://github.com/harfbuzz/harfbuzz.git
+openh264 652bdb7719f30b52b08e506645a7322ff1b2cc6f https://github.com/cisco/openh264.git
+x264 b35605ace3ddf7c1a5d67a2eb553f034aef41d55 https://code.videolan.org/videolan/x264.git
+opus ddbe48383984d56acd9e1ab6a090c54ca6b735a6 https://github.com/xiph/opus.git
+libwebp a4d7a715337ded4451fec90ff8ce79728e04126c https://chromium.googlesource.com/webm/libwebp
+onnx2c 1154edbefb891129948bd494188109d68da9d5d7 https://github.com/kraiskil/onnx2c.git

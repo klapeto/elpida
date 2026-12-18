@@ -21,6 +21,7 @@ L=(
 "$@"
 "AES-256-GCM|$BENCH/encryption-benchmarks|--index=4"
 "C++ Compilation|$BENCH/compilation-benchmarks|--index=0"
+"Chess search|$BENCH/games-benchmarks|--index=0"
 "ECDSA P-256 signing|$BENCH/encryption-benchmarks|--index=5"
 "FLAC decoding|$BENCH/audio-benchmarks|--index=0"
 "JavaScript|$BENCH/scripting-benchmarks|--index=0"

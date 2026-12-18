@@ -1,0 +1,4 @@
+MT / ST                        C++ Compilation  Tiled 3D Ray Tra  Tiled Svg Raster  Parallel zlib co  H.264 encoding
+10900K (20 threads)                      12.54             11.74             10.97             13.77            5.56
+13600K (20 threads)                      11.37             11.32              9.68             14.13            4.75
+Prescott (2 threads, i386)                1.28              1.31              1.47              1.37            1.14

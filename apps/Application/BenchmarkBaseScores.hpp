@@ -43,6 +43,7 @@
 #include "FullBenchmarkInstances/ParallelZlibCompression.hpp"
 #include "FullBenchmarkInstances/XmlParsing.hpp"
 #include "FullBenchmarkInstances/ZlibDecompression.hpp"
+#include "FullBenchmarkInstances/ChessSearch.hpp"
 
 namespace Elpida::Application
 {
@@ -366,6 +367,20 @@ namespace Elpida::Application
                         "15e04b6d-3d5c-453a-a8bd-b96f8dfd03b0",
                         0.0,
                         Generate<JavaScript>,
+                        0,
+                        false
+                    }
+                },
+                {
+                    // Single-thread only, the multi-thread entry is unused. Trial of 2026-12-17: PROVISIONAL base score
+                    // (10 runs, docs/development/spread-sweep-results/trial-xz-chess-2026-12-17)
+                    "Chess search",
+                    {
+                        "9517b60a-3ff7-4bc8-8688-3cbda427e63c",
+                        82.575887,
+                        "9439abf4-7e05-47a6-b9dc-d87691204be0",
+                        0.0,
+                        Generate<ChessSearch>,
                         0,
                         false
                     }

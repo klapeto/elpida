@@ -1,0 +1,94 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 22K of event 'cpu/cycles/P'
+# Event count (approx.): 40546284060
+#
+# Overhead  Shared Object       
+# ........  ....................
+#
+    99.69%  games-benchmarks    
+            |          
+            |--25.81%--Eval::evaluate(Position const&)
+            |          
+            |--14.46%--MovePicker::next_move(bool)
+            |          
+            |--11.16%--Value (anonymous namespace)::search<((anonymous namespace)::NodeType)0>(Position&, Search::Stack*, Value, Value, int, bool)
+            |          |          
+            |          |--7.52%--0
+            |          |          
+            |          |--1.02%--0x500000000
+            |          |          
+            |           --0.55%--0x400000006
+            |          
+            |--7.38%--Position::see_ge(Move, Value) const
+            |          
+            |--5.21%--Position::do_move(Move, StateInfo&, bool)
+            |          |          
+            |           --1.39%--0
+            |          
+            |--3.88%--Position::set_check_info(StateInfo*) const
+            |          
+            |--3.60%--ExtMove* generate<(GenType)0>(Position const&, ExtMove*)
+            |          
+            |--2.92%--Value (anonymous namespace)::qsearch<((anonymous namespace)::NodeType)0>(Position&, Search::Stack*, Value, Value, int)
+            |          
+            |--2.15%--Position::undo_move(Move)
+            |          |          
+            |           --1.02%--0
+            |          
+            |--1.87%--TranspositionTable::probe(unsigned long, bool&) const
+            |          |          
+            |           --0.78%--0
+            |          
+            |--1.84%--ExtMove* generate<(GenType)1>(Position const&, ExtMove*)
+            |          
+            |--1.79%--Position::gives_check(Move) const
+            |          |          
+            |           --0.74%--0
+            |          
+            |--1.61%--Pawns::probe(Position const&)
+            |          
+            |--1.41%--Value (anonymous namespace)::search<((anonymous namespace)::NodeType)1>(Position&, Search::Stack*, Value, Value, int, bool)
+            |          
+            |--1.39%--Position::legal(Move) const
+            |          |          
+            |           --0.67%--0
+            |          
+            |--1.22%--Position::key_after(Move) const
+            |          |          
+            |           --0.51%--0
+            |          
+            |--1.15%--prefetch(void*)
+            |          |          
+            |           --0.53%--0
+            |          
+            |--0.85%--Material::probe(Position const&)
+            |          
+            |--0.82%--(anonymous namespace)::update_all_stats(Position const&, Search::Stack*, Move, Value, Value, Square, Move*, int, Move*, int, int)
+            |          
+            |--0.78%--TTEntry::save(unsigned long, Value, bool, Bound, int, Move, Value)
+            |          
+            |--0.76%--ExtMove* generate<(GenType)3>(Position const&, ExtMove*)
+            |          
+            |--0.72%--(anonymous namespace)::update_quiet_stats(Position const&, Search::Stack*, Move, int)
+            |          
+            |--0.63%--ExtMove* generate<(GenType)2>(Position const&, ExtMove*)
+            |          
+            |--0.61%--pow
+            |          
+            |--0.55%--Position::has_game_cycle(int) const
+            |          
+             --0.51%--Position::pseudo_legal(Move) const
+
+     0.15%  [unknown]           
+     0.09%  [vdso]              
+     0.06%  libc.so.6           
+     0.00%  ld-linux-x86-64.so.2
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

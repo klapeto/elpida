@@ -1,0 +1,12 @@
+== Per-pixel speed relative to 224x224 (medians of 3 runs)
+  core        224 inf/s   160/224   112/224
+  10900k          4.660     0.997     0.869
+  13600k-p       14.235     1.001     0.878
+  13600k-e        6.578     0.993     0.871
+  prescott        1.197     1.131     1.182
+  Prescott against the 10900K: 160 1.135, 112 1.360
+
+== 10900K counters (medians of 3 runs, whole process)
+  224: IPC 1.49, stalls on L3 miss 0.08%, on L2 miss 1.61%, L3 demand misses per 1000 instr. 0.0031, L2 misses per 1000 instr. 13.93
+  160: IPC 1.49, stalls on L3 miss 0.08%, on L2 miss 0.70%, L3 demand misses per 1000 instr. 0.0033, L2 misses per 1000 instr. 8.83
+  112: IPC 1.49, stalls on L3 miss 0.03%, on L2 miss 0.33%, L3 demand misses per 1000 instr. 0.0011, L2 misses per 1000 instr. 4.68

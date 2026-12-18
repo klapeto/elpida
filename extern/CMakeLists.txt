@@ -144,5 +144,27 @@ add_library(quickjs-ng STATIC
 target_include_directories(quickjs-ng PUBLIC ${QUICKJS_SOURCE_DIR})
 target_compile_definitions(quickjs-ng PRIVATE _GNU_SOURCE)
 
+# Stockfish 11 (chess search): the last release with only the classical evaluation (no neural network file). No
+# POPCNT/PEXT (USE_POPCNT, USE_PEXT): its software popcount and magic multiplies, as its Makefile's general builds.
+# IS_64BIT on every target: one source for the magic bitboard index (a 64-bit multiply), which the 32-bit targets
+# (i386, armv7) compile to 32-bit multiplies, instead of upstream's 32-bit variant there (other magics, two multiplies).
+# Its main.cpp (the UCI loop) is left out. Windows: its processor group code finds the Windows 7 APIs with
+# GetProcAddress, so it loads on XP.
+set(STOCKFISH_SOURCE_DIR ${ELPIDA_EXTERN_PATH}/stockfish/src)
+file(GLOB STOCKFISH_SOURCES ${STOCKFISH_SOURCE_DIR}/*.cpp)
+list(REMOVE_ITEM STOCKFISH_SOURCES ${STOCKFISH_SOURCE_DIR}/main.cpp)
+add_library(stockfish STATIC ${STOCKFISH_SOURCES} ${STOCKFISH_SOURCE_DIR}/syzygy/tbprobe.cpp)
+target_include_directories(stockfish PUBLIC ${STOCKFISH_SOURCE_DIR})
+target_compile_definitions(stockfish PUBLIC IS_64BIT PRIVATE NDEBUG)
+# C++11 as its Makefile (later standards make its clamp() ambiguous with std::clamp)
+set_target_properties(stockfish PROPERTIES CXX_STANDARD 11)
+find_package(Threads REQUIRED)
+target_link_libraries(stockfish PUBLIC Threads::Threads)
+if (WIN32)
+    # Its Windows calls pass narrow strings (GetModuleHandle("Kernel32.dll"), CreateFile), so not the wide API that
+    # Elpida's UNICODE selects
+    target_compile_options(stockfish PRIVATE -UUNICODE -U_UNICODE)
+endif ()
+
 include(../cmake-modules/openssl.cmake)
 #include(../cmake-modules/hwloc.cmake)
