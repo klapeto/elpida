@@ -133,8 +133,9 @@ Nearest-neighbour distance within the 20 current benchmarks with four comparison
 
 The user kept **Chess search** and dropped **Xz decompression**: xz ranks the cores like Zlib decompression once the
 Celeron M is included, so it repeats what the set already measures. Xz decompression was removed entirely (benchmark,
-full-run entry, `extern/xz` submodule, input asset, notice). The set is 21 single-thread benchmarks; Chess search keeps
-its provisional base score (82.575887) until the next reference session. The data above stays as measured.
+full-run entry, `extern/xz` submodule, input asset, notice). The set is 21 single-thread benchmarks. Chess search's
+provisional base score (82.575887) was replaced by 82.698511 from the reference session of
+[2026-12-18](../../reference-runs/2026-12-18/README.md) (CI build 1265, 40 runs). The data above stays as measured.
 
 ## Findings
 
@@ -147,4 +148,5 @@ its provisional base score (82.575887) until the next reference session. The dat
   decoding, about the set's own median of 7.3%. xz moved closer to the zlib benchmarks (9.5%, from 15.7%) mostly through
   the Prescott, which now gains more on it (1.692 against 1.518 relative to the P-core). The comparisons are all
   Intel cores; no AMD or ARM core is reachable from this office.
-- **Open:** the Android build (CI), and a reference session for the final base scores if the two stay.
+- **Closed (2026-12-18):** the CI built every target, Android included, and the reference session measured Chess
+  search's base score.

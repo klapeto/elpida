@@ -1,0 +1,31 @@
+benchmark            build   n  spread <0.99  lowest alias med alias max
+AES-256-GCM          on     30   0.04%     0  0.9997      0.43      0.43
+AES-256-GCM          off    30   0.02%     0  0.9999      0.42      0.43
+                     off/on medians 1.0000
+FLAC decoding        on     30   3.51%     1  0.9651      0.57     29.45
+FLAC decoding        off    30   0.07%     0  0.9995      3.41      3.43
+                     off/on medians 0.9994
+Json Parsing         on     30   1.08%     0  0.9945      2.18      2.44
+Json Parsing         off    30   1.22%     0  0.9923      2.12      2.21
+                     off/on medians 0.9908
+Photo filters        on     30   7.23%    11  0.9677      5.27     22.30
+Photo filters        off    30   8.20%    11  0.9464      1.82      1.83
+                     off/on medians 1.0108
+Physics simulation   on     30   1.83%     2  0.9866      6.25      6.50
+Physics simulation   off    30   1.79%     3  0.9861      6.15      6.31
+                     off/on medians 1.0003
+Regex                on     30   0.67%     0  0.9957      2.23     10.08
+Regex                off    30   0.11%     0  0.9996      2.38      2.48
+                     off/on medians 1.0027
+Route finding        on     30   1.04%     0  0.9940     10.48     15.77
+Route finding        off    30   0.78%     0  0.9942     10.66     10.69
+                     off/on medians 1.0013
+SQLite               on     30   1.08%     0  0.9909      4.06      5.94
+SQLite               off    30   1.02%     0  0.9908      4.47      4.49
+                     off/on medians 0.9921
+Spectrogram          on     30   2.51%     1  0.9754     26.65     27.79
+Spectrogram          off    30   1.98%     1  0.9809     26.62     27.61
+                     off/on medians 0.9946
+XML Parsing          on     30   3.84%     8  0.9692      5.18      5.54
+XML Parsing          off    30   6.97%    11  0.9398      5.18      5.47
+                     off/on medians 1.0001

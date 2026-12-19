@@ -1,0 +1,12 @@
+## Photo filters
+  mode   n  spread <0.99  lowest  median   l1d_repl   l2_miss  l2_stall dtlb_walk  IPC    thp pages
+  4k    30   5.87%     4  0.9418  0.9987    24.9279    2.1593    0.3929    0.0014  2.677  0.0
+       correlation with result: l1d_repl +0.92 l2_miss -0.97 l2_stall -0.98 dtlb_walk -0.13  IPC +1.00
+  thp   30   0.83%     0  0.9977  1.0038    24.7871    2.1815    0.3699    0.0000  2.691  9.0
+       correlation with result: l1d_repl +0.40 l2_miss +0.31 l2_stall -0.54 dtlb_walk -0.09  IPC +1.00
+## XML Parsing
+  mode   n  spread <0.99  lowest  median   l1d_repl   l2_miss  l2_stall dtlb_walk  IPC    thp pages
+  4k    30   3.84%    11  0.9726  1.0008     5.5647    3.9750    3.7539    0.0004  2.041  0.0
+       correlation with result: l1d_repl +0.24 l2_miss -0.00 l2_stall -0.12 dtlb_walk -0.16  IPC +1.00
+  thp   30   4.21%     7  0.9664  0.9991     5.6461    5.3904    6.1377    0.0005  2.037  2.0
+       correlation with result: l1d_repl +0.58 l2_miss +0.50 l2_stall -0.46 dtlb_walk -0.38  IPC +1.00
