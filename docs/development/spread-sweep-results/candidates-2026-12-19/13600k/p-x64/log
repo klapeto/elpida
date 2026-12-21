@@ -1,0 +1,14 @@
+start 2026-12-21 12:00:50
+x86_64
+ 12:00:50 up  1:28,  1 user,  load average: 0,81, 0,78, 0,70
+sparse: n 1806 nnz 63454 iterations 100 |r|/|b| 1.2764741326025945e-05 max|x-1| 0.37839267617890271
+sat: vars 26173 clauses 77473 budget 40000 result undef conflicts 40002 decisions 119098 propagations 7240315 learnts 16945
+sparse: n 1806 nnz 63454 iterations 100 |r|/|b| 1.2764741326025945e-05 max|x-1| 0.37839267617890271
+sat: vars 26173 clauses 77473 budget 40000 result undef conflicts 40002 decisions 119098 propagations 7240315 learnts 16945
+sparse: n 1806 nnz 63454 iterations 100 |r|/|b| 1.2764741326025945e-05 max|x-1| 0.37839267617890271
+sat: vars 26173 clauses 77473 budget 40000 result undef conflicts 40002 decisions 119098 propagations 7240315 learnts 16945
+sparse: n 1806 nnz 63454 iterations 100 |r|/|b| 1.2764741326025945e-05 max|x-1| 0.37839267617890271
+sat: vars 26173 clauses 77473 budget 40000 result undef conflicts 40002 decisions 119098 propagations 7240315 learnts 16945
+sparse: n 1806 nnz 63454 iterations 100 |r|/|b| 1.2764741326025945e-05 max|x-1| 0.37839267617890271
+sat: vars 26173 clauses 77473 budget 40000 result undef conflicts 40002 decisions 119098 propagations 7240315 learnts 16945
+end 2026-12-21 12:03:04

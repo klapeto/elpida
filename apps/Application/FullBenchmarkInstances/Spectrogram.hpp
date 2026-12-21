@@ -42,6 +42,9 @@ namespace Elpida::Application
 		~Spectrogram() override = default;
 	protected:
 		void Configure() override;
+
+		[[nodiscard]]
+		ConcurrencyMode GetMultiThreadConcurrencyMode() const override;
 	};
 
 } // Elpida::Application

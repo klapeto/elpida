@@ -41,4 +41,9 @@ namespace Elpida::Application
 	void Spectrogram::Configure()
 	{
 	}
+
+	ConcurrencyMode Spectrogram::GetMultiThreadConcurrencyMode() const
+	{
+		return ConcurrencyMode::ShareInput;	// all threads share the recording and take its chunks from one counter
+	}
 } // Elpida::Application

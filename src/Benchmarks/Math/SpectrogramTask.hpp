@@ -19,12 +19,23 @@
 #define ELPIDA_SPECTROGRAMTASK_HPP
 
 #include "Elpida/Core/MicroTask.hpp"
-#include <complex>
-#include <vector>
 #include "Elpida/Core/Float.hpp"
+
+#include <atomic>
+#include <complex>
+#include <cstddef>
+#include <cstdint>
+#include <memory>
+#include <vector>
 
 namespace Elpida::Benchmarks::Math
 {
+	/**
+	 * @brief Computes the spectrogram of a recording in chunks of frames: each iteration takes the next chunk from a
+	 * counter and writes its rows into the task's own buffer. With several threads (ConcurrencyMode::ShareInput) all
+	 * threads share the input and the counter, as Parallel zlib compression shares its blocks: faster threads analyse
+	 * more chunks.
+	 */
 	class SpectrogramTask final : public MicroTask
 	{
 	public:
@@ -36,7 +47,13 @@ namespace Elpida::Benchmarks::Math
 		[[nodiscard]]
 		Size GetProcessedDataSize() const override;
 
-		SpectrogramTask() = default;
+		[[nodiscard]]
+		ConcurrencyMode GetAllowedConcurrency() const override
+		{
+			return ConcurrencyMode::ShareInput;
+		}
+
+		SpectrogramTask();
 		SpectrogramTask(const SpectrogramTask&) = delete;
 		SpectrogramTask(SpectrogramTask&&) noexcept = delete;
 		SpectrogramTask& operator=(const SpectrogramTask&) = delete;
@@ -57,12 +74,22 @@ namespace Elpida::Benchmarks::Math
 		static constexpr std::size_t FrameSize = 2048;
 		static constexpr std::size_t Hop = 512;
 		static constexpr std::size_t Bins = FrameSize / 2 + 1;
+		static constexpr std::size_t ChunkFrames = 16;
+
+		struct alignas(64) ChunkCounter	// own cache line: every thread updates it
+		{
+			std::atomic<std::uint64_t> next{ 0 };
+		};
+
+		explicit SpectrogramTask(std::shared_ptr<ChunkCounter> counter);
 
 		SharedPtr<AbstractTaskData> _input;
-		SharedPtr<AbstractTaskData> _output;
+		std::shared_ptr<ChunkCounter> _counter;	// the same for this task and every duplicate
 		std::vector<Float> _window;
 		std::vector<std::complex<Float>> _frame;
-
+		std::vector<Float> _output;
+		std::size_t _frames = 0;
+		std::size_t _chunks = 0;
 	};
 } // Elpida::Benchmarks::Math
 

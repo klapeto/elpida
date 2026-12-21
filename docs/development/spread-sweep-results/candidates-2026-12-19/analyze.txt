@@ -1,0 +1,45 @@
+current benchmarks: 21, candidates: 3
+== Run-to-run spread of the candidates (max-min over median, %)
+  Sparse linear solver               K10 0.92  P 12.64  E 0.56
+  SAT solving                        K10 0.15  P 0.40  E 1.56
+  Parallel spectrogram (1 thread)    K10 0.07  P 0.31  E 0.45
+
+== Parallel spectrogram: chunked single-thread against the Spectrogram benchmark; multi-thread scaling
+  K10    1 thread   16.087 MB/s = 1.001 x Spectrogram;  all threads   191.627 MB/s =  11.91 x (spread 0.13%)
+  P      1 thread   30.172 MB/s = 0.991 x Spectrogram;  all threads   333.554 MB/s =  11.06 x (spread 0.52%)
+  E      1 thread   16.481 MB/s = 0.995 x Spectrogram;  all threads   332.289 MB/s =  20.16 x (spread 0.53%)
+
+== Deviation (ratio / geometric mean of the current benchmarks' ratios)
+  benchmark                               K10/P        E/P
+  AES-256-GCM                             0.816      0.989
+  C++ Compilation                         1.021      0.959
+  Chess search                            1.166      1.236
+  ECDSA P-256 signing                     0.664      0.771
+  FLAC decoding                           1.084      1.149
+  JPEG decoding                           1.053      0.995
+  JavaScript                              1.146      1.001
+  Json Parsing                            1.009      1.080
+  PNG decoding                            1.175      1.079
+  Parallel zlib compression               1.353      0.969
+  Photo filters                           0.848      1.019
+  Physics simulation                      0.906      0.943
+  Regex (Boost)                           0.866      0.960
+  Route finding                           1.155      0.961
+  SHA-256                                 0.845      1.037
+  SQLite                                  1.034      1.007
+  Spectrogram                             1.014      0.900
+  Tiled 3D Ray Tracing                    0.949      0.965
+  Tiled Svg Rasterization                 0.864      0.830
+  XML Parsing                             1.052      1.073
+  Zlib decompression                      1.259      1.197
+* Sparse linear solver                    0.616      0.850
+* SAT solving                             1.172      1.142
+* Parallel spectrogram (1 thread)         1.024      0.904
+
+== Each candidate: nearest current benchmarks (distance %)
+  Sparse linear solver               ECDSA P-256 signing 8.8, AES-256-GCM 22.6, Tiled Svg Rasterization 24.0, Regex (Boost) 25.6
+  SAT solving                        PNG decoding 4.0, FLAC decoding 5.6, Chess search 5.6, Zlib decompression 6.0
+  Parallel spectrogram (1 thread)    Spectrogram 0.8, C++ Compilation 4.2, JPEG decoding 7.1, Tiled 3D Ray Tracing 7.1
+
+== Nearest-neighbour distance within the current benchmarks, for comparison
+  median 3.4, range 1.3 (Photo filters)-19.3 (ECDSA P-256 signing)

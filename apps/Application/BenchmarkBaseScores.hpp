@@ -203,6 +203,20 @@ namespace Elpida::Application
                     }
                 },
                 {
+                    // Multi-thread since 2026-12-21: both base scores from the 20 runs of 2026-12-21
+                    // (docs/development/reference-runs/2026-12-21), the others from 2026-12-18
+                    "Spectrogram",
+                    {
+                        "d6993624-9853-4b4f-afa7-011d026b5776",
+                        15971994.124727,
+                        "8bae3821-6401-4af7-8abb-e487e570940f",
+                        191788353.661217,
+                        Generate<Spectrogram>,
+                        5,
+                        false
+                    }
+                },
+                {
                     "Zlib decompression",
                     {
                         "d40517b1-b39f-4b82-8dc4-b440dd11da1b",
@@ -289,19 +303,6 @@ namespace Elpida::Application
                         "d8a33e29-5590-4d68-8478-efe1ddf13b51",
                         0.0,
                         Generate<PhotoFilters>,
-                        0,
-                        false
-                    }
-                },
-                {
-                    // Single-thread only, the multi-thread entry is unused
-                    "Spectrogram",
-                    {
-                        "d6993624-9853-4b4f-afa7-011d026b5776",
-                        16022291.521612,
-                        "8bae3821-6401-4af7-8abb-e487e570940f",
-                        0.0,
-                        Generate<Spectrogram>,
                         0,
                         false
                     }

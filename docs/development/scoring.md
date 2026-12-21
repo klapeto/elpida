@@ -29,10 +29,11 @@ results of different benchmarks are never added or compared directly; only their
   ([multi-thread-scoring.md](multi-thread-scoring.md)). C++ compilation gives every thread its own copy of the input;
   tiled ray tracing and tiled SVG rasterization give all threads the one frame or image, whose tiles they share
   (`ConcurrencyMode::ChunkInput`); parallel zlib compression gives all threads the one input, whose blocks they take
-  from one counter (`ConcurrencyMode::ShareInput`, as pigz).
+  from one counter (`ConcurrencyMode::ShareInput`, as pigz); the spectrogram (multi-thread since 2026-12-21) shares
+  the one recording the same way, its chunks of 16 frames taken from one counter.
 - **Order and durations** (2026-12-07). A full run starts with the multi-thread block, C++ compilation for 60 s and
-  then ray tracing for 30 s (since 2026-12-12 followed by tiled SVG rasterization and parallel zlib compression, 30 s
-  each), and ends with the 20 single-thread benchmarks. Laptops and desktops may draw more than
+  then ray tracing for 30 s (since 2026-12-12 followed by tiled SVG rasterization and parallel zlib compression, and
+  since 2026-12-21 the spectrogram, 30 s each), and ends with the single-thread benchmarks (21 since 2026-12-18). Laptops and desktops may draw more than
   their sustained power for a while (Intel: PL2 until the average over a window of 28-56 s reaches PL1), and how much
   of that boost a result gets depends on what ran before it:
   - **Compilation uses the boost.** Builds during development come now and then, after some editing, with the budget

@@ -1,0 +1,11 @@
+minisat 37dc6c67e2af26379d88ce349eb9c4c6160e8543 https://github.com/niklasso/minisat.git (MIT)
+  Test-only change: core/SolverTypes.h, the friend declaration of mkLit loses its default argument (current compilers
+  reject it), which moves to the definition; built with -Wno-reserved-user-defined-literal ("%"PRIi64 in its prints).
+bcsstk14.mtx https://math.nist.gov/pub/MatrixMarket2/Harwell-Boeing/bcsstruc2/bcsstk14.mtx.gz (gunzipped)
+  Harwell-Boeing BCSSTK14: roof of the Omni Coliseum, Atlanta; 1806x1806 real symmetric, 32630 stored entries.
+  (sparse.tamu.edu's download redirects to an r2.dev host that this network does not reach; NIST is the original.)
+manol-pipe-c7b_i.cnf https://benchmark-database.de/file/5fda7cdb6519a94f2edcaf1e3f280cd0 (xz-decompressed)
+  SAT Competition 2006 main track, family hardware-verification (Manolios), unsatisfiable, 26173 variables, 77473
+  clauses. Chosen from eight GBD instances with minisat1m=yes timed with a local MiniSat (the others were larger,
+  slower or did not finish in 30 s): ibm-2002-24r3-k100, ibm-2004-2_02_1-k100, ibm-2004-1_11-k25, dspam_dump_vc972,
+  6s268r_Iter94, simon-s03-fifo8-300, zfcp.

@@ -19,13 +19,22 @@
 #include "FFTCalculator.hpp"
 
 #include "Elpida/Core/ElpidaException.hpp"
-#include "Elpida/Core/RawTaskData.hpp"
 
 #include <cmath>
 #include <cstdint>
 
 namespace Elpida::Benchmarks::Math
 {
+	SpectrogramTask::SpectrogramTask()
+			:SpectrogramTask(std::make_shared<ChunkCounter>())
+	{
+	}
+
+	SpectrogramTask::SpectrogramTask(std::shared_ptr<ChunkCounter> counter)
+			:_counter(std::move(counter))
+	{
+	}
+
 	SpectrogramTask::~SpectrogramTask() = default;
 
 	void SpectrogramTask::Prepare(SharedPtr<AbstractTaskData> inputData)
@@ -36,9 +45,8 @@ namespace Elpida::Benchmarks::Math
 		{
 			throw ElpidaException("SpectrogramTask requires at least ", FrameSize, " samples");
 		}
-		const auto frames = (samples - FrameSize) / Hop + 1;
-		_output = std::make_shared<RawTaskData>(_input->GetAllocator());
-		_output->Allocate(frames * Bins * sizeof(Float));
+		_frames = (samples - FrameSize) / Hop + 1;
+		_chunks = (_frames + ChunkFrames - 1) / ChunkFrames;
 
 		// Hann window
 		_window.resize(FrameSize);
@@ -47,29 +55,34 @@ namespace Elpida::Benchmarks::Math
 			_window[i] = static_cast<Float>(0.5 - 0.5 * std::cos(2.0 * 3.14159265358979323846 * i / (FrameSize - 1)));
 		}
 		_frame.resize(FrameSize);
+		_output.resize(ChunkFrames * Bins);
 	}
 
 	SharedPtr<AbstractTaskData> SpectrogramTask::Finalize()
 	{
-		return std::move(_output);
+		return std::move(_input);
 	}
 
+	// the average chunk's PCM bytes
 	Size SpectrogramTask::GetProcessedDataSize() const
 	{
-		return _input->GetSize();
+		return _input->GetSize() / _chunks;
 	}
 
 	void SpectrogramTask::DoRunImpl(const CancellationToken& cancellationToken)
 	{
 		// 16-bit little-endian PCM (every supported target is little-endian)
 		const auto samples = reinterpret_cast<const std::int16_t*>(_input->GetData());
-		const auto sampleCount = _input->GetSize() / sizeof(std::int16_t);
-		const auto spectrogram = reinterpret_cast<Float*>(_output->GetData());
 		Exec([&]()
 		{
-			auto out = spectrogram;
-			for (std::size_t start = 0; start + FrameSize <= sampleCount; start += Hop)
+			const auto chunk = static_cast<std::size_t>(_counter->next.fetch_add(1, std::memory_order_relaxed)
+					% _chunks);
+			const auto first = chunk * ChunkFrames;
+			const auto last = first + ChunkFrames < _frames ? first + ChunkFrames : _frames;
+			auto out = _output.data();
+			for (std::size_t f = first; f < last; ++f)
 			{
+				const auto start = f * Hop;
 				for (std::size_t i = 0; i < FrameSize; ++i)
 				{
 					_frame[i] = std::complex<Float>(samples[start + i] * (Float(1) / 32768) * _window[i], 0);
@@ -89,7 +102,7 @@ namespace Elpida::Benchmarks::Math
 	{
 		return {
 				"Spectrogram",
-				"Computes the spectrogram of audio: 2048-point FFTs of Hann-windowed frames, hop 512",
+				"Computes the spectrogram of audio in chunks of 16 frames (2048-point FFTs of Hann-windowed frames, hop 512), all threads sharing the chunks",
 				"B",
 				"The rate of analysis (PCM bytes)",
 				ResultType::Throughput
@@ -103,6 +116,6 @@ namespace Elpida::Benchmarks::Math
 
 	UniquePtr<Task> SpectrogramTask::DoDuplicate() const
 	{
-		return std::make_unique<SpectrogramTask>();
+		return UniquePtr<Task>(new SpectrogramTask(_counter));
 	}
 } // Elpida::Benchmarks::Math

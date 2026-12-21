@@ -46,7 +46,7 @@ namespace Elpida::Benchmarks::Math
 			std::vector<TaskInfo>& taskInfos) const
 	{
 		name = "Spectrogram";
-		description = "Computes the spectrogram of 10 seconds of a real recording (Mozart, mono, 44.1 kHz)";
+		description = "Computes the spectrogram of 10 seconds of a real recording (Mozart, mono, 44.1 kHz), all threads sharing its chunks of frames";
 		taskToUseAsScoreIndex = 1;
 
 		taskInfos.push_back(EmbeddedDocumentTask(SpectrogramInput, SpectrogramInput_SIZE).GetInfo());
