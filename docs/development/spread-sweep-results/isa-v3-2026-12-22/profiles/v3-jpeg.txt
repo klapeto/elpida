@@ -1,0 +1,22 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 40K of event 'cycles:u'
+# Event count (approx.): 36747694992
+#
+# Overhead  Shared Object         Symbol                                                                                                                                                                                                                                 IPC   [IPC Coverage]
+# ........  ....................  .....................................................................................................................................................................................................................................  ....................
+#
+    32.08%  image-benchmarks      [.] stbi__idct_block                                                                                                                                                                                                                   -      -            
+    30.25%  image-benchmarks      [.] stbi__YCbCr_to_RGB_row                                                                                                                                                                                                             -      -            
+    25.53%  image-benchmarks      [.] stbi__jpeg_decode_block                                                                                                                                                                                                            -      -            
+     6.65%  image-benchmarks      [.] stbi__grow_buffer_unsafe                                                                                                                                                                                                           -      -            
+     3.63%  image-benchmarks      [.] stbi__resample_row_hv_2                                                                                                                                                                                                            -      -            
+     1.51%  image-benchmarks      [.] stbi__load_main                                                                                                                                                                                                                    -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

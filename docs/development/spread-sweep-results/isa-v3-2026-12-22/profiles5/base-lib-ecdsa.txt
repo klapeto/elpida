@@ -1,0 +1,42 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 40K of event 'cycles:u'
+# Event count (approx.): 36286880979
+#
+# Overhead  Shared Object          Symbol                                                                                          IPC   [IPC Coverage]
+# ........  .....................  ..............................................................................................  ....................
+#
+    14.18%  encryption-benchmarks  [.] ecp_nistz256_ord_sqr_montx                                                                  -      -            
+    11.01%  encryption-benchmarks  [.] __ecp_nistz256_sqr_montx                                                                    -      -            
+     8.87%  encryption-benchmarks  [.] __ecp_nistz256_mul_montx                                                                    -      -            
+     7.33%  encryption-benchmarks  [.] ecp_nistz256_avx2_gather_w7                                                                 -      -            
+     3.92%  encryption-benchmarks  [.] ossl_fnv1a_hash                                                                             -      -            
+     2.79%  encryption-benchmarks  [.] bn2binpad                                                                                   -      -            
+     2.50%  encryption-benchmarks  [.] BN_num_bits_word                                                                            -      -            
+     2.48%  encryption-benchmarks  [.] ecp_nistz256_ord_mul_montx                                                                  -      -            
+     2.28%  encryption-benchmarks  [.] ecp_nistz256_point_add_affinex                                                              -      -            
+     1.61%  encryption-benchmarks  [.] malloc                                                                                      -      -            
+     1.52%  encryption-benchmarks  [.] sha256_block_data_order_avx2                                                                -      -            
+     1.40%  encryption-benchmarks  [.] ecp_nistz256_sqr_mont                                                                       -      -            
+     1.40%  encryption-benchmarks  [.] sha512_block_data_order_avx2                                                                -      -            
+     1.14%  encryption-benchmarks  [.] ossl_sa_get                                                                                 -      -            
+     1.12%  encryption-benchmarks  [.] mi_free                                                                                     -      -            
+     1.06%  encryption-benchmarks  [.] ecp_nistz256_points_mul                                                                     -      -            
+     1.05%  encryption-benchmarks  [.] ecp_nistz256_mod_inverse                                                                    -      -            
+     1.04%  encryption-benchmarks  [.] bin2bn                                                                                      -      -            
+     0.94%  encryption-benchmarks  [.] memcpy                                                                                      -      -            
+     0.93%  encryption-benchmarks  [.] __ecp_nistz256_sub_fromx                                                                    -      -            
+     0.82%  encryption-benchmarks  [.] _booth_recode_w7                                                                            -      -            
+     0.78%  encryption-benchmarks  [.] memset                                                                                      -      -            
+     0.67%  encryption-benchmarks  [.] inc_128                                                                                     -      -            
+     0.64%  encryption-benchmarks  [.] SHA512_Final                                                                                -      -            
+     0.63%  encryption-benchmarks  [.] memcmp                                                                                      -      -            
+     0.51%  encryption-benchmarks  [.] CRYPTO_malloc                                                                               -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

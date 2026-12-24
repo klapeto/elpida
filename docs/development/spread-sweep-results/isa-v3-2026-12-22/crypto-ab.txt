@@ -1,0 +1,11 @@
+benchmark build       median result max/min-1 %    IPC    /base  /base-o3
+aesgcm   base           5.2508e+07        0.03   2.99    1.000     0.423
+aesgcm   base-o3        1.2401e+08        0.32   2.87    2.362     1.000
+aesgcm   base-lib      3.87529e+09        0.10   2.82   73.804    31.250
+ecdsa    base              322.304        0.38   1.85    1.000     0.229
+ecdsa    base-o3           1409.01        0.79   3.04    4.372     1.000
+ecdsa    base-lib          30365.9        0.77   2.08   94.215    21.551
+sha256   base          9.39141e+07        1.08   3.34    1.000     0.388
+sha256   base-o3       2.42301e+08        0.67   3.86    2.580     1.000
+sha256   base-lib      4.76832e+08        0.30   3.61    5.077     1.968
+SHA-256 cycles per byte at 3.7 GHz (turbo off): base 39.4 base-o3 15.3 base-lib 7.8

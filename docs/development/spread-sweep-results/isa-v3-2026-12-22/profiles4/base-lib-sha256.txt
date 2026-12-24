@@ -1,0 +1,17 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 40K of event 'cycles:u'
+# Event count (approx.): 36696348830
+#
+# Overhead  Shared Object          Symbol                                                                                                                         IPC   [IPC Coverage]
+# ........  .....................  .............................................................................................................................  ....................
+#
+    99.87%  encryption-benchmarks  [.] sha256_block_data_order_avx2                                                                                               -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

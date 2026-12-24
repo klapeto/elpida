@@ -1,0 +1,133 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 230K of event 'cpu/cpu-cycles,period=200003/u'
+# Event count (approx.): 46061290909
+#
+# Overhead       Samples  Symbol                                                                                                   IPC   [IPC Coverage]
+# ........  ............  .......................................................................................................  ....................
+#
+    57.09%        131482  [.] inflate_fast                                                                                         -      -            
+    30.89%         71152  [.] inflate                                                                                              -      -            
+     9.85%         22691  [.] adler32_z                                                                                            -      -            
+     1.04%          2401  [.] memcpy                                                                                               -      -            
+     1.01%          2331  [.] inflate_table                                                                                        -      -            
+     0.08%           195  [.] Elpida::Benchmarks::Compression::ZlibDecompressionTask::DoRunImpl(Elpida::CancellationToken const&)  -      -            
+     0.01%            19  [k] 0xffffffff88200ef0                                                                                   -      -            
+     0.01%            12  [.] adler32                                                                                              -      -            
+     0.00%             5  [k] 0xffffffff88200b90                                                                                   -      -            
+     0.00%             2  [.] printf_core                                                                                          -      -            
+     0.00%             1  [.] _MuslLite_fwritex                                                                                    -      -            
+     0.00%             1  [.] _MuslLite_strchrnul                                                                                  -      -            
+     0.00%             1  [.] _dl_relocate_object_no_relro                                                                         -      -            
+     0.00%             1  [.] hwloc_bitmap__zero                                                                                   -      -            
+     0.00%             1  [.] hwloc_linux_set_tid_cpubind                                                                          -      -            
+     0.00%             1  [.] hwloc_openat                                                                                         -      -            
+     0.00%             1  [.] look_sysfscpu                                                                                        -      -            
+     0.00%             1  [.] mi_bbitmap_setN                                                                                      -      -            
+     0.00%             1  [.] mi_bchunk_try_find_and_clear                                                                         -      -            
+     0.00%             1  [.] mi_page_queue_find_free_ex                                                                           -      -            
+     0.00%             1  [.] strcmp                                                                                               -      -            
+     0.00%             1  [.] strspn                                                                                               -      -            
+     0.00%             1  [.] unlink_and_free_object_and_children                                                                  -      -            
+
+
+# Samples: 372K of event 'cpu/instructions,period=200003/u'
+# Event count (approx.): 74443116630
+#
+# Overhead       Samples  Symbol                                                                                                   IPC   [IPC Coverage]
+# ........  ............  .......................................................................................................  ....................
+#
+    49.73%        185113  [.] inflate_fast                                                                                         -      -            
+    34.11%        126973  [.] inflate                                                                                              -      -            
+    13.70%         51002  [.] adler32_z                                                                                            -      -            
+     1.56%          5813  [.] memcpy                                                                                               -      -            
+     0.73%          2700  [.] inflate_table                                                                                        -      -            
+     0.14%           531  [.] Elpida::Benchmarks::Compression::ZlibDecompressionTask::DoRunImpl(Elpida::CancellationToken const&)  -      -            
+     0.02%            61  [.] adler32                                                                                              -      -            
+     0.00%             2  [.] __vfscanf_internal                                                                                   -      -            
+     0.00%             2  [.] hwloc_linux_parse_cpuinfo                                                                            -      -            
+     0.00%             2  [.] printf_core                                                                                          -      -            
+     0.00%             1  [.] _IO_default_finish                                                                                   -      -            
+     0.00%             1  [.] _IO_no_init                                                                                          -      -            
+     0.00%             1  [.] _dl_lookup_symbol_x                                                                                  -      -            
+     0.00%             1  [.] hwloc__insert_object_by_cpuset                                                                       -      -            
+     0.00%             1  [.] hwloc__obj_type_is_special                                                                           -      -            
+     0.00%             1  [.] hwloc_bitmap_compare_inclusion                                                                       -      -            
+     0.00%             1  [.] hwloc_bitmap_free                                                                                    -      -            
+     0.00%             1  [.] memchr                                                                                               -      -            
+     0.00%             1  [.] mi_bchunk_try_find_and_clearNX                                                                       -      -            
+     0.00%             1  [.] mi_new                                                                                               -      -            
+     0.00%             1  [k] 0xffffffff88200ef0                                                                                   -      -            
+
+
+# Samples: 507K of event 'cpu/branch-instructions,period=20011/u'
+# Event count (approx.): 10152220652
+#
+# Overhead       Samples  Symbol                                                                                                                              IPC   [IPC Coverage]
+# ........  ............  ..................................................................................................................................  ....................
+#
+    56.59%        287088  [.] inflate_fast                                                                                                                    -      -            
+    39.16%        198667  [.] inflate                                                                                                                         -      -            
+     2.39%         12149  [.] adler32_z                                                                                                                       -      -            
+     1.00%          5088  [.] memcpy                                                                                                                          -      -            
+     0.81%          4134  [.] inflate_table                                                                                                                   -      -            
+     0.03%           153  [.] Elpida::Benchmarks::Compression::ZlibDecompressionTask::DoRunImpl(Elpida::CancellationToken const&)                             -      -            
+     0.00%            14  [.] adler32                                                                                                                         -      -            
+     0.00%             5  [.] _MuslLite_fwritex                                                                                                               -      -            
+     0.00%             4  [.] __vfscanf_internal                                                                                                              -      -            
+     0.00%             4  [.] printf_core                                                                                                                     -      -            
+     0.00%             3  [k] 0xffffffff88200ef0                                                                                                              -      -            
+     0.00%             1  [.] Elpida::LoadNode(hwloc_obj*, std::__1::vector<Elpida::CpuKind, std::__1::allocator<Elpida::CpuKind> > const&, hwloc_topology*)  -      -            
+     0.00%             1  [.] _MuslLite_intscan                                                                                                               -      -            
+     0.00%             1  [.] __GI_____strtoull_l_internal                                                                                                    -      -            
+     0.00%             1  [.] __GI___readdir64                                                                                                                -      -            
+     0.00%             1  [.] __log_finite@GLIBC_2.15                                                                                                         -      -            
+     0.00%             1  [.] dl_main                                                                                                                         -      -            
+     0.00%             1  [.] do_lookup_x                                                                                                                     -      -            
+     0.00%             1  [.] hwloc_bitmap_enlarge_by_ulongs                                                                                                  -      -            
+     0.00%             1  [.] hwloc_bitmap_isset                                                                                                              -      -            
+     0.00%             1  [.] hwloc_checkat                                                                                                                   -      -            
+     0.00%             1  [.] hwloc_disc_component_register                                                                                                   -      -            
+     0.00%             1  [.] hwloc_linux_parse_cpuinfo                                                                                                       -      -            
+     0.00%             1  [.] hwloc_linux_parse_cpuinfo_x86                                                                                                   -      -            
+     0.00%             1  [.] inflateReset                                                                                                                    -      -            
+     0.00%             1  [.] mi_free                                                                                                                         -      -            
+     0.00%             1  [.] mi_stats_add                                                                                                                    -      -            
+     0.00%             1  [.] read@plt                                                                                                                        -      -            
+     0.00%             1  [.] sn_write                                                                                                                        -      -            
+     0.00%             1  [.] strcmp                                                                                                                          -      -            
+     0.00%             1  [.] strncmp                                                                                                                         -      -            
+     0.00%             1  [.] strspn                                                                                                                          -      -            
+     0.00%             1  [k] 0xffffffff88200080                                                                                                              -      -            
+     0.00%             1  [k] 0xffffffff88200b90                                                                                                              -      -            
+
+
+# Samples: 483K of event 'cpu/branch-misses,period=2003/u'
+# Event count (approx.): 969305781
+#
+# Overhead       Samples  Symbol                                                                                                   IPC   [IPC Coverage]
+# ........  ............  .......................................................................................................  ....................
+#
+    70.89%        343075  [.] inflate_fast                                                                                         -      -            
+    27.74%        134265  [.] inflate                                                                                              -      -            
+     1.26%          6118  [.] inflate_table                                                                                        -      -            
+     0.07%           325  [.] memcpy                                                                                               -      -            
+     0.02%           114  [.] Elpida::Benchmarks::Compression::ZlibDecompressionTask::DoRunImpl(Elpida::CancellationToken const&)  -      -            
+     0.00%            17  [.] adler32_z                                                                                            -      -            
+     0.00%             4  [k] 0xffffffff88200ef0                                                                                   -      -            
+     0.00%             2  [.] hwloc_open                                                                                           -      -            
+     0.00%             1  [.] __GI___get_phys_pages                                                                                -      -            
+     0.00%             1  [.] _dl_check_map_versions                                                                               -      -            
+     0.00%             1  [.] adler32                                                                                              -      -            
+     0.00%             1  [.] memset                                                                                               -      -            
+     0.00%             1  [.] mi_page_queue_find_free_ex                                                                           -      -            
+     0.00%             1  [.] strcmp                                                                                               -      -            
+     0.00%             1  [.] syscall                                                                                              -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

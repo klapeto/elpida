@@ -1,0 +1,58 @@
+current benchmarks: 21, candidates: 9
+== Run-to-run spread of the candidates (max-min over median, %)
+  AV1 decoding 1080p                 K10 0.07  P 0.52  E 0.75
+  AV1 decoding 720p                  K10 0.07  P 0.59  E 0.71
+  AV1 encoding 720p video call       K10 0.24  P 0.14  E 0.27
+  AV1 encoding 720p file             K10 0.11  P 0.24  E 0.14
+  Image classification int8          K10 0.34  P 0.61  E 0.17
+  Image classification float (runtime kernels) K10 0.74  P 4.13  E 0.69
+  Satellite pass prediction (SGP4)   K10 0.26  P 0.67  E 0.21
+  Gaussian-process regression        K10 0.36  P 1.17  E 0.14
+  Gaussian-process regression (BLAS-style) K10 1.39  P 0.20  E 0.20
+
+== Deviation (ratio / geometric mean of the current benchmarks' ratios)
+  benchmark                               K10/P        E/P
+  AES-256-GCM                             0.816      0.989
+  C++ Compilation                         1.021      0.959
+  Chess search                            1.166      1.236
+  ECDSA P-256 signing                     0.664      0.771
+  FLAC decoding                           1.084      1.149
+  JPEG decoding                           1.053      0.995
+  JavaScript                              1.146      1.001
+  Json Parsing                            1.009      1.080
+  PNG decoding                            1.175      1.079
+  Parallel zlib compression               1.353      0.969
+  Photo filters                           0.848      1.019
+  Physics simulation                      0.906      0.943
+  Regex (Boost)                           0.866      0.960
+  Route finding                           1.155      0.961
+  SHA-256                                 0.845      1.037
+  SQLite                                  1.034      1.007
+  Spectrogram                             1.014      0.900
+  Tiled 3D Ray Tracing                    0.949      0.965
+  Tiled Svg Rasterization                 0.864      0.830
+  XML Parsing                             1.052      1.073
+  Zlib decompression                      1.259      1.197
+* AV1 decoding 1080p                      1.037      1.020
+* AV1 decoding 720p                       1.048      1.037
+* AV1 encoding 720p video call            0.991      0.918
+* AV1 encoding 720p file                  1.021      0.972
+* Image classification int8               0.991      0.901
+* Image classification float (runtime kernels)      1.004      1.052
+* Satellite pass prediction (SGP4)        1.027      0.934
+* Gaussian-process regression             0.837      0.861
+* Gaussian-process regression (BLAS-style)      0.872      0.947
+
+== Each candidate: nearest current benchmarks (distance %)
+  AV1 decoding 1080p                 SQLite 0.9, JPEG decoding 2.0, XML Parsing 3.7, Json Parsing 4.5
+  AV1 decoding 720p                  SQLite 2.2, XML Parsing 2.5, JPEG decoding 2.9, Json Parsing 3.9
+  AV1 encoding 720p video call       Spectrogram 2.1, C++ Compilation 3.7, Tiled 3D Ray Tracing 4.7, Physics simulation 6.6
+  AV1 encoding 720p file             C++ Compilation 1.0, SQLite 2.7, JPEG decoding 2.7, Tiled 3D Ray Tracing 5.2
+  Image classification int8          Spectrogram 1.6, C++ Compilation 4.9, Tiled 3D Ray Tracing 5.8, Physics simulation 7.1
+  Image classification float (runtime kernels) Json Parsing 1.9, XML Parsing 3.6, SQLite 3.7, JPEG decoding 5.2
+  Satellite pass prediction (SGP4)   C++ Compilation 1.9, Spectrogram 2.8, JPEG decoding 4.8, SQLite 5.4
+  Gaussian-process regression        Tiled Svg Rasterization 3.4, Regex (Boost) 8.0, Physics simulation 8.6, AES-256-GCM 10.0
+  Gaussian-process regression (BLAS-style) Regex (Boost) 1.0, Physics simulation 2.7, Photo filters 5.5, AES-256-GCM 5.6
+
+== Nearest-neighbour distance within the current benchmarks, for comparison
+  median 3.4, range 1.3 (Photo filters)-19.3 (ECDSA P-256 signing)

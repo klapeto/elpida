@@ -1,0 +1,34 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 40K of event 'cycles:u'
+# Event count (approx.): 37384564337
+#
+# Overhead  Shared Object         Symbol                                                                                                          IPC   [IPC Coverage]
+# ........  ....................  ..............................................................................................................  ....................
+#
+    29.44%  database-benchmarks   [.] sqlite3VdbeExec                                                                                             -      -            
+    16.77%  database-benchmarks   [.] memcpy                                                                                                      -      -            
+    11.53%  database-benchmarks   [.] sqlite3VdbeRecordCompareWithSkip                                                                            -      -            
+     7.57%  database-benchmarks   [.] vdbeSorterCompareText                                                                                       -      -            
+     5.73%  database-benchmarks   [.] sqlite3VdbeRecordUnpack                                                                                     -      -            
+     3.82%  database-benchmarks   [.] memcmp                                                                                                      -      -            
+     3.34%  database-benchmarks   [.] sqlite3BtreeTableMoveto                                                                                     -      -            
+     3.07%  database-benchmarks   [.] vdbeSorterSort                                                                                              -      -            
+     1.67%  database-benchmarks   [.] sqlite3VdbeSerialGet                                                                                        -      -            
+     1.55%  database-benchmarks   [.] sqlite3BinaryCompare                                                                                        -      -            
+     1.13%  database-benchmarks   [.] getCellInfo                                                                                                 -      -            
+     1.01%  database-benchmarks   [.] btreeParseCellPtr                                                                                           -      -            
+     0.96%  database-benchmarks   [.] sqlite3VdbeIdxRowid                                                                                         -      -            
+     0.86%  database-benchmarks   [.] sqlite3BtreeNext                                                                                            -      -            
+     0.84%  database-benchmarks   [.] fts5UnicodeTokenize                                                                                         -      -            
+     0.60%  database-benchmarks   [.] malloc                                                                                                      -      -            
+     0.56%  database-benchmarks   [.] minmaxStep                                                                                                  -      -            
+     0.54%  database-benchmarks   [.] sqlite3MemCompare                                                                                           -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

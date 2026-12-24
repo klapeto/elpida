@@ -1,0 +1,37 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 40K of event 'cycles:u'
+# Event count (approx.): 37196736176
+#
+# Overhead  Shared Object         Symbol                                                                                                          IPC   [IPC Coverage]
+# ........  ....................  ..............................................................................................................  ....................
+#
+    29.71%  database-benchmarks   [.] sqlite3VdbeExec                                                                                             -      -            
+    13.86%  database-benchmarks   [.] sqlite3VdbeRecordCompareWithSkip                                                                            -      -            
+     9.19%  database-benchmarks   [.] vdbeSorterCompareText                                                                                       -      -            
+     6.60%  database-benchmarks   [.] sqlite3VdbeRecordUnpack                                                                                     -      -            
+     4.98%  database-benchmarks   [.] memcpy                                                                                                      -      -            
+     4.85%  database-benchmarks   [.] memcmp                                                                                                      -      -            
+     4.36%  database-benchmarks   [.] sqlite3BtreeTableMoveto                                                                                     -      -            
+     3.74%  database-benchmarks   [.] vdbeSorterSort                                                                                              -      -            
+     2.24%  database-benchmarks   [.] sqlite3VdbeSerialGet                                                                                        -      -            
+     1.91%  database-benchmarks   [.] sqlite3BinaryCompare                                                                                        -      -            
+     1.39%  database-benchmarks   [.] getCellInfo                                                                                                 -      -            
+     1.27%  database-benchmarks   [.] sqlite3VdbeIdxRowid                                                                                         -      -            
+     1.19%  database-benchmarks   [.] btreeParseCellPtr                                                                                           -      -            
+     1.06%  database-benchmarks   [.] sqlite3BtreeNext                                                                                            -      -            
+     1.00%  database-benchmarks   [.] fts5UnicodeTokenize                                                                                         -      -            
+     0.77%  database-benchmarks   [.] malloc                                                                                                      -      -            
+     0.56%  database-benchmarks   [.] btreeParseCellPtrIndex                                                                                      -      -            
+     0.55%  database-benchmarks   [.] sqlite3MemCompare                                                                                           -      -            
+     0.55%  database-benchmarks   [.] minmaxStep                                                                                                  -      -            
+     0.52%  database-benchmarks   [.] sumStep                                                                                                     -      -            
+     0.50%  database-benchmarks   [.] pcache1Fetch                                                                                                -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

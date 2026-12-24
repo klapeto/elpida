@@ -1,0 +1,26 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 41K of event 'cycles:u'
+# Event count (approx.): 38304573596
+#
+# Overhead  Shared Object         Symbol                                     IPC   [IPC Coverage]
+# ........  ....................  .........................................  ....................
+#
+    47.08%  scripting-benchmarks  [.] JS_CallInternal                        -      -            
+    38.04%  scripting-benchmarks  [.] lre_exec                               -      -            
+     2.40%  scripting-benchmarks  [.] JS_GetPropertyInternal                 -      -            
+     0.89%  scripting-benchmarks  [.] js_arena_malloc                        -      -            
+     0.71%  scripting-benchmarks  [.] JS_SetPropertyInternal2                -      -            
+     0.65%  scripting-benchmarks  [.] add_property                           -      -            
+     0.61%  scripting-benchmarks  [.] memcpy                                 -      -            
+     0.60%  scripting-benchmarks  [.] js_free_rt                             -      -            
+     0.57%  scripting-benchmarks  [.] __JS_AtomToValue                       -      -            
+     0.54%  scripting-benchmarks  [.] js_call_c_function                     -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

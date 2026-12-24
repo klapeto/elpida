@@ -1,0 +1,8 @@
+GP phase kernel       0.1924 ms
+GP phase cholesky     0.3313 ms
+GP phase alpha        0.0194 ms
+GP phase cross-kernel 0.1844 ms
+GP phase mean         0.0082 ms
+GP phase trsm         0.8669 ms
+GP phase variance     0.0086 ms
+GP: mean of predictions -0.042774417658520469, mean std 0.32792996418728565, hash 7d1ed5159f759263

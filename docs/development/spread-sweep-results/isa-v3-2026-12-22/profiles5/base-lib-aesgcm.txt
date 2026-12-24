@@ -1,0 +1,22 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 40K of event 'cycles:u'
+# Event count (approx.): 36674885670
+#
+# Overhead  Shared Object          Symbol                                                                                              IPC   [IPC Coverage]
+# ........  .....................  ..................................................................................................  ....................
+#
+    90.68%  encryption-benchmarks  [.] _aesni_ctr32_ghash_6x                                                                           -      -            
+     0.91%  encryption-benchmarks  [.] _aesni_ctr32_6x                                                                                 -      -            
+     0.72%  encryption-benchmarks  [.] aesni_gcm_encrypt                                                                               -      -            
+     0.71%  encryption-benchmarks  [.] memcpy                                                                                          -      -            
+     0.55%  encryption-benchmarks  [.] EVP_EncryptUpdate                                                                               -      -            
+     0.55%  encryption-benchmarks  [.] aesni_ctr32_encrypt_blocks                                                                      -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

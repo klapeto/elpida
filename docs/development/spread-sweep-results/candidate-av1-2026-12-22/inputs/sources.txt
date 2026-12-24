@@ -1,0 +1,25 @@
+dav1d 1.5.5 (6c7bee685677fd997a431302be4fea8ea4017606) https://code.videolan.org/videolan/dav1d.git (BSD-2-Clause)
+  Unchanged; built from its C sources only (candidates/CMakeLists.txt, candidates/dav1d-config.h). Not copied here.
+sintel_trailer-1080p.mp4 https://download.blender.org/durian/trailer/sintel_trailer-1080p.mp4
+  (c) Blender Foundation, durian.blender.org, CC BY 3.0. H.264 1920x1080 24 fps, 52 s, sha256
+  34bbd52a4b89fdf63c8ace50b268da26653a59508288100cd3c23de276db7931. Not copied here.
+sintel-1080p.ivf, sintel-720p.ivf: 4 s (96 frames) from 25 s (the ruined city and the dragon chase, with cuts),
+  encoded with ffmpeg's libsvtav1 (SVT-AV1 1.7.0), 8-bit 4:2:0, preset 6, CRF 32, keyframe every 48 frames:
+    ffmpeg -ss 25 -i sintel_trailer-1080p.mp4 -t 4 -an -vf scale=-2:R -pix_fmt yuv420p -c:v libsvtav1 -preset 6 \
+      -crf 32 -g 48 -svtav1-params tune=0 -f ivf sintel-Rp.ivf        (R = 1080, 720)
+  1080p 701672 B (1.40 Mbit/s), 720p 427828 B (0.86 Mbit/s): about the AV1 bitrates of streaming services at these
+  sizes. CRF 38 was also encoded (0.98 and 0.60 Mbit/s) and not used. The film is letterboxed (2.35:1 in 16:9).
+  Check: the FNV-1a hash of every decoded plane is the same as ffmpeg's libdav1d decode (with its assembly) to raw
+  yuv420p: 1080p 3cfad021cd44ee82, 720p 49bc522e195d4455.
+libaom v3.15.3 (b141d9c45db236335351c8a4b2a14b3ade27c937) https://aomedia.googlesource.com/aom (BSD-2-Clause + AOM
+  patent licence). Unchanged; its own CMake build, encoder only, AOM_TARGET_CPU=generic. Not copied here. The encoding
+  candidates take their frames from sintel-720p.ivf (decoded with dav1d), so they add no input file.
+SGP4: python-sgp4 (8e234f8, 2026-11-09) https://github.com/brandon-rhodes/python-sgp4, extension/SGP4.cpp and SGP4.h
+  (David Vallado's SGP4 of 2020-03-12, the reference implementation of "Revisiting Spacetrack Report #3", 2006; the
+  package is MIT). Unchanged. Not copied here.
+active.tle (compressed here as active.tle.xz): CelesTrak's "active" group in TLE format,
+  https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=tle, downloaded 2026-12-22 16:40 UTC: 15744
+  satellites, epochs mostly within a few days before. Public orbital data (CelesTrak, from the US Space Force's
+  space-track.org).
+RoadNetwork.txt: the Route finding benchmark's asset (src/Benchmarks/Math/Assets, OpenStreetMap Cambridge, ODbL), used
+  by the Gaussian-process candidates; not copied here.

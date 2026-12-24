@@ -1,0 +1,19 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 40K of event 'cycles:u'
+# Event count (approx.): 36708592414
+#
+# Overhead  Shared Object         Symbol                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          IPC   [IPC Coverage]
+# ........  ....................  ..............................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................................  ....................
+#
+    53.45%  image-benchmarks      [.] Elpida::SvgSuperSampler<float>::CalculateSample(std::__1::vector<Elpida::SvgEdge<float>, std::__1::allocator<Elpida::SvgEdge<float> > > const&, float, float, Elpida::SvgCalculatedPaint<float> const&, Elpida::SvgFillRule, Elpida::SvgPoint<float> const&, float&, float&, float&, float&)                                                                                                                                                                                                                                                                                                                                                                                                                -      -            
+    38.30%  image-benchmarks      [.] Elpida::SvgCalculatedRadialGradient<float>::CalculatePad(Elpida::SvgPoint<float> const&) const                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              -      -            
+     7.61%  image-benchmarks      [.] Elpida::SvgDirectRasterizer<float>::Rasterize(Elpida::SvgRenderFragment<float> const&, Elpida::SvgBackDrop<float>&, Elpida::SvgSuperSampler<float> const&)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

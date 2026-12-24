@@ -1,0 +1,311 @@
+ Percent |	Source code & Disassembly of image-benchmarks for cycles:u (23127 samples, percent: local period)
+-----------------------------------------------------------------------------------------------------------------
+         :
+         :
+         :
+         : 3      Disassembly of section .text:
+         :
+         : 5      00000000002733a0 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const>:
+    0.24 :   2733a0: push   %r15
+    0.00 :   2733a2: push   %r14
+    0.00 :   2733a4: push   %r13
+    0.03 :   2733a6: push   %r12
+    0.23 :   2733a8: push   %rbx
+    0.00 :   2733a9: sub    $0xb0,%rsp
+    0.01 :   2733b0: mov    %rdi,%rbx
+    0.19 :   2733b3: mov    (%rdi),%r9
+    0.00 :   2733b6: mov    0x8(%rdi),%r10
+    0.00 :   2733ba: cmp    %r10,%r9
+    0.00 :   2733bd: je     2736f9 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x359>
+    0.02 :   2733c3: mov    %rdx,%r14
+    0.19 :   2733c6: xor    %r8d,%r8d
+    0.00 :   2733c9: movabs $0xaaaaaaaaaaaaaaab,%r11
+    0.00 :   2733d3: movss  -0x23b3bb(%rip),%xmm2        # 38020 <typeinfo name for std::__1::default_delete<Elpida::Benchmarks::Image::ImageTaskData>+0xb0>
+    0.00 :   2733db: xorps  %xmm3,%xmm3
+    0.19 :   2733de: movss  -0x23b3c6(%rip),%xmm4        # 38020 <typeinfo name for std::__1::default_delete<Elpida::Benchmarks::Image::ImageTaskData>+0xb0>
+    0.00 :   2733e6: jmp    2733fd <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x5d>
+    0.00 :   2733e8: nopl   0x0(%rax,%rax,1)
+    1.01 :   2733f0: add    $0x68,%r9
+    0.55 :   2733f4: cmp    %r10,%r9
+    0.00 :   2733f7: je     273578 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x1d8>
+    0.38 :   2733fd: mov    0x38(%r9),%r15
+    1.15 :   273401: lea    0x1(%r15),%rcx
+    1.09 :   273405: mov    %rcx,%rax
+    0.53 :   273408: mul    %r11
+    1.51 :   27340b: shr    $1,%edx
+    1.11 :   27340d: lea    (%rdx,%rdx,2),%eax
+    0.57 :   273410: sub    %eax,%ecx
+    0.43 :   273412: lea    0x2(%r15),%rdi
+    1.14 :   273416: mov    %rdi,%rax
+    1.16 :   273419: mul    %r11
+    0.86 :   27341c: shr    $1,%edx
+    0.98 :   27341e: lea    (%rdx,%rdx,2),%eax
+    0.96 :   273421: movss  0x40(%r9),%xmm8
+    0.55 :   273427: shl    $0x2,%ecx
+    0.39 :   27342a: movss  (%r14,%rcx,1),%xmm7
+    1.18 :   273430: movaps %xmm8,%xmm5
+    1.25 :   273434: mulss  %xmm7,%xmm5
+    0.61 :   273438: addss  (%r14,%r15,4),%xmm5
+    0.74 :   27343e: sub    %eax,%edi
+    1.02 :   273440: movss  0x44(%r9),%xmm11
+    0.93 :   273446: shl    $0x2,%edi
+    0.61 :   273449: movss  (%r14,%rdi,1),%xmm9
+    0.62 :   27344f: movaps %xmm11,%xmm12
+    1.00 :   273453: mulss  %xmm9,%xmm12
+    0.97 :   273458: addss  %xmm5,%xmm12
+    1.28 :   27345d: movss  0x48(%r9),%xmm5
+    0.45 :   273463: subss  (%rsi,%r15,4),%xmm5
+    1.10 :   273469: movss  (%rsi,%rcx,1),%xmm6
+    0.79 :   27346e: mulss  %xmm6,%xmm8
+    0.81 :   273473: subss  %xmm8,%xmm5
+    0.45 :   273478: movss  (%rsi,%rdi,1),%xmm10
+    0.99 :   27347e: mulss  %xmm10,%xmm11
+    0.94 :   273483: subss  %xmm11,%xmm5
+    0.85 :   273488: divss  %xmm12,%xmm5
+    3.40 :   27348d: ucomiss %xmm5,%xmm0
+    1.27 :   273490: movaps %xmm2,%xmm8
+    0.99 :   273494: ja     273540 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x1a0>
+    0.53 :   27349a: ucomiss %xmm1,%xmm5
+    0.39 :   27349d: movaps %xmm2,%xmm8
+    0.98 :   2734a1: ja     273540 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x1a0>
+    0.71 :   2734a7: unpcklps %xmm9,%xmm7
+    0.53 :   2734ab: movaps %xmm5,%xmm8
+    0.34 :   2734af: shufps $0x0,%xmm5,%xmm8
+    1.19 :   2734b4: mulps  %xmm7,%xmm8
+    0.80 :   2734b8: unpcklps %xmm10,%xmm6
+    0.58 :   2734bc: addps  %xmm8,%xmm6
+    1.04 :   2734c0: movsd  0x4c(%r9),%xmm7
+    0.80 :   2734c6: subps  %xmm7,%xmm6
+    2.27 :   2734c9: movsd  0x54(%r9),%xmm7
+    0.40 :   2734cf: movaps %xmm6,%xmm8
+    0.17 :   2734d3: shufps $0xe1,%xmm6,%xmm8
+    1.67 :   2734d8: mulps  %xmm7,%xmm8
+    4.65 :   2734dc: movaps %xmm8,%xmm7
+    0.30 :   2734e0: shufps $0x55,%xmm8,%xmm7
+    0.57 :   2734e5: addps  %xmm8,%xmm7
+    7.55 :   2734e9: ucomiss %xmm7,%xmm3
+    2.19 :   2734ec: movaps %xmm2,%xmm8
+    0.24 :   2734f0: ja     273540 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x1a0>
+    0.67 :   2734f2: movsd  0x5c(%r9),%xmm8
+    0.67 :   2734f8: mulps  %xmm8,%xmm6
+    0.22 :   2734fc: movaps %xmm6,%xmm9
+    0.16 :   273500: shufps $0x55,%xmm6,%xmm9
+    0.60 :   273505: addps  %xmm6,%xmm9
+    0.53 :   273509: ucomiss %xmm9,%xmm3
+    0.16 :   27350d: movaps %xmm2,%xmm8
+    0.13 :   273511: ja     273540 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x1a0>
+    0.57 :   273513: addss  %xmm9,%xmm7
+    0.29 :   273518: movss  -0x23b54d(%rip),%xmm8        # 37fd4 <typeinfo name for std::__1::default_delete<Elpida::Benchmarks::Image::ImageTaskData>+0x64>
+    0.03 :   273521: cmpltss %xmm7,%xmm8
+    1.64 :   273527: movaps %xmm8,%xmm6
+    0.01 :   27352b: andps  %xmm4,%xmm6
+    0.37 :   27352e: andnps %xmm5,%xmm8
+    0.38 :   273532: orps   %xmm6,%xmm8
+    1.44 :   273536: cs nopw 0x0(%rax,%rax,1)
+    1.06 :   273540: movaps %xmm1,%xmm5
+    0.99 :   273543: cmpltss %xmm8,%xmm5
+    2.25 :   273549: movaps %xmm8,%xmm6
+    0.61 :   27354d: cmpltss %xmm3,%xmm6
+    1.02 :   273552: orps   %xmm5,%xmm6
+    1.20 :   273555: movd   %xmm6,%eax
+    1.42 :   273559: ucomiss %xmm8,%xmm0
+    0.42 :   27355d: seta   %cl
+    1.74 :   273560: or     %al,%cl
+    1.69 :   273562: test   $0x1,%cl
+    0.61 :   273565: cmove  %r9,%r8
+    1.25 :   273569: jne    2733f0 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x50>
+    0.09 :   27356f: movaps %xmm8,%xmm1
+    0.11 :   273573: jmp    2733f0 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x50>
+    0.19 :   273578: test   %r8,%r8
+    0.00 :   27357b: je     2736f9 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x359>
+    0.00 :   273581: movss  0x24(%r8),%xmm5
+    0.28 :   273587: movss  0x8(%r14),%xmm3
+    0.00 :   27358d: movaps %xmm1,%xmm0
+    0.08 :   273590: mulss  %xmm3,%xmm0
+    0.00 :   273594: movsd  (%r14),%xmm4
+    0.04 :   273599: unpcklps %xmm1,%xmm1
+    0.00 :   27359c: mulps  %xmm4,%xmm1
+    0.07 :   27359f: movsd  (%rsi),%xmm2
+    0.00 :   2735a3: addps  %xmm1,%xmm2
+    0.07 :   2735a6: addss  0x8(%rsi),%xmm0
+    0.00 :   2735ab: movlps %xmm2,0x18(%rsp)
+    0.07 :   2735b0: movss  %xmm0,0x20(%rsp)
+    0.00 :   2735b6: movaps %xmm5,%xmm1
+    0.04 :   2735b9: mulss  %xmm4,%xmm1
+    0.15 :   2735bd: movaps -0x2521a4(%rip),%xmm2        # 21420 <atanhi+0x310>
+    0.07 :   2735c4: movsd  0x28(%r8),%xmm0
+    0.00 :   2735ca: shufps $0x55,%xmm4,%xmm4
+    0.00 :   2735ce: mulss  %xmm0,%xmm4
+    0.04 :   2735d2: addss  %xmm1,%xmm4
+    0.38 :   2735d6: movaps %xmm0,%xmm1
+    0.00 :   2735d9: shufps $0x55,%xmm0,%xmm1
+    0.00 :   2735dd: mulss  %xmm3,%xmm1
+    0.00 :   2735e1: addss  %xmm4,%xmm1
+    0.46 :   2735e5: xorps  %xmm3,%xmm3
+    0.00 :   2735e8: xor    %eax,%eax
+    0.00 :   2735ea: ucomiss %xmm3,%xmm1
+    0.03 :   2735ed: seta   %cl
+    0.28 :   2735f0: movaps %xmm0,%xmm1
+    0.00 :   2735f3: xorps  %xmm2,%xmm1
+    0.00 :   2735f6: jbe    2735fb <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x25b>
+    0.10 :   2735f8: xorps  %xmm2,%xmm5
+    0.15 :   2735fb: movaps %xmm5,0x50(%rsp)
+    0.00 :   273600: mov    %cl,%al
+    0.00 :   273602: movd   %eax,%xmm2
+    0.19 :   273606: pshufd $0x50,%xmm2,%xmm2
+    0.30 :   27360b: pslld  $0x1f,%xmm2
+    0.36 :   273610: psrad  $0x1f,%xmm2
+    0.06 :   273615: andps  %xmm2,%xmm1
+    0.02 :   273618: andnps %xmm0,%xmm2
+    0.03 :   27361b: orps   %xmm1,%xmm2
+    0.10 :   27361e: movaps %xmm2,0x80(%rsp)
+    0.02 :   273626: lea    0x28(%rsp),%rdi
+    0.01 :   27362b: lea    0x18(%rsp),%rsi
+    0.01 :   273630: call   *0x30(%r8)
+    0.06 :   273634: movaps 0x80(%rsp),%xmm7
+    0.07 :   27363c: movss  0x38(%rsp),%xmm0
+    0.05 :   273642: cvtss2sd %xmm0,%xmm0
+    0.12 :   273646: movsd  %xmm0,0x68(%rsp)
+    0.03 :   27364c: ucomisd -0x23be1c(%rip),%xmm0        # 37838 <typeinfo name for Elpida::ResultFormatter+0x22b>
+    0.10 :   273654: jbe    273714 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x374>
+    0.00 :   27365a: movss  0x8(%r14),%xmm0
+    0.00 :   273660: movaps %xmm7,%xmm1
+    0.04 :   273663: shufps $0x55,%xmm7,%xmm1
+    0.02 :   273667: movaps %xmm1,%xmm2
+    0.00 :   27366a: mulss  %xmm0,%xmm2
+    0.00 :   27366e: movsd  (%r14),%xmm3
+    0.02 :   273673: movaps 0x50(%rsp),%xmm6
+    0.03 :   273678: movaps %xmm6,%xmm4
+    0.00 :   27367b: mulss  %xmm3,%xmm4
+    0.00 :   27367f: movaps %xmm3,%xmm5
+    0.04 :   273682: shufps $0x55,%xmm3,%xmm5
+    0.02 :   273686: mulss  %xmm7,%xmm5
+    0.01 :   27368a: addss  %xmm4,%xmm5
+    0.01 :   27368e: addss  %xmm2,%xmm5
+    0.05 :   273692: mulss  -0x23b6a6(%rip),%xmm5        # 37ff4 <typeinfo name for std::__1::default_delete<Elpida::Benchmarks::Image::ImageTaskData>+0x84>
+    0.04 :   27369a: movaps %xmm6,%xmm2
+    0.01 :   27369d: unpcklps %xmm7,%xmm2
+    0.00 :   2736a0: mulss  %xmm5,%xmm1
+    0.07 :   2736a4: unpcklps %xmm5,%xmm5
+    0.02 :   2736a7: mulps  %xmm2,%xmm5
+    0.02 :   2736aa: addps  %xmm3,%xmm5
+    0.07 :   2736ad: addss  %xmm0,%xmm1
+    0.00 :   2736b1: movlps %xmm5,0x8(%rsp)
+    0.05 :   2736b6: movss  %xmm1,0x10(%rsp)
+    0.00 :   2736bc: lea    0x18(%rsp),%rsi
+    0.00 :   2736c1: lea    0x8(%rsp),%rdx
+    0.02 :   2736c6: movss  -0x23b5e2(%rip),%xmm0        # 380ec <typeinfo name for std::__1::default_delete<Elpida::Benchmarks::Image::ImageTaskData>+0x17c>
+    0.05 :   2736ce: movss  -0x23b62a(%rip),%xmm1        # 380ac <typeinfo name for std::__1::default_delete<Elpida::Benchmarks::Image::ImageTaskData>+0x13c>
+    0.00 :   2736d6: mov    %rbx,%rdi
+    0.02 :   2736d9: call   2733a0 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const>
+    0.00 :   2736de: movss  0x38(%rsp),%xmm2
+    0.00 :   2736e4: cvtss2sd %xmm2,%xmm2
+    0.03 :   2736e8: ucomisd -0x23bf10(%rip),%xmm2        # 377e0 <typeinfo name for Elpida::ResultFormatter+0x1d3>
+    0.01 :   2736f0: movaps %xmm0,0x70(%rsp)
+    0.08 :   2736f5: jae    273703 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x363>
+    0.00 :   2736f7: jmp    27371c <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x37c>
+    0.07 :   2736f9: movsd  0x40(%rbx),%xmm0
+    0.00 :   2736fe: movsd  0x48(%rbx),%xmm1
+    0.05 :   273703: add    $0xb0,%rsp
+    0.01 :   27370a: pop    %rbx
+    0.11 :   27370b: pop    %r12
+    0.07 :   27370d: pop    %r13
+    0.08 :   27370f: pop    %r14
+    0.01 :   273711: pop    %r15
+    0.07 :   273713: ret
+    0.05 :   273714: xorps  %xmm0,%xmm0
+    0.02 :   273717: movaps %xmm0,0x70(%rsp)
+    0.01 :   27371c: movsd  0x30(%rbx),%xmm0
+    0.00 :   273721: movaps %xmm0,0x40(%rsp)
+    0.04 :   273726: movsd  0x38(%rbx),%xmm5
+    0.02 :   27372b: mov    0x18(%rbx),%r12
+    0.01 :   27372f: mov    0x20(%rbx),%r13
+    0.00 :   273733: cmp    %r13,%r12
+    0.06 :   273736: movaps %xmm1,0xa0(%rsp)
+    0.02 :   27373e: je     273862 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x4c2>
+    0.01 :   273744: lea    0x18(%rsp),%r14
+    0.00 :   273749: lea    0x8(%rsp),%r15
+    0.04 :   27374e: jmp    273765 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x3c5>
+    0.04 :   273750: movaps 0x90(%rsp),%xmm5
+    0.00 :   273758: add    $0x1c,%r12
+    0.17 :   27375c: cmp    %r13,%r12
+    0.00 :   27375f: je     273862 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x4c2>
+    0.04 :   273765: movaps %xmm5,0x90(%rsp)
+    0.01 :   27376d: movss  0x8(%r12),%xmm0
+    0.03 :   273774: subss  0x20(%rsp),%xmm0
+    0.20 :   27377a: movaps %xmm0,%xmm1
+    0.05 :   27377d: mulss  %xmm0,%xmm1
+    0.03 :   273781: movsd  (%r12),%xmm2
+    0.01 :   273787: movsd  0x18(%rsp),%xmm3
+    0.19 :   27378d: subps  %xmm3,%xmm2
+    0.05 :   273790: movaps %xmm2,%xmm3
+    0.01 :   273793: mulps  %xmm2,%xmm3
+    0.02 :   273796: movaps %xmm3,%xmm4
+    0.16 :   273799: shufps $0x55,%xmm3,%xmm4
+    0.04 :   27379d: addss  %xmm3,%xmm4
+    0.04 :   2737a1: addss  %xmm1,%xmm4
+    0.02 :   2737a5: xorps  %xmm1,%xmm1
+    0.14 :   2737a8: sqrtss %xmm4,%xmm1
+    0.55 :   2737ac: xorps  %xmm3,%xmm3
+    0.01 :   2737af: cvtss2sd %xmm1,%xmm3
+    0.54 :   2737b3: movss  -0x23b7e7(%rip),%xmm4        # 37fd4 <typeinfo name for std::__1::default_delete<Elpida::Benchmarks::Image::ImageTaskData>+0x64>
+    0.04 :   2737bb: divss  %xmm1,%xmm4
+    1.12 :   2737bf: mulss  %xmm4,%xmm0
+    0.53 :   2737c3: unpcklps %xmm4,%xmm4
+    0.01 :   2737c6: mulps  %xmm2,%xmm4
+    0.29 :   2737c9: movlps %xmm4,0x8(%rsp)
+    0.19 :   2737ce: movss  %xmm0,0x10(%rsp)
+    0.00 :   2737d4: addsd  -0x23bf84(%rip),%xmm3        # 37858 <typeinfo name for Elpida::ResultFormatter+0x24b>
+    0.00 :   2737dc: xorps  %xmm0,%xmm0
+    0.03 :   2737df: cvtsd2ss %xmm3,%xmm0
+    0.20 :   2737e3: mov    %rbx,%rdi
+    0.00 :   2737e6: mov    %r14,%rsi
+    0.01 :   2737e9: mov    %r15,%rdx
+    0.23 :   2737ec: call   2738e0 <Elpida::Graphics::Scene<float>::IsBlocked(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float) const>
+    0.20 :   2737f1: test   %al,%al
+    0.00 :   2737f3: jne    273750 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x3b0>
+    0.00 :   2737f9: movss  0x8(%rsp),%xmm1
+    0.00 :   2737ff: mulss  0x50(%rsp),%xmm1
+    0.19 :   273805: movsd  0xc(%rsp),%xmm0
+    0.02 :   27380b: mulps  0x80(%rsp),%xmm0
+    0.00 :   273813: addss  %xmm0,%xmm1
+    0.00 :   273817: shufps $0x55,%xmm0,%xmm0
+    0.16 :   27381b: addss  %xmm1,%xmm0
+    0.03 :   27381f: xorps  %xmm1,%xmm1
+    0.00 :   273822: ucomiss %xmm1,%xmm0
+    0.00 :   273825: movaps 0x90(%rsp),%xmm5
+    0.16 :   27382d: jbe    273758 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x3b8>
+    0.02 :   273833: movss  0x14(%r12),%xmm1
+    0.00 :   27383a: mulss  %xmm0,%xmm1
+    0.00 :   27383e: movsd  0xc(%r12),%xmm2
+    0.19 :   273845: shufps $0x0,%xmm0,%xmm0
+    0.03 :   273849: mulps  %xmm2,%xmm0
+    0.00 :   27384c: movaps 0x40(%rsp),%xmm2
+    0.00 :   273851: addps  %xmm0,%xmm2
+    0.19 :   273854: movaps %xmm2,0x40(%rsp)
+    0.03 :   273859: addss  %xmm1,%xmm5
+    0.00 :   27385d: jmp    273758 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x3b8>
+    0.02 :   273862: movsd  0x68(%rsp),%xmm0
+    0.00 :   273868: ucomisd -0x23c038(%rip),%xmm0        # 37838 <typeinfo name for Elpida::ResultFormatter+0x22b>
+    0.09 :   273870: movsd  0x28(%rsp),%xmm0
+    0.03 :   273876: mulps  0x40(%rsp),%xmm0
+    0.00 :   27387b: mulss  0x30(%rsp),%xmm5
+    0.00 :   273881: movaps -0x252588(%rip),%xmm1        # 21300 <atanhi+0x1f0>
+    0.06 :   273888: jbe    2738cf <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x52f>
+    0.00 :   27388a: movss  0x38(%rsp),%xmm2
+    0.00 :   273890: movss  -0x23b8c4(%rip),%xmm3        # 37fd4 <typeinfo name for std::__1::default_delete<Elpida::Benchmarks::Image::ImageTaskData>+0x64>
+    0.00 :   273898: subss  %xmm2,%xmm3
+    0.00 :   27389c: mulss  %xmm3,%xmm5
+    0.00 :   2738a0: movaps 0xa0(%rsp),%xmm4
+    0.00 :   2738a8: mulss  %xmm2,%xmm4
+    0.00 :   2738ac: shufps $0x0,%xmm3,%xmm3
+    0.00 :   2738b0: mulps  %xmm3,%xmm0
+    0.00 :   2738b3: shufps $0x0,%xmm2,%xmm2
+    0.00 :   2738b7: movaps 0x70(%rsp),%xmm3
+    0.00 :   2738bc: mulps  %xmm2,%xmm3
+    0.00 :   2738bf: addps  %xmm3,%xmm0
+    0.00 :   2738c2: addss  %xmm5,%xmm4
+    0.00 :   2738c6: movss  %xmm4,%xmm1
+    0.00 :   2738ca: jmp    273703 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x363>
+    0.01 :   2738cf: movss  %xmm5,%xmm1
+    0.00 :   2738d3: jmp    273703 <Elpida::Graphics::Scene<float>::Intersect(Elpida::Graphics::Vector3<float> const&, Elpida::Graphics::Vector3<float> const&, float, float) const+0x363>

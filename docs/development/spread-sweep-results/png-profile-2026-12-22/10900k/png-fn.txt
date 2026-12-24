@@ -1,0 +1,267 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 231K of event 'cpu/cpu-cycles,period=200003/u'
+# Event count (approx.): 46282694230
+#
+# Overhead       Samples  Symbol                                                                                           IPC   [IPC Coverage]
+# ........  ............  ...............................................................................................  ....................
+#
+    48.90%        113148  [.] inflate_fast                                                                                 -      -            
+    28.40%         65720  [.] png_read_filter_row_paeth_multibyte_pixel                                                    -      -            
+     8.15%         18850  [.] inflate                                                                                      -      -            
+     6.64%         15368  [.] adler32_z                                                                                    -      -            
+     2.51%          5799  [.] memcpy                                                                                       -      -            
+     2.17%          5012  [.] png_read_filter_row_sub                                                                      -      -            
+     1.98%          4579  [.] crc32_z                                                                                      -      -            
+     0.72%          1665  [.] inflate_table                                                                                -      -            
+     0.17%           391  [.] png_read_row                                                                                 -      -            
+     0.12%           281  [.] png_read_IDAT_data                                                                           -      -            
+     0.07%           155  [.] png_do_read_transformations                                                                  -      -            
+     0.04%            95  [.] png_combine_row                                                                              -      -            
+     0.02%            57  [.] png_read_filter_row                                                                          -      -            
+     0.02%            50  [.] png_image_read_direct                                                                        -      -            
+     0.02%            43  [.] png_image_memory_read                                                                        -      -            
+     0.01%            31  [.] png_read_finish_row                                                                          -      -            
+     0.01%            26  [k] 0xffffffff88200ef0                                                                           -      -            
+     0.01%            25  [.] png_do_expand                                                                                -      -            
+     0.01%            19  [.] adler32                                                                                      -      -            
+     0.01%            19  [.] png_calculate_crc                                                                            -      -            
+     0.00%            10  [.] memset                                                                                       -      -            
+     0.00%            10  [.] png_set_keep_unknown_chunks                                                                  -      -            
+     0.00%             6  [k] 0xffffffff88200b90                                                                           -      -            
+     0.00%             4  [.] png_read_data                                                                                -      -            
+     0.00%             3  [.] mi_free                                                                                      -      -            
+     0.00%             2  [.] _mi_malloc_generic                                                                           -      -            
+     0.00%             2  [.] malloc                                                                                       -      -            
+     0.00%             2  [.] mi_malloc_generic_from_page                                                                  -      -            
+     0.00%             2  [.] png_handle_IHDR                                                                              -      -            
+     0.00%             2  [.] png_image_finish_read                                                                        -      -            
+     0.00%             2  [.] printf_core                                                                                  -      -            
+     0.00%             1  [.] Elpida::ProcessingUnitNode::SetCpuKind(Elpida::CpuKind const&)                               -      -            
+     0.00%             1  [.] _MuslLite_fwritex                                                                            -      -            
+     0.00%             1  [.] __syscall_cancel                                                                             -      -            
+     0.00%             1  [.] __vfscanf_internal                                                                           -      -            
+     0.00%             1  [.] _dl_name_match_p                                                                             -      -            
+     0.00%             1  [.] _mi_arenas_page_unabandon                                                                    -      -            
+     0.00%             1  [.] _mi_thread_init_with_heap                                                                    -      -            
+     0.00%             1  [.] decode_name                                                                                  -      -            
+     0.00%             1  [.] do_lookup_x                                                                                  -      -            
+     0.00%             1  [.] hwloc__add_info                                                                              -      -            
+     0.00%             1  [.] hwloc_bitmap_iszero                                                                          -      -            
+     0.00%             1  [.] inflateReset2                                                                                -      -            
+     0.00%             1  [.] mi_arena_try_alloc_at                                                                        -      -            
+     0.00%             1  [.] mi_arenas_page_alloc_fresh                                                                   -      -            
+     0.00%             1  [.] png_check_IHDR                                                                               -      -            
+     0.00%             1  [.] png_create_png_struct                                                                        -      -            
+     0.00%             1  [.] png_destroy_read_struct                                                                      -      -            
+     0.00%             1  [.] png_free_data                                                                                -      -            
+     0.00%             1  [.] png_handle_iCCP                                                                              -      -            
+     0.00%             1  [.] png_icc_check_header                                                                         -      -            
+     0.00%             1  [.] png_image_begin_read_from_memory                                                             -      -            
+     0.00%             1  [.] png_image_free                                                                               -      -            
+     0.00%             1  [.] png_image_read_init                                                                          -      -            
+     0.00%             1  [.] png_malloc                                                                                   -      -            
+     0.00%             1  [.] png_read_chunk_header                                                                        -      -            
+     0.00%             1  [.] png_read_info                                                                                -      -            
+     0.00%             1  [.] png_reciprocal                                                                               -      -            
+     0.00%             1  [.] png_reset_crc                                                                                -      -            
+     0.00%             1  [.] png_safe_execute                                                                             -      -            
+     0.00%             1  [.] png_zstream_error                                                                            -      -            
+     0.00%             1  [.] pop_arg                                                                                      -      -            
+     0.00%             1  [.] void std::__1::locale::__imp::install<std::__1::messages<char> >(std::__1::messages<char>*)  -      -            
+
+
+# Samples: 553K of event 'cpu/instructions,period=200003/u'
+# Event count (approx.): 110684060236
+#
+# Overhead       Samples  Symbol                                                                                     IPC   [IPC Coverage]
+# ........  ............  .........................................................................................  ....................
+#
+    46.51%        257419  [.] png_read_filter_row_paeth_multibyte_pixel                                              -      -            
+    32.79%        181446  [.] inflate_fast                                                                           -      -            
+     6.99%         38688  [.] inflate                                                                                -      -            
+     6.11%         33809  [.] adler32_z                                                                              -      -            
+     3.00%         16596  [.] crc32_z                                                                                -      -            
+     2.76%         15279  [.] memcpy                                                                                 -      -            
+     1.14%          6332  [.] png_read_filter_row_sub                                                                -      -            
+     0.44%          2460  [.] inflate_table                                                                          -      -            
+     0.07%           399  [.] png_read_row                                                                           -      -            
+     0.06%           343  [.] png_do_read_transformations                                                            -      -            
+     0.04%           240  [.] png_read_IDAT_data                                                                     -      -            
+     0.02%           126  [.] png_combine_row                                                                        -      -            
+     0.01%            58  [.] png_image_read_direct                                                                  -      -            
+     0.01%            52  [.] png_read_finish_row                                                                    -      -            
+     0.00%            27  [.] png_image_memory_read                                                                  -      -            
+     0.00%            26  [.] png_do_expand                                                                          -      -            
+     0.00%            22  [.] png_read_filter_row                                                                    -      -            
+     0.00%            16  [.] adler32                                                                                -      -            
+     0.00%            15  [.] png_calculate_crc                                                                      -      -            
+     0.00%            13  [.] memset                                                                                 -      -            
+     0.00%            10  [.] png_set_keep_unknown_chunks                                                            -      -            
+     0.00%             4  [.] printf_core                                                                            -      -            
+     0.00%             3  [.] malloc                                                                                 -      -            
+     0.00%             3  [.] png_icc_check_tag_table                                                                -      -            
+     0.00%             2  [.] _mi_page_retire                                                                        -      -            
+     0.00%             2  [.] hwloc_linux_parse_cpuinfo_x86                                                          -      -            
+     0.00%             1  [.] Elpida::Benchmarks::Image::DecodePngTask::DoRunImpl(Elpida::CancellationToken const&)  -      -            
+     0.00%             1  [.] __strlen_avx2                                                                          -      -            
+     0.00%             1  [.] __vfscanf_internal                                                                     -      -            
+     0.00%             1  [.] _mi_theap_collect_retired                                                              -      -            
+     0.00%             1  [.] do_lookup_x                                                                            -      -            
+     0.00%             1  [.] hwloc___insert_object_by_cpuset                                                        -      -            
+     0.00%             1  [.] hwloc_bitmap_compare_inclusion                                                         -      -            
+     0.00%             1  [.] hwloc_bitmap_iszero                                                                    -      -            
+     0.00%             1  [.] hwloc_linux_parse_cpuinfo                                                              -      -            
+     0.00%             1  [.] memchr                                                                                 -      -            
+     0.00%             1  [.] mi_free                                                                                -      -            
+     0.00%             1  [.] mi_malloc_generic_from_page                                                            -      -            
+     0.00%             1  [.] numa_bitmask_weight                                                                    -      -            
+     0.00%             1  [.] png_check_IHDR                                                                         -      -            
+     0.00%             1  [.] png_destroy_png_struct                                                                 -      -            
+     0.00%             1  [.] png_handle_iCCP                                                                        -      -            
+     0.00%             1  [.] png_image_free                                                                         -      -            
+     0.00%             1  [.] png_image_read_init                                                                    -      -            
+     0.00%             1  [.] png_inflate_claim                                                                      -      -            
+     0.00%             1  [.] png_read_chunk_header                                                                  -      -            
+     0.00%             1  [.] png_read_data                                                                          -      -            
+     0.00%             1  [.] png_read_transform_info                                                                -      -            
+
+
+# Samples: 459K of event 'cpu/branch-instructions,period=20011/u'
+# Event count (approx.): 9198996667
+#
+# Overhead       Samples  Symbol                                                                                                                                                                  IPC   [IPC Coverage]
+# ........  ............  ......................................................................................................................................................................  ....................
+#
+    62.85%        288916  [.] inflate_fast                                                                                                                                                        -      -            
+    17.55%         80696  [.] png_read_filter_row_paeth_multibyte_pixel                                                                                                                           -      -            
+    13.61%         62567  [.] inflate                                                                                                                                                             -      -            
+     1.58%          7256  [.] memcpy                                                                                                                                                              -      -            
+     1.50%          6911  [.] adler32_z                                                                                                                                                           -      -            
+     1.26%          5799  [.] png_read_filter_row_sub                                                                                                                                             -      -            
+     0.79%          3614  [.] inflate_table                                                                                                                                                       -      -            
+     0.25%          1166  [.] crc32_z                                                                                                                                                             -      -            
+     0.18%           820  [.] png_do_read_transformations                                                                                                                                         -      -            
+     0.15%           698  [.] png_read_row                                                                                                                                                        -      -            
+     0.10%           462  [.] png_combine_row                                                                                                                                                     -      -            
+     0.05%           214  [.] png_read_IDAT_data                                                                                                                                                  -      -            
+     0.03%           158  [.] png_image_read_direct                                                                                                                                               -      -            
+     0.02%            76  [.] png_image_memory_read                                                                                                                                               -      -            
+     0.02%            71  [.] png_do_expand                                                                                                                                                       -      -            
+     0.01%            45  [.] png_read_finish_row                                                                                                                                                 -      -            
+     0.01%            42  [.] adler32                                                                                                                                                             -      -            
+     0.01%            30  [.] png_read_filter_row                                                                                                                                                 -      -            
+     0.01%            26  [.] memset                                                                                                                                                              -      -            
+     0.01%            26  [.] png_calculate_crc                                                                                                                                                   -      -            
+     0.01%            25  [.] png_set_keep_unknown_chunks                                                                                                                                         -      -            
+     0.00%             9  [.] printf_core                                                                                                                                                         -      -            
+     0.00%             5  [.] _mi_malloc_generic                                                                                                                                                  -      -            
+     0.00%             4  [.] __vfscanf_internal                                                                                                                                                  -      -            
+     0.00%             4  [.] mi_free                                                                                                                                                             -      -            
+     0.00%             3  [.] _MuslLite_fwritex                                                                                                                                                   -      -            
+     0.00%             3  [.] _MuslLite_strchrnul                                                                                                                                                 -      -            
+     0.00%             3  [.] malloc                                                                                                                                                              -      -            
+     0.00%             3  [.] png_chunk_unknown_handling                                                                                                                                          -      -            
+     0.00%             3  [k] 0xffffffff88200b90                                                                                                                                                  -      -            
+     0.00%             2  [.] _mi_page_retire                                                                                                                                                     -      -            
+     0.00%             2  [.] inflateReset2                                                                                                                                                       -      -            
+     0.00%             2  [.] png_destroy_gamma_table                                                                                                                                             -      -            
+     0.00%             2  [.] png_handle_chunk                                                                                                                                                    -      -            
+     0.00%             2  [.] png_icc_check_tag_table                                                                                                                                             -      -            
+     0.00%             2  [k] 0xffffffff88200ef0                                                                                                                                                  -      -            
+     0.00%             1  [.] Elpida::LoadDefaultProperties(Elpida::TopologyNode&, hwloc_obj*, std::__1::vector<Elpida::CpuKind, std::__1::allocator<Elpida::CpuKind> > const&, hwloc_topology*)  -      -            
+     0.00%             1  [.] Elpida::Virtualization::StartsWith(std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> > const&, char const*)                       -      -            
+     0.00%             1  [.] __expm1_ifunc                                                                                                                                                       -      -            
+     0.00%             1  [.] _dl_relocate_object_no_relro                                                                                                                                        -      -            
+     0.00%             1  [.] _mi_page_update_sample_countdown                                                                                                                                    -      -            
+     0.00%             1  [.] _mi_page_update_stats                                                                                                                                               -      -            
+     0.00%             1  [.] fgets@plt                                                                                                                                                           -      -            
+     0.00%             1  [.] hwloc__add_info                                                                                                                                                     -      -            
+     0.00%             1  [.] hwloc_bitmap_compare_first                                                                                                                                          -      -            
+     0.00%             1  [.] hwloc_bitmap_compare_inclusion                                                                                                                                      -      -            
+     0.00%             1  [.] hwloc_flsl_manual                                                                                                                                                   -      -            
+     0.00%             1  [.] hwloc_linux_parse_cpuinfo_x86                                                                                                                                       -      -            
+     0.00%             1  [.] hwloc_type_cmp                                                                                                                                                      -      -            
+     0.00%             1  [.] mi_malloc_generic_from_page                                                                                                                                         -      -            
+     0.00%             1  [.] mi_option_init                                                                                                                                                      -      -            
+     0.00%             1  [.] numa_bitmask_weight                                                                                                                                                 -      -            
+     0.00%             1  [.] png_check_IHDR                                                                                                                                                      -      -            
+     0.00%             1  [.] png_create_png_struct                                                                                                                                               -      -            
+     0.00%             1  [.] png_free                                                                                                                                                            -      -            
+     0.00%             1  [.] png_free_data                                                                                                                                                       -      -            
+     0.00%             1  [.] png_handle_IHDR                                                                                                                                                     -      -            
+     0.00%             1  [.] png_icc_check_header                                                                                                                                                -      -            
+     0.00%             1  [.] png_image_free                                                                                                                                                      -      -            
+     0.00%             1  [.] png_image_read_init                                                                                                                                                 -      -            
+     0.00%             1  [.] png_read_buffer                                                                                                                                                     -      -            
+     0.00%             1  [.] png_read_chunk_header                                                                                                                                               -      -            
+     0.00%             1  [.] png_read_data                                                                                                                                                       -      -            
+     0.00%             1  [.] png_reset_crc                                                                                                                                                       -      -            
+     0.00%             1  [.] sn_write                                                                                                                                                            -      -            
+     0.00%             1  [.] 0x0000000000000a09                                                                                                                                                  -      -            
+
+
+# Samples: 264K of event 'cpu/branch-misses,period=2003/u'
+# Event count (approx.): 528864108
+#
+# Overhead       Samples  Symbol                                                                                     IPC   [IPC Coverage]
+# ........  ............  .........................................................................................  ....................
+#
+    86.03%        227154  [.] inflate_fast                                                                           -      -            
+    10.95%         28901  [.] inflate                                                                                -      -            
+     1.45%          3816  [.] inflate_table                                                                          -      -            
+     0.76%          2003  [.] memcpy                                                                                 -      -            
+     0.23%           613  [.] png_read_row                                                                           -      -            
+     0.18%           486  [.] adler32_z                                                                              -      -            
+     0.12%           323  [.] png_read_IDAT_data                                                                     -      -            
+     0.07%           197  [.] png_read_filter_row_paeth_multibyte_pixel                                              -      -            
+     0.04%           111  [.] png_do_read_transformations                                                            -      -            
+     0.04%            93  [.] png_image_read_direct                                                                  -      -            
+     0.03%            88  [.] crc32_z                                                                                -      -            
+     0.02%            41  [.] adler32                                                                                -      -            
+     0.01%            36  [.] png_combine_row                                                                        -      -            
+     0.01%            29  [.] png_do_expand                                                                          -      -            
+     0.01%            27  [.] png_calculate_crc                                                                      -      -            
+     0.01%            22  [.] png_image_memory_read                                                                  -      -            
+     0.01%            22  [.] png_set_keep_unknown_chunks                                                            -      -            
+     0.00%            13  [.] png_read_filter_row_sub                                                                -      -            
+     0.00%             9  [.] png_read_finish_row                                                                    -      -            
+     0.00%             4  [.] png_read_start_row                                                                     -      -            
+     0.00%             3  [.] memset                                                                                 -      -            
+     0.00%             3  [.] png_free                                                                               -      -            
+     0.00%             3  [.] png_handle_chunk                                                                       -      -            
+     0.00%             3  [.] png_read_filter_row                                                                    -      -            
+     0.00%             2  [.] inflateInit2_                                                                          -      -            
+     0.00%             2  [.] malloc                                                                                 -      -            
+     0.00%             2  [.] mi_free                                                                                -      -            
+     0.00%             2  [.] png_crc_finish_critical                                                                -      -            
+     0.00%             2  [.] png_destroy_read_struct                                                                -      -            
+     0.00%             2  [.] png_handle_iCCP                                                                        -      -            
+     0.00%             2  [.] png_icc_check_tag_table                                                                -      -            
+     0.00%             2  [.] png_inflate_read                                                                       -      -            
+     0.00%             2  [.] png_read_chunk_header                                                                  -      -            
+     0.00%             2  [.] printf_core                                                                            -      -            
+     0.00%             1  [.] Elpida::Benchmarks::Image::DecodePngTask::DoRunImpl(Elpida::CancellationToken const&)  -      -            
+     0.00%             1  [.] _dl_determine_tlsoffset                                                                -      -            
+     0.00%             1  [.] _mi_malloc_generic                                                                     -      -            
+     0.00%             1  [.] _mi_page_retire                                                                        -      -            
+     0.00%             1  [.] _mi_strntol                                                                            -      -            
+     0.00%             1  [.] hwloc___insert_object_by_cpuset                                                        -      -            
+     0.00%             1  [.] memmove                                                                                -      -            
+     0.00%             1  [.] png_chunk_unknown_handling                                                             -      -            
+     0.00%             1  [.] png_destroy_gamma_table                                                                -      -            
+     0.00%             1  [.] png_free_data                                                                          -      -            
+     0.00%             1  [.] png_image_read_init                                                                    -      -            
+     0.00%             1  [.] png_read_info                                                                          -      -            
+     0.00%             1  [.] png_read_transform_info                                                                -      -            
+     0.00%             1  [.] png_reset_crc                                                                          -      -            
+     0.00%             1  [.] pthread_mutex_unlock@@GLIBC_2.2.5                                                      -      -            
+     0.00%             1  [.] strcmp                                                                                 -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

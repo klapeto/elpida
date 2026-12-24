@@ -1,0 +1,44 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 40K of event 'cycles:u'
+# Event count (approx.): 36709807831
+#
+# Overhead  Shared Object          Symbol                                     IPC   [IPC Coverage]
+# ........  .....................  .........................................  ....................
+#
+    22.36%  encryption-benchmarks  [.] bn_mul_add_words                       -      -            
+    15.34%  encryption-benchmarks  [.] BN_nist_mod_256                        -      -            
+     9.68%  encryption-benchmarks  [.] bn_sqr_comba4                          -      -            
+     9.62%  encryption-benchmarks  [.] bn_sub_words                           -      -            
+     6.33%  encryption-benchmarks  [.] bn_mul_words                           -      -            
+     3.72%  encryption-benchmarks  [.] store_lo32                             -      -            
+     2.83%  encryption-benchmarks  [.] bn_add_words                           -      -            
+     2.50%  encryption-benchmarks  [.] BN_ucmp                                -      -            
+     2.38%  encryption-benchmarks  [.] bn_mod_add_fixed_top                   -      -            
+     2.26%  encryption-benchmarks  [.] bn_correct_top                         -      -            
+     1.24%  encryption-benchmarks  [.] BN_num_bits_word                       -      -            
+     1.03%  encryption-benchmarks  [.] BN_CTX_get                             -      -            
+     1.01%  encryption-benchmarks  [.] bn_mul_fixed_top                       -      -            
+     1.01%  encryption-benchmarks  [.] load_u32                               -      -            
+     0.91%  encryption-benchmarks  [.] BN_usub                                -      -            
+     0.90%  encryption-benchmarks  [.] nist_cp_bn                             -      -            
+     0.89%  encryption-benchmarks  [.] BN_CTX_end                             -      -            
+     0.87%  encryption-benchmarks  [.] BN_consttime_swap                      -      -            
+     0.85%  encryption-benchmarks  [.] BN_zero_ex                             -      -            
+     0.71%  encryption-benchmarks  [.] bn_from_montgomery_word                -      -            
+     0.70%  encryption-benchmarks  [.] bn_wexpand                             -      -            
+     0.66%  encryption-benchmarks  [.] bn_mul_normal                          -      -            
+     0.63%  encryption-benchmarks  [.] BN_POOL_get                            -      -            
+     0.60%  encryption-benchmarks  [.] value_barrier                          -      -            
+     0.55%  encryption-benchmarks  [.] BN_STACK_push                          -      -            
+     0.55%  encryption-benchmarks  [.] BN_sub                                 -      -            
+     0.54%  encryption-benchmarks  [.] BN_CTX_start                           -      -            
+     0.51%  encryption-benchmarks  [.] ossl_ec_GFp_nist_field_mul             -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

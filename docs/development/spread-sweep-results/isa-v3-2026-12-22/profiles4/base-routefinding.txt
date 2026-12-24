@@ -1,0 +1,19 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 40K of event 'cycles:u'
+# Event count (approx.): 36778561905
+#
+# Overhead  Shared Object         Symbol                                                                                                   IPC   [IPC Coverage]
+# ........  ....................  .......................................................................................................  ....................
+#
+    56.28%  math-benchmarks       [.] Elpida::Benchmarks::Math::RouteFindingTask::FindRoute(unsigned int, unsigned int)                    -      -            
+    26.02%  math-benchmarks       [.] sqrtf                                                                                                -      -            
+    17.63%  math-benchmarks       [.] hypotf                                                                                               -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

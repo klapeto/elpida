@@ -1,0 +1,20 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 40K of event 'cycles:u'
+# Event count (approx.): 36717434209
+#
+# Overhead  Shared Object           Symbol                                   IPC   [IPC Coverage]
+# ........  ......................  .......................................  ....................
+#
+    86.52%  compression-benchmarks  [.] longest_match                        -      -            
+     8.75%  compression-benchmarks  [.] deflate_slow                         -      -            
+     2.88%  compression-benchmarks  [.] compress_block                       -      -            
+     1.00%  compression-benchmarks  [.] deflateSetDictionary                 -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

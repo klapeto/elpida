@@ -1,0 +1,37 @@
+benchmark                     lib/base    v3/lib     total   v3/base
+AesGcm ST                      73.7701    0.9997   73.7508    0.9823
+ChessSearch ST                  1.0003    1.0770    1.0774    1.0073
+CppCompilation ST               0.9889    1.0009    0.9898    0.9953
+EcdsaSign ST                   92.4129    1.0103   93.3639    0.9977
+FlacDecoding ST                 1.0041    1.3581    1.3637    1.1158
+JavaScript ST                   0.9989    1.0164    1.0152    1.0172
+JpegDecoding ST                 1.3500    1.0277    1.3875    1.0714
+JsonParsing ST                  0.8671    0.9967    0.8642    0.9950
+ParallelZlibCompression ST      1.0378    0.9983    1.0361    1.0422
+PhotoFilters ST                 0.9991    0.9592    0.9584    0.9578
+PhysicsSimulation ST            1.7887    1.0213    1.8267    1.1004
+PngDecoding ST                  1.1859    1.0771    1.2773    1.0243
+Regex ST                        1.0035    1.0042    1.0077    1.0020
+RouteFinding ST                 1.2966    1.0070    1.3056    1.0084
+Sha256 ST                       5.0970    0.9995    5.0945    1.0000
+Spectrogram ST                  0.9919    1.1397    1.1305    1.1393
+Sqlite ST                       0.8268    1.0208    0.8440    0.9877
+TiledRayTracing ST              0.9988    0.9707    0.9695    0.9691
+TiledSvgRasterization ST        1.0010    1.0338    1.0349    1.0350
+XmlParsing ST                   0.9165    1.0124    0.9279    0.9711
+ZlibDecompression ST            0.9992    1.0413    1.0405    1.0338
+CppCompilation MT               0.9904    0.9998    0.9902    0.9981
+ParallelZlibCompression MT      1.0049    0.9995    1.0044    0.9903
+Spectrogram MT                  0.9875    1.1623    1.1477    1.1525
+TiledRayTracing MT              0.9983    0.9855    0.9838    0.9839
+TiledSvgRasterization MT        0.9997    1.0383    1.0380    1.0367
+geometric mean ST (21):    1.7185    1.0340    1.7769    1.0205
+geometric mean MT (5):    0.9961    1.0351    1.0311    1.0305
+base      singleThreadScore: 996.1 1000.9 994.1 996.6 996.9
+base      multiThreadScore: 1000.2 996.0 1000.6 998.2 998.1
+v3        singleThreadScore: 1018.8 1017.5 1017.8 1023.3 1018.1
+v3        multiThreadScore: 1029.3 1027.9 1030.8 1029.7 1031.5
+base-lib  singleThreadScore: 1719.5 1714.9 1715.0 1715.7 1714.7
+base-lib  multiThreadScore: 994.6 996.0 997.3 995.1 993.4
+v3-lib    singleThreadScore: 1776.1 1770.1 1770.7 1769.9 1777.0
+v3-lib    multiThreadScore: 1032.6 1031.2 1030.6 1028.1 1027.1

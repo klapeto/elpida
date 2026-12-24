@@ -1,0 +1,24 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 250K of event 'cycles:u'
+# Event count (approx.): 50131351959
+#
+# Overhead  Symbol                                                                                                                                                                  IPC   [IPC Coverage]
+# ........  ......................................................................................................................................................................  ....................
+#
+    48.86%  [.] inflate_fast
+    28.40%  [.] png_read_filter_row_paeth_multibyte_pixel
+     8.18%  [.] inflate
+     6.78%  [.] adler32_z
+     2.54%  [.] memcpy
+     2.14%  [.] png_read_filter_row_sub
+     2.04%  [.] crc32_z
+     0.71%  [.] inflate_table
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
