@@ -1,0 +1,42 @@
+======================================================
+  Elpida ver. 0.0.1.1000 (Clang 21.1.0)
+  Elpida benchmarks ver. 1.0.0.1000
+======================================================
+Run config:
+ - Iterations to run: 1
+ - Delay seconds between runs: 0
+ - Upload results: No
+ - Output format: Json
+ - Output path: /tmp/claude-1000/-mnt-Dev-sources-elpida/bbe3e432-78b2-48b9-b489-b836c3cfa359/scratchpad/full3s-2.json
+ - Generate report: No
+ - Report export path: ./Elpida-Benchmark-Report.html
+ - Benchmarks path: 
+Getting System information...
+Starting benchmarking. Estimated execution time: 2.17 minutes
+Currently executing: C++ Compilation (Multi thread)	(Progress: 0/26)
+Currently executing: Tiled Ray Tracing (Multi thread)	(Progress: 1/26)
+Currently executing: Tiled SVG Rasterization (Multi thread)	(Progress: 2/26)
+Currently executing: Parallel Zlib Compression (Multi thread)	(Progress: 3/26)
+Currently executing: Spectrogram (Multi thread)	(Progress: 4/26)
+Currently executing: C++ Compilation (Single thread)	(Progress: 5/26)
+Currently executing: ChaCha20-Poly1305 (Single thread)	(Progress: 6/26)
+Currently executing: Chess search (Single thread)	(Progress: 7/26)
+Currently executing: ECDSA P-256 signing (Single thread)	(Progress: 8/26)
+Currently executing: FLAC decoding (Single thread)	(Progress: 9/26)
+Currently executing: JPEG decoding (Single thread)	(Progress: 10/26)
+Currently executing: JavaScript (Single thread)	(Progress: 11/26)
+Currently executing: Json Parsing (Single thread)	(Progress: 12/26)
+Currently executing: PNG decoding (Single thread)	(Progress: 13/26)
+Currently executing: Parallel Zlib Compression (Single thread)	(Progress: 14/26)
+Currently executing: Photo filters (Single thread)	(Progress: 15/26)
+Currently executing: Physics simulation (Single thread)	(Progress: 16/26)
+Currently executing: Regex (Single thread)	(Progress: 17/26)
+Currently executing: Route finding (Single thread)	(Progress: 18/26)
+Currently executing: SHA-256 (Single thread)	(Progress: 19/26)
+Currently executing: SQLite (Single thread)	(Progress: 20/26)
+Currently executing: Spectrogram (Single thread)	(Progress: 21/26)
+Currently executing: Tiled Ray Tracing (Single thread)	(Progress: 22/26)
+Currently executing: Tiled SVG Rasterization (Single thread)	(Progress: 23/26)
+Currently executing: Xml Parsing (Single thread)	(Progress: 24/26)
+Currently executing: Zlib Decompression (Single thread)	(Progress: 25/26)
+Benchmark completed. Execution time: 4.09 minutes

@@ -1,0 +1,14 @@
+== ChaCha20-Poly1305 (median of pinned runs; max-min over median %)
+  K10  4.09898e+08 B/s (0.03%, n=5)
+  P    6.63302e+08 B/s (0.51%, n=5)
+  E    4.11327e+08 B/s (0.68%, n=5)
+
+benchmarks: 21
+== Deviation K10/P  E/P
+  ChaCha20-Poly1305        1.136   1.013
+    nearest: JavaScript 3.1, PNG decoding 3.7, Route finding 5.0, SHA-256 8.3
+  ECDSA P-256 signing      0.874   0.978
+    nearest: Tiled 3D Ray Tracing 3.3, Physics simulation 3.5, Regex (Boost) 4.3, Photo filters 5.6
+  SHA-256                  1.010   1.013
+    nearest: SQLite 1.9, JPEG decoding 2.2, XML Parsing 3.1, Json Parsing 4.7
+set nearest-neighbour distance: median 3.4, min 1.5 (JPEG decoding), max 10.1 (Parallel zlib compression)

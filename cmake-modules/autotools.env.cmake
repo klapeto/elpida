@@ -12,8 +12,11 @@ function(generate_environment_file file command)
         set(TRIPLE ${TARGET_TRIPLE})
     endif ()
 
-    set(CFLAGS ${CMAKE_C_FLAGS})
-    set(CXXFLAGS ${CMAKE_CXX_FLAGS})
+    # The build type's flags (-O3 -DNDEBUG for Release) too: a configure script given CFLAGS drops its own optimization
+    # level (OpenSSL's -O3, autoconf's -O2), so without them the library is built at -O0.
+    string(TOUPPER "${CMAKE_BUILD_TYPE}" BUILD_TYPE_UPPER)
+    set(CFLAGS "${CMAKE_C_FLAGS} ${CMAKE_C_FLAGS_${BUILD_TYPE_UPPER}}")
+    set(CXXFLAGS "${CMAKE_CXX_FLAGS} ${CMAKE_CXX_FLAGS_${BUILD_TYPE_UPPER}}")
 
     if (CMAKE_C_LINK_MODE STREQUAL "DRIVER")
         set(CFLAGS "${CFLAGS} ${CMAKE_C_USING_LINKER_LLD} -Wno-unused-command-line-argument")

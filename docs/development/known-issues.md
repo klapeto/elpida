@@ -153,6 +153,19 @@ See [parity-checks.md](parity-checks.md) for the tool and what was already fixed
   - The two instances themselves have no public write-up that we found: nothing on nlohmann's `position_t` update
     becoming an 8-byte SLP-vectorized access that splits a cache line on i386, and nothing on OpenSSL's C (`no-asm`)
     `gcm_ghash_4bit`/`AES_encrypt` spills 4K-aliasing with the GCM context.
+  - Since 2026-12-24 AES-256-GCM is no longer in the full run (ChaCha20-Poly1305 replaced it), and those spills were
+    `-O0` code: OpenSSL is now built at `-O3` ([scoring.md](scoring.md)). The 10900K case is history; the Prescott
+    case stands.
+- **Parallel zlib compression single-thread on the 10900K: L2 conflicts decided by the physical pages
+  (2026-12-13):** deflate at level 6 on 64 KB blocks works on about 260 KB (window, hash chains, hash heads and the
+  pending buffer, 64 KB each, plus the block), just over the 10900K's 256 KB 4-way L2, which is indexed by physical
+  address. In the low runs L2 misses go from 3-4 to 35 per 1000 instructions (mispredicts and L1 unchanged); the spread
+  is 12-19% with address randomisation on and still 8-12% with it off, so it is the physical pages, not the virtual
+  layout. Huge pages would fix the layout inside each 2 MB page, but the benchmarks disable them for parity
+  ([code-parity.md](code-parity.md#transparent-huge-pages)). Accepted as it is: real zlib behaves the same on this
+  CPU, and inputs are not tuned to one CPU. Low in 14 of 40 runs of the 2026-12-18 session (lowest 0.897); the base
+  score is a median, so it does not move, but a single result can be about 10% low. CPUs with an L2 of 512 KB or more
+  should not show it (not measured). Measurements: [dips-2026-12-13](spread-sweep-results/dips-2026-12-13/README.md).
 
 ## Not verified
 

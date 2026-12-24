@@ -1,0 +1,11 @@
+benchmark,unit,mode,run,result
+"ECDSA P-256 signing (Single thread)",Signatures,pinned,1,1410.1803883065315
+"ECDSA P-256 signing (Single thread)",Signatures,scheduled,1,1409.8673859593162
+"ECDSA P-256 signing (Single thread)",Signatures,scheduled,2,1409.1654614330821
+"ECDSA P-256 signing (Single thread)",Signatures,pinned,2,1411.685814840909
+"ECDSA P-256 signing (Single thread)",Signatures,pinned,3,1410.8944328021462
+"ECDSA P-256 signing (Single thread)",Signatures,scheduled,3,1412.2644571939775
+"ECDSA P-256 signing (Single thread)",Signatures,scheduled,4,1412.3734653812662
+"ECDSA P-256 signing (Single thread)",Signatures,pinned,4,1412.9909840175951
+"ECDSA P-256 signing (Single thread)",Signatures,pinned,5,1410.3462524794611
+"ECDSA P-256 signing (Single thread)",Signatures,scheduled,5,1408.3958655063054

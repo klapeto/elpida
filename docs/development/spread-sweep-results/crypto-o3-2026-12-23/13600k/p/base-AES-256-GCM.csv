@@ -1,0 +1,11 @@
+benchmark,unit,mode,run,result
+"AES-256-GCM (Single thread)",B,pinned,1,123330241.75366896
+"AES-256-GCM (Single thread)",B,scheduled,1,123484547.97703564
+"AES-256-GCM (Single thread)",B,scheduled,2,123784636.20448399
+"AES-256-GCM (Single thread)",B,pinned,2,122920469.44397658
+"AES-256-GCM (Single thread)",B,pinned,3,123335959.69844882
+"AES-256-GCM (Single thread)",B,scheduled,3,122846571.59134355
+"AES-256-GCM (Single thread)",B,scheduled,4,123506501.02315284
+"AES-256-GCM (Single thread)",B,pinned,4,123345733.03646502
+"AES-256-GCM (Single thread)",B,pinned,5,123525944.88509779
+"AES-256-GCM (Single thread)",B,scheduled,5,123139588.19554004

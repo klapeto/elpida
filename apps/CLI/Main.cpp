@@ -262,8 +262,15 @@ int main(int argC, char** argV)
 			});
 		}
 
+		// The measured durations only: each benchmark's warm-up iteration, process start and input preparation add a
+		// few percent (about 8 s per run on an i9-10900K, 30 s on a Pentium 4)
+		Seconds runDuration(0);
+		for (auto& benchmark : fullBenchmarkController.GetBenchmarks())
+		{
+			runDuration += benchmark->GetDuration();
+		}
 		ELPIDA_OUT("Starting benchmarking. Estimated execution time: " << std::setprecision(2)
-			<< ValueUtilities::GetTimeScaleValue(Seconds((5.0 * total)
+			<< ValueUtilities::GetTimeScaleValue(Seconds((runDuration.count() * helper.GetIterationsToRun())
 				+ (helper.GetSecondsBetweenRuns() * helper.GetIterationsToRun()))));
 
 		auto startTime = Timer::now();

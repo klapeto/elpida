@@ -1,0 +1,20 @@
+Getting system information...
+Pinned mode: --affinity=2 (from --processor)
+1 benchmarks, 5 runs per mode, about 1 minutes
+
+  AES-256-GCM (Single thread) [pinned 1/5] 52.50 MB/s
+  AES-256-GCM (Single thread) [OS-scheduled 1/5] 52.48 MB/s
+  AES-256-GCM (Single thread) [OS-scheduled 2/5] 52.52 MB/s
+  AES-256-GCM (Single thread) [pinned 2/5] 51.52 MB/s
+  AES-256-GCM (Single thread) [pinned 3/5] 52.51 MB/s
+  AES-256-GCM (Single thread) [OS-scheduled 3/5] 51.52 MB/s
+  AES-256-GCM (Single thread) [OS-scheduled 4/5] 52.50 MB/s
+  AES-256-GCM (Single thread) [pinned 4/5] 52.47 MB/s
+  AES-256-GCM (Single thread) [pinned 5/5] 52.51 MB/s
+  AES-256-GCM (Single thread) [OS-scheduled 5/5] 46.43 MB/s
+
+Benchmark                                             Pinned (2)    CV%            OS-scheduled    CV%   Diff%
+AES-256-GCM (Single thread)                           52.30 MB/s    0.8              51.09 MB/s    5.2    -2.3
+
+Single-thread score: pinned 997, OS-scheduled 973 (-2.3%)
+Diff% > 0: faster when the OS schedules. Compare it with the CV% (run-to-run spread): a difference smaller than the spread is noise.

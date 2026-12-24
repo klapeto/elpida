@@ -1,0 +1,20 @@
+Getting system information...
+Pinned mode: --affinity=2 (from --processor)
+1 benchmarks, 5 runs per mode, about 1 minutes
+
+  SHA-256 (Single thread) [pinned 1/5] 94.00 MB/s
+  SHA-256 (Single thread) [OS-scheduled 1/5] 93.66 MB/s
+  SHA-256 (Single thread) [OS-scheduled 2/5] 93.62 MB/s
+  SHA-256 (Single thread) [pinned 2/5] 94.00 MB/s
+  SHA-256 (Single thread) [pinned 3/5] 93.98 MB/s
+  SHA-256 (Single thread) [OS-scheduled 3/5] 93.95 MB/s
+  SHA-256 (Single thread) [OS-scheduled 4/5] 93.51 MB/s
+  SHA-256 (Single thread) [pinned 4/5] 94.02 MB/s
+  SHA-256 (Single thread) [pinned 5/5] 93.93 MB/s
+  SHA-256 (Single thread) [OS-scheduled 5/5] 93.84 MB/s
+
+Benchmark                                             Pinned (2)    CV%            OS-scheduled    CV%   Diff%
+SHA-256 (Single thread)                               93.99 MB/s    0.0              93.72 MB/s    0.2    -0.3
+
+Single-thread score: pinned 1006, OS-scheduled 1003 (-0.3%)
+Diff% > 0: faster when the OS schedules. Compare it with the CV% (run-to-run spread): a difference smaller than the spread is noise.

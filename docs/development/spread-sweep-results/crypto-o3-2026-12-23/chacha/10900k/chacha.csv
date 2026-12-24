@@ -1,0 +1,11 @@
+benchmark,unit,mode,run,result
+"ChaCha20-Poly1305 (Single thread)",B,pinned,1,409912306.4363206
+"ChaCha20-Poly1305 (Single thread)",B,scheduled,1,409487018.61240137
+"ChaCha20-Poly1305 (Single thread)",B,scheduled,2,408785699.09317404
+"ChaCha20-Poly1305 (Single thread)",B,pinned,2,409907077.39736861
+"ChaCha20-Poly1305 (Single thread)",B,pinned,3,409780113.49930823
+"ChaCha20-Poly1305 (Single thread)",B,scheduled,3,408661304.87170142
+"ChaCha20-Poly1305 (Single thread)",B,scheduled,4,409124038.00378698
+"ChaCha20-Poly1305 (Single thread)",B,pinned,4,409884028.39963675
+"ChaCha20-Poly1305 (Single thread)",B,pinned,5,409898233.02822316
+"ChaCha20-Poly1305 (Single thread)",B,scheduled,5,408547184.60199672

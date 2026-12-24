@@ -1,0 +1,15 @@
+benchmarks: 21
+
+category                        n  share  K10/P pull %    E/P pull %   members' deviations
+Software development and web    6  28.6%         -0.73         -0.03   C++ Compilation 0.978/0.946; JavaScript 1.097/0.987; Regex (Boost) 0.829/0.947; XML Parsing 1.007/1.059; Json Parsing 0.966/1.066; SQLite 0.990/0.994
+Compression                     2   9.5%         +2.14         +0.58   Zlib decompression 1.205/1.181; Parallel zlib compression 1.295/0.956
+Cryptography                    3  14.3%         +0.01         +0.02   ChaCha20-Poly1305 1.136/1.013; ECDSA P-256 signing 0.874/0.978; SHA-256 1.010/1.013
+Images and graphics             5  23.8%         -1.74         -0.94   PNG decoding 1.125/1.065; JPEG decoding 1.008/0.982; Photo filters 0.812/1.006; Tiled 3D Ray Tracing 0.909/0.952; Tiled Svg Rasterization 0.827/0.819
+Audio                           2   9.5%         +0.03         +0.03   Spectrogram 0.970/0.888; FLAC decoding 1.038/1.134
+Simulation and games            3  14.3%         +0.33         +0.35   Physics simulation 0.868/0.931; Route finding 1.106/0.948; Chess search 1.117/1.219
+
+Groups closer than the median nearest-neighbour distance (3.4), single linkage:
+  5: JPEG decoding, Json Parsing, SHA-256, SQLite, XML Parsing  [Cryptography; Images and graphics; Software development and web]
+  3: ChaCha20-Poly1305, JavaScript, Route finding  [Cryptography; Simulation and games; Software development and web]
+  2: ECDSA P-256 signing, Tiled 3D Ray Tracing  [Cryptography; Images and graphics]
+  singletons: 11

@@ -1,0 +1,19 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 40K of event 'cpu_atom/cycles/u'
+# Event count (approx.): 38730857880
+#
+# Overhead  Symbol                                                                                              IPC   [IPC Coverage]
+# ........  ..................................................................................................  ....................
+#
+    70.85%  [.] gcm_ghash_4bit                                                                                  -      -            
+    27.16%  [.] AES_encrypt                                                                                     -      -            
+     1.77%  [.] CRYPTO_gcm128_encrypt                                                                           -      -            
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#

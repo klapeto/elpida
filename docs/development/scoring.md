@@ -10,7 +10,7 @@ Every benchmark runs in its own process (the `*-benchmarks` executables, started
 timed task is a micro task (`src/Elpida/Core/MicroTask.cpp`):
 
 - one **warm-up** iteration, not timed;
-- then iterations until the **minimum duration** has passed: in a full run 5 s single-thread, 60 s for C++
+- then iterations until the **minimum duration** has passed: in a full run 3 s single-thread (5 s until 2026-12-24), 60 s for C++
   compilation multi-thread and 30 s for the other multi-thread benchmarks (`FullBenchmarkInstance::RunSingleThread`,
   `GetMultiThreadDuration`), at least 0.1 s otherwise;
 - the measured time, minus the clock's overhead (`now` overhead) and the loop's overhead per iteration (both measured
@@ -47,7 +47,10 @@ results of different benchmarks are never added or compared directly; only their
   - **Single-thread does not depend on its place:** within 0.1% after the multi-thread block on both machines.
   - Longer than 5 s multi-thread also makes the iterations cut by the threads' window edges weigh little (a compilation
     iteration takes up to about a second: 3.4% at 5 s, 0.5% at 30 s on an i3-330M). Single-thread is flat from 5 to
-    60 s, so it stays at 5 s.
+    60 s, so it stayed at 5 s; since 2026-12-24 it is 3 s: on the 10900K (fixed clock, pinned) and the 13600K at its
+    defaults (OS-scheduled, desktop in use) 3 s gives the same medians (within 0.04% on average) and spread (1.02%
+    against 1.01%) as 5 s; 2 s was 0.1% lower and spread 1.29% at defaults. A full run is 42 s shorter (about 250 s
+    on the 10900K). [duration-2026-12-24](spread-sweep-results/duration-2026-12-24/README.md).
 
   The whole investigation: [multi-thread-redesign.md](multi-thread-redesign.md).
 
@@ -108,6 +111,15 @@ machine's results ([section 4](#4-base-scores-and-the-scale)).
   All base scores of the set, including the provisional ones above, came from the reference session of 2026-12-13
   (40 runs, [reference-runs/2026-12-13](reference-runs/2026-12-13/README.md)). Since 2026-12-15 they come from the
   session after the FLAC leading-zero change (40 runs, [reference-runs/2026-12-15](reference-runs/2026-12-15/README.md)).
+- **OpenSSL optimized, ChaCha20-Poly1305 for AES-256-GCM** (2026-12-24). OpenSSL had been built at `-O0`:
+  `cmake-modules/autotools.env.cmake` exported only `CMAKE_C_FLAGS`, and OpenSSL's `Configure` drops its own `-O3`
+  when `CFLAGS` is set; it now gets the build type's flags too
+  ([isa-v3-2026-12-22](spread-sweep-results/isa-v3-2026-12-22/README.md)). At `-O3` AES-256-GCM (OpenSSL's portable
+  table AES and 4-bit GHASH) became the set's outlier through one compiler-chosen instruction (`shrd`, microcoded on
+  Gracemont E-cores), in a code path real TLS does not use; it was replaced in the full run by ChaCha20-Poly1305 in the
+  same TLS 1.3 records over the same files, what TLS uses on processors without AES instructions (AES-256-GCM stays in
+  its group). Provisional base scores for ChaCha20-Poly1305, ECDSA and SHA-256 until the next reference session
+  ([crypto-o3-2026-12-23](spread-sweep-results/crypto-o3-2026-12-23/README.md)).
 
 ## 3. Total score
 

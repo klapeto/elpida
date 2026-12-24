@@ -96,7 +96,7 @@ namespace Elpida::Application
 				false,
 				false,
 				ConcurrencyMode::None,
-				Seconds(5).count()
+				SingleThreadDuration.count()
 		);
 
 		auto thisResult = benchmarkResult.GetResult();

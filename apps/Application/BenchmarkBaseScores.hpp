@@ -25,7 +25,7 @@
 
 #include "FullBenchmarkInstances/CppCompilation.hpp"
 #include "FullBenchmarkInstances/Sha256.hpp"
-#include "FullBenchmarkInstances/AesGcm.hpp"
+#include "FullBenchmarkInstances/ChaCha20Poly1305.hpp"
 #include "FullBenchmarkInstances/EcdsaSign.hpp"
 #include "FullBenchmarkInstances/PngDecoding.hpp"
 #include "FullBenchmarkInstances/JpegDecoding.hpp"
@@ -230,11 +230,12 @@ namespace Elpida::Application
                 },
 
                 {
-                    // Single-thread only, the multi-thread entry is unused
+                    // Single-thread only, the multi-thread entry is unused. Provisional base score (OpenSSL at -O3) until
+                    // the next reference session
                     "SHA-256",
                     {
                         "1556cd49-b0d7-4f61-ae4a-e59e37fde4ab",
-                        93399082.940414,
+                        240823108.230390,
                         "93b2a79f-44e7-4151-8737-3093395b5df9",
                         0.0,
                         Generate<Sha256>,
@@ -243,24 +244,26 @@ namespace Elpida::Application
                     }
                 },
                 {
-                    // Single-thread only, the multi-thread entry is unused
-                    "AES-256-GCM",
+                    // Single-thread only, the multi-thread entry is unused. Provisional base score until the next reference
+                    // session
+                    "ChaCha20-Poly1305",
                     {
-                        "93355ee2-931f-42d9-aedc-9d595bfe6da2",
-                        52485568.518202,
-                        "7fb597c0-1d38-4521-a4e3-0f7845ad6555",
+                        "52d66b0b-eec6-4105-a9d1-5bf191e2bace",
+                        409898233.028223,
+                        "bc7aea6e-494b-41ee-b157-1857d1556d99",
                         0.0,
-                        Generate<AesGcm>,
+                        Generate<ChaCha20Poly1305>,
                         0,
                         false
                     }
                 },
                 {
-                    // Single-thread only, the multi-thread entry is unused
+                    // Single-thread only, the multi-thread entry is unused. Provisional base score (OpenSSL at -O3) until
+                    // the next reference session
                     "ECDSA P-256 signing",
                     {
                         "97f2f16b-cb65-49d3-a8b9-a0283f78471a",
-                        320.901454,
+                        1406.911073,
                         "602f6ba1-2c50-4a4c-9bbd-9d000a36df99",
                         0.0,
                         Generate<EcdsaSign>,

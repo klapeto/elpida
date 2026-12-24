@@ -1,0 +1,11 @@
+benchmark,unit,mode,run,result
+"SHA-256 (Single thread)",B,pinned,1,132327228.1182543
+"SHA-256 (Single thread)",B,scheduled,1,207989619.70704812
+"SHA-256 (Single thread)",B,scheduled,2,210583823.15357411
+"SHA-256 (Single thread)",B,pinned,2,132721830.55734035
+"SHA-256 (Single thread)",B,pinned,3,133506760.61629619
+"SHA-256 (Single thread)",B,scheduled,3,208293140.35071036
+"SHA-256 (Single thread)",B,scheduled,4,210188744.78677362
+"SHA-256 (Single thread)",B,pinned,4,133074923.40512446
+"SHA-256 (Single thread)",B,pinned,5,132443416.23738
+"SHA-256 (Single thread)",B,scheduled,5,205325814.96809354

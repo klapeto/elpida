@@ -89,6 +89,17 @@ namespace Elpida::Application
 			return Seconds(30);
 		}
 
+		// The single-thread micro task duration of a full run. 3 s: the same medians and spread as 5 s on a fixed-clock
+		// machine and at desktop defaults, 42 s shorter per run (docs/development/spread-sweep-results/duration-2026-12-24)
+		static constexpr Seconds SingleThreadDuration = Seconds(3);
+
+		// How long Run() measures: the single-thread or the multi-thread duration
+		[[nodiscard]]
+		Seconds GetDuration() const
+		{
+			return IsMultiThread() ? GetMultiThreadDuration() : SingleThreadDuration;
+		}
+
 		FullBenchmarkInstance(const FullBenchmarkInstance&) = delete;
 		FullBenchmarkInstance(FullBenchmarkInstance&&) noexcept = default;
 		FullBenchmarkInstance& operator=(const FullBenchmarkInstance&) = delete;

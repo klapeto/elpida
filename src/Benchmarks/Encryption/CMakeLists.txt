@@ -19,6 +19,8 @@ add_library(elpida-encryption-benchmarks
         Sha256Benchmark.cpp
         AesGcmRecordsTask.cpp
         AesGcmBenchmark.cpp
+        ChaCha20Poly1305RecordsTask.cpp
+        ChaCha20Poly1305Benchmark.cpp
         EcdsaSignTask.cpp
         EcdsaSignBenchmark.cpp
         RSAEncryptTask.cpp
