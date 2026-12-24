@@ -118,8 +118,9 @@ machine's results ([section 4](#4-base-scores-and-the-scale)).
   table AES and 4-bit GHASH) became the set's outlier through one compiler-chosen instruction (`shrd`, microcoded on
   Gracemont E-cores), in a code path real TLS does not use; it was replaced in the full run by ChaCha20-Poly1305 in the
   same TLS 1.3 records over the same files, what TLS uses on processors without AES instructions (AES-256-GCM stays in
-  its group). Provisional base scores for ChaCha20-Poly1305, ECDSA and SHA-256 until the next reference session
-  ([crypto-o3-2026-12-23](spread-sweep-results/crypto-o3-2026-12-23/README.md)).
+  its group) ([crypto-o3-2026-12-23](spread-sweep-results/crypto-o3-2026-12-23/README.md)). All 26 base scores come
+  from the reference session of 2026-12-24 (40 runs of the CI package of f220a798,
+  [reference-runs/2026-12-24](reference-runs/2026-12-24/README.md)).
 
 ## 3. Total score
 
@@ -136,8 +137,8 @@ machine's results ([section 4](#4-base-scores-and-the-scale)).
 
 ## 4. Base scores and the scale
 
-The 20 base scores in `apps/Application/BenchmarkBaseScores.hpp` are the medians of at least 20 full runs of the CI
-build on the reference machine ([2026-12-07](reference-runs/2026-12-07/README.md)) (i9-10900K, turbo off), measured with the procedure in
+The 26 base scores in `apps/Application/BenchmarkBaseScores.hpp` are the medians of at least 20 full runs of the CI
+build on the reference machine ([2026-12-24](reference-runs/2026-12-24/README.md)) (i9-10900K, turbo off), measured with the procedure in
 [reference-run.md](reference-run.md). Turbo is off so that every core runs at a fixed 3.7 GHz and a base score does not
 depend on power limits, the benchmark's position in the run or the cooling.
 

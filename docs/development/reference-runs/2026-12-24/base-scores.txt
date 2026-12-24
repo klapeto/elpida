@@ -1,0 +1,25 @@
+Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz, Elpida 0.0.1.1267, 40 runs
+Benchmark                           single-thread  spread     multi-thread  spread
+C++ Compilation                          2.602677   1.26%        32.645889   0.61%
+Json Parsing                     101429844.866440   1.92%                -        
+Tiled 3D Ray Tracing               3265952.691114   0.95%  38330019.699489   0.79%
+Regex (Boost)                    122911024.318991   2.35%                -        
+Tiled Svg Rasterization            1333545.819402   0.99%  14614961.067548   0.53%
+XML Parsing                      188608877.125019   8.45%                -        
+Parallel zlib compression         17988739.906609  12.06% 248196969.615348   5.85%
+Spectrogram                       15959453.663967   1.23% 191747179.842366   0.33%
+Zlib decompression                73312475.859918   1.77%                -        
+SHA-256                          241896146.974472   1.08%                -        
+ChaCha20-Poly1305                408841911.199862   0.41%                -        
+ECDSA P-256 signing                   1442.387258   4.35%                -        
+PNG decoding                      70912915.541070   0.63%                -        
+JPEG decoding                     23773326.864334   0.92%                -        
+Photo filters                     38471309.266381   2.31%                -        
+Physics simulation                     157.600295   2.68%                -        
+Route finding                         2953.995957   1.10%                -        
+FLAC decoding                    114405558.863739   0.27%                -        
+SQLite                               14059.024105   1.72%                -        
+JavaScript                          355592.070785   1.28%                -        
+Chess search                            82.695719   0.86%                -        
+largest spread (max-min)/median: 12.06%
+wrote /mnt/Dev/sources/elpida/apps/Application/BenchmarkBaseScores.hpp
