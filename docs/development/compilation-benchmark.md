@@ -129,7 +129,11 @@ attributed to one phase.
 Windows/Linux is 0.96 with both the old and the new source (0.972/0.961 with the old source before/after removing
 `-fno-builtin`), not analyzed further.
 
-**TODO:** a run on the E5200 (base score) and, if possible, a Pentium 4 to confirm the 2.5 s budget.
+**Pentium 4 (2026-12-25):** one compile takes 2.24 s on a 3.0 GHz Prescott, within the 2.5 s budget. The spread is
+0.4%, and neither address layout, pinning nor the window length changes it
+([compile-budget-prescott-2026-12-25](spread-sweep-results/compile-budget-prescott-2026-12-25/README.md)).
+
+**TODO:** a run on the E5200 (base score).
 
 ## Cache footprint (2026-12-11)
 

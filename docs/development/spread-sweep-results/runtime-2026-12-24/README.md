@@ -14,7 +14,11 @@ idle, one `elpida-cli --iterations=1`, detached; the dev machine checked for com
 the first 4 minutes. Data in [prescott/](prescott/).
 
 **Result.** 2026-12-24 01:12:18-01:17:33: **315.0 s**, exit 0, 26 results (single-thread 198.8, multi-thread 17.5,
-total 58.9; not comparable to prescott-2026-12-14's scores, the set and base scores changed since).
+total 58.9; not comparable to prescott-2026-12-14's scores, the set and base scores changed since). The scores
+are low throughout: the benchmarks whose code did not change were 0.83-0.96 of the 2026-12-14 results. The cause is
+`run-timed.sh`'s own monitor loop, which keeps the Pentium 4 about 15% busy and slows compilation to 0.82×. The run
+time is still valid, because it is set by the fixed durations
+([compile-budget-prescott-2026-12-25](../compile-budget-prescott-2026-12-25/README.md)).
 
 | Machine | Full run | Over the 285 s of fixed durations |
 |---|---|---|
