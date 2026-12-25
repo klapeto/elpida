@@ -32,7 +32,9 @@ namespace Elpida::Benchmarks::Image
 		return {
 				TaskConfiguration("Shape count", ConfigurationType::Integer, "1"),
 				TaskConfiguration("SVG output scale", ConfigurationType::Float, "0.25"),
-				TaskConfiguration("SVG rasterization sub samples", ConfigurationType::Integer, "32")
+				TaskConfiguration("SVG rasterization sub samples", ConfigurationType::Integer, "32"),
+				TaskConfiguration("Tile size", ConfigurationType::Integer, "16"),
+				TaskConfiguration("Threads per image", ConfigurationType::Integer, "64")
 		};
 	}
 
@@ -46,7 +48,8 @@ namespace Elpida::Benchmarks::Image
 		returnTasks.push_back(CreateTask<ParseXmlTask>());
 		returnTasks.push_back(CreateTask<SvgParseTask>());
 		returnTasks.push_back(CreateTask<SvgCalculateTask>(configuration.at(1).AsFloat()));
-		returnTasks.push_back(CreateTask<TiledSvgSetupTask>());
+		returnTasks.push_back(CreateTask<TiledSvgSetupTask>(configuration.at(3).AsInteger(),
+				configuration.at(4).AsInteger()));
 		returnTasks.push_back(CreateTask<TiledSvgRasterizationTask>(configuration.at(2).AsInteger()));
 
 		return returnTasks;
@@ -63,7 +66,7 @@ namespace Elpida::Benchmarks::Image
 		taskInfos.push_back(ParseXmlTask().GetInfo());
 		taskInfos.push_back(SvgParseTask().GetInfo());
 		taskInfos.push_back(SvgCalculateTask(1.0).GetInfo());
-		taskInfos.push_back(TiledSvgSetupTask().GetInfo());
+		taskInfos.push_back(TiledSvgSetupTask(16, 64).GetInfo());
 		taskInfos.push_back(TiledSvgRasterizationTask(32).GetInfo());
 	}
 }

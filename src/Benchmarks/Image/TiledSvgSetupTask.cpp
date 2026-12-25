@@ -23,6 +23,15 @@
 
 namespace Elpida::Benchmarks::Image
 {
+	TiledSvgSetupTask::TiledSvgSetupTask(std::size_t tileSize, std::size_t threadsPerImage)
+			:_tileSize(tileSize), _threadsPerImage(threadsPerImage)
+	{
+		if (_tileSize == 0 || _threadsPerImage == 0)
+		{
+			throw ElpidaException("Tiled Svg rasterization needs a tile size and threads per image of at least 1");
+		}
+	}
+
 	void TiledSvgSetupTask::Prepare(SharedPtr<AbstractTaskData> inputData)
 	{
 		_inputData = std::move(inputData);
@@ -36,8 +45,8 @@ namespace Elpida::Benchmarks::Image
 	{
 		auto& document = static_cast<SimpleTaskData<SvgCalculatedDocument<SvgFloat>>*>(_inputData.get())
 				->GetUnderlyingData();
-		_outputData = std::make_shared<TiledSvgImageData>(std::make_shared<TiledSvgImage>(document),
-				_inputData->GetAllocator());
+		_outputData = std::make_shared<TiledSvgImageData>(std::make_shared<TiledSvgImage>(document, _tileSize),
+				_inputData->GetAllocator(), _threadsPerImage);
 	}
 
 	SharedPtr<AbstractTaskData> TiledSvgSetupTask::Finalize()
@@ -64,6 +73,6 @@ namespace Elpida::Benchmarks::Image
 
 	UniquePtr<Task> TiledSvgSetupTask::DoDuplicate() const
 	{
-		return std::make_unique<TiledSvgSetupTask>();
+		return std::make_unique<TiledSvgSetupTask>(_tileSize, _threadsPerImage);
 	}
 }

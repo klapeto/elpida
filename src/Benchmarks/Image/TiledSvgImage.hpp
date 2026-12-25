@@ -19,33 +19,32 @@
 #define ELPIDA_TILEDSVGIMAGE_HPP
 
 #include "Elpida/Svg/SvgCalculatedDocument.hpp"
-#include "Elpida/Svg/Rasterization/SvgBackDrop.hpp"
-#include "Elpida/Svg/Rasterization/SvgDirectRasterizer.hpp"
 #include "Elpida/Svg/Rasterization/SvgRenderFragment.hpp"
-#include "Elpida/Svg/Rasterization/SvgSuperSampler.hpp"
+#include "TiledSvgCanvas.hpp"
+#include "Elpida/Core/Vector.hpp"
+#include "Elpida/Core/UniquePtr.hpp"
 
-#include <atomic>
 #include <cstddef>
-#include <cstdint>
-#include <memory>
-#include <vector>
 
 namespace Elpida::Benchmarks::Image
 {
 	/**
-	 * @brief One SVG image that all threads rasterize together, tile by tile.
+	 * @brief One SVG image that threads rasterize together, tile by tile.
 	 *
-	 * The image and its tiles (TileSize x TileSize pixels, SvgDirectRasterizer::Fragment) are fixed for any number of
-	 * threads. Tiles are handed out round after round from a shared counter. When the tiles form a square power-of-two
-	 * grid the order spreads every part of a round evenly over the image (as TiledRayTracingFrame), otherwise it is row
-	 * by row. A tile is rasterized by one thread at a time; rasterizing a tile clears it first, so every round gives the
+	 * The image and its tiles (tileSize x tileSize pixels, SvgDirectRasterizer::Fragment) are fixed for any number of
+	 * threads. Tiles are handed out round after round from a counter. When the tiles form a square power-of-two grid
+	 * the order spreads every part of a round evenly over the image (as TiledRayTracingFrame), otherwise it is row by
+	 * row. A tile is rasterized by one thread at a time; rasterizing a tile clears it first, so every round gives the
 	 * same image.
+	 *
+	 * The pixels, the tiles' busy flags and the counter are in a TiledSvgCanvas. Every group of threads (at most
+	 * "threads per image" threads) has its own canvas of the same image: on a machine with many threads, a group
+	 * neither runs out of free tiles nor shares its counter with more threads than that. A machine with up to that
+	 * many threads has one canvas, as before.
 	 */
-	class TiledSvgImage
+	class TiledSvgImage final
 	{
 	public:
-		static constexpr std::size_t TileSize = 16;
-
 		[[nodiscard]]
 		std::size_t GetTileCount() const
 		{
@@ -55,34 +54,64 @@ namespace Elpida::Benchmarks::Image
 		[[nodiscard]]
 		std::size_t GetPixelCount() const
 		{
-			return _backDrop.GetWidth() * _backDrop.GetHeight();
+			return _width * _height;
 		}
 
 		[[nodiscard]]
-		SvgBackDrop<SvgFloat>& GetBackDrop()
+		const SvgRenderFragment<SvgFloat>& GetFragment(std::size_t tile) const
 		{
-			return _backDrop;
+			return _fragments[tile];
 		}
 
-		void RasterizeNextTile(SvgDirectRasterizer<SvgFloat>& rasterizer, const SvgSuperSampler<SvgFloat>& superSampler);
+		/// The tile that the n-th tile of a round is
+		[[nodiscard]]
+		std::size_t GetTile(std::size_t n) const
+		{
+			if (!_interleaved)
+			{
+				return n;
+			}
 
-		explicit TiledSvgImage(const SvgCalculatedDocument<SvgFloat>& document);
+			// The even and odd bits of n, each reversed, give the column and the row (as TiledRayTracingFrame::GetTile).
+			// The fragments are row by row.
+			std::size_t column = 0;
+			std::size_t row = 0;
+			for (std::size_t bit = 0; bit < _tileBits; ++bit)
+			{
+				column |= ((n >> (2 * bit)) & 1) << (_tileBits - 1 - bit);
+				row |= ((n >> (2 * bit + 1)) & 1) << (_tileBits - 1 - bit);
+			}
+			return (row << _tileBits) + column;
+		}
+
+		[[nodiscard]]
+		std::size_t GetCanvasCount() const
+		{
+			return _canvases.size();
+		}
+
+		[[nodiscard]]
+		TiledSvgCanvas& GetCanvas(std::size_t index)
+		{
+			return *_canvases[index];
+		}
+
+		/// Adds canvases until there are count; never removes any
+		void EnsureCanvasCount(std::size_t count);
+
+		TiledSvgImage(const SvgCalculatedDocument<SvgFloat>& document, std::size_t tileSize);
+		TiledSvgImage(const TiledSvgImage&) = delete;
+		TiledSvgImage(TiledSvgImage&&) = delete;
+		TiledSvgImage& operator=(const TiledSvgImage&) = delete;
+		TiledSvgImage& operator=(TiledSvgImage&&) = delete;
 		~TiledSvgImage() = default;
 	private:
-		struct alignas(64) TileState	// own cache line: tiles next to each other are taken by different threads
-		{
-			std::atomic<bool> busy{ false };
-		};
-
-		SvgBackDrop<SvgFloat> _backDrop;
-		std::vector<SvgRenderFragment<SvgFloat>> _fragments;
-		std::unique_ptr<TileState[]> _tiles;
+		Vector<SvgRenderFragment<SvgFloat>> _fragments;
+		Vector<UniquePtr<TiledSvgCanvas>> _canvases;
+		std::size_t _width;
+		std::size_t _height;
 		std::size_t _tileBits;	// tiles per row = 1 << _tileBits when interleaved
 		bool _interleaved;
-		alignas(64) std::atomic<std::uint64_t> _nextTile;	// own cache line: every thread updates it
-
-		[[nodiscard]]
-		std::size_t GetTile(std::size_t n) const;
 	};
 }
 

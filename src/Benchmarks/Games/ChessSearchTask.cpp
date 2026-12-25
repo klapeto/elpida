@@ -16,6 +16,8 @@
  */
 
 #include "ChessSearchTask.hpp"
+#include "CoutRedirect.hpp"
+#include "NullBuffer.hpp"
 
 #include "Elpida/Core/ElpidaException.hpp"
 
@@ -52,24 +54,6 @@ namespace Elpida::Benchmarks::Games
 
 	// Stockfish keeps its engine state in globals, so one search at a time per process
 	static std::atomic<int> ActiveTasks{ 0 };
-
-	// Stockfish writes its search information and best move to std::cout; it is discarded while the task runs
-	class NullBuffer final : public std::streambuf
-	{
-	protected:
-		int overflow(int c) override { return c; }
-	};
-
-	class CoutRedirect final
-	{
-	public:
-		explicit CoutRedirect(std::streambuf* buffer) : _old(std::cout.rdbuf(buffer)) { }
-		~CoutRedirect() { std::cout.rdbuf(_old); }
-		CoutRedirect(const CoutRedirect&) = delete;
-		CoutRedirect& operator=(const CoutRedirect&) = delete;
-	private:
-		std::streambuf* _old;
-	};
 
 	static void InitializeStockfish()
 	{
@@ -142,6 +126,7 @@ namespace Elpida::Benchmarks::Games
 			_active = true;
 		}
 
+		// Stockfish writes its search information and best move to std::cout; it is discarded while the task runs
 		NullBuffer null;
 		CoutRedirect redirect(&null);
 		InitializeStockfish();

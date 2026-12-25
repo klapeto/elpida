@@ -28,7 +28,7 @@ namespace Elpida
 		return { "XML Parsing",
 				 "Parses XML documents in turn and measures the parsing throughput",
 				 "chars",
-				 "How many characters are processes in the time",
+				 "How many characters are processed in the time",
 				 ResultType::Throughput };
 	}
 

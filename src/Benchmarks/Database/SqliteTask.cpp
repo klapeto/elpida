@@ -126,39 +126,57 @@ namespace Elpida::Benchmarks::Database
 				"CREATE INDEX bills_type_number ON bills(type, number);"
 				"CREATE VIRTUAL TABLE book USING fts5(paragraph);");
 		Execute("BEGIN");
+		// The two insert statements are finalized on every path: sqlite3_close fails while a statement is left
 		auto insertBill = PrepareStatement("INSERT INTO bills VALUES(?, ?, ?, ?, ?, ?, ?)");
-		for (auto line: Split({ documents->GetDocument(0), documents->GetDocumentSize(0) }, '\n'))
+		try
 		{
-			auto fields = Split(line, '\t');
-			if (fields.size() != 7)
+			for (auto line: Split({ documents->GetDocument(0), documents->GetDocumentSize(0) }, '\n'))
 			{
-				continue;
+				auto fields = Split(line, '\t');
+				if (fields.size() != 7)
+				{
+					continue;
+				}
+				std::string values[7];
+				for (int i = 0; i < 7; ++i)
+				{
+					values[i] = std::string(fields[i]);
+				}
+				sqlite3_bind_text(insertBill, 1, values[0].c_str(), -1, SQLITE_TRANSIENT);
+				sqlite3_bind_text(insertBill, 2, values[1].c_str(), -1, SQLITE_TRANSIENT);
+				sqlite3_bind_int(insertBill, 3, std::atoi(values[2].c_str()));
+				sqlite3_bind_text(insertBill, 4, values[3].c_str(), -1, SQLITE_TRANSIENT);
+				sqlite3_bind_int(insertBill, 5, std::atoi(values[4].c_str()));
+				sqlite3_bind_int(insertBill, 6, std::atoi(values[5].c_str()));
+				sqlite3_bind_text(insertBill, 7, values[6].c_str(), -1, SQLITE_TRANSIENT);
+				Step(insertBill);
+				_names.push_back(values[0]);
+				if (_types.empty() || _types.back() != values[1])
+				{
+					_types.push_back(values[1]);
+				}
 			}
-			std::string values[7];
-			for (int i = 0; i < 7; ++i)
-			{
-				values[i] = std::string(fields[i]);
-			}
-			sqlite3_bind_text(insertBill, 1, values[0].c_str(), -1, SQLITE_TRANSIENT);
-			sqlite3_bind_text(insertBill, 2, values[1].c_str(), -1, SQLITE_TRANSIENT);
-			sqlite3_bind_int(insertBill, 3, std::atoi(values[2].c_str()));
-			sqlite3_bind_text(insertBill, 4, values[3].c_str(), -1, SQLITE_TRANSIENT);
-			sqlite3_bind_int(insertBill, 5, std::atoi(values[4].c_str()));
-			sqlite3_bind_int(insertBill, 6, std::atoi(values[5].c_str()));
-			sqlite3_bind_text(insertBill, 7, values[6].c_str(), -1, SQLITE_TRANSIENT);
-			Step(insertBill);
-			_names.push_back(values[0]);
-			if (_types.empty() || _types.back() != values[1])
-			{
-				_types.push_back(values[1]);
-			}
+		}
+		catch (...)
+		{
+			sqlite3_finalize(insertBill);
+			throw;
 		}
 		sqlite3_finalize(insertBill);
 		auto insertParagraph = PrepareStatement("INSERT INTO book(paragraph) VALUES(?)");
-		for (auto paragraph: Split({ documents->GetDocument(1), documents->GetDocumentSize(1) }, '\n'))
+		try
 		{
-			sqlite3_bind_text(insertParagraph, 1, paragraph.data(), static_cast<int>(paragraph.size()), SQLITE_TRANSIENT);
-			Step(insertParagraph);
+			for (auto paragraph: Split({ documents->GetDocument(1), documents->GetDocumentSize(1) }, '\n'))
+			{
+				sqlite3_bind_text(insertParagraph, 1, paragraph.data(), static_cast<int>(paragraph.size()),
+						SQLITE_TRANSIENT);
+				Step(insertParagraph);
+			}
+		}
+		catch (...)
+		{
+			sqlite3_finalize(insertParagraph);
+			throw;
 		}
 		sqlite3_finalize(insertParagraph);
 		Execute("COMMIT");

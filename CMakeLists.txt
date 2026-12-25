@@ -4,10 +4,6 @@ include(cmake-modules/GetElpidaVersion.cmake)
 include(cmake-modules/generate_product_version.cmake)
 include(cmake-modules/autotools.env.cmake)
 
-# force compilers for testing purposes only
-#set(CMAKE_C_COMPILER /usr/bin/gcc-9 CACHE PATH "" FORCE)
-#set(CMAKE_CXX_COMPILER /usr/bin/g++-9 CACHE PATH "" FORCE)
-
 project(Elpida VERSION ${ELPIDA_VERSION}
         DESCRIPTION "Elpida Simple Benchmarking Framework"
         LANGUAGES CXX C)

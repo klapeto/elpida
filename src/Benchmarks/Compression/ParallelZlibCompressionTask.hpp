@@ -19,13 +19,14 @@
 #define ELPIDA_PARALLELZLIBCOMPRESSIONTASK_HPP
 
 #include "Elpida/Core/MicroTask.hpp"
+#include "Elpida/Core/Vector.hpp"
+#include "Elpida/Core/SharedPtr.hpp"
 #include "zlib.h"
 
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
-#include <vector>
 
 namespace Elpida::Benchmarks::Compression
 {
@@ -68,17 +69,25 @@ namespace Elpida::Benchmarks::Compression
 	private:
 		static constexpr std::size_t DictionarySize = 32768;
 
-		struct alignas(64) BlockCounter	// own cache line: every thread updates it
+		class alignas(64) BlockCounter final	// own cache line: every thread updates it
 		{
-			std::atomic<std::uint64_t> next{ 0 };
+		public:
+			/// The next block's number, counting up from 0 across all threads
+			[[nodiscard]]
+			std::uint64_t TakeNext()
+			{
+				return _next.fetch_add(1, std::memory_order_relaxed);
+			}
+		private:
+			std::atomic<std::uint64_t> _next{ 0 };
 		};
 
-		ParallelZlibCompressionTask(std::size_t blockSize, int level, std::shared_ptr<BlockCounter> counter);
+		ParallelZlibCompressionTask(std::size_t blockSize, int level, SharedPtr<BlockCounter> counter);
 
 		z_stream _zStream;
 		SharedPtr<AbstractTaskData> _input;
-		std::shared_ptr<BlockCounter> _counter;	// the same for this task and every duplicate
-		std::vector<unsigned char> _output;
+		SharedPtr<BlockCounter> _counter;	// the same for this task and every duplicate
+		Vector<unsigned char> _output;
 		std::size_t _blockSize;
 		std::size_t _blockCount = 0;
 		int _level;

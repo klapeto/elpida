@@ -23,23 +23,29 @@
 
 namespace Elpida::Benchmarks::Image
 {
-	TiledSvgImage::TiledSvgImage(const SvgCalculatedDocument<SvgFloat>& document)
-			:_tileBits(0), _interleaved(false), _nextTile(0)
+	TiledSvgImage::TiledSvgImage(const SvgCalculatedDocument<SvgFloat>& document, std::size_t tileSize)
+			:_width(0), _height(0), _tileBits(0), _interleaved(false)
 	{
 		auto& viewPort = document.GetViewPort();
-		const auto width = static_cast<std::size_t>(std::ceil(viewPort.GetWidth()));
-		const auto height = static_cast<std::size_t>(std::ceil(viewPort.GetHeight()));
-		if (width == 0 || height == 0)
+		_width = static_cast<std::size_t>(std::ceil(viewPort.GetWidth()));
+		_height = static_cast<std::size_t>(std::ceil(viewPort.GetHeight()));
+		if (_width == 0 || _height == 0)
 		{
 			throw ElpidaException("Tiled Svg rasterization needs a document with a non-empty view port");
 		}
+		if (tileSize == 0)
+		{
+			throw ElpidaException("Tiled Svg rasterization needs a tile size of at least 1");
+		}
 
-		_backDrop = SvgBackDrop<SvgFloat>(width, height);
-		_fragments = SvgDirectRasterizer<SvgFloat>::Fragment(document, _backDrop, TileSize, TileSize);
-		_tiles = std::make_unique<TileState[]>(_fragments.size());
+		{
+			SvgBackDrop<SvgFloat> backDrop(_width, _height);	// Fragment takes its size only
+			_fragments = SvgDirectRasterizer<SvgFloat>::Fragment(document, backDrop, tileSize, tileSize);
+		}
+		_canvases.push_back(std::make_unique<TiledSvgCanvas>(_width, _height, _fragments.size()));
 
-		const auto tilesPerRow = (width + TileSize - 1) / TileSize;
-		const auto tilesPerColumn = (height + TileSize - 1) / TileSize;
+		const auto tilesPerRow = (_width + tileSize - 1) / tileSize;
+		const auto tilesPerColumn = (_height + tileSize - 1) / tileSize;
 		while ((std::size_t(1) << _tileBits) < tilesPerRow)
 		{
 			++_tileBits;
@@ -48,39 +54,11 @@ namespace Elpida::Benchmarks::Image
 				&& tilesPerRow * tilesPerColumn == _fragments.size();
 	}
 
-	void TiledSvgImage::RasterizeNextTile(SvgDirectRasterizer<SvgFloat>& rasterizer,
-			const SvgSuperSampler<SvgFloat>& superSampler)
+	void TiledSvgImage::EnsureCanvasCount(std::size_t count)
 	{
-		const auto tileCount = GetTileCount();
-
-		std::size_t tile;
-		do
+		while (_canvases.size() < count)
 		{
-			tile = GetTile(static_cast<std::size_t>(_nextTile.fetch_add(1, std::memory_order_relaxed) % tileCount));
+			_canvases.push_back(std::make_unique<TiledSvgCanvas>(_width, _height, _fragments.size()));
 		}
-		while (_tiles[tile].busy.exchange(true, std::memory_order_acquire));	// skip tiles another thread rasterizes
-
-		rasterizer.Rasterize(_fragments[tile], _backDrop, superSampler);
-
-		_tiles[tile].busy.store(false, std::memory_order_release);
-	}
-
-	std::size_t TiledSvgImage::GetTile(std::size_t n) const
-	{
-		if (!_interleaved)
-		{
-			return n;
-		}
-
-		// The even and odd bits of n, each reversed, give the column and the row (as TiledRayTracingFrame::GetTile).
-		// The fragments are row by row.
-		std::size_t column = 0;
-		std::size_t row = 0;
-		for (std::size_t bit = 0; bit < _tileBits; ++bit)
-		{
-			column |= ((n >> (2 * bit)) & 1) << (_tileBits - 1 - bit);
-			row |= ((n >> (2 * bit + 1)) & 1) << (_tileBits - 1 - bit);
-		}
-		return (row << _tileBits) + column;
 	}
 }

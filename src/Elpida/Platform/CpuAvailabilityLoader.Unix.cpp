@@ -188,17 +188,23 @@ namespace Elpida
 	}
 #endif
 
+	int CpuAvailabilityLoader::CountCpuListFile(const std::string& path)
+	{
+		auto line = ReadFirstLine(path);
+		return line.empty() ? -1 : CountCpuList(line);
+	}
+
 	CpuAvailability CpuAvailabilityLoader::Load()
 	{
-		CpuAvailability availability;
-		availability.allowed = CountAllowedCpus();
-		availability.online = CountCpuList(ReadFirstLine("/sys/devices/system/cpu/online"));
+		auto allowed = CountAllowedCpus();
+		auto online = CountCpuList(ReadFirstLine("/sys/devices/system/cpu/online"));
+		auto quota = -1.0;
 #if !defined(__ANDROID__)
 		// Not on Android: apps get cpu shares and uclamp there, not quotas, and a false positive would block every
 		// upload from that device
-		availability.quota = LoadCgroupQuota();
+		quota = LoadCgroupQuota();
 #endif
-		return availability;
+		return CpuAvailability(allowed, online, quota);
 	}
 } // Elpida
 

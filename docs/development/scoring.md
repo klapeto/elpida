@@ -121,6 +121,12 @@ machine's results ([section 4](#4-base-scores-and-the-scale)).
   its group) ([crypto-o3-2026-12-23](spread-sweep-results/crypto-o3-2026-12-23/README.md)). All 26 base scores come
   from the reference session of 2026-12-24 (40 runs of the CI package of f220a798,
   [reference-runs/2026-12-24](reference-runs/2026-12-24/README.md)).
+- **Tiled SVG canvas groups** (2026-12-25). The full run's image has 256 tiles of 16x16, so on a machine with more
+  threads than that, threads would spin waiting for a free tile, and every thread would share one counter. Each group
+  of up to 64 threads now rasterizes its own canvas of the same image (`TiledSvgCanvas`); a machine with up to 64
+  threads has one, as before. With too few tiles for its threads, groups recovered the 24% the threads lost to waiting
+  ([svg-groups-2026-12-25](spread-sweep-results/svg-groups-2026-12-25/README.md); 8x8 tiles were tried first:
+  [svg-tiles-2026-12-25](spread-sweep-results/svg-tiles-2026-12-25/README.md)).
 
 ## 3. Total score
 

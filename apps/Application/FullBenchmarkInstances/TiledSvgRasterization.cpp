@@ -43,6 +43,8 @@ namespace Elpida::Application
 		_benchmark.GetConfigurations()[0].SetValue("1");	// shape count
 		_benchmark.GetConfigurations()[1].SetValue("0.25");	// scale: a 256x256 image, 256 tiles of 16x16
 		_benchmark.GetConfigurations()[2].SetValue("32");	// sub samples
+		_benchmark.GetConfigurations()[3].SetValue("16");	// tile size
+		_benchmark.GetConfigurations()[4].SetValue("64");	// threads per image: one canvas per 64 threads
 	}
 
 	ConcurrencyMode TiledSvgRasterization::GetMultiThreadConcurrencyMode() const

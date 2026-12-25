@@ -56,7 +56,7 @@ namespace Elpida::Benchmarks::Compression
 	}
 
 	ParallelZlibCompressionTask::ParallelZlibCompressionTask(std::size_t blockSize, int level,
-			std::shared_ptr<BlockCounter> counter)
+			SharedPtr<BlockCounter> counter)
 			:_counter(std::move(counter)), _blockSize(blockSize), _level(level)
 	{
 		std::memset(&_zStream, 0, sizeof(z_stream));
@@ -96,8 +96,7 @@ namespace Elpida::Benchmarks::Compression
 
 		Exec([&]()
 		{
-			const auto block = static_cast<std::size_t>(_counter->next.fetch_add(1, std::memory_order_relaxed)
-					% _blockCount);
+			const auto block = static_cast<std::size_t>(_counter->TakeNext() % _blockCount);
 			const auto start = block * _blockSize;
 			const auto length = std::min(_blockSize, size - start);
 

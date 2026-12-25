@@ -45,10 +45,10 @@ namespace Elpida::Application
 	{
 		auto effective = [](const CpuAvailability& availability)
 		{
-			double cpus = availability.IsAffinityRestricted() ? availability.allowed : availability.online;
-			if (availability.IsQuotaRestricted() && availability.quota < cpus)
+			double cpus = availability.IsAffinityRestricted() ? availability.GetAllowed() : availability.GetOnline();
+			if (availability.IsQuotaRestricted() && availability.GetQuota() < cpus)
 			{
-				cpus = availability.quota;
+				cpus = availability.GetQuota();
 			}
 			return cpus;
 		};
@@ -60,7 +60,7 @@ namespace Elpida::Application
 		std::ostringstream text;
 		if (availability.IsAffinityRestricted())
 		{
-			text << "Elpida may run on only " << availability.allowed << " of the " << availability.online
+			text << "Elpida may run on only " << availability.GetAllowed() << " of the " << availability.GetOnline()
 				 << " logical processors. Something set its processor affinity: "
 #if defined(ELPIDA_WINDOWS)
 				 << "for example \"Set affinity\" in Task Manager, \"start /affinity\", or a tool that manages it.";
@@ -79,8 +79,8 @@ namespace Elpida::Application
 			{
 				text << "A";
 			}
-			text << " CPU time limit gives Elpida only " << std::fixed << std::setprecision(1) << availability.quota
-				 << " CPUs' worth of time"
+			text << " CPU time limit gives Elpida only " << std::fixed << std::setprecision(1)
+				 << availability.GetQuota() << " CPUs' worth of time"
 #if defined(ELPIDA_WINDOWS)
 				 << " (a job object CPU rate limit, for example a container's --cpus).";
 #else

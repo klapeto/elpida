@@ -22,6 +22,7 @@
 #include "Elpida/Graphics/Camera.hpp"
 #include "Elpida/Graphics/FrameBuffer.hpp"
 #include "Elpida/Graphics/Scene.hpp"
+#include "Elpida/Core/UniquePtr.hpp"
 
 #include <atomic>
 #include <cstddef>
@@ -67,15 +68,28 @@ namespace Elpida::Benchmarks::Image
 		TiledRayTracingFrame(std::size_t size, std::size_t samplesPerSide);
 		~TiledRayTracingFrame() = default;
 	private:
-		struct alignas(64) TileState	// own cache line: tiles next to each other are taken by different threads
+		class alignas(64) TileState final	// own cache line: tiles next to each other are taken by different threads
 		{
-			std::atomic<bool> busy{ false };
+		public:
+			/// Takes the tile if no other thread has it
+			[[nodiscard]]
+			bool TryTake()
+			{
+				return !_busy.exchange(true, std::memory_order_acquire);
+			}
+
+			void Release()
+			{
+				_busy.store(false, std::memory_order_release);
+			}
+		private:
+			std::atomic<bool> _busy{ false };
 		};
 
 		Graphics::Scene<Float> _scene;
 		Graphics::Camera<Float> _camera;
 		Graphics::FrameBuffer<Float> _frameBuffer;
-		std::unique_ptr<TileState[]> _tiles;
+		UniquePtr<TileState[]> _tiles;
 		std::size_t _size;
 		std::size_t _tilesPerRow;
 		std::size_t _tileBits;

@@ -87,16 +87,6 @@ namespace
 		std::vector<std::size_t> _affinity;
 	};
 
-	struct Options
-	{
-		std::size_t repeats = 3;
-		std::optional<std::size_t> processor;
-		std::filesystem::path benchmarksPath;
-		std::string filter;
-		std::filesystem::path csvPath;
-		bool noDetect = false;
-	};
-
 	void PrintHelp()
 	{
 		std::cout
@@ -117,82 +107,89 @@ namespace
 		return text.compare(0, prefix.size(), prefix) == 0;
 	}
 
-	Options ParseOptions(int argC, char** argV)
+	class Stats final
 	{
-		Options options;
-		for (int i = 1; i < argC; ++i)
+	public:
+		[[nodiscard]]
+		double GetMean() const
 		{
-			std::string arg = argV[i];
-			auto value = [&](const std::string& prefix)
-			{
-				return arg.substr(prefix.size());
-			};
-
-			if (arg == "-h" || arg == "--help")
-			{
-				PrintHelp();
-				std::exit(0);
-			}
-			else if (StartsWith(arg, "--repeats="))
-			{
-				options.repeats = std::stoul(value("--repeats="));
-			}
-			else if (StartsWith(arg, "--processor="))
-			{
-				options.processor = std::stoul(value("--processor="));
-			}
-			else if (arg == "--no-detect")
-			{
-				options.noDetect = true;
-			}
-			else if (StartsWith(arg, "--filter="))
-			{
-				options.filter = value("--filter=");
-			}
-			else if (StartsWith(arg, "--benchmarks-directory="))
-			{
-				options.benchmarksPath = ValueUtilities::PathFromUtf8(value("--benchmarks-directory="));
-			}
-			else if (StartsWith(arg, "--csv="))
-			{
-				options.csvPath = ValueUtilities::PathFromUtf8(value("--csv="));
-			}
-			else
-			{
-				throw std::runtime_error("Unknown argument: " + arg + " (see --help)");
-			}
+			return _mean;
 		}
 
-		if (options.repeats == 0)
+		/// Coefficient of variation, %
+		[[nodiscard]]
+		double GetCv() const
 		{
-			throw std::runtime_error("--repeats must be at least 1");
+			return _cv;
 		}
-		if (options.noDetect && !options.processor.has_value())
-		{
-			throw std::runtime_error("--no-detect requires --processor");
-		}
-		return options;
-	}
 
-	struct Stats
-	{
-		double mean = 0.0;
-		double cv = 0.0;    // coefficient of variation, %
+		explicit Stats(const std::vector<double>& values)
+				: _mean(0.0), _cv(0.0)
+		{
+			for (auto v : values) _mean += v;
+			_mean /= static_cast<double>(values.size());
+			if (values.size() > 1 && _mean != 0.0)
+			{
+				double sum = 0.0;
+				for (auto v : values) sum += (v - _mean) * (v - _mean);
+				_cv = std::sqrt(sum / static_cast<double>(values.size() - 1)) / _mean * 100.0;
+			}
+		}
+	private:
+		double _mean;
+		double _cv;
 	};
 
-	Stats GetStats(const std::vector<double>& values)
+	// One benchmark's results in both modes
+	class Row final
 	{
-		Stats stats;
-		for (auto v : values) stats.mean += v;
-		stats.mean /= static_cast<double>(values.size());
-		if (values.size() > 1 && stats.mean != 0.0)
+	public:
+		[[nodiscard]]
+		const std::string& GetName() const
 		{
-			double sum = 0.0;
-			for (auto v : values) sum += (v - stats.mean) * (v - stats.mean);
-			stats.cv = std::sqrt(sum / static_cast<double>(values.size() - 1)) / stats.mean * 100.0;
+			return _name;
 		}
-		return stats;
-	}
+
+		[[nodiscard]]
+		const std::string& GetUnit() const
+		{
+			return _unit;
+		}
+
+		[[nodiscard]]
+		double GetBaseScore() const
+		{
+			return _baseScore;
+		}
+
+		[[nodiscard]]
+		const std::vector<double>& GetPinned() const
+		{
+			return _pinned;
+		}
+
+		[[nodiscard]]
+		const std::vector<double>& GetScheduled() const
+		{
+			return _scheduled;
+		}
+
+		void AddResult(bool pinned, double value)
+		{
+			(pinned ? _pinned : _scheduled).push_back(value);
+		}
+
+		Row(std::string name, std::string unit, double baseScore)
+				: _name(std::move(name)), _unit(std::move(unit)), _baseScore(baseScore)
+		{
+		}
+	private:
+		std::string _name;
+		std::string _unit;
+		double _baseScore;
+		std::vector<double> _pinned;
+		std::vector<double> _scheduled;
+	};
 
 	std::string Format(double value, int precision)
 	{
@@ -200,22 +197,132 @@ namespace
 		stream << std::fixed << std::setprecision(precision) << value;
 		return stream.str();
 	}
+
+	class Options final
+	{
+	public:
+		[[nodiscard]]
+		std::size_t GetRepeats() const
+		{
+			return _repeats;
+		}
+
+		[[nodiscard]]
+		const std::optional<std::size_t>& GetProcessor() const
+		{
+			return _processor;
+		}
+
+		[[nodiscard]]
+		const std::filesystem::path& GetBenchmarksPath() const
+		{
+			return _benchmarksPath;
+		}
+
+		void SetBenchmarksPath(std::filesystem::path benchmarksPath)
+		{
+			_benchmarksPath = std::move(benchmarksPath);
+		}
+
+		[[nodiscard]]
+		const std::string& GetFilter() const
+		{
+			return _filter;
+		}
+
+		[[nodiscard]]
+		const std::filesystem::path& GetCsvPath() const
+		{
+			return _csvPath;
+		}
+
+		[[nodiscard]]
+		bool IsNoDetect() const
+		{
+			return _noDetect;
+		}
+
+		[[nodiscard]]
+		static Options Parse(int argC, char** argV)
+		{
+			Options options;
+			for (int i = 1; i < argC; ++i)
+			{
+				std::string arg = argV[i];
+				auto value = [&](const std::string& prefix)
+				{
+					return arg.substr(prefix.size());
+				};
+
+				if (arg == "-h" || arg == "--help")
+				{
+					PrintHelp();
+					std::exit(0);
+				}
+				else if (StartsWith(arg, "--repeats="))
+				{
+					options._repeats = std::stoul(value("--repeats="));
+				}
+				else if (StartsWith(arg, "--processor="))
+				{
+					options._processor = std::stoul(value("--processor="));
+				}
+				else if (arg == "--no-detect")
+				{
+					options._noDetect = true;
+				}
+				else if (StartsWith(arg, "--filter="))
+				{
+					options._filter = value("--filter=");
+				}
+				else if (StartsWith(arg, "--benchmarks-directory="))
+				{
+					options._benchmarksPath = ValueUtilities::PathFromUtf8(value("--benchmarks-directory="));
+				}
+				else if (StartsWith(arg, "--csv="))
+				{
+					options._csvPath = ValueUtilities::PathFromUtf8(value("--csv="));
+				}
+				else
+				{
+					throw std::runtime_error("Unknown argument: " + arg + " (see --help)");
+				}
+			}
+
+			if (options._repeats == 0)
+			{
+				throw std::runtime_error("--repeats must be at least 1");
+			}
+			if (options._noDetect && !options._processor.has_value())
+			{
+				throw std::runtime_error("--no-detect requires --processor");
+			}
+			return options;
+		}
+	private:
+		std::size_t _repeats = 3;
+		std::optional<std::size_t> _processor;
+		std::filesystem::path _benchmarksPath;
+		std::string _filter;
+		std::filesystem::path _csvPath;
+		bool _noDetect = false;
+	};
 }
 
 int main(int argC, char** argV)
 {
 	try
 	{
-		auto options = ParseOptions(argC, argV);
-		if (options.benchmarksPath.empty())
+		auto options = Options::Parse(argC, argV);
+		if (options.GetBenchmarksPath().empty())
 		{
-			options.benchmarksPath = OsUtilities::GetExecutableDirectory() / "Benchmarks";
+			options.SetBenchmarksPath(OsUtilities::GetExecutableDirectory() / "Benchmarks");
 		}
 
 		std::cout << "Getting system information..." << std::endl;
 		InfoGetter infoGetter;
-		infoGetter.SetBenchmarksPath(options.benchmarksPath);
-		infoGetter.SetNoThreadPinning(options.noDetect);
+		infoGetter.SetBenchmarksPath(options.GetBenchmarksPath());
+		infoGetter.SetNoThreadPinning(options.IsNoDetect());
 		ModelBuilderJson builderJson(infoGetter.GetData());
 
 		for (auto& [file, reason] : builderJson.GetFailedToLoadBenchmarkGroups())
@@ -223,7 +330,7 @@ int main(int argC, char** argV)
 			std::cerr << "Failed to load benchmark group " << file << ": " << reason << std::endl;
 		}
 
-		auto processor = options.processor.value_or(builderJson.GetTopologyInfoModel().GetFastestProcessor());
+		auto processor = options.GetProcessor().value_or(builderJson.GetTopologyInfoModel().GetFastestProcessor());
 
 		OffProcessBenchmarkExecutionService realService;
 		AffinityExecutionService service(realService);
@@ -238,7 +345,7 @@ int main(int argC, char** argV)
 		for (auto& instance : instances)
 		{
 			if (!instance->IsMultiThread()
-				&& (options.filter.empty() || instance->GetName().find(options.filter) != std::string::npos))
+				&& (options.GetFilter().empty() || instance->GetName().find(options.GetFilter()) != std::string::npos))
 			{
 				selected.push_back(instance.get());
 			}
@@ -249,51 +356,43 @@ int main(int argC, char** argV)
 		}
 
 		std::cout << "Pinned mode: --affinity=" << processor
-				<< (options.processor.has_value() ? " (from --processor)" : " (the info dumper's fastest processor)")
+				<< (options.GetProcessor().has_value() ? " (from --processor)" : " (the info dumper's fastest processor)")
 				<< std::endl;
-		std::cout << selected.size() << " benchmarks, " << options.repeats << " runs per mode, about "
-				<< (selected.size() * options.repeats * 2 * 6 + 59) / 60 << " minutes" << std::endl << std::endl;
+		std::cout << selected.size() << " benchmarks, " << options.GetRepeats() << " runs per mode, about "
+				<< (selected.size() * options.GetRepeats() * 2 * 6 + 59) / 60 << " minutes" << std::endl << std::endl;
 
 		std::ofstream csv;
-		if (!options.csvPath.empty())
+		if (!options.GetCsvPath().empty())
 		{
-			csv.open(options.csvPath);
+			csv.open(options.GetCsvPath());
 			if (!csv)
 			{
-				throw std::runtime_error("Cannot write " + ValueUtilities::PathToUtf8(options.csvPath));
+				throw std::runtime_error("Cannot write " + ValueUtilities::PathToUtf8(options.GetCsvPath()));
 			}
 			csv << "benchmark,unit,mode,run,result\n";
 		}
 
-		struct Row
-		{
-			std::string name;
-			std::string unit;
-			double baseScore;
-			std::vector<double> pinned;
-			std::vector<double> scheduled;
-		};
 		std::vector<Row> rows;
 
 		for (auto* instance : selected)
 		{
-			Row row{ instance->GetName(), instance->GetBenchmark().GetResultUnit(), instance->GetBaseScore(), {}, {} };
-			for (std::size_t run = 0; run < options.repeats; ++run)
+			Row row(instance->GetName(), instance->GetBenchmark().GetResultUnit(), instance->GetBaseScore());
+			for (std::size_t run = 0; run < options.GetRepeats(); ++run)
 			{
 				// Alternate which mode goes first, so warm-up and heat affect both the same way
 				for (int step = 0; step < 2; ++step)
 				{
 					bool pinned = (run % 2 == 0) == (step == 0);
 					service.SetAffinity(pinned ? std::vector<std::size_t>{ processor } : std::vector<std::size_t>{});
-					std::cout << "  " << row.name << " [" << (pinned ? "pinned" : "OS-scheduled") << " " << run + 1
-							<< "/" << options.repeats << "]" << std::flush;
+					std::cout << "  " << row.GetName() << " [" << (pinned ? "pinned" : "OS-scheduled") << " " << run + 1
+							<< "/" << options.GetRepeats() << "]" << std::flush;
 					auto result = instance->Run();
 					auto value = result.GetScore();
-					std::cout << " " << ValueUtilities::GetValueScaleStringSI(value) << row.unit << "/s" << std::endl;
-					(pinned ? row.pinned : row.scheduled).push_back(value);
+					std::cout << " " << ValueUtilities::GetValueScaleStringSI(value) << row.GetUnit() << "/s" << std::endl;
+					row.AddResult(pinned, value);
 					if (csv)
 					{
-						csv << '"' << row.name << "\"," << row.unit << ',' << (pinned ? "pinned" : "scheduled") << ','
+						csv << '"' << row.GetName() << "\"," << row.GetUnit() << ',' << (pinned ? "pinned" : "scheduled") << ','
 								<< run + 1 << ',' << std::setprecision(17) << value << '\n';
 					}
 				}
@@ -308,16 +407,17 @@ int main(int argC, char** argV)
 		std::vector<double> pinnedMeans, scheduledMeans, baseScores;
 		for (auto& row : rows)
 		{
-			auto p = GetStats(row.pinned);
-			auto s = GetStats(row.scheduled);
-			pinnedMeans.push_back(p.mean);
-			scheduledMeans.push_back(s.mean);
-			baseScores.push_back(row.baseScore);
-			std::cout << std::left << std::setw(40) << row.name << std::right << std::setw(24)
-					<< ValueUtilities::GetValueScaleStringSI(p.mean) + row.unit + "/s" << std::setw(7)
-					<< Format(p.cv, 1) << std::setw(24) << ValueUtilities::GetValueScaleStringSI(s.mean) + row.unit + "/s"
-					<< std::setw(7) << Format(s.cv, 1) << std::setw(8)
-					<< Format((s.mean - p.mean) / p.mean * 100.0, 1) << std::endl;
+			Stats p(row.GetPinned());
+			Stats s(row.GetScheduled());
+			pinnedMeans.push_back(p.GetMean());
+			scheduledMeans.push_back(s.GetMean());
+			baseScores.push_back(row.GetBaseScore());
+			std::cout << std::left << std::setw(40) << row.GetName() << std::right << std::setw(24)
+					<< ValueUtilities::GetValueScaleStringSI(p.GetMean()) + row.GetUnit() + "/s" << std::setw(7)
+					<< Format(p.GetCv(), 1) << std::setw(24)
+					<< ValueUtilities::GetValueScaleStringSI(s.GetMean()) + row.GetUnit() + "/s"
+					<< std::setw(7) << Format(s.GetCv(), 1) << std::setw(8)
+					<< Format((s.GetMean() - p.GetMean()) / p.GetMean() * 100.0, 1) << std::endl;
 		}
 
 		auto pinnedScore = ScoreCalculator::CalculateBenchmarkScore(pinnedMeans.data(), baseScores.data(),

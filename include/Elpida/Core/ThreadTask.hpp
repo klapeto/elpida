@@ -25,8 +25,6 @@
 #include <thread>
 #include <mutex>
 #include <condition_variable>
-#include <atomic>
-#include <cstddef>
 
 #include "Elpida/Core/UniquePtr.hpp"
 #include "Elpida/Core/Ref.hpp"
@@ -38,13 +36,7 @@ namespace Elpida
 {
 	class TopologyInfo;
 
-	// Releases all threads of a concurrent run at the same moment: each woken thread checks in and spins until the
-	// coordinator, having seen every thread check in, opens the gate. No OS wake-up lies between the threads' starts.
-	struct StartGate
-	{
-		std::atomic<std::size_t> ready{ 0 };
-		std::atomic<bool> go{ false };
-	};
+	class StartGate;
 
 	class ThreadTask final : public Task
 	{

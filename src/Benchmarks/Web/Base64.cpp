@@ -90,24 +90,31 @@ namespace Elpida::Benchmarks::Web
 	// A table, not a search of base64_chars: a search loop exits after a data-dependent number of steps, which some
 	// CPUs predict well, some badly and some depending on the address layout of the process (11% run-to-run on an
 	// i9-10900K), and a compiler may or may not turn it into range checks.
-	struct Base64DecodeTable
+	class Base64DecodeTable final
 	{
+	 public:
 		static constexpr unsigned char Invalid = 0xFF;
 
-		unsigned char values[256];
-
-		constexpr Base64DecodeTable() : values()
+		[[nodiscard]]
+		constexpr const unsigned char (&GetValues() const)[256]
 		{
-			for (auto& value : values)
+			return _values;
+		}
+
+		constexpr Base64DecodeTable() : _values()
+		{
+			for (auto& value : _values)
 			{
 				value = Invalid;
 			}
 
 			for (std::size_t i = 0; i < 64; ++i)
 			{
-				values[static_cast<unsigned char>(base64_chars[i])] = static_cast<unsigned char>(i);
+				_values[static_cast<unsigned char>(base64_chars[i])] = static_cast<unsigned char>(i);
 			}
 		}
+	 private:
+		unsigned char _values[256];
 	};
 
 	static constexpr Base64DecodeTable base64DecodeTable{};
@@ -115,7 +122,7 @@ namespace Elpida::Benchmarks::Web
 	// Decodes up to the end, the first '=' or the first character outside the alphabet, whichever comes first.
 	std::string Base64::Decode(const unsigned char* data, std::size_t size)
 	{
-		auto& values = base64DecodeTable.values;
+		auto& values = base64DecodeTable.GetValues();
 		const auto end = data + size;
 
 		std::string ret;

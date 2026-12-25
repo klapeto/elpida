@@ -18,54 +18,27 @@
 #ifndef ELPIDA_PLATFORM_CPUAVAILABILITYLOADER_HPP_
 #define ELPIDA_PLATFORM_CPUAVAILABILITYLOADER_HPP_
 
-#include "Elpida/Core/String.hpp"
+#include "Elpida/Core/Config.hpp"
+#include "Elpida/Platform/CpuAvailability.hpp"
+
+#include <string>
 
 namespace Elpida
 {
-	/// How much of the machine's CPUs this process, and the benchmark processes it starts (which inherit it), may use
-	/// (docs/development/cpu-availability.md). Results from a restricted run are not uploaded: they are lower than the
-	/// CPU can do and the uploaded topology shows only the allowed cores.
-	struct CpuAvailability
-	{
-		/// The CPUs this thread may run on (affinity, cpuset, job object affinity); -1 if unknown
-		int allowed = -1;
-
-		/// The online CPUs; -1 if unknown. Offline CPUs don't count: on desktop that's SMT or cores disabled by the
-		/// user (a real configuration, visible in the topology); on Android, parked cores
-		int online = -1;
-
-		/// A CPU time quota in CPUs (2.5 = two and a half CPUs' worth of time: cgroup cpu.max / cpu.cfs_quota_us,
-		/// Windows job object CPU rate cap); -1 if none or unknown
-		double quota = -1.0;
-
-		/// Fewer allowed CPUs than online ones
-		[[nodiscard]]
-		bool IsAffinityRestricted() const
-		{
-			return allowed > 0 && online > 0 && allowed < online;
-		}
-
-		/// A quota below the CPUs the process may run on
-		[[nodiscard]]
-		bool IsQuotaRestricted() const
-		{
-			auto cpus = allowed > 0 ? allowed : online;
-			return quota > 0.0 && cpus > 0 && quota < cpus - 0.01;
-		}
-
-		[[nodiscard]]
-		bool IsRestricted() const
-		{
-			return IsAffinityRestricted() || IsQuotaRestricted();
-		}
-	};
-
 	class CpuAvailabilityLoader final
 	{
 	 public:
-		/// For the calling thread (on Linux the affinity is per thread; child processes inherit the creating thread's)
+		/// For this process (on Linux the affinity is per thread: the calling thread's, which child processes inherit;
+		/// on Windows the process affinity, which child processes inherit)
 		[[nodiscard]]
 		static CpuAvailability Load();
+
+#if defined(ELPIDA_UNIX)
+		/// The number of CPUs a sysfs CPU list file names ("0-3,6,7" in /sys/devices/system/cpu/possible); -1 if it
+		/// can't be read or parsed
+		[[nodiscard]]
+		static int CountCpuListFile(const std::string& path);
+#endif
 	};
 
 } // Elpida

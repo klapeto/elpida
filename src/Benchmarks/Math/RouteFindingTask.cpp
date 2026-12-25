@@ -23,6 +23,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
+#include <string>
 
 namespace Elpida::Benchmarks::Math
 {
@@ -34,7 +35,9 @@ namespace Elpida::Benchmarks::Math
 
 		// The road network as text (Assets/README.md): "nodes segments", a "latitude longitude" line per node (in 1e-7
 		// degrees) and a "node node" line per road segment
-		const char* text = reinterpret_cast<const char*>(_input->GetData());
+		// Copied: strtoul/strtol need a NUL after the last number, and the embedded document ends where its size says
+		const std::string document(reinterpret_cast<const char*>(_input->GetData()), _input->GetSize());
+		const char* text = document.c_str();
 		char* end;
 		const auto nodeCount = static_cast<std::size_t>(std::strtoul(text, &end, 10));
 		const auto segmentCount = static_cast<std::size_t>(std::strtoul(end, &end, 10));

@@ -42,7 +42,8 @@ namespace Elpida::Benchmarks::Image
 			return ConcurrencyMode::None;
 		}
 
-		TiledSvgSetupTask() = default;
+		/// tileSize: the tiles' side in pixels; threadsPerImage: the most threads that share one canvas
+		TiledSvgSetupTask(std::size_t tileSize, std::size_t threadsPerImage);
 		~TiledSvgSetupTask() override = default;
 	protected:
 		void DoRun() override;
@@ -55,6 +56,8 @@ namespace Elpida::Benchmarks::Image
 	private:
 		SharedPtr<AbstractTaskData> _inputData;
 		SharedPtr<AbstractTaskData> _outputData;
+		std::size_t _tileSize;
+		std::size_t _threadsPerImage;
 	};
 }
 

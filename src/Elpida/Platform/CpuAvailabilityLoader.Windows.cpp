@@ -41,44 +41,56 @@ namespace Elpida
 	static double LoadJobQuota(int machineCpus)
 	{
 		// JOBOBJECT_CPU_RATE_CONTROL_INFORMATION and JobObjectCpuRateControlInformation (15) aren't declared with
-		// _WIN32_WINNT 0x0501
-		struct CpuRateControlInformation
+		// _WIN32_WINNT 0x0501. Its layout: ControlFlags, then a union of CpuRate, Weight and MinRate/MaxRate (two
+		// WORDs, MaxRate the high one on these little-endian targets).
+		class CpuRateControlInformation final
 		{
-			DWORD controlFlags;
-			union
+		 public:
+			[[nodiscard]]
+			DWORD GetControlFlags() const
 			{
-				DWORD cpuRate;
-				DWORD weight;
-				struct
-				{
-					WORD minRate;
-					WORD maxRate;
-				} minMax;
-			};
+				return _controlFlags;
+			}
+
+			[[nodiscard]]
+			DWORD GetCpuRate() const
+			{
+				return _rate;
+			}
+
+			[[nodiscard]]
+			DWORD GetMaxRate() const
+			{
+				return HIWORD(_rate);
+			}
+		 private:
+			DWORD _controlFlags = 0;
+			DWORD _rate = 0;
 		};
+		static_assert(sizeof(CpuRateControlInformation) == 8, "the layout of JOBOBJECT_CPU_RATE_CONTROL_INFORMATION");
 		constexpr int jobObjectCpuRateControlInformation = 15;
 		constexpr DWORD enable = 0x1, hardCap = 0x4, minMaxRate = 0x10;
 
-		CpuRateControlInformation information{};
+		CpuRateControlInformation information;
 		if (!QueryInformationJobObject(nullptr, static_cast<JOBOBJECTINFOCLASS>(jobObjectCpuRateControlInformation),
 				&information, sizeof(information), nullptr))
 		{
 			return -1.0;    // not in a job, or Windows before 8
 		}
-		if ((information.controlFlags & enable) == 0 || machineCpus <= 0)
+		if ((information.GetControlFlags() & enable) == 0 || machineCpus <= 0)
 		{
 			return -1.0;
 		}
 
 		// Rates are in 1/100 of a percent of the machine (10000 = all of it). Weight based control is not a cap.
 		DWORD rate = 0;
-		if ((information.controlFlags & hardCap) != 0)
+		if ((information.GetControlFlags() & hardCap) != 0)
 		{
-			rate = information.cpuRate;
+			rate = information.GetCpuRate();
 		}
-		else if ((information.controlFlags & minMaxRate) != 0)
+		else if ((information.GetControlFlags() & minMaxRate) != 0)
 		{
-			rate = information.minMax.maxRate;
+			rate = information.GetMaxRate();
 		}
 		if (rate == 0 || rate >= 10000)
 		{
@@ -89,7 +101,8 @@ namespace Elpida
 
 	CpuAvailability CpuAvailabilityLoader::Load()
 	{
-		CpuAvailability availability;
+		int allowed = -1;
+		int online = -1;
 
 		// Compared within the process' processor group: on machines with more than 64 logical processors a process
 		// starts in one group (Windows 10) and that's not a restriction by the user. When its threads run in several
@@ -97,12 +110,12 @@ namespace Elpida
 		DWORD_PTR processMask = 0, systemMask = 0;
 		if (GetProcessAffinityMask(GetCurrentProcess(), &processMask, &systemMask) && systemMask != 0)
 		{
-			availability.allowed = CountBits(processMask & systemMask);
-			availability.online = CountBits(systemMask);
+			allowed = CountBits(processMask & systemMask);
+			online = CountBits(systemMask);
 		}
 
 		// The whole machine for the job's rate, which is relative to all processors (all groups, Windows 7+)
-		int machineCpus = availability.online;
+		int machineCpus = online;
 		using GetActiveProcessorCountFunction = DWORD (WINAPI*)(WORD);
 		auto kernel32 = GetModuleHandleW(L"kernel32.dll");
 		auto getActiveProcessorCount = kernel32 == nullptr ? nullptr
@@ -117,9 +130,7 @@ namespace Elpida
 				machineCpus = static_cast<int>(count);
 			}
 		}
-		availability.quota = LoadJobQuota(machineCpus);
-
-		return availability;
+		return CpuAvailability(allowed, online, LoadJobQuota(machineCpus));
 	}
 } // Elpida
 

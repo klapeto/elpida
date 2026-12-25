@@ -25,6 +25,7 @@
 namespace Elpida::Benchmarks::Image
 {
 	class TiledSvgImage;
+	class TiledSvgCanvas;
 
 	/**
 	 * @brief Rasterizes the image one tile per iteration. With several threads (ConcurrencyMode::ChunkInput) all
@@ -65,6 +66,7 @@ namespace Elpida::Benchmarks::Image
 		SvgSuperSampler<SvgFloat> _superSampler;
 		SvgDirectRasterizer<SvgFloat> _rasterizer;	// this thread's own
 		TiledSvgImage* _image = nullptr;
+		TiledSvgCanvas* _canvas = nullptr;	// this thread's group's
 		Size _pixelsPerTile = 0;
 	};
 }

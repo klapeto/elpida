@@ -7,5 +7,5 @@ add_executable(elpida-affinity-test Main.cpp)
 
 target_link_libraries(elpida-affinity-test PUBLIC elpida-core elpida-platform elpida-application elpida-shared)
 
-# Next to elpida-cli: it uses the same info dumper and Benchmarks directory
-install(TARGETS elpida-affinity-test RUNTIME DESTINATION bin)
+# A development tool: built, but not installed, so the release packages don't ship it. To use it, copy it from the
+# build directory next to elpida-cli: it uses the same info dumper and Benchmarks directory.

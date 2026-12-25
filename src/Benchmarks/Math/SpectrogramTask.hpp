@@ -20,13 +20,14 @@
 
 #include "Elpida/Core/MicroTask.hpp"
 #include "Elpida/Core/Float.hpp"
+#include "Elpida/Core/Vector.hpp"
+#include "Elpida/Core/SharedPtr.hpp"
 
 #include <atomic>
 #include <complex>
 #include <cstddef>
 #include <cstdint>
 #include <memory>
-#include <vector>
 
 namespace Elpida::Benchmarks::Math
 {
@@ -76,18 +77,26 @@ namespace Elpida::Benchmarks::Math
 		static constexpr std::size_t Bins = FrameSize / 2 + 1;
 		static constexpr std::size_t ChunkFrames = 16;
 
-		struct alignas(64) ChunkCounter	// own cache line: every thread updates it
+		class alignas(64) ChunkCounter final	// own cache line: every thread updates it
 		{
-			std::atomic<std::uint64_t> next{ 0 };
+		public:
+			/// The next chunk's number, counting up from 0 across all threads
+			[[nodiscard]]
+			std::uint64_t TakeNext()
+			{
+				return _next.fetch_add(1, std::memory_order_relaxed);
+			}
+		private:
+			std::atomic<std::uint64_t> _next{ 0 };
 		};
 
-		explicit SpectrogramTask(std::shared_ptr<ChunkCounter> counter);
+		explicit SpectrogramTask(SharedPtr<ChunkCounter> counter);
 
 		SharedPtr<AbstractTaskData> _input;
-		std::shared_ptr<ChunkCounter> _counter;	// the same for this task and every duplicate
-		std::vector<Float> _window;
-		std::vector<std::complex<Float>> _frame;
-		std::vector<Float> _output;
+		SharedPtr<ChunkCounter> _counter;	// the same for this task and every duplicate
+		Vector<Float> _window;
+		Vector<std::complex<Float>> _frame;
+		Vector<Float> _output;
 		std::size_t _frames = 0;
 		std::size_t _chunks = 0;
 	};

@@ -36,6 +36,7 @@ namespace Elpida::Benchmarks::Image
 			throw ElpidaException("Tiled Svg rasterization needs the image from TiledSvgSetupTask as input");
 		}
 		_image = &imageData->GetImage();
+		_canvas = &imageData->GetCanvas();
 
 		// the average tile: the tiles at the right and bottom edges can be smaller
 		_pixelsPerTile = _image->GetPixelCount() / _image->GetTileCount();
@@ -45,7 +46,7 @@ namespace Elpida::Benchmarks::Image
 	{
 		Exec([&]()
 		{
-			_image->RasterizeNextTile(_rasterizer, _superSampler);
+			_canvas->RasterizeNextTile(*_image, _rasterizer, _superSampler);
 		});
 	}
 
@@ -57,6 +58,7 @@ namespace Elpida::Benchmarks::Image
 	SharedPtr<AbstractTaskData> TiledSvgRasterizationTask::Finalize()
 	{
 		_image = nullptr;
+		_canvas = nullptr;
 		return std::move(_inputData);
 	}
 

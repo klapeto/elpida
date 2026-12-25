@@ -36,33 +36,68 @@
 namespace Elpida::Virtualization
 {
 #if defined(ELPIDA_VIRTUALIZATION_CPUID)
-	struct CpuidRegisters
+	/// The registers CPUID returns for a leaf (subleaf 0)
+	class CpuidRegisters final
 	{
-		unsigned eax, ebx, ecx, edx;
+	 public:
+		[[nodiscard]]
+		unsigned GetEax() const
+		{
+			return _eax;
+		}
+
+		[[nodiscard]]
+		unsigned GetEbx() const
+		{
+			return _ebx;
+		}
+
+		[[nodiscard]]
+		unsigned GetEcx() const
+		{
+			return _ecx;
+		}
+
+		[[nodiscard]]
+		unsigned GetEdx() const
+		{
+			return _edx;
+		}
+
+		// Not __get_cpuid: it checks the leaf against the basic maximum leaf, so it never executes the hypervisor
+		// leaves (0x40000000 and up).
+		explicit CpuidRegisters(unsigned leaf)
+				:_eax(0), _ebx(0), _ecx(0), _edx(0)
+		{
+#ifdef _MSC_VER
+			int regs[4];
+			__cpuidex(regs, (int)leaf, 0);
+			_eax = (unsigned)regs[0];
+			_ebx = (unsigned)regs[1];
+			_ecx = (unsigned)regs[2];
+			_edx = (unsigned)regs[3];
+#else
+			__cpuid_count(leaf, 0, _eax, _ebx, _ecx, _edx);
+#endif
+		}
+	 private:
+		unsigned _eax;
+		unsigned _ebx;
+		unsigned _ecx;
+		unsigned _edx;
 	};
 
-	// Not __get_cpuid: it checks the leaf against the basic maximum leaf, so it never executes the hypervisor leaves
-	// (0x40000000 and up).
 	inline CpuidRegisters Cpuid(unsigned leaf)
 	{
-		CpuidRegisters r{};
-#ifdef _MSC_VER
-		int regs[4];
-		__cpuidex(regs, (int)leaf, 0);
-		r = { (unsigned)regs[0], (unsigned)regs[1], (unsigned)regs[2], (unsigned)regs[3] };
-#else
-		__cpuid_count(leaf, 0, r.eax, r.ebx, r.ecx, r.edx);
-#endif
-		return r;
+		return CpuidRegisters(leaf);
 	}
 
 	inline std::string HypervisorVendor(unsigned leaf)
 	{
 		auto r = Cpuid(leaf);
+		unsigned registers[3] = { r.GetEbx(), r.GetEcx(), r.GetEdx() };
 		char vendor[13];
-		std::memcpy(vendor, &r.ebx, 4);
-		std::memcpy(vendor + 4, &r.ecx, 4);
-		std::memcpy(vendor + 8, &r.edx, 4);
+		std::memcpy(vendor, registers, 12);
 		vendor[12] = '\0';
 		return vendor;    // stops at the first NUL ("KVMKVMKVM")
 	}
@@ -73,17 +108,17 @@ namespace Elpida::Virtualization
 	/// uses VBS is the root partition of its own nested Hyper-V, so the caller checks the firmware next either way.
 	inline std::string DetectFromCpuid()
 	{
-		if (Cpuid(0).eax < 1 || (Cpuid(1).ecx & (1u << 31)) == 0)
+		if (Cpuid(0).GetEax() < 1 || (Cpuid(1).GetEcx() & (1u << 31)) == 0)
 		{
 			return {};
 		}
 
-		auto maxLeaf = Cpuid(0x40000000).eax;
+		auto maxLeaf = Cpuid(0x40000000).GetEax();
 		auto vendor = HypervisorVendor(0x40000000);
 
 		if (vendor == "Microsoft Hv")
 		{
-			if (maxLeaf >= 0x40000003 && (Cpuid(0x40000003).ebx & 1u) != 0)
+			if (maxLeaf >= 0x40000003 && (Cpuid(0x40000003).GetEbx() & 1u) != 0)
 			{
 				return {};    // CreatePartitions: the root partition; host or nested, the firmware tells
 			}

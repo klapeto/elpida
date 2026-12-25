@@ -20,7 +20,7 @@
 //
 
 #include "Elpida/Core/ThreadTask.hpp"
-#include "Elpida/Core/CpuPause.hpp"
+#include "Elpida/Core/StartGate.hpp"
 
 namespace Elpida
 {
@@ -63,7 +63,7 @@ namespace Elpida
 	{
 		if (_startGate != nullptr)
 		{
-			_startGate->go.store(true, std::memory_order_release);	// never leave a thread spinning
+			_startGate->Open();	// never leave a thread spinning
 		}
 		WakeThread();
 		if (_thread.joinable())
@@ -79,7 +79,8 @@ namespace Elpida
 
 	UniquePtr<Task> ThreadTask::DoDuplicate() const
 	{
-		return UniquePtr<Task>(new ThreadTask(_taskToRun->Duplicate(), _targetProcessor, _topologyInfo, _startGate));
+		// Not in the gate: a duplicate is not one of the threads the gate's owner waits for, and may outlive the gate
+		return UniquePtr<Task>(new ThreadTask(_taskToRun->Duplicate(), _targetProcessor, _topologyInfo, nullptr));
 	}
 
 	TaskInfo ThreadTask::DoGetInfo() const
@@ -105,12 +106,9 @@ namespace Elpida
 			}
 			if (_startGate != nullptr)
 			{
-				_startGate->ready.fetch_add(1, std::memory_order_acq_rel);
+				_startGate->CheckIn();
 				checkedIn = true;
-				while (!_startGate->go.load(std::memory_order_acquire))
-				{
-					CpuPause();
-				}
+				_startGate->WaitUntilOpen();
 			}
 			_taskRunDuration = _taskToRun->Run();
 		}
@@ -119,7 +117,7 @@ namespace Elpida
 			_exception = std::current_exception();
 			if (_startGate != nullptr && !checkedIn)
 			{
-				_startGate->ready.fetch_add(1, std::memory_order_acq_rel);	// don't keep the coordinator waiting
+				_startGate->CheckIn();	// don't keep the coordinator waiting
 			}
 		}
 	}

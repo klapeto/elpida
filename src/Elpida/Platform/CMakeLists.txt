@@ -19,6 +19,7 @@ add_library(elpida-platform
         VirtualizationDetector.Unix.cpp
         VirtualizationDetector.Windows.cpp
 
+        CpuAvailability.cpp
         CpuAvailabilityLoader.Unix.cpp
         CpuAvailabilityLoader.Windows.cpp
 

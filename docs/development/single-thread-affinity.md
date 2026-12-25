@@ -65,8 +65,11 @@ system).
 
 ## Measuring the difference: `elpida-affinity-test`
 
-`apps/AffinityTest` builds `elpida-affinity-test`, installed next to `elpida-cli` (with `ELPIDA_ENABLE_CLI`, `ELPIDA_ENABLE_QT`
-or `ELPIDA_ENABLE_BENCHMARK_TOOLS`). It loads the same full benchmark instances as the CLI (same configurations, same
+`apps/AffinityTest` builds `elpida-affinity-test` (with `ELPIDA_ENABLE_CLI`, `ELPIDA_ENABLE_QT` or
+`ELPIDA_ENABLE_BENCHMARK_TOOLS`). It is a development tool and not installed, so the release packages don't ship it
+(since 2026-12-25): copy it from the build directory (`apps/AffinityTest/`, for example
+`out/ci-<triple>/apps/AffinityTest/elpida-affinity-test` from `scripts/docker/ci-build.sh`) into the install's `bin`, next
+to `elpida-cli`, whose info dumper and `Benchmarks` directory it uses. A CI package has no copy of it any more. It loads the same full benchmark instances as the CLI (same configurations, same
 benchmark executables) and runs every single-thread benchmark in two modes:
 
 - **pinned**: `--affinity=<processor>`, the old behaviour (default: the info dumper's fastest processor);

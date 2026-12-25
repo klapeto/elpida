@@ -200,7 +200,7 @@ namespace Elpida
 
 	static XmlElement ParseElement(CharacterStream& stream)
 	{
-		constexpr std::size_t BUFFER_SIZE = 256;
+		constexpr std::size_t BufferSize = 256;
 		if (stream.Eof())
 		{
 			throw ParseException("Unexpected end of file. Expected <element>");
@@ -238,7 +238,7 @@ namespace Elpida
 			}
 			else if (type == NextNode::Cdata)
 			{
-				StringBuffer<BUFFER_SIZE> buffer;
+				StringBuffer<BufferSize> buffer;
 				bool spaceNeeded = false;
 				stream.SkipSpace();
 				while (!stream.Eof())
@@ -269,7 +269,7 @@ namespace Elpida
 			}
 			else
 			{
-				StringBuffer<BUFFER_SIZE> buffer;
+				StringBuffer<BufferSize> buffer;
 				bool spaceNeeded = false;
 				stream.SkipSpace();
 				while (!stream.Eof())

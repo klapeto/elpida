@@ -60,7 +60,7 @@
 extern "C" int mi_init_hooks();
 #endif
 
-static void enable_lfh_all_heaps(void)
+static void EnableLowFragmentationHeaps()
 {
 	// Older windows have performance issues when doing multiple allocations on multiple threads
 	HANDLE heaps[64];
@@ -71,7 +71,7 @@ static void enable_lfh_all_heaps(void)
 	}
 	for (DWORD i = 0; i < n; i++)
 	{
-		ULONG mode = 2; /* 2 = LFH */
+		ULONG mode = 2;	// 2: the low-fragmentation heap
 		HeapSetInformation(heaps[i], HeapCompatibilityInformation,
 						   &mode, sizeof(mode));
 	}
@@ -197,7 +197,7 @@ using BenchmarkGroupPtr = std::unique_ptr<BenchmarkGroup, decltype(&DestroyBench
 int main(int argC, char** argV)
 {
 #ifdef _WIN32
-	enable_lfh_all_heaps();
+	EnableLowFragmentationHeaps();
 #if defined(ELPIDA_PARITY_RUNTIME)
 	// Without mimalloc the benchmarks would measure msvcrt's allocator, and the results would not be comparable with
 	// the other platforms (docs/development/code-parity.md): refuse to run. The reason is already on stderr.

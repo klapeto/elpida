@@ -22,8 +22,9 @@
 namespace Elpida::Benchmarks::Image
 {
 	TiledSvgImageData::TiledSvgImageData(SharedPtr<TiledSvgImage> image,
-			SharedPtr<Allocator> allocator)
-			:_image(std::move(image)), _allocator(std::move(allocator))
+			SharedPtr<Allocator> allocator, std::size_t threadsPerImage, std::size_t canvasIndex)
+			:_image(std::move(image)), _threadsPerImage(threadsPerImage), _canvasIndex(canvasIndex),
+			 _allocator(std::move(allocator))
 	{
 	}
 
@@ -36,11 +37,17 @@ namespace Elpida::Benchmarks::Image
 	Vector<SharedPtr<AbstractTaskData>>
 	TiledSvgImageData::Split(const Vector<SharedPtr<Allocator>>& targetAllocators) const
 	{
+		// One canvas per group of at most _threadsPerImage threads, the threads spread evenly over the groups
+		const auto threads = targetAllocators.size();
+		const auto groups = threads == 0 ? 1 : (threads + _threadsPerImage - 1) / _threadsPerImage;
+		_image->EnsureCanvasCount(groups);
+
 		Vector<SharedPtr<AbstractTaskData>> returnVector;
-		returnVector.reserve(targetAllocators.size());
-		for (auto& allocator : targetAllocators)
+		returnVector.reserve(threads);
+		for (std::size_t i = 0; i < threads; ++i)
 		{
-			returnVector.push_back(std::make_shared<TiledSvgImageData>(_image, allocator));
+			returnVector.push_back(std::make_shared<TiledSvgImageData>(_image, targetAllocators[i], _threadsPerImage,
+					i * groups / threads));
 		}
 		return returnVector;
 	}

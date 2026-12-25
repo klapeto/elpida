@@ -28,7 +28,6 @@
 #include <cstring>
 #include <exception>
 #include <filesystem>
-#include <fstream>
 #include <sstream>
 #include <sched.h>
 #include <unistd.h>
@@ -41,47 +40,6 @@ using namespace Elpida::Application;
 using namespace nlohmann;
 
 char lastError[512];
-
-// Number of CPUs in a CPU list such as "0-3,6,7". -1 if it can't be parsed.
-static int CountCpuList(const std::string& list)
-{
-	int count = 0;
-	std::istringstream ranges(list);
-	std::string range;
-	while (std::getline(ranges, range, ','))
-	{
-		auto dash = range.find('-');
-		try
-		{
-			if (dash == std::string::npos)
-			{
-				std::stoi(range);
-				count += 1;
-			}
-			else
-			{
-				count += std::stoi(range.substr(dash + 1)) - std::stoi(range.substr(0, dash)) + 1;
-			}
-		}
-		catch (const std::exception&)
-		{
-			return -1;
-		}
-	}
-	return count;
-}
-
-// Number of CPUs in a sysfs CPU list file (/sys/devices/system/cpu/online). -1 if unreadable.
-static int CountCpuListFile(const char* path)
-{
-	std::ifstream file(path);
-	std::string list;
-	if (!file || !std::getline(file, list))
-	{
-		return -1;
-	}
-	return CountCpuList(list);
-}
 
 extern "C" {
 // Which CPUs this process (and the benchmark processes it starts, which inherit it) may run on. Android decides that per
@@ -98,14 +56,14 @@ int GetCpuAvailability(int* allowed, int* online, int* possible)
 	}
 
 	auto availability = CpuAvailabilityLoader::Load();
-	if (availability.allowed < 0)
+	if (availability.GetAllowed() < 0)
 	{
 		std::strncpy(lastError, "could not read the allowed CPUs", sizeof(lastError));
 		return -1;
 	}
-	*allowed = availability.allowed;
-	*online = availability.online;
-	*possible = CountCpuListFile("/sys/devices/system/cpu/possible");
+	*allowed = availability.GetAllowed();
+	*online = availability.GetOnline();
+	*possible = CpuAvailabilityLoader::CountCpuListFile("/sys/devices/system/cpu/possible");
 	return 0;
 }
 

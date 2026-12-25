@@ -1,0 +1,24 @@
+Intel(R) Core(TM) i9-10900K CPU @ 3.70GHz, Elpida 0.0.1.1000, 20 runs
+Benchmark                           single-thread  spread     multi-thread  spread
+C++ Compilation                          2.604555   1.03%        32.632012   0.59%
+Json Parsing                     100706423.229531   1.53%                -        
+Tiled 3D Ray Tracing               3268086.475498   0.60%  38247299.732070   1.00%
+Regex (Boost)                    125331907.264542   1.91%                -        
+Tiled Svg Rasterization            1333741.850305   0.59%  14665094.057177   0.39%
+XML Parsing                      189837157.558023   6.62%                -        
+Parallel zlib compression         18092958.558560  12.59% 250239642.644642   4.26%
+Spectrogram                       15984945.242325   1.80% 191857237.740026   0.23%
+Zlib decompression                72211214.277121   0.51%                -        
+SHA-256                          241941226.472387   0.52%                -        
+ChaCha20-Poly1305                408805265.559159   0.37%                -        
+ECDSA P-256 signing                   1446.613328   5.18%                -        
+PNG decoding                      70764242.815042   0.23%                -        
+JPEG decoding                     24265105.963683   7.88%                -        
+Photo filters                     38556986.823807   1.39%                -        
+Physics simulation                     157.693245   2.59%                -        
+Route finding                         2956.935887   1.53%                -        
+FLAC decoding                    114416013.182617   0.24%                -        
+SQLite                               14044.349839   1.86%                -        
+JavaScript                          355305.015187   1.16%                -        
+Chess search                            83.097963   1.00%                -        
+largest spread (max-min)/median: 12.59%

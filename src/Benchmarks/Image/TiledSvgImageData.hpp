@@ -74,10 +74,20 @@ namespace Elpida::Benchmarks::Image
 			return *_image;
 		}
 
-		TiledSvgImageData(SharedPtr<TiledSvgImage> image, SharedPtr<Allocator> allocator);
+		/// The canvas of the image this chunk's thread rasterizes into
+		[[nodiscard]]
+		TiledSvgCanvas& GetCanvas() const
+		{
+			return _image->GetCanvas(_canvasIndex);
+		}
+
+		TiledSvgImageData(SharedPtr<TiledSvgImage> image, SharedPtr<Allocator> allocator, std::size_t threadsPerImage,
+				std::size_t canvasIndex = 0);
 		~TiledSvgImageData() override = default;
 	private:
 		SharedPtr<TiledSvgImage> _image;
+		std::size_t _threadsPerImage;
+		std::size_t _canvasIndex;
 		SharedPtr<Allocator> _allocator;
 	};
 }

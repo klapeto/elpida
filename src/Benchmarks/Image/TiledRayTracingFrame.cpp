@@ -50,11 +50,11 @@ namespace Elpida::Benchmarks::Image
 			GetTile(static_cast<std::size_t>(_nextTile.fetch_add(1, std::memory_order_relaxed) % tileCount), column, row);
 			tile = row * _tilesPerRow + column;
 		}
-		while (_tiles[tile].busy.exchange(true, std::memory_order_acquire));	// skip tiles another thread renders
+		while (!_tiles[tile].TryTake());	// skip tiles another thread renders
 
 		_camera.RenderInterleaved(_scene, _frameBuffer, column, row, _tilesPerRow, TileSize, _samplesPerSide);
 
-		_tiles[tile].busy.store(false, std::memory_order_release);
+		_tiles[tile].Release();
 	}
 
 	void TiledRayTracingFrame::GetTile(std::size_t n, std::size_t& column, std::size_t& row) const

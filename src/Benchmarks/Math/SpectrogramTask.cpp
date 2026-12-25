@@ -30,7 +30,7 @@ namespace Elpida::Benchmarks::Math
 	{
 	}
 
-	SpectrogramTask::SpectrogramTask(std::shared_ptr<ChunkCounter> counter)
+	SpectrogramTask::SpectrogramTask(SharedPtr<ChunkCounter> counter)
 			:_counter(std::move(counter))
 	{
 	}
@@ -75,8 +75,7 @@ namespace Elpida::Benchmarks::Math
 		const auto samples = reinterpret_cast<const std::int16_t*>(_input->GetData());
 		Exec([&]()
 		{
-			const auto chunk = static_cast<std::size_t>(_counter->next.fetch_add(1, std::memory_order_relaxed)
-					% _chunks);
+			const auto chunk = static_cast<std::size_t>(_counter->TakeNext() % _chunks);
 			const auto first = chunk * ChunkFrames;
 			const auto last = first + ChunkFrames < _frames ? first + ChunkFrames : _frames;
 			auto out = _output.data();

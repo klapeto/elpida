@@ -28,7 +28,7 @@
 #include "Elpida/Core/TaskResult.hpp"
 #include "Elpida/Core/ThreadTask.hpp"
 #include "Elpida/Core/ProcessorWaker.hpp"
-#include "Elpida/Core/CpuPause.hpp"
+#include "Elpida/Core/StartGate.hpp"
 #include "Elpida/Core/ElpidaException.hpp"
 #include "Elpida/Core/TaskConfiguration.hpp"
 #include "Elpida/Core/Vector.hpp"
@@ -104,7 +104,6 @@ namespace Elpida
 			return concurrencyMode;
 		}
 
-		//return task->GetAllowedConcurrency();
 		// Not allowed: use the first mode the task allows (CopyInput, ShareInput, ChunkInput). Returning all allowed
 		// modes would be no valid mode when a task allows several.
 		const auto allowed = static_cast<int>(task->GetAllowedConcurrency());
@@ -242,21 +241,26 @@ namespace Elpida
 		}
 
 		// Release all threads together once every one of them is awake and spinning
-		while (startGate.ready.load(std::memory_order_acquire) < threadTasks.size())
-		{
-			CpuPause();
-		}
+		startGate.WaitForCheckIns(threadTasks.size());
 		processorWaker.reset();	// every thread is pinned and spinning: the processors stay up without it
-		startGate.go.store(true, std::memory_order_release);
+		startGate.Open();
 
 		// Each thread returns its own time per operation. The combined rate is the sum of the per-thread rates, so the
 		// time returned below is the harmonic mean of the per-thread times. The arithmetic mean used before
 		// under-scored threads running at different speeds (P/E cores, big.LITTLE, two threads on one core): adding a
 		// thread on a core already in use lowered the result.
 		double totalRate = 0.0;
+		bool allPositive = true;
 		for (auto& thread : threadTasks)
 		{
-			totalRate += 1.0 / thread->Run().count();
+			const auto threadTime = thread->Run().count();
+			allPositive = allPositive && threadTime > 0.0;
+			totalRate += 1.0 / threadTime;
+		}
+		if (!allPositive)
+		{
+			// A time of 0 or below (the overhead subtracted from a task shorter than it) has no rate
+			throw ElpidaException("A thread of a multi-thread run measured no time: its task is too short to time");
 		}
 
 		inputData.clear();

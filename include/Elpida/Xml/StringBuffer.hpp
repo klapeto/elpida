@@ -15,8 +15,6 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-////////////////////////////////////////////////////////////////////////////////
-
 //
 // Created by klapeto on 20/11/26.
 //
@@ -29,7 +27,7 @@
 
 namespace Elpida
 {
-	template <std::size_t BUFFER_SIZE = 256, typename T = char>
+	template <std::size_t BufferSize = 256, typename T = char>
 	class StringBuffer
 	{
 	public:
@@ -72,13 +70,13 @@ namespace Elpida
 		~StringBuffer() = default;
 
 	private:
-		T _buffer[BUFFER_SIZE];
+		T _buffer[BufferSize];
 		std::basic_string<T> _str;
 		std::size_t _size;
 
 		void CheckAndFlush()
 		{
-			if (_size >= BUFFER_SIZE)
+			if (_size >= BufferSize)
 			{
 				Flush();
 			}
