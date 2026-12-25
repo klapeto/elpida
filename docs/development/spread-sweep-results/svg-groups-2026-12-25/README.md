@@ -121,6 +121,9 @@ was empty and was not kept. No logins during the session, and no kernel messages
 
 Both agree with the A/B above: single-thread unchanged, multi-thread 0.4% higher with one canvas.
 
+These come from a local build. The CI package of the commit (build 1271) measures the same, within 0.1%: see
+[svg-ci-check-2026-12-25](../svg-ci-check-2026-12-25/README.md).
+
 **The other 24 base scores stay as they were on [2026-12-24](../../reference-runs/2026-12-24/README.md).** Their code
 is identical to build 1267's. This session reproduces them with a geometric mean of 1.0020; 16 of the 24 come within
 0.5%. The rest:

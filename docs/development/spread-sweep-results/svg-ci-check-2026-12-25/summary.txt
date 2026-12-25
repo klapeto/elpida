@@ -1,0 +1,4 @@
+single ci median      1333813 spread 1.33% | local median      1333873 spread 0.34% | ci/local 1.0000 | ci/base 1.0001 (n=8, 8)
+       per round ci/local: 1.0002 0.9984 0.9998 1.0003 1.0015 0.9898 1.0005 0.9967
+multi  ci median     14664989 spread 0.39% | local median     14676643 spread 0.62% | ci/local 0.9992 | ci/base 1.0000 (n=8, 8)
+       per round ci/local: 1.0047 1.0010 0.9989 1.0010 0.9971 0.9984 0.9994 1.0009
