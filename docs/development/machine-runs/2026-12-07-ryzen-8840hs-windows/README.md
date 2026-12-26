@@ -18,7 +18,7 @@ laptop, twice: set A with Defender as normal (the sections up to the scaling), s
 | Command | `elpida-cli --iterations=10 --format=json --quiet --output=amd-defender.json` |
 | Cooling | not recorded |
 
-Files: [amd-defender.json](amd-defender.json) (the results), [spread.txt](spread.txt) (the output of
+Files: [amd-defender.json](data.tar.xz) (the results), [spread.txt](spread.txt) (the output of
 [scripts/reference/full-run-spread.py](../../../../scripts/reference/full-run-spread.py)).
 
 ## Scores (median of 10)
@@ -70,7 +70,7 @@ the other way around.
 ## Set B: Defender exclusions
 
 The same laptop and conditions, about an hour later, with manual Defender exclusions for all Elpida executables.
-Files: [amd-excluded.json](amd-excluded.json), [spread-excluded.txt](spread-excluded.txt), and
+Files: [amd-excluded.json](data.tar.xz), [spread-excluded.txt](spread-excluded.txt), and
 [MSDEFENDER.txt](MSDEFENDER.txt) (the CPU time of `MsMpEng` before and after the set, as the user captured it).
 
 | | Set A median | Set B median | B / A | A spread (CV) | B spread (CV) |
@@ -90,3 +90,8 @@ Files: [amd-excluded.json](amd-excluded.json), [spread-excluded.txt](spread-excl
 Conclusion from one set each: the exclusions did not stop Defender working (50 s of CPU time in set B), and short
 background dips happen with or without them. A long disturbance like set A's iteration 5 can cut one iteration's
 score by about 2%; the median of 10 moves by well under 1%. Whether set A's disturbance was Defender cannot be told.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

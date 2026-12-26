@@ -77,3 +77,8 @@ slows the runs (PNG 87.2 MB/s, Zlib decompression 89.9 MB/s), which does not mat
 - So PNG decoding is about two-thirds a slightly easier version of Zlib decompression's workload plus one-third
   high-IPC integer arithmetic. That mix is why it ranks cores 20% away from Zlib decompression in the overlap record,
   yet it still shares most of its code with it.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

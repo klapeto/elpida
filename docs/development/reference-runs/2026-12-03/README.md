@@ -79,3 +79,8 @@ Both runs were above the expected spread for several single-thread benchmarks. I
   not affected.
 - Other single-thread spreads of 1 to 3.7% (zlib decompression, matrix multiplication, RSA encryption, regex, JSON) come
   from one or two lower runs each.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

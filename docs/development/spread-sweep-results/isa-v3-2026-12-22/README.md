@@ -43,7 +43,7 @@ x86_64; it runs as `bsf` on CPUs without BMI1), in mimalloc's bitmaps and hwloc.
 LLVM libraries (runtime-dispatched code such as BLAKE3), the same in both builds.
 
 **Runs.** [ab-run.sh](ab-run.sh): on the 10900K, 6 rounds of one full run per build (`elpida-cli --iterations=1`),
-alternating which goes first (base v3, v3 base, ...), 19:12:57-20:11:37, every run exit 0 ([runs.log](runs.log)). Box
+alternating which goes first (base v3, v3 base, ...), 19:12:57-20:11:37, every run exit 0 ([runs.log](data.tar.xz)). Box
 set up as for the reference sessions: turbo off, `performance` governor, `cron`, `anacron`, `man-db`,
 `systemd-tmpfiles-clean` stopped; restored afterwards (turbo on, `powersave`, timers started). A wait loop on the PC
 checked for `/tmp/isa/done` over ssh once a minute during the runs. Results in `result-<build>-<round>.json`, CLI
@@ -99,7 +99,7 @@ multi-thread.
 
 **Runs.** [profile.sh](profile.sh) on the 10900K (set up as above, `perf_event_paranoid` 0, restored afterwards),
 20:28-20:32: each of 8 benchmarks single-thread on CPU 2 for 10 s per build under `perf record -e cycles:u`, then
-`perf report` by symbol ([profiles/](profiles/): `<build>-<name>.txt`, throughputs in `results.csv`) and
+`perf report` by symbol ([profiles/](data.tar.xz): `<build>-<name>.txt`, throughputs in `results.csv`) and
 `perf annotate` of the hot function where the cause was not plain from the instruction mix (`ann-*.txt`).
 [mix.sh](mix.sh) counts a function's instructions by kind in each build's executable. The profile runs reproduce the
 full-run ratios (spectrogram 1.135, FLAC 1.115, physics 1.094, JPEG 1.070, photo filters 0.904, ray tracing 0.973,
@@ -205,7 +205,7 @@ AES-NI/AVX2 code (148 symbols), Box2D's wide solver, stb's `idct_simd`, libpng's
 mimalloc's `ymm` bitmap code (123).
 
 **Runs.** [ab-run4.sh](ab-run4.sh): 5 rounds of one full run per build (`elpida-cli --iterations=1`), the order of
-base, v3, base-lib, v3-lib rotated each round, 20:41-22:19, every run exit 0 ([runs4.log](runs4.log)). Box set up and
+base, v3, base-lib, v3-lib rotated each round, 20:41-22:19, every run exit 0 ([runs4.log](data.tar.xz)). Box set up and
 restored as above. Results in `r4-<build>-<round>.json`, CLI output in `cli4-<build>-<round>.log`, table by
 [summarize4.py](summarize4.py) in [summary4.txt](summary4.txt) (ratios of medians of 5).
 
@@ -282,7 +282,7 @@ the library asm (×74, ×92) were not profiled. The SHA-256 C code ran at about 
 turbo off), twice what compiled C SHA-256 usually takes.
 
 **Runs.** [profile5.sh](profile5.sh), single thread on CPU 2, 10 s each, the full runs' configurations, box set up
-and restored as above, `perf_event_paranoid` 0; flat profiles in [profiles5/](profiles5/). Instruction mixes of the
+and restored as above, `perf_event_paranoid` 0; flat profiles in [profiles5/](data.tar.xz). Instruction mixes of the
 hot functions from the local copies of the executables with [mix-fn.py](mix-fn.py).
 
 | Benchmark | Builds | Result ratio | Hot functions (time per unit of work, v3 or lib against base) |
@@ -331,7 +331,7 @@ other benchmark executables are byte-identical to base (checked for image).
 
 **Runs.** [crypto-ab.sh](crypto-ab.sh): base (`-O0`), base-o3 and base-lib (OpenSSL asm, from the section before),
 AES-256-GCM, ECDSA and SHA-256, single thread on CPU 2, 3 s microtasks, 7 rounds with the build order rotated, with
-`perf stat` cycles and instructions; box set up and restored as above. Data in [crypto-ab.csv](crypto-ab.csv), table in
+`perf stat` cycles and instructions; box set up and restored as above. Data in [crypto-ab.csv](data.tar.xz), table in
 [crypto-ab.txt](crypto-ab.txt).
 
 | Benchmark | base (-O0) | base-o3 | base-lib (asm) | o3 / base | asm / o3 | IPC base, o3, asm |
@@ -383,3 +383,8 @@ The owner keeps the single baseline build: no per-ISA-level score set. Reasons: 
 average, concentrated in four benchmarks and partly set by compiler cost-model choices; the large gains need the
 libraries' own SIMD/asm paths, which select code per CPU and per architecture (against code parity) and would make the
 crypto scores measure which extensions a CPU has; and every level would need its own builds, base scores and checks.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

@@ -1,6 +1,0 @@
-run 1 start 21:36:59
-run 1 end 21:41:28 exit 0
-run 2 start 21:42:28
-run 2 end 21:46:58 exit 0
-run 3 start 21:47:58
-run 3 end 21:52:28 exit 0

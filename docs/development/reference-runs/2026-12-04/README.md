@@ -122,7 +122,7 @@ The no-pause column is `turbo-on-20261204.json` (`performance` governor). In the
 Package power, clock and temperature during stock runs, to check what ends the all-core turbo. Script:
 [scripts/reference/power-log.sh](../../../../scripts/reference/power-log.sh) (summary: [power-summary.py](../../../../scripts/reference/power-summary.py)); every 0.5 s it reads the package energy counter
 (RAPL), the clock of every CPU (`scaling_cur_freq`) and the package temperature (`coretemp`), and timestamps the
-CLI's progress lines so the samples can be matched to the benchmarks. Files in [power/](power/):
+CLI's progress lines so the samples can be matched to the benchmarks. Files in [power/](data.tar.xz):
 `stock-20261205*` (after 180 s idle) and `stock-20261205b*` (after about 4 minutes idle; the script's test run).
 Same stock setup as the pause sessions; the energy counter was made readable with
 `sudo chmod o+r /sys/class/powercap/intel-rapl:0/energy_uj`.
@@ -166,7 +166,7 @@ The same script in the reference setup (turbo off, `performance` governor, displ
 machine was frozen and trimmed (packages held, automatic upgrades, snapd, cups, avahi, bluetooth, ModemManager, fwupd and
 sysstat disabled; see the setup record in [../../reference-run.md](../../reference-run.md)). 300 s idle before the run, so
 that `anacron` (14:33:39, "0 jobs run" in the journal) fired before the benchmarks started (14:35:45); nothing else
-in the journal during the run. Files: [power/turbooff-20261205*](power/).
+in the journal during the run. Files: [power/turbooff-20261205*](data.tar.xz).
 
 | Part | Package | Clock | Highest temperature | Score (40-run base scores) |
 |---|---|---|---|---|
@@ -181,3 +181,7 @@ in the journal during the run. Files: [power/turbooff-20261205*](power/).
   0.979, single-thread matrix inverse 0.983 on its low level, multi-thread SVG 0.983).
 - With turbo on (above) the same benchmarks drew up to 190 W and reached 97 °C.
 
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

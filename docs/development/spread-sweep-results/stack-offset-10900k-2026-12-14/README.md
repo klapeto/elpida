@@ -15,7 +15,7 @@ moved by an environment variable `PAD` of known length. No logins during the run
 
 [stack-sweep.sh](stack-sweep.sh): padding 0 to 4080 in steps of 16 (every position the kernel's randomization can
 give within a page), each benchmark once per padding, 2 s micro tasks; 22:40-23:06.
-[results.csv](results.csv), [summary.py](summary.py), [summary.txt](summary.txt) (positions below 0.99 of the median).
+[results.csv](data.tar.xz), [summary.py](summary.py), [summary.txt](summary.txt) (positions below 0.99 of the median).
 
 | Benchmark | Spread over the 256 positions | Below 0.99 | Structure |
 |---|---|---|---|
@@ -28,7 +28,7 @@ AES-256-GCM is at 1.000 everywhere except one contiguous band of 31 positions (p
 
 ## Repeats
 
-[stack-repeat.sh](stack-repeat.sh): chosen paddings at the full run's 5 s, 3 rounds; [repeat.csv](repeat.csv). Results
+[stack-repeat.sh](stack-repeat.sh): chosen paddings at the full run's 5 s, 3 rounds; [repeat.csv](data.tar.xz). Results
 over the sweep's medians:
 
 | AES-256-GCM, padding | Rounds 1-3 |
@@ -50,7 +50,7 @@ over the sweep's medians:
 The sweep shows that moving the stack alone produces the low results; this checks that the low results of normal,
 randomized runs are exactly those. [aes-random.sh](aes-random.sh): 60 runs of AES-256-GCM with the default
 randomization (5 s, CPU 2), each process's `/proc/PID/stat` saved 1 s in (field 28, the start of the main stack);
-[aes-random/](aes-random/). The sweep's padding p puts the stack start at S0 − p (S0 = 140737488349680 under
+[aes-random/](data.tar.xz). The sweep's padding p puts the stack start at S0 − p (S0 = 140737488349680 under
 `setarch -R`, measured, and padding 2000 measured at exactly S0 − 2000), so each run's stack start gives its
 equivalent padding, (S0 − start) mod 4096. [aes-random.py](aes-random.py), output [aes-random.txt](aes-random.txt):
 
@@ -105,3 +105,8 @@ each with a different mechanism (4K aliasing, a cache-line split). Options discu
 measured loop at shifted stack positions spanning a whole page and every 16-byte slot of a cache line, in
 `MicroTask::Run`). Decided by the user: neither, too much and unrealistic; accepted as it is
 ([known-issues.md](../../known-issues.md#accepted-run-to-run-effects)).
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

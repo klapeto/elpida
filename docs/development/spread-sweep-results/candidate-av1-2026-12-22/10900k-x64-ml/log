@@ -1,9 +1,0 @@
-start 2026-12-22 17:19:16
-x86_64
- 17:19:16 up  2:58,  1 user,  load average: 0,07, 0,02, 0,05
-int8 mobilenet: float vs ONNX max diff 0.000007; top5 float 217 203 216 215 792 int8 217 203 215 216 212; int8 vs float max diff 0.8217 (logits up to 9.093); arena 1705984 bytes; hash 96a9f4dc9f29016d
-int8 mobilenet: float vs ONNX max diff 0.000007; top5 float 217 203 216 215 792 int8 217 203 215 216 212; int8 vs float max diff 0.8217 (logits up to 9.093); arena 1705984 bytes; hash 96a9f4dc9f29016d
-int8 mobilenet: float vs ONNX max diff 0.000007; top5 float 217 203 216 215 792 int8 217 203 215 216 212; int8 vs float max diff 0.8217 (logits up to 9.093); arena 1705984 bytes; hash 96a9f4dc9f29016d
-int8 mobilenet: float vs ONNX max diff 0.000007; top5 float 217 203 216 215 792 int8 217 203 215 216 212; int8 vs float max diff 0.8217 (logits up to 9.093); arena 1705984 bytes; hash 96a9f4dc9f29016d
-int8 mobilenet: float vs ONNX max diff 0.000007; top5 float 217 203 216 215 792 int8 217 203 215 216 212; int8 vs float max diff 0.8217 (logits up to 9.093); arena 1705984 bytes; hash 96a9f4dc9f29016d
-end 2026-12-22 17:20:40

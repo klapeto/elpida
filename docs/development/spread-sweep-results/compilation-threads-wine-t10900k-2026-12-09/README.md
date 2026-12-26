@@ -17,7 +17,7 @@ Wine 10.0 Staging (GE-Proton's `wine64`), prefix `~/elpida-tests/wineprefix`.
 [threads-wine.sh](../../../../scripts/parity/compilation/threads-wine.sh)
 `~/threads-wine 5 10 t1=2 t2=2,3 t5=0,1,2,3,4 t10=0,1,2,3,4,5,6,7,8,9 t20=all`, 12:25:58 to 12:35:06 local
 time: 5 rounds of 10 s, the layout order rotated, Linux and Wine alternating which runs first. Wine numbers the CPUs
-as Linux does (core n = CPUs n and n+10). Files: [results.csv](results.csv), [layouts.txt](layouts.txt),
+as Linux does (core n = CPUs n and n+10). Files: [results.csv](data.tar.xz), [layouts.txt](layouts.txt),
 [summary.txt](summary.txt) from [threads-wine-summary.py](../../../../scripts/parity/compilation/threads-wine-summary.py)
 (with the 2026-12-08 Windows and Linux results).
 
@@ -47,3 +47,8 @@ Spreads (max − min) are under 0.5% except Linux at 20 threads (1.4%). Today's 
 The C++ Compilation multi-thread gap has two parts: the Windows build's code, a constant 2.5–2.8% that Wine
 reproduces, and Windows' own handling of many threads, 0 at up to 5 threads, 1.1% at 10, 2.7% at 20, that only real
 Windows shows.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

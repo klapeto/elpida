@@ -28,7 +28,7 @@ The executables are not byte-identical, though:
 
 **Settings.** Turbo off, `performance` governor. Stopped: `cron`, `anacron` and its timer, `man-db.timer`,
 `systemd-tmpfiles-clean.timer` and the user timer `launchpadlib-cache-clean.timer`. Load 0.14 at the start. Started
-22:09:28, ended 22:18:47 ([start](start), [end](end), [log](log)). Restored at 22:19 (turbo on, `powersave`, timers
+22:09:28, ended 22:18:47 ([start](data.tar.xz), [end](data.tar.xz), [log](data.tar.xz)). Restored at 22:19 (turbo on, `powersave`, timers
 started). No logins during the run, and no kernel messages.
 
 **Script.** [run.sh](run.sh), 8 rounds, with the builds' order alternated per round. Each build ran tiled SVG with the
@@ -36,7 +36,7 @@ full run's configuration (shape count 1, scale 0.25, 32 sub samples, 16x16 tiles
 - single-thread: 3 s, unpinned;
 - multi-thread: 20 threads pinned, `ChunkInput`, 30 s.
 
-**Results.** [results.csv](results.csv); [analyze.py](analyze.py) in [summary.txt](summary.txt):
+**Results.** [results.csv](data.tar.xz); [analyze.py](analyze.py) in [summary.txt](summary.txt):
 
 | | CI (median of 8) | Local (median of 8) | CI / local | CI / base score |
 |---|---|---|---|---|
@@ -48,3 +48,8 @@ The CI single-thread spread comes from one low run in round 6 (0.990 of local). 
 
 **Finding.** The CI package measures the same as the local build, and both match the new base scores within 0.1%. The
 base scores from the local build stand.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

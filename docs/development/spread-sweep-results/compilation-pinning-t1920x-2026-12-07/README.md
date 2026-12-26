@@ -28,7 +28,7 @@ above the die on Zen 1 Threadripper) every second.
 
 The same test again right after, with boost off (`/sys/devices/system/cpu/cpufreq/boost` 0), the `performance`
 governor and `perf_event_paranoid` -1, run as `PERF=1 pinning.sh ~/pinning-noboost 6`. Files in
-[boost-off/](boost-off/): `results.csv`, `monitor.csv`, `perf-<variant>-<run>.txt` (perf stat of the whole process,
+[boost-off/](data.tar.xz): `results.csv`, `monitor.csv`, `perf-<variant>-<run>.txt` (perf stat of the whole process,
 including the setup before the 60 s).
 
 | | Median | Min | Max | Spread | CV |
@@ -62,3 +62,8 @@ GHz is cycles / task-clock; the counters are summed over all threads.
 
 So the full run's 8.4% on this machine comes from two sources: thread placement across the four L3s (unpinned) and
 boost. The full run deliberately pins nothing; whether multi-thread should pin is a design decision, not made here.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

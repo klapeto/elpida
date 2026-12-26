@@ -31,3 +31,8 @@ single-thread on CPU 2. Files: `results.csv`, `layouts.txt`.
 - The single low points (st run 2, 1.4%; all run 5, 1.2%) are single runs.
 
 The tile counter and busy flags are not a scaling problem on this layout.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

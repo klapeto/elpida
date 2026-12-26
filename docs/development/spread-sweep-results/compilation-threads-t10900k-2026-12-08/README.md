@@ -14,7 +14,7 @@ and 2n+1. Turbo off checked: ray tracing single-thread 3.22 M (Linux base 3.27 M
 
 [scripts/parity/compilation/threads.ps1](../../../../scripts/parity/compilation/threads.ps1)
 `threads-win 5 10 t1=4 t2=4,6 t5=0,2,4,6,8 t10=0,2,4,6,8,10,12,14,16,18 t20=all` from the package's directory:
-5 rounds of 10 s, layout order rotated. Files: [windows/results.csv](windows/results.csv),
+5 rounds of 10 s, layout order rotated. Files: [windows/results.csv](data.tar.xz),
 [windows/layouts.txt](windows/layouts.txt).
 
 | Threads | Median | Spread | Speedup | Per thread |
@@ -30,7 +30,7 @@ and 2n+1. Turbo off checked: ray tracing single-thread 3.22 M (Linux base 3.27 M
 
 [scripts/parity/compilation/kernel-time.ps1](../../../../scripts/parity/compilation/kernel-time.ps1): 1, 10 and 20
 threads, 10 s, 3 rounds, the process's user and kernel CPU time, peak working set and page faults. The data,
-[windows/kernel-time-raw.csv](windows/kernel-time-raw.csv), was written before the script used the invariant
+[windows/kernel-time-raw.csv](data.tar.xz), was written before the script used the invariant
 culture: the Greek locale put decimal commas in the numbers, and in 3 runs the process times were not read (empty).
 Read from it:
 
@@ -49,7 +49,7 @@ Setup: Ubuntu 26.04.1 on the same machine right after, turbo off (`no_turbo` 1),
 nobody logged in, 3 minutes after boot plus a 180 s wait; CI build 1256. Linux numbers the CPUs of core n as n and
 n+10. [scripts/parity/compilation/threads.sh](../../../../scripts/parity/compilation/threads.sh)
 `~/threads-linux 5 10 t1=2 t2=2,3 t5=0,1,2,3,4 t10=0,1,2,3,4,5,6,7,8,9 t20=all` from the package's `bin`,
-22:08:52 to 22:13:21 local time. Files: [linux/results.csv](linux/results.csv), [linux/layouts.txt](linux/layouts.txt).
+22:08:52 to 22:13:21 local time. Files: [linux/results.csv](data.tar.xz), [linux/layouts.txt](linux/layouts.txt).
 
 ## Windows against Linux
 
@@ -88,7 +88,7 @@ LLC reference and miss events at every context switch, `tracerpt` (built in) dec
   with two-counter test traces; the parser checks it.
 - Linux: [perf-runs.sh](../../../../scripts/parity/compilation/perf-runs.sh) `~/pmc-linux 3 10`, turbo off,
   `performance`, `perf_event_paranoid` -1 for the test (4 before and after), 3 minutes after boot plus 180 s.
-  Files in [counters-linux/](counters-linux/).
+  Files in [counters-linux/](data.tar.xz).
 
 Both count the whole process (setup included); on Windows the time after a processor's last context switch is lost,
 so only ratios are compared. "Instructions per compile" is instructions / (result x 10 s). Medians of 3 runs:
@@ -120,3 +120,8 @@ Where the extra instructions are: the per-function profile at one thread
 +111 M per compile in LLVM and Clang code, spread over the compiler (+6.6% in the functions sampled on both), with
 +15 M in the allocator and little in the kernel or libc. Open: which of the Win64 ABI, inlining or data-dependent
 work in LLVM's hash tables it is, and why SMT costs Windows more L2.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

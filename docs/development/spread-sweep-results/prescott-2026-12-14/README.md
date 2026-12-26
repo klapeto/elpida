@@ -15,8 +15,8 @@ scripts; version 0.0.1.1000 as a local build), the CLI files copied to `~/elpida
 ## Full runs
 
 [run-full.sh](run-full.sh): 3 full runs, 60 s idle before each, started with `nohup` (21:36:59-21:52:28, 4.5 minutes
-per run): [full-1.json](full-1.json), [full-2.json](full-2.json), [full-3.json](full-3.json), [full.log](full.log).
-The dev machine checked for completion over ssh at the times in [checks.log](checks.log): 21:36:06 (before run 1),
+per run): [full-1.json](data.tar.xz), [full-2.json](data.tar.xz), [full-3.json](data.tar.xz), [full.log](data.tar.xz).
+The dev machine checked for completion over ssh at the times in [checks.log](data.tar.xz): 21:36:06 (before run 1),
 21:46:06 (during run 2), 21:56:07 (after). The journal has nothing else in the runs (one kernel `perf` sample-rate
 message at 21:51:36).
 
@@ -68,10 +68,10 @@ single-thread throughput (medians, score × base score): compilation 1.28×, par
 
 ## Json Parsing: two levels by address layout
 
-[json-repeat.csv](json-repeat.csv): Json alone, 10 runs of `elpida-affinity-test --no-detect --processor=0
+[json-repeat.csv](data.tar.xz): Json alone, 10 runs of `elpida-affinity-test --no-detect --processor=0
 --repeats=5 --filter=Json` (the full run's arguments, pinned to CPU 0 and OS-scheduled alternating): every run at one
 of two levels, **23.0 or 14.37 M chars/s (0.625×)**, 6 high and 4 low, in both modes.
-[json-noaslr.csv](json-noaslr.csv): the same under `setarch -R` (no address-space randomization), 8 runs: all at
+[json-noaslr.csv](data.tar.xz): the same under `setarch -R` (no address-space randomization), 8 runs: all at
 23.0-23.1 M. The level is decided by the process's address layout, as XML, AES-GCM and parallel zlib on the 10900K
 ([../dips-2026-12-13](../dips-2026-12-13/README.md)), but much larger here (37% against at most about 5%).
 
@@ -80,14 +80,14 @@ of two levels, **23.0 or 14.37 M chars/s (0.625×)**, 6 high and 4 low, in both 
 Found step by step (all on the Prescott, Json alone as in the full run without the overhead arguments):
 
 1. **Page-level layout does not decide it.** [json-layout.sh](json-layout.sh) saved `/proc/PID/maps` of 40 runs
-   ([layout/](layout/), 18 slow): the mimalloc arena is always at `ae000000`; the binary, the benchmark's 8 MB thread
+   ([layout/](data.tar.xz), 18 slow): the mimalloc arena is always at `ae000000`; the binary, the benchmark's 8 MB thread
    stack, libc and the main stack move by pages. [json-layout.py](json-layout.py) lists them per run and
    [json-bits.py](json-bits.py) finds no address bit (12-27) and no window of `address mod 2^k`, of a region or of the
    difference of two, that separates slow from fast; two runs with the same page-level layout were one slow, one fast.
 2. **The main stack's position in a cache line does.** Without randomization (`setarch -R`) the environment size
    moves the main stack by known bytes ([json-env.sh](json-env.sh)): padding 0-4032 in steps of 64, all fast
-   ([env64/](env64/)); 0-1008 in steps of 16 ([env16/](env16/)): **slow exactly at padding ≡ 32 (mod 64)**, every
-   time. With randomization the kernel moves the stack start in 16-byte steps; [layout2/](layout2/) (json-layout.sh
+   ([env64/](data.tar.xz)); 0-1008 in steps of 16 ([env16/](data.tar.xz)): **slow exactly at padding ≡ 32 (mod 64)**, every
+   time. With randomization the kernel moves the stack start in 16-byte steps; [layout2/](data.tar.xz) (json-layout.sh
    with `/proc/PID/stat` saved too, 40 runs): **slow exactly when the stack start ≡ 0 (mod 64)**, 10 runs, all slow;
    the 30 at 16, 32 and 48 all fast. So 1 layout in 4 is slow (the 18 of 40 of the first batch was a high draw).
 3. **The work runs on the main thread** (`ps -L`: the main thread at 100%, the second thread idle), so its stack
@@ -115,7 +115,7 @@ Found step by step (all on the Prescott, Json alone as in the full run without t
    web-benchmarks with `-fno-slp-vectorize` after `-O3` (`CMAKE_CXX_FLAGS_RELEASE="-O3 -DNDEBUG -fno-slp-vectorize"`
    in `out/ci-i386-noslp`, not committed; in `CMAKE_CXX_FLAGS` it is placed before `-O3`, which turns SLP back on)
    updates the counters with two 4-byte `incl 0x10(%esi)` / `incl 0x14(%esi)`. The same 16-byte sweep with it
-   ([env16-noslp.csv](env16-noslp.csv), the executable in `~/elpida/noslp/Benchmarks` on the Prescott): **no slow
+   ([env16-noslp.csv](data.tar.xz), the executable in `~/elpida/noslp/Benchmarks` on the Prescott): **no slow
    position**; padding ≡ 32 (mod 64) at 23.0-23.1 M like every other (22.7-23.3 M, a small repeating pattern of
    ±1%).
 
@@ -126,3 +126,8 @@ and the layout differs; not checked); the size of the penalty is what makes NetB
 rules the vendored code is not patched and the input not tuned around one CPU; on a Prescott a full run's Json is fast
 or slow by chance, 3 to 1. Decided by the user: accepted as it is
 ([known-issues.md](../../known-issues.md#accepted-run-to-run-effects)).
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

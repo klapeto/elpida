@@ -83,15 +83,15 @@ logins during the run.
 | WebP encoding | 14.99 MB/s | 0.14% |
 | Image classification | 4.660 inferences/s | 0.45% |
 
-Data: [10900k-x64](10900k-x64/). An earlier run of the build before image classification was added
-([10900k-x64-first](10900k-x64-first/), 19:59-20:04) agrees within 0.4% for every candidate. Adding the 14 MB model to
+Data: [10900k-x64](data.tar.xz). An earlier run of the build before image classification was added
+([10900k-x64-first](data.tar.xz), 19:59-20:04) agrees within 0.4% for every candidate. Adding the 14 MB model to
 the executable did not move the others.
 
 ## Results: all cores
 
 Same script and settings: 5 rounds, 5 s per run, pinned, the multi-threaded H.264 encoding unpinned on all logical
 processors. The 13600K was run at default settings with the desktop idle, 2026-12-17 11:59-12:14 ([run-13600k.sh](run-13600k.sh),
-[13600k](13600k/)). The Prescott ran on CPU 0 (its HT sibling idle), 11:59-12:06 ([prescott-i386](prescott-i386/)). The
+[13600k](data.tar.xz)). The Prescott ran on CPU 0 (its HT sibling idle), 11:59-12:06 ([prescott-i386](data.tar.xz)). The
 13600K's three passes each run the multi-threaded encoding: the E-core pass is the same measurement as the P-core pass.
 
 | Candidate | 10900K | P-core | E-core | P-core i386 | Prescott |
@@ -250,3 +250,8 @@ memory check; source [candidates/BatchD.cpp](candidates/BatchD.cpp).
   smaller image is not needed.
 - **Limit:** real ML inference is dominated by SIMD width and FMA, which the code-parity rule leaves out here. Without
   them the network is one more scalar floating-point workload, and on these Intel cores it adds little the set lacks.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

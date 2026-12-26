@@ -50,10 +50,10 @@ Method of [stack-offset-10900k-2026-12-14](../stack-offset-10900k-2026-12-14/REA
 main stack moved by an environment variable of 0-4080 characters in steps of 16 (every position the kernel gives).
 
 - **Sweep** ([stack-sweep.sh](stack-sweep.sh), 2 s micro tasks, pinned to CPU 2, 15:48-16:07):
-  [stack-results.csv](stack-results.csv), [stack-summary.txt](stack-summary.txt) (`stack-summary.py`, positions below
+  [stack-results.csv](data.tar.xz), [stack-summary.txt](stack-summary.txt) (`stack-summary.py`, positions below
   0.99). Tiled SVG: 5 of 256 low, **one band, padding 2960-3072** (0.872-0.983). FLAC: 10 of 256 low (0.878-0.987),
   scattered.
-- **Repeats** ([stack-repeat.sh](stack-repeat.sh), 5 s, 5 rounds, 16:08-16:19): [repeat-results.csv](repeat-results.csv),
+- **Repeats** ([stack-repeat.sh](stack-repeat.sh), 5 s, 5 rounds, 16:08-16:19): [repeat-results.csv](data.tar.xz),
   [repeat-summary.txt](repeat-summary.txt) (`repeat-summary.py`, relative to the median of the control paddings).
 
 | Padding | Tiled SVG, 5 rounds | | Padding | FLAC, 5 rounds |
@@ -73,7 +73,7 @@ iteration, the addresses of FLAC's hot buffers with uprobes on the CI binary (it
 `drflac_open_memory`'s `pData` (the input) and `drflac_read_pcm_frames_s16`'s `pFlac` (dr_flac's state with its
 decode buffers, `malloc`'d each iteration) and `pBufferOut` (the output), plus 4K aliasing with `perf stat`. 100 runs,
 randomisation off, the same environment (`env -i`), pinned to CPU 2, 5 s, as root (16:29-16:42; the setup above, the
-probes removed after). Data `flac-pointers.tar.xz`, summary [flac-pointers.txt](flac-pointers.txt)
+probes removed after). Data `flac-pointers.tar.xz`, summary [flac-pointers.txt](data.tar.xz)
 (`flac-pointers.py`).
 
 - **The addresses differ in every run, page offsets included.** Within a run all iterations get the same three
@@ -108,3 +108,8 @@ so the same lottery everywhere.
 - **Nothing in the harness**: no low run was preempted except SQLite's, none migrated, and every one is downwards only,
   so medians (base scores) are unaffected: the medians of the 2026-12-18 session are within 0.03% of 2026-12-15's for
   all three. As decided on 2026-12-14 for stack-position lotteries, accepted as they are.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

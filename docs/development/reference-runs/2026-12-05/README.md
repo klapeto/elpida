@@ -60,3 +60,8 @@ largest spread (max-min)/median: 18.41%
   (-1.48%, its misprediction episodes).
 - **Spreads** as before: single-thread XML 18.4% (episodes; the dips only go down, so the median holds), the other
   single-thread benchmarks 0.2-3.1%, all multi-thread benchmarks below 1.6%.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

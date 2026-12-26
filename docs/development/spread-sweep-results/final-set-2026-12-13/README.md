@@ -56,7 +56,7 @@ encryption/decryption (encryption 0, 1), Base64 encode/decode (web 2, 3), FFT (m
   JavaScript 487 KB/s (4.48 runs x 108,670 B).
 - The full run: `elpida-backend-info-dumper` lists 24 instances (20 single-thread, 4 multi-thread), none missing. A
   CLI full run on the 10900K (default settings, after the base scores were written,
-  [full-run-10900k.json](full-run-10900k.json)): 24 results in 4.2 minutes, the 12 new benchmarks within 1.0% of
+  [full-run-10900k.json](data.tar.xz)): 24 results in 4.2 minutes, the 12 new benchmarks within 1.0% of
   their provisional base scores; single-thread score 1040, multi-thread 1069, total 1055 (the other base scores are
   from a turbo-off reference session or provisional).
 
@@ -64,7 +64,7 @@ encryption/decryption (encryption 0, 1), Base64 encode/decode (web 2, 3), FFT (m
 
 [run-base.sh](run-base.sh): each new benchmark single-thread on CPU 0 for 10 s, 3 rounds, order rotated, 10 s pauses,
 10900K at its default settings (turbo on), as the other provisional base scores. Results:
-[base-results.csv](base-results.csv). Written into `apps/Application/BenchmarkBaseScores.hpp` (medians, marked
+[base-results.csv](data.tar.xz). Written into `apps/Application/BenchmarkBaseScores.hpp` (medians, marked
 PROVISIONAL; the multi-thread entries of these single-thread-only benchmarks are unused and left at 0).
 
 | Benchmark | Median | Spread (max-min)/median |
@@ -84,3 +84,8 @@ PROVISIONAL; the multi-thread entries of these single-thread-only benchmarks are
 
 These, like the other provisional ones, are replaced by the reference session
 ([reference-run.md](../../reference-run.md)).
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

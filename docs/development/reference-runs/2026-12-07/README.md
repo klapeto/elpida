@@ -67,3 +67,8 @@ The multi-thread entries of the single-thread-only benchmarks are not used and w
   move: the two halves of the session agree within 0.68% (XML), all others within 0.3%.
 - The totals of the runs (computed with the old base scores) are 993.2-999.7; with these base scores the reference
   machine scores about 1000 single-thread, multi-thread and total again.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

@@ -44,7 +44,7 @@ one thread (`--affinity=4`, core 2) and 20 threads (no affinity), 6 rounds, the 
 recorded with WPR's counters ([wpr-pmc.wprp](../../../../scripts/parity/compilation/wpr-pmc.wprp)). Turbo on (the
 default boost mode 2: nothing changed on the machine), nobody signed in, 120 s after the upload.
 [variants-summary.py](../../../../scripts/parity/compilation/variants-summary.py) gives
-[summary.txt](summary.txt) and [summary.csv](summary.csv); raw: [results.csv](results.csv),
+[summary.txt](summary.txt) and [summary.csv](data.tar.xz); raw: [results.csv](data.tar.xz),
 [wpr-pmc.txt](wpr-pmc.txt), [traces.tar.xz](traces.tar.xz).
 
 | Threads | Variant | Result median (min–max) | Instructions per compile | IPC |
@@ -69,3 +69,8 @@ part of the Windows gap; the rest is in the compiler's own code (the profile's c
 thread only, and against it: the two TEB fields are undocumented as free for applications (mimalloc calls them
 "seemingly unused"), it does not work with two mimalloc instances in a process, and `ArbitraryUserPointer` is written
 by the loader while it maps a DLL.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

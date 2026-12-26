@@ -13,7 +13,7 @@ afternoon.
 | Build | CI package of f220a798 (job 19297071099, Elpida 0.0.1.1267) |
 | Command | [run.sh](run.sh): 60 s idle, then `elpida-cli --iterations=3 --format=json --quiet`, 14:44:51 to 14:57:13 |
 
-Files: [13600k.json](13600k.json), `session.start`, `session.end` and `run.log`.
+Files: [13600k.json](data.tar.xz), `session.start`, `session.end` and `run.log`.
 
 ## Scores (median of 3)
 
@@ -47,3 +47,8 @@ Its multi-thread benchmarks were 1.6-2.9% lower and compilation multi-thread 12%
 first in the full run, so it shares the CPU with whatever else is running. Single-thread was within 1.5%, apart from
 compilation (3.0%) and chess (3.7%). These three runs are consistent with each other within 0.2%, so they are the
 13600K's figures, and the 2026-12-24 run measured the busy desktop.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

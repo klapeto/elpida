@@ -61,3 +61,8 @@ the 2026-12-18 CI package, and the two Spectrogram scores are on the same scale 
 - **Spectrogram single-thread 0.997:** the chunked task is 0.3% slower than the whole-recording loop on the 10900K
   (0.991-1.001 in the candidate runs).
 - **Spectrogram multi-thread:** 12.0x its single-thread, spread 0.23%, the lowest of the multi-thread block.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

@@ -1,8 +1,0 @@
-# started on Fri Dec 11 21:35:19 2026
-
-44957336033,,cycles,14153049160,66,67,,
-25070931045,,instructions,17691972568,83,34,0,insn per cycle
-2574956299,,l2_rqsts.references,17692188968,83,34,,
-1070875668,,l2_rqsts.miss,17693343357,83,34,,
-46459128,,longest_lat_cache.miss,17690509066,83,33,,
-542930708,,offcore_requests.demand.read_code,17689593289,83,32,,

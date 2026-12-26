@@ -62,10 +62,10 @@ encode is one iteration per run). Decoding first (indices 0 1), then encoding (`
 
 - **10900K:** turbo off, `performance` governor, `cron`, `anacron`, `man-db`, `systemd-tmpfiles-clean` stopped,
   `perf_event_paranoid` 0 (all restored afterwards, paranoid back to 4). CPU 2, 2026-12-22 16:30-16:32; then
-  [counters.sh](counters.sh), 3 rounds under `perf stat`. Data: [10900k-x64/](10900k-x64/). Encoding the same way,
-  16:46-16:51 (box restored in between): [10900k-x64-enc/](10900k-x64-enc/).
+  [counters.sh](counters.sh), 3 rounds under `perf stat`. Data: [10900k-x64/](data.tar.xz). Encoding the same way,
+  16:46-16:51 (box restored in between): [10900k-x64-enc/](data.tar.xz).
 - **13600K:** default settings, desktop idle (load 0.4 at the start), CPU 0 (P-core) 16:33-16:35, then CPU 12 (E-core)
-  16:35-16:37; encoding 16:53-17:00, the same cores. Data: [13600k/](13600k/) (`*-enc` for encoding).
+  16:35-16:37; encoding 16:53-17:00, the same cores. Data: [13600k/](data.tar.xz) (`*-enc` for encoding).
 
 ## Results
 
@@ -81,7 +81,7 @@ Medians of 5 runs (spread max-min over median):
 Even in C, one 10900K core at 3.7 GHz decodes 1080p24 in real time (1.3x). The C encoder is far from real time: a
 video call at 720p30 would need about 3x the 10900K core.
 
-**10900K counters** (medians of 3, user mode; [10900k-x64/counters.csv](10900k-x64/counters.csv)):
+**10900K counters** (medians of 3, user mode; [10900k-x64/counters.csv](data.tar.xz)):
 
 | Candidate | IPC | Cycles stalled on L1D / L2 / L3 misses | L3 misses / 1000 instructions |
 |---|---|---|---|
@@ -160,8 +160,8 @@ same MobileNetV2 1.0 224, op list, weights and photo as round 2 (`mobilenet-ops.
   multiply in its baseline (AArch64) the compiler may vectorize the int8 tile too.
 
 **Runs.** [run-av1.sh](run-av1.sh) with `"4 5"`, 5 rounds, pinned, 5 s, then [counters.sh](counters.sh) 3 rounds.
-10900K as above, 17:19-17:21, box restored afterwards: [10900k-x64-ml/](10900k-x64-ml/). 13600K CPU 0 then CPU 12,
-17:21-17:24: [13600k/](13600k/) (`*-ml`). Two of the owner's libvirt VMs had started on the 13600K about 10 minutes
+10900K as above, 17:19-17:21, box restored afterwards: [10900k-x64-ml/](data.tar.xz). 13600K CPU 0 then CPU 12,
+17:21-17:24: [13600k/](data.tar.xz) (`*-ml`). Two of the owner's libvirt VMs had started on the 13600K about 10 minutes
 before (about 0.35 of a core each, the machine 95% idle); not stopped. The float network serves as a control: it
 gives 45.57 (P-core) and 28.97 (E-core) against round 2's 45.42 and 29.50, and 23.83 on the 10900K against 23.75.
 
@@ -213,9 +213,9 @@ with the plain one to about 1e-14 relative (mean of predictions -0.0427744176585
 same on every run and core.
 
 **Runs.** [run-av1.sh](run-av1.sh), 5 rounds, pinned, 5 s, then [counters.sh](counters.sh) 3 rounds, on the 10900K
-set up as above (restored after each session): indices `"6 7"` 18:53-18:55 ([10900k-x64-double/](10900k-x64-double/)),
-index 8 19:01-19:02 ([10900k-x64-double-blas/](10900k-x64-double-blas/)). 13600K CPU 0 then CPU 12, with index 5 (float
-inference) as a load control: `"5 6 7"` 18:53-18:57, `"5 8"` 19:01-19:04 ([13600k/](13600k/), `*-double`,
+set up as above (restored after each session): indices `"6 7"` 18:53-18:55 ([10900k-x64-double/](data.tar.xz)),
+index 8 19:01-19:02 ([10900k-x64-double-blas/](data.tar.xz)). 13600K CPU 0 then CPU 12, with index 5 (float
+inference) as a load control: `"5 6 7"` 18:53-18:57, `"5 8"` 19:01-19:04 ([13600k/](data.tar.xz), `*-double`,
 `*-double-blas`). Desktop load about 1.5 (Firefox, Steam), no VMs. The control gives 45.69 and 45.61 (P-core), 29.25
 and 28.94 (E-core) against 45.57 and 28.97 earlier today; [analyze.py](analyze.py) leaves these control runs out.
 Index 8 was built after the phase timer below was added (`CAND_GP_PHASES`, a test of one flag per phase when unset);
@@ -265,3 +265,7 @@ tile in registers and stores once per 32 steps.
   arithmetic runs on the same scalar and SSE2 units as float, at half the lanes; the set's float benchmarks already
   load them.
 
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

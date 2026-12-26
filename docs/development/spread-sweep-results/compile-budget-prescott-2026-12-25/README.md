@@ -4,7 +4,7 @@
 about 2.5 s per compile on a Pentium 4 Northwood. The TODO there asks for a check on a real Pentium 4.
 
 **Machine.** Pentium 4 Prescott, 3.0 GHz, with HT, running Debian 12 i386. It was powered on at 12:57, and the runs
-started 3 minutes later. The thermal throttle counters were 0 before and after on both logical CPUs ([log](log)).
+started 3 minutes later. The thermal throttle counters were 0 before and after on both logical CPUs ([log](data.tar.xz)).
 
 **Builds.** Both are i386 builds made with `ci-build.sh i386-linux-gnu`:
 
@@ -21,12 +21,12 @@ Each run is the full run's single-thread benchmark started on its own:
 `compilation-benchmarks --index=0 --microtask-duration=D --format=json`. The CLI also passes its measured timer and
 loop overheads; these runs leave them out.
 
-- **[run.sh](run.sh)** ([results.csv](results.csv)): 15 rounds with a 3 s window (13:00-13:11). Each round runs both
+- **[run.sh](run.sh)** ([results.csv](data.tar.xz)): 15 rounds with a 3 s window (13:00-13:11). Each round runs both
   builds, in alternating order, in three modes:
   - unpinned, as in a full run;
   - unpinned without address-space randomization (`setarch -R`);
   - pinned to CPU 0 with `taskset`.
-- **[run-window.sh](run-window.sh)** ([window.csv](window.csv)): 2 rounds over windows of 2, 3, 4, 5, 6 and 8 s,
+- **[run-window.sh](run-window.sh)** ([window.csv](data.tar.xz)): 2 rounds over windows of 2, 3, 4, 5, 6 and 8 s,
   both builds, unpinned.
 
 ## Results
@@ -66,7 +66,7 @@ The window sweep gives 2.23-2.26 s per compile for every window from 2 to 8 s.
   a monitor loop that read every process's command line once a second, starting a `tr` process for each of the 83
   processes. On a single-core Pentium 4 with HT, that work shares the core with the benchmark.
 
-  [run-poller.sh](run-poller.sh) ([poller.csv](poller.csv), [poller.csv.log](poller.csv.log)) runs the same loop and
+  [run-poller.sh](run-poller.sh) ([poller.csv](data.tar.xz), [poller.csv.log](data.tar.xz)) runs the same loop and
   measures its effect:
 
   - The loop alone keeps the machine 15.2% busy (about 30% of one logical CPU), against 0.0% idle (`/proc/stat`
@@ -76,3 +76,8 @@ The window sweep gives 2.23-2.26 s per compile for every window from 2 to 8 s.
 
   So that run's scores measure the machine plus the monitor loop. Its run time is unaffected, because a full run's
   length is set by its fixed durations.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

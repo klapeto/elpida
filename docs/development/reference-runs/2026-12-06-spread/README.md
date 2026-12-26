@@ -66,3 +66,8 @@ median moves by more than 0.41% (single-thread matrix multiplication), so the ba
 Journal during the session, besides ssh logins: `ubuntu-insights-upload` (a user service, 00:34:51), the
 `systemd-tmpfiles-clean` timer (00:41:51), NetworkManager reporting connectivity (00:51:54), the hourly `cron`
 run (01:17:01).
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

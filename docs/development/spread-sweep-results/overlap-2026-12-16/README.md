@@ -21,16 +21,16 @@ runs.
 
 | Core | Machine | Build | Data |
 |---|---|---|---|
-| Comet Lake (Skylake core) | i9-10900K, turbo off, `performance` governor, CPU 2; 2026-12-16 00:29-00:46 | x86_64 | [10900k-x64](10900k-x64/) |
-| Raptor Cove (P-core) | i5-13600K, default settings, CPU 0 | x86_64 | [13600k/p-x64-merged.csv](13600k/p-x64-merged.csv) |
-| Gracemont (E-core) | i5-13600K, CPU 12 | x86_64 | [13600k/e-x64-merged.csv](13600k/e-x64-merged.csv) |
-| Raptor Cove (P-core) | i5-13600K, CPU 0; 2026-12-16 02:14-02:32 | i386 | [13600k/p-i386](13600k/p-i386/) |
-| NetBurst (Prescott) | Pentium 4 3.0 GHz, Debian 12 i386, CPU 0; 2026-12-16 00:33-00:52 | i386 | [prescott-i386](prescott-i386/) |
-| Pentium M (Celeron M) | Celeron M 1.4 GHz, Windows XP; one full run of build 1262 | i386 (`i386-w64-mingw32`) | [../celeron-m-2026-12-14/full-run-1262.json](../celeron-m-2026-12-14/full-run-1262.json) |
+| Comet Lake (Skylake core) | i9-10900K, turbo off, `performance` governor, CPU 2; 2026-12-16 00:29-00:46 | x86_64 | [10900k-x64](data.tar.xz) |
+| Raptor Cove (P-core) | i5-13600K, default settings, CPU 0 | x86_64 | [13600k/p-x64-merged.csv](data.tar.xz) |
+| Gracemont (E-core) | i5-13600K, CPU 12 | x86_64 | [13600k/e-x64-merged.csv](data.tar.xz) |
+| Raptor Cove (P-core) | i5-13600K, CPU 0; 2026-12-16 02:14-02:32 | i386 | [13600k/p-i386](data.tar.xz) |
+| NetBurst (Prescott) | Pentium 4 3.0 GHz, Debian 12 i386, CPU 0; 2026-12-16 00:33-00:52 | i386 | [prescott-i386](data.tar.xz) |
+| Pentium M (Celeron M) | Celeron M 1.4 GHz, Windows XP; one full run of build 1262 | i386 (`i386-w64-mingw32`) | [../celeron-m-2026-12-14/full-run-1262.json](../celeron-m-2026-12-14/data.tar.xz) |
 
 - **13600K x86_64:** 19 benchmarks from [hybrid-13600k-2026-12-14](../hybrid-13600k-2026-12-14/README.md) (`st/st-p.csv`,
   `st/st-e.csv`). Their code is the same as build 1263's; only FLAC decoding changed since. FLAC was run again with build
-  1263 on CPU 0 and CPU 12, 2026-12-16 02:32-02:34 ([13600k/flac-x64](13600k/flac-x64/)). The merged files are the old
+  1263 on CPU 0 and CPU 12, 2026-12-16 02:32-02:34 ([13600k/flac-x64](data.tar.xz)). The merged files are the old
   CSVs with their FLAC rows replaced by the new ones.
 - **The 10900K cannot run i386 programs** (no i386 loader, and installing one would change the reference setup). The
   13600K's P-core is therefore the i386 reference for the Prescott and the Celeron M.
@@ -132,3 +132,8 @@ with dr_flac's C-table leading-zero count. Build 1263 counts with `BSR`
 FLAC is 0.919× (8.1% slower). The other 19 benchmarks are 0.995-1.011, so the change is the leading-zero count. The
 Pentium 4's `BSR` is slow. Real dr_flac would also use the C table on a Pentium 4, because it has no LZCNT. On the
 10900K the same change is 1.134×.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

@@ -19,7 +19,7 @@ was discarded: it ran in a temporary Windows profile, with a broken user profile
 | Build | CI build 1256 (Clang 21.1.0) |
 | Command | `elpida-cli --iterations=10 --format=json --quiet --output=10900K.windows-clean.json` |
 
-Files: [10900K.windows-clean.json](10900K.windows-clean.json), [windows.txt](windows.txt) (the commands' output, as
+Files: [10900K.windows-clean.json](data.tar.xz), [windows.txt](windows.txt) (the commands' output, as
 the user captured it), [spread.txt](spread.txt) (the output of
 [scripts/reference/full-run-spread.py](../../../../scripts/reference/full-run-spread.py)).
 
@@ -110,3 +110,8 @@ the core clock in the same way for every benchmark). Compilation, JSON and FFT a
 by 2–4%. The section above separates the two.
 
 Multi-thread: compilation 1.151, ray tracing 1.187 of the Linux base (turbo off).
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

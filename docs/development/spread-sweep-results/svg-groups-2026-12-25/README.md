@@ -58,7 +58,7 @@ show.
 
 **Journal.** One kernel message during the run: "hrtimer: interrupt took 1460 ns" at 18:42:21.
 
-**Results.** [results.csv](results.csv); table by [analyze.py](analyze.py) in [summary.txt](summary.txt). Medians of 4,
+**Results.** [results.csv](data.tar.xz); table by [analyze.py](analyze.py) in [summary.txt](summary.txt). Medians of 4,
 relative to build 1267:
 
 | Variant | Single-thread | Multi-thread (20 threads) |
@@ -106,10 +106,10 @@ run's instance runs before the session.
 
 **Session.** Reference settings as above (turbo off, `performance`, the same timers stopped), set at 19:08 and
 restored at 20:33. [run-full.sh](run-full.sh) ran two `elpida-cli --iterations=10` invocations from 19:09:18
-([full.start](full.start)) to 20:32:13 ([full.end](full.end)); both exited 0 ([full.log](full.log)). Their output
+([full.start](data.tar.xz)) to 20:32:13 ([full.end](data.tar.xz)); both exited 0 ([full.log](data.tar.xz)). Their output
 was empty and was not kept. No logins during the session, and no kernel messages.
 
-**Results.** [full-20261225a.json](full-20261225a.json) and [full-20261225b.json](full-20261225b.json); medians of the
+**Results.** [full-20261225a.json](data.tar.xz) and [full-20261225b.json](data.tar.xz); medians of the
 20 runs by `scripts/reference/base-scores.py` in [base-scores-full.txt](base-scores-full.txt).
 
 **Tiled SVG's new base scores:**
@@ -143,3 +143,8 @@ is identical to build 1267's. This session reproduces them with a geometric mean
 - **The others** have a spread of 1.5% to 12.6% this session, wider than their difference.
 
 The 2026-12-24 values, from a CI package, stay.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

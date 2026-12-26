@@ -10,7 +10,7 @@ b973fcc9 (pipeline 3190748513, build 1260).
 ## First session (01:09-02:34)
 
 `reference-20261213.json` (01:10-01:52) and `reference-20261213b.json` (01:52-02:34), 10 runs each, about 4.2 minutes
-per run; [run-session.sh](run-session.sh), [session.log](session.log). The journal shows the hourly `cron` (01:17,
+per run; [run-session.sh](run-session.sh), [session.log](data.tar.xz). The journal shows the hourly `cron` (01:17,
 02:17) and status logins over ssh at 02:31-02:34 (during the last run, a mistake: no logins until the end).
 
 Five results spread above the expected 1% single-thread and 2% multi-thread: Spectrogram 11.65% (one run at 0.887),
@@ -43,7 +43,7 @@ After the session the snap auto-refresh was held and `snapd` masked so it never 
 reboot at 21:29 confirmed no snap process runs.
 
 `reference-20261213c.json` (19:42-20:25) and `reference-20261213d.json` (20:25-21:07); [run-rerun.sh](run-rerun.sh)
-(run-session.sh with other file names), [rerun.log](rerun.log). The journal during the session:
+(run-session.sh with other file names), [rerun.log](data.tar.xz). The journal during the session:
 
 - 19:50 `systemd-tmpfiles-clean`, 20:17 hourly `cron`, 20:30 `anacron` ("0 jobs run").
 - **21:00:36-21:00:52 (run 19):** the user timer `snap.firmware-updater.firmware-notifier` fired. With `snapd` running
@@ -127,3 +127,8 @@ largest spread (max-min)/median: 11.66%
 
 The PROVISIONAL comments (10900K turbo-on medians of 3 runs) were removed; the multi-thread entries of the
 single-thread-only benchmarks are not used and were left as they were.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

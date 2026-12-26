@@ -193,7 +193,7 @@ for Android's CPUs (not for Android's cpusets and core pausing, which plain Linu
 CI build 1256's aarch64 Linux package (job 18726455845, SHA256 checked) in `~/elpida-ci/1256` on the Pi 4 Model B
 Rev 1.4 (Ubuntu, `ondemand`, 1.8 GHz, Pi-hole and a gitlab-runner in Docker). A 3 s check ran compilation
 multi-thread unpinned and with `--pin-threads` (1.37 and 1.45). Then `pinning-mt.sh ~/pinning-mt 6` from 18:41 EET,
-with the temperature, clock and `vcgencmd get_throttled` logged every 5 s ([tpi/monitor.csv](tpi/monitor.csv)).
+with the temperature, clock and `vcgencmd get_throttled` logged every 5 s ([tpi/monitor.csv](data.tar.xz)).
 
 The Pi reset itself about 1 minute into the first block (compilation unpinned, started 18:43): last sample 18:44:05,
 75.0 °C, 1.8 GHz, throttled 0x0; nothing in the journal (it stops at 18:41:29, not flushed), no kernel message,
@@ -313,7 +313,7 @@ after 120 s idle. It alternates unpinned and `--pin-threads` over 6 rounds, swap
   changed.
 - Before this, quick unpinned checks with the phone allowed to doze swung from 4 to 13. So the outliers in the run
   above are most likely the dozing state, not the unpinned threads.
-- A minute-by-minute check from the PC ([phone-awake.log](phone-s23-wake/phone-awake.log)) shows the phone awake and
+- A minute-by-minute check from the PC ([phone-awake.log](data.tar.xz)) shows the phone awake and
   unlocked at every check until 22:00, after 5 results. Then wireless adb dropped (the LAN's DHCP failed for a
   while), so there is no screen record for the remaining 19 runs. None of those runs collapsed.
 
@@ -391,3 +391,8 @@ Data and scripts in [implementation-checks/](implementation-checks/):
 - **Alternating with build 1256 (unpinned) under the reference settings, pinning changes nothing:**
   pinned/unpinned 0.9992 (compilation) and 0.9990 (ray tracing), both at the base scores
   ([ab-1256-1257](ab-1256-1257/README.md)). The base scores stay valid.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

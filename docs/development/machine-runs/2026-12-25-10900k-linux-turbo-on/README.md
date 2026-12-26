@@ -21,7 +21,7 @@ second attempt started the only instance (checked with `ps`).
 
 Files:
 
-- [t10900k-turbo-on.json](t10900k-turbo-on.json): the results.
+- [t10900k-turbo-on.json](data.tar.xz): the results.
 - [spread.txt](spread.txt): the output of `scripts/reference/full-run-spread.py`.
 - `session.start`, `session.end` and `run.log`: the session's own logs.
 
@@ -57,3 +57,8 @@ The base scores built into the package are the committed ones except the three p
   - parallel zlib 10.1%, the accepted L2 lottery;
   - XML 5.2%, the accepted layout cause;
   - everything else 2.7% or less.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

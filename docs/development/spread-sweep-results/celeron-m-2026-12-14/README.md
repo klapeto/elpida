@@ -6,7 +6,7 @@ Windows XP SP3 with the Legacy Update updates. Build: CI package of `i386-w64-mi
 21.1.0), default settings. The user first reported the laptop as a Celeron Northwood; the result's CPU name says
 Celeron M.
 
-- [full-run-1262.json](full-run-1262.json): the result as `elpida-cli` wrote it.
+- [full-run-1262.json](data.tar.xz): the result as `elpida-cli` wrote it.
 - [relative.py](relative.py): per-benchmark scores against the base scores (10900K = 1000) and their ratio to the
   geometric mean of the block; [relative.txt](relative.txt) is its output.
 
@@ -61,3 +61,8 @@ parallel zlib 22.9; the same order as their single-thread results.
 
 `CeleronM.json` in the repository root (not tracked): a local build (0.0.1.1000) of the previous set of 36 results,
 scores on the scale before ×1000. Not comparable result by result with this run.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

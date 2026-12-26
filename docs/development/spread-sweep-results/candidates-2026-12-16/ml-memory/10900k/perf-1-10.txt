@@ -1,8 +1,0 @@
-# started on Thu Dec 17 12:45:53 2026
-
-19428749520,,cycles,3520196444,66.00,,
-29028818030,,instructions,4400777683,83.00,,
-95171,,offcore_requests.l3_miss_demand_data_rd,4400675027,83.00,,
-16422886,,cycle_activity.stalls_l3_miss,4400791621,83.00,,
-112577442,,cycle_activity.stalls_l2_miss,4400379857,83.00,,
-184994571,,l2_rqsts.miss,4400360259,83.00,,

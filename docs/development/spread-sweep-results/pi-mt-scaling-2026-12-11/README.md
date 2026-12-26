@@ -9,9 +9,9 @@ SHA256 checked), full run pinned.
 
 ## Full runs
 
-[run.sh](run.sh): 2 full runs, 19:35:57-19:43:21, both exit 0 ([runs.log](runs.log)), with temperature, ARM clock,
-`vcgencmd get_throttled` and load logged every second ([monitor.csv](monitor.csv)). Results:
-[result-1.json](result-1.json), [result-2.json](result-2.json).
+[run.sh](run.sh): 2 full runs, 19:35:57-19:43:21, both exit 0 ([runs.log](data.tar.xz)), with temperature, ARM clock,
+`vcgencmd get_throttled` and load logged every second ([monitor.csv](data.tar.xz)). Results:
+[result-1.json](data.tar.xz), [result-2.json](data.tar.xz).
 
 | Run | Single-thread score | Multi-thread score | Compilation MT / ST | Tiled ray tracing MT / ST |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ SHA256 checked), full run pinned.
 
 [scaling.sh](scaling.sh): `compilation-benchmarks` alone with `--affinity=0..n-1 --pin-threads
 --concurrency-mode=CopyInput` (one compile per thread, as the full run), 10 s microtasks, under `perf stat` (whole
-process), 2 rounds, 19:47-19:53. Results in [scaling.csv](scaling.csv), counters in `perf-<round>-<threads>.txt`.
+process), 2 rounds, 19:47-19:53. Results in [scaling.csv](data.tar.xz), counters in `perf-<round>-<threads>.txt`.
 Means of the 2 rounds; "per ki" is per 1000 instructions:
 
 | Threads | Result | Speedup | IPC per core | L1I refills per ki | L2 accesses per ki | L2 refills per ki | L2 miss rate | Bus accesses per ki |
@@ -54,7 +54,7 @@ Means of the 2 rounds; "per ki" is per 1000 instructions:
 256 KB L2 per core, 3 MB L3 shared, no turbo; Ubuntu 18.04. CI build 1259 x86_64 Linux CLI (job 18875581883, SHA256
 checked). `performance` governor and `perf_event_paranoid` 1 for the test (restored to `ondemand` and 3 afterwards).
 Booted 20:14; the script waited until 20 minutes of uptime. Same method as on the Pi: CPU 0, two cores (0,2), three
-threads (0,2,1) and all four (0-3), 2 rounds. Results and counters in [330m/](330m/). The counters are multiplexed
+threads (0,2,1) and all four (0-3), 2 rounds. Results and counters in [330m/](data.tar.xz). The counters are multiplexed
 (each counted 66% of the time): good for comparing thread counts, not exact. "Memory" is `longest_lat_cache.miss` (an
 L3 miss); "code from L3+" is `offcore_requests.demand.read_code` (instruction fetches that miss L2).
 
@@ -123,7 +123,7 @@ Linaro). 14 and 10 need `libtinfo.so.5`, unpacked (not installed) from Ubuntu 22
 These are separate compiler processes with their own build flags, not the benchmark: compare the versions with each
 other. [old-clang/run.sh](old-clang/run.sh) with [old-clang/worker.sh](old-clang/worker.sh): each version compiles the
 benchmark's source with its driver options (`-O3 -c -target x86_64-none-none`, plus `-std=gnu++17`, clang 19's
-default, and `-nostdinc`); all three without diagnostics ([old-clang/check.csv](old-clang/check.csv)). 1 process on
+default, and `-nostdinc`); all three without diagnostics ([old-clang/check.csv](data.tar.xz)). 1 process on
 CPU 0, then 4 on CPUs 0-3, each compiling in a loop for 25 s (throughput = compiles / time to the end of the last
 one), under `perf stat`; 2 rounds, version order reversed in round 2; `performance` governor, perf allowed (restored to
 `ondemand` and 4 afterwards; no throttling, 54.5 °C at the end). 22:15-22:24. Summary by
@@ -148,3 +148,8 @@ one), under `perf stat`; 2 rounds, version order reversed in round 2; `performan
   work per compile at -O3 or run it more efficiently, which offsets.
 - Going back to clang 10 would gain about 0.15 in 4-core scaling on the Pi, cost a new LLVM build for every target and
   rebased scores, and make the benchmark an old compiler.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

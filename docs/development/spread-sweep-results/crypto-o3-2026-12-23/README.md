@@ -14,9 +14,9 @@ tool's OS-scheduled runs are not used):
 
 | Core | Setup | Time | Data |
 |---|---|---|---|
-| 10900K (Comet Lake) | turbo off, `performance` governor, timers stopped (restored after), CPU 2 | 2026-12-23 00:19-00:25 | [10900k](10900k/) |
-| 13600K P-core (Raptor Cove) | default settings, CPU 0, desktop in use (load about 1.3-2) | 00:19-00:25 | [13600k/p](13600k/p/) |
-| 13600K E-core (Gracemont) | as above, CPU 12 (load about 2-4) | 00:25-00:31 | [13600k/e](13600k/e/) |
+| 10900K (Comet Lake) | turbo off, `performance` governor, timers stopped (restored after), CPU 2 | 2026-12-23 00:19-00:25 | [10900k](data.tar.xz) |
+| 13600K P-core (Raptor Cove) | default settings, CPU 0, desktop in use (load about 1.3-2) | 00:19-00:25 | [13600k/p](data.tar.xz) |
+| 13600K E-core (Gracemont) | as above, CPU 12 (load about 2-4) | 00:25-00:31 | [13600k/e](data.tar.xz) |
 
 **Method.** [analyze.py](analyze.py), output in [analyze.txt](analyze.txt): overlap-2026-12-16's deviation and
 distance over the comparisons 10900K/P-core and E-core/P-core, on the baseline of candidate-av1-2026-12-22 (21
@@ -60,7 +60,7 @@ The set's median nearest-neighbour distance stays 3.4.
 [profile-aes.sh](profile-aes.sh), AES-256-GCM at `-O0` and `-O3` on CPU 0 (P) and CPU 12 (E), 10 s each, flat cycle
 profiles and `perf stat --topdown`; [counters-aes-e.sh](counters-aes-e.sh), Gracemont events on CPU 12, 5 s each
 (`ld_blocks.store_forward` does not exist on the E-core PMU and is left out); annotations of `gcm_ghash_4bit` at `-O3`.
-Everything in [profile-aes/](profile-aes/).
+Everything in [profile-aes/](data.tar.xz).
 
 **Time per byte by function** (share of cycles over throughput; relative):
 
@@ -108,7 +108,7 @@ the working tree (with the `autotools.env.cmake` fix) as `out/claude/chacha`, `c
 
 **Runs.** [run-chacha.sh](run-chacha.sh), the overlap tool, 5 pinned runs: 10900K CPU 2 (turbo off, `performance`,
 timers stopped; the box had rebooted just before, `/tmp/isa` recreated; restored after), 2026-12-24 00:27-00:29;
-13600K CPU 0 and CPU 12 after its load settled below 2 (00:30-00:33). Data in [chacha/](chacha/), analysis by
+13600K CPU 0 and CPU 12 after its load settled below 2 (00:30-00:33). Data in [chacha/](data.tar.xz), analysis by
 [analyze-chacha.py](analyze-chacha.py) in [analyze-chacha.txt](analyze-chacha.txt) (the set at `-O3`, AES-GCM out).
 
 | Core | ChaCha20-Poly1305 | Spread |
@@ -133,4 +133,9 @@ SHA-256's closeness to SQLite is left as it is (owner's call).
 `elpida-cli --iterations=1` run on the 10900K (turbo off, `performance`, timers stopped; restored after), exit 0, 26
 results: single-thread 1001.2, multi-thread 993.9, total 997.6. ChaCha20-Poly1305 408.3 MB/s (base 409.9), ECDSA
 1427.8 (base 1406.9), SHA-256 236.0 MB/s (base 240.8): within a few percent of the provisional values, as single runs
-are. [chacha/full-chacha.json](chacha/full-chacha.json), [chacha/full-chacha.log](chacha/full-chacha.log).
+are. [chacha/full-chacha.json](data.tar.xz), [chacha/full-chacha.log](data.tar.xz).
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

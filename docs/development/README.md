@@ -36,3 +36,42 @@ Internal documentation for developers. The user documentation is the website in 
 | [virtualization-detection.md](virtualization-detection.md) | Detecting virtual machines: results from VMs are uploaded with a flag and left out of the statistics |
 | [cpu-availability.md](cpu-availability.md) | Not uploading results from a restricted CPU (affinity, cpusets, quotas) on every platform |
 | [known-issues.md](known-issues.md) | Open problems and remaining divergences |
+
+## Raw data of the records
+
+The measurement records (`spread-sweep-results/`, `reference-runs/`, `machine-runs/`, `affinity-results/` and
+`base64-spread-results/`) keep their raw files (run results, logs, `perf` output, test inputs) in one `data.tar.xz` per
+record, so they don't fill merge request diffs. READMEs, scripts, test programs, patches and short result tables stay as
+plain files.
+
+**Extract** a record's data in its own folder. The files land at the paths its README and scripts use:
+
+```bash
+cd docs/development/spread-sweep-results/<record>
+tar -xJf data.tar.xz
+```
+
+Extract it before running a record's scripts: they read the raw files. A few scripts also read another record's files
+(`../<other record>/...`), so extract that one too.
+
+**Look without extracting:**
+
+```bash
+tar -tJf data.tar.xz                      # list the files
+tar -xJOf data.tar.xz results.csv | less  # show one file
+```
+
+**Clean up** afterwards, so the extracted files don't get committed. Run this in the record's folder; it deletes exactly
+the files that are in the archive, with any changes made to them:
+
+```bash
+tar -tJf data.tar.xz | grep -v '/$' | tr '\n' '\0' | xargs -0 rm -f --
+```
+
+**Add a new record:** write its README, then pack the raw files with paths relative to the record's folder, check the
+archive, and commit it instead of the files:
+
+```bash
+tar -cJf data.tar.xz results.csv log full-*.json
+tar -dJf data.tar.xz                      # no output: the archive matches the files
+```

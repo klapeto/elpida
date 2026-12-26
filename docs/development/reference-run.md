@@ -135,6 +135,7 @@ While Elpida is in beta, changed base scores do not need a benchmarks version bu
    the single-thread-only benchmarks are left as they are. This is the only place to change: the Android app and
    the website get the base scores from the info dumpers (`apps/BackEndInfoDumper` writes `baseScore`), which read this
    header.
-8. **Keep the evidence.** Commit the result file and the script's table under `docs/development/reference-runs/` with the
-   date, together with the setup record above.
+8. **Keep the evidence.** Commit the result files and the script's table under `docs/development/reference-runs/` with
+   the date, together with the setup record above. Pack the result files in the record's `data.tar.xz`
+   ([README.md](README.md#raw-data-of-the-records)).
 9. **Restore the machine** (turbo on, default governor) or reboot.

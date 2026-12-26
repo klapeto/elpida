@@ -6,7 +6,7 @@ Why: the Android image kept stale LLVM libraries for three weeks without any che
 
 **Packages:** the 8 CLI packages (jobs 18859577394-18859577408) and the APK (job 18859577409), SHA256 checked.
 **Script:** [check.sh](check.sh): `disasm-parity.py report` on the 8 benchmark executables of the 11 targets
-([report/](report/)), `compare` Linux against Android for x86_64, aarch64 and armv7
+([report/](data.tar.xz)), `compare` Linux against Android for x86_64, aarch64 and armv7
 ([compare-summary.txt](compare-summary.txt), verdict lines only), and the `memcpy` call sites of every Compilation
 executable ([memcpy-call-sites.txt](memcpy-call-sites.txt)).
 
@@ -62,7 +62,7 @@ Build 1259 (pipeline 3184686700, commit 39476116, every Docker image rebuilt) is
 `-march=armv7-a -mfpu=vfpv3-d16`. Packages: Linux armhf CLI (job 18875581887) and the APK (job 18875581898), SHA256
 checked. Files in [armv7-1259/](armv7-1259/): [armcheck.sh](armv7-1259/armcheck.sh) (build attributes of every
 executable, Thumb functions and instruction counts of `compilation-benchmarks`, `memcpy` call sites) on 1258 and 1259,
-`disasm-parity.py report` of the armhf executables ([report/](armv7-1259/report/)) and `compare` against Android armv7
+`disasm-parity.py report` of the armhf executables ([report/](data.tar.xz)) and `compare` against Android armv7
 ([compare-arm-linux-vs-android.txt](armv7-1259/compare-arm-linux-vs-android.txt), verdict lines only). The 1258 APK's
 artifacts are gone (404), so the 1259 Android reports were compared with the committed 1258 ones instead.
 
@@ -102,3 +102,8 @@ artifacts are gone (404), so the 1259 Android reports were compared with the com
 After the fix, x86_64, i386 and aarch64 Windows Compilation report `rand`, `srand` and `strerror` (msvcrt), as
 recorded on 2026-11-15; i386 Windows had shown `strerror` only. No other task changed. The ELF reports are the same
 before and after, apart from the `__fxstatat` count.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

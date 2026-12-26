@@ -17,7 +17,7 @@ full run, with the machine's default settings (boost on, `schedutil` governor), 
 | Command | `elpida-cli --iterations=10 --format=json --quiet --output=$HOME/t1920x-full-default.json`, started 19:45:51 UTC, 4 minutes after boot, nobody logged in during the run |
 | Timers | `systemd-tmpfiles-clean` ran at 19:56:12, during the run |
 
-Files: [t1920x-full-default.json](t1920x-full-default.json), [spread-default.txt](spread-default.txt) (the output of
+Files: [t1920x-full-default.json](data.tar.xz), [spread-default.txt](spread-default.txt) (the output of
 [scripts/reference/full-run-spread.py](../../../../scripts/reference/full-run-spread.py)).
 
 ## Scores (median of 10)
@@ -57,7 +57,7 @@ Multi-thread over single-thread, both medians:
 The same machine right after, with boost off (`/sys/devices/system/cpu/cpufreq/boost` 0, 3.49 GHz measured by
 `perf`), the `performance` governor on all CPUs and `perf_event_paranoid` -1 (left from the counters test). Command
 `elpida-cli --iterations=10 --format=json --quiet --output=$HOME/t1920x-full-noboost.json`, 20:44:02 to 21:14:31 UTC,
-nobody logged in. Files: [t1920x-full-noboost.json](t1920x-full-noboost.json), [spread-noboost.txt](spread-noboost.txt).
+nobody logged in. Files: [t1920x-full-noboost.json](data.tar.xz), [spread-noboost.txt](spread-noboost.txt).
 
 | Median of 10 | Boost on | Boost off | On / off | Boost off spread (CV) |
 |---|---|---|---|---|
@@ -74,3 +74,8 @@ nobody logged in. Files: [t1920x-full-noboost.json](t1920x-full-noboost.json), [
 - Per clock against the reference (10900K, turbo off, 3.7 GHz, single-thread 1000 by definition): 892 / 3.49 GHz =
   256 per GHz against 1000 / 3.7 = 270, so Zen 1 does about 5% less per clock than Comet Lake on the single-thread
   mix.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

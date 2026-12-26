@@ -16,7 +16,7 @@ passed, the Android build included (the first with Chess search).
 The 10900K was booted at 21:20. Turbo off and the `performance` governor were set at 21:23. Checked: microcode 0x100,
 kernel 7.0.0-43-generic, `multi-user.target`, `drm_kms_helper.poll=0` on the kernel command line, the held packages,
 `snapd` and `gdm` inactive. At the start: load 0.00, `no_turbo` 1, governor `performance` on every CPU
-([session.log](session.log)).
+([session.log](data.tar.xz)).
 
 Timers: the session was first started at 21:23 to wait until 00:02, to miss `dpkg-db-backup` at midnight. At 23:12
 that wait was stopped (no run had started) and, as the machine is a test machine, timers in the way are disabled
@@ -92,3 +92,8 @@ Chess search has no low run (spread 0.67%).
 Investigated in [spread-2026-12-19](../../spread-sweep-results/spread-2026-12-19/README.md): Tiled SVG's low runs are
 decided by the main stack's position (a band of 5 of 256 positions), FLAC's by mimalloc's per-run page offsets (its
 cache offset), SQLite's 0.963 a disturbance (preemption).
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

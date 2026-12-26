@@ -65,7 +65,7 @@ The candidate builds ([candidates-2026-12-16](../candidates-2026-12-16/README.md
   and old msvcrt functions to what `compression-benchmarks` imports, all present on XP. Run on the XP laptop
   (2026-12-18, below): all 26 results.
 - **Platform code in the timed loop** (chess, perf on the 10900K, [10900k/chess-dso.txt](10900k/chess-dso.txt),
-  [10900k/chess-symbols.txt](10900k/chess-symbols.txt), [10900k/chess-children.txt](10900k/chess-children.txt)): 99.4%
+  [10900k/chess-symbols.txt](10900k/chess-symbols.txt), [10900k/chess-children.txt](data.tar.xz)): 99.4%
   of samples in the executable, 0.05% in glibc. Formatting Stockfish's output about 0.05%, clearing the hash table
   (`memset` and its thread) 0.14%.
 
@@ -75,7 +75,7 @@ Build: this working tree (commit 2691fb30 plus the trial), local CI-image builds
 
 - **10900K** ([run-10900k.sh](run-10900k.sh)): turbo off, `performance`, `perf_event_paranoid` 0 for the profile (4
   again after). 10 full CLI runs, then 15 pinned runs of each (CPU 0, 5 s), then the chess profile.
-  - First session 16:26-17:13 ([10900k-first](10900k-first/)): its CLI was built before the full-run entries were
+  - First session 16:26-17:13 ([10900k-first](data.tar.xz)): its CLI was built before the full-run entries were
     added, so the full runs have only the 24 existing results (medians within 1.7% of their base scores). Its pinned
     runs and profile are valid.
   - Second session 17:22-18:10 ([10900k](10900k/)), with the entries: the provisional base scores.
@@ -111,7 +111,7 @@ every core at most 0.66%.
 One full run by the user on the laptop of [celeron-m-2026-12-14](../celeron-m-2026-12-14/README.md) (Celeron M
 1.40 GHz, Windows XP SP3), with this trial's `i386-w64-mingw32` build packaged as the CI's `Package Cli` (a Qt-enabled
 build as in CI, `bin` without `libpng*`, the DLLs and `elpida-qt.exe`; zip sha256
-`0e7ffeb7d3584bc0d499725c1b7d456b2eab144e519cf0a9a0cfceee57d3062c`). Result: [celeron-m/full-run-trial.json](celeron-m/full-run-trial.json)
+`0e7ffeb7d3584bc0d499725c1b7d456b2eab144e519cf0a9a0cfceee57d3062c`). Result: [celeron-m/full-run-trial.json](data.tar.xz)
 (its file date is the laptop's clock). All 26 results present, no failure. Single-thread score 171.5 over 22
 benchmarks (169 over 20 with build 1262), multi-thread 12.4.
 
@@ -150,3 +150,8 @@ provisional base score (82.575887) was replaced by 82.698511 from the reference 
   Intel cores; no AMD or ARM core is reachable from this office.
 - **Closed (2026-12-18):** the CI built every target, Android included, and the reference session measured Chess
   search's base score.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

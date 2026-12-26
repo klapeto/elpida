@@ -16,7 +16,7 @@ Windows package's full run under Wine with the same settings.
 | Command | `wine64 ./elpida-cli.exe --iterations=10 --format=json --quiet --output=t10900k-wine.json` |
 
 Elpida reports the OS as "Windows 10 Pro 22H2" (what the Wine prefix says). Files:
-[t10900k-wine.json](t10900k-wine.json), [setup.txt](setup.txt), [cli.log](cli.log), [run.sh](run.sh) (the script
+[t10900k-wine.json](data.tar.xz), [setup.txt](setup.txt), [cli.log](data.tar.xz), [run.sh](run.sh) (the script
 that ran it), [spread.txt](spread.txt) ([full-run-spread.py](../../../../scripts/reference/full-run-spread.py)),
 [compare.txt](compare.txt) ([compare-runs.py](../../../../scripts/reference/compare-runs.py) with the Linux and
 Windows runs).
@@ -73,3 +73,8 @@ and compilation multi-thread 2.6%; the rest under 1.1%.
 For single-thread parity, Wine on Linux measures what real Windows does, within about 1%, with no reboot and
 interleaved with the Linux build. For multi-thread it measures only the code's part: Windows' own cost at 10 and 20
 threads needs real Windows.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

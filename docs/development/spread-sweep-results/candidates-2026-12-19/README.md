@@ -44,9 +44,9 @@ full run's multi-thread block.
 
 - **10900K:** turbo off, `performance` governor, `cron`, `anacron`, `man-db`, `systemd-tmpfiles-clean` stopped,
   `perf_event_paranoid` 0 (all restored afterwards). CPU 2, 2026-12-19 23:05-23:08; then [counters.sh](counters.sh),
-  3 rounds of the single-thread runs under `perf stat`. Data: [10900k-x64/](10900k-x64/).
+  3 rounds of the single-thread runs under `perf stat`. Data: [10900k-x64/](data.tar.xz).
 - **13600K:** default settings, desktop idle, CPU 0 (P-core) then CPU 12 (E-core), 2026-12-21 11:59-12:05. Data:
-  [13600k/](13600k/). A first run on 2026-12-19 was discarded: an LM Studio `llama-server` used about 4.5 cores
+  [13600k/](data.tar.xz). A first run on 2026-12-19 was discarded: an LM Studio `llama-server` used about 4.5 cores
   throughout (load average 8-12), and the P-core results spread 24-34% between rounds. Its data was deleted before
   the rerun and is not kept.
 
@@ -63,7 +63,7 @@ Medians of 5 runs (spread max-min over median):
 
 The P-core's sparse spread is one run at 0.874 (round 4); the other four are within 0.1%.
 
-**10900K counters** (medians of 3, user mode; [10900k-x64/counters.csv](10900k-x64/counters.csv)):
+**10900K counters** (medians of 3, user mode; [10900k-x64/counters.csv](data.tar.xz)):
 
 | Candidate | IPC | Cycles stalled on L1D / L2 / L3 misses | L3 misses / 1000 instructions |
 |---|---|---|---|
@@ -126,3 +126,8 @@ multi-thread block (30 s). The set stays 21 single-thread benchmarks; the multi-
   pinned, as the full run), while the 10900K was unreachable. Then both Spectrogram base scores came from 20 full
   runs the same day: [reference-runs/2026-12-21](../../reference-runs/2026-12-21/README.md) (191.8 MB/s, 16.0 MB/s single-thread, 0.997 of before).
 - Sparse linear solver and SAT solving: not taken.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

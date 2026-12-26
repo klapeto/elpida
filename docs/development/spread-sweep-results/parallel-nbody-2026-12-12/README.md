@@ -43,7 +43,7 @@ the arithmetic; the synchronisation is unchanged since.
 [run.sh](run.sh): one thread (CPU 0, 10 s) and all CPUs (pinned, `ChunkInput`, 30 s), 3 rounds, alternating which goes
 first, 10 s pause after each run. Default machine settings: i9-10900K (turbo on, `powersave`, 20 CPUs), i3-330M
 (`ondemand`, 4 CPUs), Raspberry Pi 4 (`ondemand`, 4 CPUs; at most 68.1 °C, throttle flags 0x0,
-[tpi/monitor.csv](tpi/monitor.csv)). 2026-12-12 01:52-01:56. Data `<machine>/results.csv`, table by
+[tpi/monitor.csv](data.tar.xz)). 2026-12-12 01:52-01:56. Data `<machine>/results.csv`, table by
 [summarize.py](summarize.py) in [summary.txt](summary.txt).
 
 | Machine | 1 thread (interactions/s) | All threads | Scaling | Spread 1 / all | All threads rel. 10900K | 1 thread rel. 10900K |
@@ -81,3 +81,8 @@ The test files were deleted from the three machines afterwards.
 grid methods (astrophysics), cut-offs with neighbour lists and approximate inverse square roots (molecular dynamics),
 or collision detection and constraint solving (games). The code was removed from the working tree (never committed);
 this record keeps the design, the check and the data.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

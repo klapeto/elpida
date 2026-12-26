@@ -20,7 +20,7 @@ plus the working tree), x86_64 Linux, Release, CLI only:
 
 **Setup:** 10900K on Linux, turbo off, `performance` governor, booted to a text console, nobody logged in. Booted
 18:13 EET; [ab-run.sh](ab-run.sh) waited until 20 minutes of uptime and ran 4 rounds of one full run per build,
-alternating which goes first, 18:33:10-18:57:58, every run exit 0 ([runs.log](runs.log)). Restored to turbo on and
+alternating which goes first, 18:33:10-18:57:58, every run exit 0 ([runs.log](data.tar.xz)). Restored to turbo on and
 `powersave` at 19:01. One ssh check of the run log at 18:24 (before the start); the wait loop on the PC checked over
 ssh once during the last run (base, round 4, about 18:56:30), in its single-thread part. Results in
 `result-<build>-<round>.json`, table by [summarize.py](summarize.py) in [summary.txt](summary.txt).
@@ -59,3 +59,8 @@ v3 1045-1051 single-thread, 988-991 multi-thread.
 **Decided 2026-12-11: no ISA-level score set.** Compiler flags alone give large gains in a few float math benchmarks,
 change nothing in most, and make some slower (Base64 encode -17%); the separate builds per level, and LLVM builds per
 level for Compilation, are not worth that.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

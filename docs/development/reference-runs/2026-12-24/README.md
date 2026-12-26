@@ -43,7 +43,7 @@ All settings were restored at 00:34: turbo on, `powersave`, the timers and `cron
 [run.sh](run.sh) makes four CLI invocations of 10 runs each (`--iterations=10 --format=json --quiet`). It was started over ssh with `setsid nohup`.
 
 - Each block of 10 runs took 41 minutes 13 s, so one full run took about 4.1 minutes. Before the 3 s change it took 4.8 minutes.
-- Every invocation exited with code 0; see [session.log](session.log). The per-invocation logs `a.log` to `d.log` are empty.
+- Every invocation exited with code 0; see [session.log](data.tar.xz). The per-invocation logs `a.log` to `d.log` are empty.
 
 One login happened during the session: the waiter's check for `session.end` at 00:18:38, during the fourth block. It was a sub-second ssh connection.
 
@@ -92,3 +92,8 @@ Ratio of each new base score to the one committed in f220a798. ST is single-thre
   - SHA-256 and ChaCha20-Poly1305 changed by less than 0.5%.
   - ECDSA is 2.5% higher. Its provisional score came from a different tool, so this is a measurement difference, not a change in the code.
 - **Geometric mean** of the 26 ratios: 1.0007. On this machine, scores move by less than 0.1%.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

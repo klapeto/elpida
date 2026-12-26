@@ -18,7 +18,7 @@ the two) copied into both:
 (Ubuntu, `ondemand`, 4 Cortex-A72, one 1 MB L2, big heatsink). The Threadripper 1920X was off. [run.sh](run.sh): 2
 rounds of one full run per build, alternating which goes first, 60 s pause after each run; all three machines in
 parallel, 23:47-00:04, every run exit 0 (`<machine>/runs.log`). Someone was logged in on the 330M (idle). The Pi: at
-most 71.5 °C, throttle flags 0x0 throughout ([tpi/monitor.csv](tpi/monitor.csv)). Results in
+most 71.5 °C, throttle flags 0x0 throughout ([tpi/monitor.csv](data.tar.xz)). Results in
 `<machine>/result-<build>-<round>.json`, table by [summarize.py](summarize.py) in [summary.txt](summary.txt).
 
 ## Results
@@ -85,3 +85,8 @@ build's single-thread scores.
 The i7-1065G7 and the Threadripper 1920X ran 2 full runs of the new build only (2026-12-12, after the tiled SVG and
 parallel zlib tests, [more-machines.sh](../parallel-zlib-2026-12-12/more-machines.sh)): `t1065g7/`, `t1920x/`,
 used in [parallel-zlib-2026-12-12](../parallel-zlib-2026-12-12/README.md#multi-thread-score-on-five-machines).
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

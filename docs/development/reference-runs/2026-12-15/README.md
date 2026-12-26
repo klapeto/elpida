@@ -15,7 +15,7 @@ The 10900K was booted at 19:32. Turbo off and the `performance` governor were se
 this session). Checked after the session, as in the setup record: BIOS S50 01.04.17, microcode 0x100, kernel
 7.0.0-43-generic, `multi-user.target`, `drm_kms_helper.poll=0` on the kernel command line, the held packages
 (`intel-microcode`, `linux-headers-generic`, `linux-image-7.0.0-43-generic`, `linux-image-generic`), `snapd` inactive.
-At the start: load 0.00, `no_turbo` 1, governor `performance` on every CPU ([session.log](session.log)).
+At the start: load 0.00, `no_turbo` 1, governor `performance` on every CPU ([session.log](data.tar.xz)).
 
 ## Session (21:09-23:59)
 
@@ -106,3 +106,8 @@ score.
   micro tasks).
 - **The other 23 agree with 2026-12-13 within 0.3%**, a different build (1260) on another day: those benchmarks'
   code did not change.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

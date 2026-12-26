@@ -36,7 +36,7 @@ session: `cron`, `anacron` and its timer, `man-db.timer`, `systemd-tmpfiles-clea
 `launchpadlib-cache-clean.timer`. The box had been up 1:54 with load 0.15. Everything was restored at 18:07 (turbo on,
 `powersave`, timers started). No logins during the session.
 
-**Script.** [run.sh](run.sh) ran 16:36:33 to 18:06:05 ([session.log](session.log)):
+**Script.** [run.sh](run.sh) ran 16:36:33 to 18:06:05 ([session.log](data.tar.xz)):
 
 1. **A/B, 6 rounds**, with the builds' order alternated per round. Each round ran tiled SVG with the full run's
    configuration (shape count 1, scale 0.25, 32 sub samples) twice per build:
@@ -45,7 +45,7 @@ session: `cron`, `anacron` and its timer, `man-db.timer`, `systemd-tmpfiles-clea
 2. **20 full runs** of the new build: two `elpida-cli --iterations=10` invocations, both exit 0.
 
 **A quirk in run.sh's output.** Its `grep -o '[0-9.e+]*'` also matched the "e" of "result". So in
-[ab.csv](ab.csv) every row ends in "e", and its value is on the line after. [analyze.py](analyze.py) reads that
+[ab.csv](data.tar.xz) every row ends in "e", and its value is on the line after. [analyze.py](analyze.py) reads that
 layout; nothing was lost.
 
 **Kernel journal.** One message during the session: "perf: interrupt took too long" at 17:13:01. The 2026-12-21 and
@@ -93,3 +93,8 @@ described as accepted in [known-issues.md](../../known-issues.md). The 2026-12-2
 **The low tiled SVG run.** One full run's tiled SVG single-thread came in at 0.902, and a 16x16 run in the A/B was low
 too. This matches the SVG low runs recorded before ([2026-12-06-spread](../../reference-runs/2026-12-06-spread/README.md)). The median is
 unaffected.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

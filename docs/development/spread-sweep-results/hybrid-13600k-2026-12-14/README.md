@@ -25,7 +25,7 @@ in `chain-start.txt`, `st-start.txt`, `full-start.txt` and `chain-end.txt`; all 
 
 ## Multi-thread block: pinned against unpinned
 
-[mt/results.csv](mt/results.csv): the full run's four multi-thread benchmarks with their full-run arguments, 6 rounds
+[mt/results.csv](data.tar.xz): the full run's four multi-thread benchmarks with their full-run arguments, 6 rounds
 of each variant. The variants alternate and each round starts with the other one. There are 120 s idle before each
 block.
 
@@ -43,11 +43,11 @@ thread takes fewer chunks; whether a thread is pinned to an E-core does not matt
 
 ## Single-thread: where the OS puts the thread
 
-[st/](st/): `elpida-affinity-test --no-detect --repeats=5` runs the 20 single-thread benchmarks with the full run's
+[st/](data.tar.xz): `elpida-affinity-test --no-detect --repeats=5` runs the 20 single-thread benchmarks with the full run's
 arguments. Each run alternates OS-scheduled with pinned. It was done twice: pinned to a P-core
-(`--processor=0`, [st-p.txt](st/st-p.txt), [st-p.csv](st/st-p.csv)) and pinned to an E-core (`--processor=12`,
-[st-e.txt](st/st-e.txt), [st-e.csv](st/st-e.csv)). A sampler logged every benchmark thread's CPU every 0.5 s
-([placement.csv](st/placement.csv)).
+(`--processor=0`, [st-p.txt](data.tar.xz), [st-p.csv](data.tar.xz)) and pinned to an E-core (`--processor=12`,
+[st-e.txt](data.tar.xz), [st-e.csv](data.tar.xz)). A sampler logged every benchmark thread's CPU every 0.5 s
+([placement.csv](data.tar.xz)).
 
 | Single-thread score | Pinned | OS-scheduled |
 |---|---|---|
@@ -69,7 +69,7 @@ arguments. Each run alternates OS-scheduled with pinned. It was done twice: pinn
 
 ## Full runs
 
-[full/](full/): 5 runs of `elpida-cli` with default settings and 120 s idle before each, about 6.3 minutes per run.
+[full/](data.tar.xz): 5 runs of `elpida-cli` with default settings and 120 s idle before each, about 6.3 minutes per run.
 
 | Run | Single-thread | Multi-thread | Total |
 |---|---|---|---|
@@ -91,3 +91,8 @@ P-core pinned score (1939 against 1941), so the full run measures the P-cores, t
 - **Not tested:** Windows 11 and Windows 10 on the same CPU (whether their scheduler also keeps single-thread work on
   P-cores); a background load that occupies the P-cores (the OS would then use E-cores, as it would for any
   program).
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

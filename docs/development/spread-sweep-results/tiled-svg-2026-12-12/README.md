@@ -30,7 +30,7 @@ mt-design record, `install-new-*`).
 0.06 / 32, `CopyInput`), each on one thread (CPU 0, 10 s) and on all CPUs (pinned, 30 s); 3 rounds, the order of the
 four runs rotated each round, 10 s pause after each. Default machine settings: i9-10900K (turbo on, `powersave`,
 20 CPUs), i3-330M (`ondemand`, 4 CPUs), Raspberry Pi 4 (`ondemand`, 4 CPUs; at most 70.1 °C, throttle flags 0x0,
-[tpi/monitor.csv](tpi/monitor.csv)). 2026-12-12 00:24-00:30 (last run started 00:29:41). Data `<machine>/results.csv`, table by
+[tpi/monitor.csv](data.tar.xz)). 2026-12-12 00:24-00:30 (last run started 00:29:41). Data `<machine>/results.csv`, table by
 [summarize.py](summarize.py) in [summary.txt](summary.txt).
 
 | Machine | Benchmark | 1 thread (pixels/s) | All threads | Scaling | Spread 1 / all | All threads rel. 10900K | 1 thread rel. 10900K |
@@ -79,3 +79,8 @@ L3s). 13:19-13:25 and 11:19-11:25 local time. Data `t1065g7/`, `t1920x/`.
   do not hurt it).
 - The 1065G7's tiled runs vary 8% (first one-thread run 1.53 M against 1.66 M after; all threads 5.10-5.53 M): its
   power budget (28 s window) and the order.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

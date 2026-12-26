@@ -1,7 +1,0 @@
-pkg/arm-linux-gnueabihf/bin/Benchmarks/compilation-benchmarks (elf32-littlearm)
-  Elpida::Benchmarks::Compilation::CompileWithClangTask::DoRunImpl(Elpida::CancellationToken const&)
-      36948 functions, 4767710 instructions, 12909 indirect calls, 74 imported functions, 19 error paths not followed
-      VIOLATION: calls the system library's rand (from llvm::sys::Process::GetRandomNumber())
-      VIOLATION: calls the system library's srand (from llvm::sys::Process::GetRandomNumber())
-      VIOLATION: calls the system library's strerror (from strerror_r)
-1 tasks, 3 violations

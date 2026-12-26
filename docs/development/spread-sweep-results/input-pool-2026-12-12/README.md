@@ -567,3 +567,8 @@ overwrote its rotation counter. Fixed and rerun; its results are not used.
 one run each (3 s one thread, 2 s 20 threads): XML 262.9 / 261.4 MB/s one thread, 2912 / 2942 MB/s 20 threads; Json
 141.0 / 139.9, 1449 / 1460; SVG Rasterization 1,115,507 / 1,117,997; Tiled SVG (20 threads) 19.06 M / 19.28 M. Same
 within the run spread; the provisional base scores above stand.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

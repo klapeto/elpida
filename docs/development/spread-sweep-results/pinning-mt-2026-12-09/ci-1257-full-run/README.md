@@ -8,7 +8,7 @@ pins the full run's multi-thread benchmarks, and compare its scores with the bas
 - 10900K on Linux, set as in the reference procedure: turbo off, `performance` governor, boot to text console, no
   logins during the run. Restored to turbo on and `powersave` afterwards.
 - The machine had been booted 4 minutes before (the reference session: hours after boot).
-- [run.sh](run.sh): `elpida-cli --iterations=3`, 19:58:23-20:07:34 EET, exit 0. Result in [result.json](result.json),
+- [run.sh](run.sh): `elpida-cli --iterations=3`, 19:58:23-20:07:34 EET, exit 0. Result in [result.json](../data.tar.xz),
   table in [scores.txt](scores.txt).
 - No timer ran during the run (`systemd-tmpfiles-clean` was due at 20:09, after the end).
 - run.sh also sampled the benchmark threads' affinity, but its `pgrep -f 'Benchmarks/...'` matched nothing: the

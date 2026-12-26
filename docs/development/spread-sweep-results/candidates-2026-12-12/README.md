@@ -148,3 +148,8 @@ to the same ratio on the 10900K (below 1: the machine loses more at full size):
 
 Inputs are not kept here (regenerable; commands and checksums in [inputs/sources.txt](inputs/sources.txt) and
 [inputs/sha256.txt](inputs/sha256.txt), road graph builder [inputs/make-roads.py](inputs/make-roads.py)).
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

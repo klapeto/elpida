@@ -11,7 +11,7 @@ same CI build (1256) on both systems.
 - Linux: `perf record -e instructions -c 1000000` (then `-e cycles`) `-- taskset -c 2 ./Benchmarks/compilation-benchmarks
   --index=0 --concurrency-mode=CopyInput --affinity=2 --microtask-duration=10`, exported with
   `perf report --stdio -n --no-children --no-demangle --sort dso,sym --percent-limit 0 -F overhead,sample,dso,sym`.
-  Files in [linux/](linux/): `instructions.txt`, `cycles.txt`, `results.csv`.
+  Files in [linux/](data.tar.xz): `instructions.txt`, `cycles.txt`, `results.csv`.
 - Windows: [wpr-sample-runs.ps1](../../../../scripts/parity/compilation/wpr-sample-runs.ps1) `prof-win wpr-sample.wprp 10`
   with [wpr-sample.wprp](../../../../scripts/parity/compilation/wpr-sample.wprp) (WPR samples on the counter overflow,
   `tracerpt` decodes the trace), `--affinity=4` (core 2), boost mode 0 for the test (restored to 2 after, checked:
@@ -81,7 +81,7 @@ coordinator's wait in `Benchmark::ExecuteConcurrent` (`while (startGate.ready < 
 `0x14005fab2`) and the workers' wait in `ThreadTask::ThreadProcedure` (`while (!startGate.go) CpuPause();`,
 `0x14008ad42`). With `--affinity=4` every thread of the process runs on processor 4, so a spinning thread holds the
 processor until its time slice ends while the thread it waits for cannot run. The samples per thread
-([windows/cycles.txt](windows/cycles.txt)) show it in the first 0.23 s:
+([windows/cycles.txt](data.tar.xz)) show it in the first 0.23 s:
 
 | From (s) | To (s) | Thread | Samples | Where |
 |---|---|---|---|---|
@@ -113,3 +113,8 @@ Follow-up: mimalloc's fixed TLS slot on Windows (`MI_TLS_MODEL_FIXED`) removes 5
 Verified: the extra instructions are the Windows x64 calling convention (at least 69% are instructions only it needs,
 about 14% more most likely its struct passing), measured with precise samples of both builds on one machine
 ([compilation-abi-t10900k-2026-12-09](../compilation-abi-t10900k-2026-12-09/README.md)).
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

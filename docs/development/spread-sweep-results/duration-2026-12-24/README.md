@@ -9,7 +9,7 @@ measured. Would 2 or 3 s do as well?
 run's arguments; the order of the durations rotated each round): 12 rounds, each benchmark at 2, 3 and 5 s, pinned to
 CPU 2 with `taskset`, the working tree of 2026-12-24 (`out/claude/chacha`, x86_64 CI build). 10900K with turbo off,
 `performance` governor, timers stopped; restored afterwards. 01:20:09-02:04:15, 3:38 per round, all 756 results
-present. Data: [dur.csv](dur.csv), [dur.csv.log](dur.csv.log); table by scripts/parity/duration/summary.py in
+present. Data: [dur.csv](data.tar.xz), [dur.csv.log](data.tar.xz); table by scripts/parity/duration/summary.py in
 [summary.txt](summary.txt).
 
 | Benchmark | Spread 2 s | 3 s | 5 s | Median 3 s / 2 s | 5 s / 2 s |
@@ -70,7 +70,7 @@ decision.
 
 **Full-run check with 3 s (2026-12-24, evening).** The working tree with `Seconds(3)`, rebuilt (`out/claude/chacha`,
 x86_64 CI build), one `elpida-cli --iterations=1` per machine, both exit 0 with 26 results. Data in
-[full-3s/](full-3s/).
+[full-3s/](data.tar.xz).
 
 | Machine | Setup | Full run | Single-thread | Multi-thread | Total |
 |---|---|---|---|---|---|
@@ -84,3 +84,8 @@ durations (60 + 4 x 30 s); it was off before this change too. Fixed afterwards (
 sums each benchmark's own duration (`FullBenchmarkInstance::GetDuration`: the multi-thread duration, or
 `SingleThreadDuration`, now the one place the 3 s is set) times the iterations, plus the delays; it prints 4.05
 minutes for one run (243 s of measured durations; the runs took 250-251 s) and 8.43 for two with a 10 s delay.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

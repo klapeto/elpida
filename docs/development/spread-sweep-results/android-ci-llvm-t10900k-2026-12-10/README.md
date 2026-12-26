@@ -30,7 +30,7 @@ here rather than on the phone.
 | Local Android | 8f81e8f6, llvm-mingw clang 21.1.8, sysroot `x86_64-linux-android29`, LLVM libraries rebuilt 2026-11-17 |
 
 [run.sh](run.sh) `3`: 3 rounds, each round the three builds in turn, multi-thread (CopyInput) then single-thread
-(None), 5 s microtask duration ([results.csv](results.csv)). Medians:
+(None), 5 s microtask duration ([results.csv](data.tar.xz)). Medians:
 
 | Mode | CI Linux | CI Android | Local Android | CI Android / local | Local / CI Linux |
 |---|---|---|---|---|---|
@@ -65,7 +65,7 @@ took 33 min, as `build-llvm.sh` had changed since its cached layers, so the LLVM
 (1257: 165,801; the local aarch64 build: 9,477). On aarch64 counted as `bl`/`b` to `<memcpy>`.
 
 **Scores:** [run.sh](run.sh) `3` again, with `ci` now the 1258 APK's `lib/x86_64/libcompilation-benchmarks.so`, the
-same box and settings, 3 h 17 min after boot ([results-after-1258.csv](results-after-1258.csv)). Medians:
+same box and settings, 3 h 17 min after boot ([results-after-1258.csv](data.tar.xz)). Medians:
 
 | Mode | CI Linux | CI Android 1258 | Local Android | CI Android / CI Linux |
 |---|---|---|---|---|
@@ -74,3 +74,8 @@ same box and settings, 3 h 17 min after boot ([results-after-1258.csv](results-a
 
 The CI Android build now scores the same as CI Linux. Android C++ Compilation results from APKs before 1258 are about
 31% low.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

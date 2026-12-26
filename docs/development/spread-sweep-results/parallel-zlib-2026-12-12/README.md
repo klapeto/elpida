@@ -30,7 +30,7 @@ Built locally (llvm-mingw, clang 21.1.8) on top of df580c38 for x86_64 and aarch
 16384 bytes at level 9, `CopyInput`), each on one thread (CPU 0, 10 s) and on all CPUs (pinned, 30 s); 3 rounds, the
 order of the four runs rotated each round, 10 s pause after each. Default machine settings: i9-10900K (turbo on,
 `powersave`, 20 CPUs), i3-330M (`ondemand`, 4 CPUs), Raspberry Pi 4 (`ondemand`, 4 CPUs; at most 50.6 °C, throttle
-flags 0x0, [tpi/monitor.csv](tpi/monitor.csv)). 2026-12-12 12:39-12:46. Data `<machine>/results.csv`, table by
+flags 0x0, [tpi/monitor.csv](data.tar.xz)). 2026-12-12 12:39-12:46. Data `<machine>/results.csv`, table by
 [summarize.py](summarize.py) in [summary.txt](summary.txt).
 
 | Machine | Benchmark | 1 thread (MB/s) | All threads | Scaling | Spread 1 / all | All threads rel. 10900K | 1 thread rel. 10900K |
@@ -44,7 +44,7 @@ flags 0x0, [tpi/monitor.csv](tpi/monitor.csv)). 2026-12-12 12:39-12:46. Data `<m
 
 - **Hyper-threading helps zlib:** 12.9x on the 10900K's 10 cores (ray tracing and SVG 10.3x), 2.59x on the 330M's 2.
 - **The Pi scales less than with copies** (3.41x against 3.79x). Not the input: [input-size.sh](input-size.sh) with
-  1 MB and 256 KB of input, 2 rounds each ([tpi/input-size.csv](tpi/input-size.csv)), gave 3.51x and 3.45x. The
+  1 MB and 256 KB of input, 2 rounds each ([tpi/input-size.csv](data.tar.xz)), gave 3.51x and 3.45x. The
   difference from the copy version is the compressor's working set: a 64 KB block with a 32 KB dictionary uses its
   window and hash tables in full, a 16 KB input only in part; four of them share the Pi's 1 MB L2. That is pigz on
   the Pi as it is.
@@ -106,5 +106,10 @@ Decided 2026-12-12: tiled SVG rasterization and parallel zlib compression join t
 Rasterization and Zlib compression (single-thread too, so single-thread stays at 18), multi-thread 30 s each after
 compilation and tiled ray tracing (`multiThreadOrder` 3 and 4, new UUIDs). Base scores provisional: the 10900K
 medians above (default settings, turbo on) until a reference session. Check: one full run of the local build on the
-10900K at default settings, [full-run-check/result.json](full-run-check/result.json): exit 0, 246 s, the four
+10900K at default settings, [full-run-check/result.json](data.tar.xz): exit 0, 246 s, the four
 multi-thread results first (compilation, tiled ray tracing, tiled SVG, parallel zlib), then the 18 single-thread.
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).

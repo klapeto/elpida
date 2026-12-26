@@ -10,7 +10,7 @@ multi-thread 1.2% below the base score. This checks whether pinning causes that 
 - Builds: CI `Package Cli (x86_64-linux-gnu)` of build 1256 (commit ee40d19e, the full run unpinned) and build 1257
   (commit 8f81e8f6, the full run pinned).
 - [ab-run.sh](ab-run.sh): 4 rounds of one full run per build, alternating which goes first. 20:17:24-20:42:12 EET,
-  all exit 0 ([runs.log](runs.log)). Results in `result-<build>-<round>.json`, table in [summary.txt](summary.txt).
+  all exit 0 ([runs.log](../data.tar.xz)). Results in `result-<build>-<round>.json`, table in [summary.txt](summary.txt).
 - The wait loop on the PC started checking over ssh from 20:40:26, during the last run (1256, round 4). That run's
   multi-thread block, which comes first, had ended by then.
 

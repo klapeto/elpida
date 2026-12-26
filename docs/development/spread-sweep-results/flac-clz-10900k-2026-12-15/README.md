@@ -43,8 +43,8 @@ the one object replaced. They are test-only: nothing in the repository or in `ex
 ## Results
 
 [clz-ab.sh](clz-ab.sh) runs 20 rounds of `ci1260`, `local` and `lzcnt`, rotating the order
-([results.csv](results.csv)). [clz-bsr.sh](clz-bsr.sh) runs 20 rounds of `local`, `lzcnt` and `bsr`
-([bsr/results.csv](bsr/results.csv)). Summary: [summary.py](summary.py), [summary.txt](summary.txt).
+([results.csv](data.tar.xz)). [clz-bsr.sh](clz-bsr.sh) runs 20 rounds of `local`, `lzcnt` and `bsr`
+([bsr/results.csv](data.tar.xz)). Summary: [summary.py](summary.py), [summary.txt](summary.txt).
 
 | Variant | First test, median MB/s | Second test, median MB/s | / `local` |
 |---|---|---|---|
@@ -103,3 +103,8 @@ Measured afterwards with build 1263 on the Pentium 4 Prescott
 ([overlap-2026-12-16](../overlap-2026-12-16/README.md#side-finding-flac-on-the-prescott-with-bsr)): FLAC decoding with
 `BSR` is 0.919× the C table of build 1000 on the same machine (18.84 against 20.52 MB/s). The other 19 benchmarks are
 within 1.1%. The Pentium 4's `BSR` is slower than the table. Real dr_flac would use the table there too (no LZCNT).
+
+## Raw data
+
+The raw files of this record are in [data.tar.xz](data.tar.xz). To use them, extract it in this folder with
+`tar -xJf data.tar.xz` ([details](../../README.md#raw-data-of-the-records)).
